@@ -1,0 +1,658 @@
+/* ═══════════════════════════════════════════════════════════════════
+   iWlz Developer Portaal , components.css
+   Herbruikbare UI-bouwstenen
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Cards ───────────────────────────────────────────────────────── */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  border: 1px solid var(--kleur-lijn);
+  overflow: hidden;
+}
+
+.card + .card { margin-top: 1rem; }
+
+.card-header {
+  padding: .875rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-size: .9rem;
+  font-weight: 700;
+  flex: 1;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card-body.p0 { padding: 0; overflow: hidden; }
+
+.card-footer {
+  padding: .75rem 1.25rem;
+  background: var(--slate-l);
+  border-top: 1px solid var(--border);
+  font-size: .78rem;
+  color: var(--slate);
+}
+
+/* ── Grid helpers ────────────────────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+
+/* ── Stat cards ─────────────────────────────────────────────────── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: .75rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+}
+
+.stat-card .stat-val {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--indigo-d);
+  line-height: 1;
+}
+
+.stat-card .stat-lbl {
+  font-size: .7rem;
+  color: var(--slate);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem 1rem;
+  border-radius: 6px;
+  font-size: .82rem;
+  font-weight: 600;
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: all .15s;
+  border: 1.5px solid transparent;
+  white-space: nowrap;
+}
+
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--indigo);
+  color: white;
+  border-color: var(--indigo);
+}
+.btn-primary:hover:not(:disabled) { background: var(--indigo-d); border-color: var(--indigo-d); }
+
+.btn-secondary {
+  background: white;
+  color: var(--indigo);
+  border-color: var(--indigo-m);
+}
+.btn-secondary:hover:not(:disabled) { background: var(--indigo-l); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--slate);
+  border-color: var(--border);
+}
+.btn-outline:hover:not(:disabled) { background: var(--slate-l); color: var(--text); }
+
+.btn-danger {
+  background: white;
+  color: var(--red);
+  border-color: var(--red-m);
+}
+.btn-danger:hover:not(:disabled) { background: var(--red-l); }
+
+.btn-sm { padding: .3rem .65rem; font-size: .75rem; }
+.btn-lg { padding: .65rem 1.4rem; font-size: .9rem; }
+
+/* Press-feedback: elke knop voelt dat hij ingedrukt wordt. */
+.btn:active:not(:disabled) { transform: scale(.97); }
+
+/* ── Segmented control ───────────────────────────────────────────
+   Voor keuze-toggles (bv. Echt/Gefaked, LR Uit/Aan): een omsloten
+   track met precies één duidelijk gevuld actief segment. Voeg de
+   class `segmented` toe aan de container van de knoppen. */
+.segmented {
+  background: var(--slate-l);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px !important;
+}
+.segmented .btn {
+  border: none !important;
+  background: transparent;
+  color: var(--slate);
+  box-shadow: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: color .15s, background .15s, box-shadow .15s, transform .12s cubic-bezier(.23,1,.32,1);
+}
+.segmented .btn:hover:not(.actief):not(:disabled) {
+  background: rgba(15,23,42,.05);
+  color: var(--text);
+}
+.segmented .btn.actief {
+  background: var(--kleur-wit);
+  color: var(--indigo);
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(15,23,42,.14), inset 0 0 0 1px rgba(79,70,229,.20);
+}
+
+/* Spinner voor loading-states (currentColor, dus erft de tekstkleur). */
+.spinner {
+  display: inline-block;
+  width: .85em; height: .85em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+  vertical-align: -.14em;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Resultaat-reveal: zachte opkomst (+ stagger via inline animation-delay). */
+.reveal { animation: reveal .34s cubic-bezier(.23,1,.32,1) both; }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(8px) scale(.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Scenario-keuzetegel: hover-affordance + een duidelijke, focus-ONAFHANKELIJKE
+   geselecteerde staat. (De browser-focusring verdween zodra de focus na
+   'Test uitvoeren' naar de run-knop versprong, waardoor de keuze "ontselecteerd"
+   oogde.) */
+.cfl-keuze { position: relative; transition: border-color .15s, background .15s, box-shadow .15s; }
+.cfl-keuze:hover:not(.actief):not(:disabled) { border-color: var(--indigo-m); }
+.cfl-keuze.actief {
+  background: var(--indigo-l);
+  border-color: var(--indigo-m);
+  box-shadow: inset 3px 0 0 0 var(--indigo);
+}
+.cfl-keuze.actief strong { color: var(--indigo-d); }
+.cfl-keuze:active:not(:disabled) { transform: scale(.992); }
+@media (prefers-reduced-motion: reduce) {
+  .cfl-keuze:active:not(:disabled) { transform: none; }
+}
+
+/* Gedimd scenario (bv. LR-afhankelijk terwijl LR uit staat): iets vervaagd,
+   maar leesbaar genoeg om de reden te tonen. */
+.scenario-gedimd { opacity: .62; }
+
+/* Reden waarom een scenario grijs staat , alleen zichtbaar bij dimming. */
+.cfl-lr-note { display: none; }
+.scenario-gedimd .cfl-lr-note {
+  display: block;
+  margin-top: .35rem;
+  font-size: .7rem;
+  font-weight: 600;
+  color: var(--status-waarschuwing);
+  background: var(--kleur-vlak-zacht);
+  border-radius: 5px;
+  padding: .2rem .45rem;
+}
+
+/* "Zo werkt het"-stappenstrip (echte 3-staps-volgorde). */
+.cfl-stappen {
+  display: flex;
+  align-items: stretch;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-top: .9rem;
+}
+.cfl-stap {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 1;
+  min-width: 200px;
+  background: var(--slate-l);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .5rem .7rem;
+  font-size: .78rem;
+  color: var(--text);
+}
+.cfl-stap-nr {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: var(--kleur-wit);
+  font-size: .72rem;
+  font-weight: 700;
+}
+.cfl-stap-pijl { align-self: center; color: var(--text-muted); font-weight: 700; }
+@media (max-width: 720px) { .cfl-stap-pijl { display: none; } }
+
+/* Uitleg "wat deze test doet" in het resultaatpaneel vóór de run. */
+.cfl-preview {
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: .8rem .9rem;
+  font-size: .85rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+.cfl-preview strong { color: var(--indigo); }
+
+/* "Wat is er uitgevoerd"-context boven het resultaat. */
+.cfl-run-context {
+  font-size: .78rem;
+  color: var(--text-muted);
+  margin-bottom: .6rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Reden waarom een test is overgeslagen (met call-to-action). */
+.cfl-skip-reden {
+  margin-top: .4rem;
+  font-size: .78rem;
+  line-height: 1.45;
+  color: var(--status-waarschuwing);
+  background: var(--kleur-vlak-zacht);
+  border-radius: 6px;
+  padding: .45rem .6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active:not(:disabled) { transform: none; }
+  .reveal { animation: none; }
+  .spinner { animation-duration: 1.3s; }
+}
+
+/* ── Uitklapbaar request/response-detail per flow-stap (ITEM-0076) ── */
+.cfl-stap-rij {
+  border-top: 1px solid var(--border);
+  padding: .35rem 0;
+}
+.cfl-stap-hoofd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+}
+.cfl-stap-hoofd-rechts {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  flex: none;
+}
+
+/* Chevron-knop: bestaande border-tokens hergebruikt. */
+.cfl-stap-toggle {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: .1rem .4rem;
+  font-size: .78rem;
+  line-height: 1;
+  color: var(--slate);
+  transition: background .12s cubic-bezier(.23,1,.32,1), border-color .12s;
+}
+.cfl-stap-toggle:hover { background: var(--slate-l); border-color: var(--indigo-m); }
+.cfl-stap-toggle:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 1px;
+}
+.cfl-stap-chevron {
+  display: inline-block;
+  transition: transform .18s cubic-bezier(.23,1,.32,1);
+}
+.cfl-stap-toggle[aria-expanded="true"] .cfl-stap-chevron {
+  transform: rotate(90deg);
+}
+
+/* Uitklappaneel , grid-template-rows-truc voor smoothe transitie. */
+.cfl-stap-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 180ms cubic-bezier(.23,1,.32,1);
+}
+.cfl-stap-detail.open {
+  grid-template-rows: 1fr;
+}
+.cfl-stap-detail-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.cfl-stap-detail.open .cfl-stap-detail-inner {
+  padding: .5rem .25rem .25rem;
+}
+
+/* Kop-framing (AC-7): normatief. */
+.cfl-detail-koptekst {
+  font-size: .74rem;
+  color: var(--text);
+  padding: .1rem .25rem .5rem;
+  line-height: 1.4;
+}
+.cfl-detail-koptekst strong { color: var(--indigo-d); }
+.cfl-detail-koptekst > div {
+  color: var(--text-muted);
+  margin-top: .15rem;
+}
+
+/* Individueel blok per detail-onderdeel (Query/Vars/Tracing/Response). */
+.cfl-detail-blok {
+  margin-top: .5rem;
+}
+.cfl-detail-label {
+  font-size: .66rem;
+  color: var(--slate);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: .2rem;
+  font-weight: 700;
+}
+.cfl-detail-sublabel {
+  display: inline-block;
+  font-size: .7rem;
+  color: var(--slate);
+  margin: 0 0 .25rem 0;
+  font-style: italic;
+}
+.cfl-detail-mono {
+  font-family: var(--font-mono, monospace);
+  font-size: .72rem;
+  line-height: 1.45;
+  background: var(--slate-l);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .5rem .6rem;
+  max-height: 240px;
+  overflow: auto;
+  margin: 0;
+  white-space: pre;
+  color: var(--text);
+}
+.cfl-detail-blok-url .cfl-detail-mono {
+  white-space: normal;
+  word-break: break-all;
+}
+.cfl-detail-url {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  flex-wrap: wrap;
+}
+.cfl-detail-tag {
+  display: inline-block;
+  background: var(--indigo-l);
+  color: var(--indigo-d);
+  border-radius: 4px;
+  font-size: .62rem;
+  font-weight: 700;
+  padding: .05rem .35rem;
+  letter-spacing: .04em;
+}
+.cfl-detail-onbekend {
+  font-size: .72rem;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: .2rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cfl-stap-detail { transition: none; }
+  .cfl-stap-chevron { transition: none; }
+  .cfl-stap-toggle { transition: none; }
+}
+
+/* ── Forms ───────────────────────────────────────────────────────── */
+.form-row {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+
+.field label {
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--slate);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.field .hint {
+  font-size: .68rem;
+  color: var(--kleur-gedempt);
+  font-weight: 400;
+  margin-top: .15rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="url"],
+input[type="date"],
+textarea,
+select {
+  padding: .45rem .65rem;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  font-size: .83rem;
+  font-family: var(--sans);
+  transition: border .15s, box-shadow .15s;
+  background: white;
+  color: var(--text);
+  width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px rgba(79,70,229,.12);
+}
+
+input[readonly], input:disabled, textarea:disabled {
+  background: var(--slate-l);
+  color: var(--slate);
+  cursor: not-allowed;
+}
+
+textarea { resize: vertical; min-height: 80px; }
+
+/* ── Code / terminal blocks ─────────────────────────────────────── */
+.code-block {
+  background: var(--slate-dd);
+  border-radius: 6px;
+  padding: .875rem 1rem;
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--code-tekst);
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.6;
+}
+
+.code-block.scrollable {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.code-inline {
+  font-family: var(--mono);
+  font-size: .8em;
+  background: var(--indigo-l);
+  color: var(--indigo-d);
+  padding: .1em .35em;
+  border-radius: 4px;
+}
+
+/* Syntax highlighting kleuren */
+.tok-key     { color: var(--status-bezig); }        /* blauw - JSON keys */
+.tok-str     { color: var(--status-gelukt); }       /* groen - strings */
+.tok-num     { color: var(--status-waarschuwing); } /* amber - numbers */
+.tok-bool    { color: var(--kleur-paars); }         /* roze - booleans */
+.tok-null    { color: var(--kleur-gedempt); }       /* grijs - null */
+.tok-comment { color: var(--kleur-gedempt); font-style: italic; }
+
+/* ── Badges / pills ─────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .15rem .5rem;
+  border-radius: 99px;
+  font-size: .7rem;
+  font-weight: 600;
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.badge-indigo  { background: var(--indigo-l);  color: var(--indigo-d); }
+.badge-green   { background: var(--green-l);   color: var(--green); }
+.badge-amber   { background: var(--amber-l);   color: var(--amber); }
+.badge-red     { background: var(--red-l);     color: var(--red); }
+.badge-slate   { background: var(--slate-m);   color: var(--slate); }
+.badge-violet  { background: var(--violet-l);  color: var(--violet); }
+.badge-cyan    { background: var(--cyan-l);    color: var(--cyan); }
+
+/* ── Alerts ─────────────────────────────────────────────────────── */
+.alert {
+  display: flex;
+  gap: .75rem;
+  padding: .875rem 1rem;
+  border-radius: var(--radius);
+  font-size: .83rem;
+  border: 1px solid;
+  margin-bottom: 1rem;
+}
+
+.alert-icon { font-size: 1rem; flex-shrink: 0; line-height: 1.4; }
+
+.alert-info    { background: var(--blue-l);   border-color: var(--blue-m);  color: var(--status-bezig); }
+.alert-success { background: var(--green-l);  border-color: var(--green-m); color: var(--status-gelukt); }
+.alert-warning { background: var(--amber-l);  border-color: var(--amber-m); color: var(--status-waarschuwing); }
+.alert-error   { background: var(--red-l);    border-color: var(--red-m);   color: var(--status-fout); }
+
+/* ── Tables ─────────────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .82rem;
+}
+
+thead { background: var(--slate-l); }
+
+th {
+  padding: .55rem .875rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--slate);
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+td {
+  padding: .6rem .875rem;
+  border-bottom: 1px solid var(--kleur-lijn);
+  vertical-align: middle;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--kleur-vlak-zacht); }
+
+/* ── Divider ─────────────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+
+.tab-btn {
+  padding: .55rem 1rem;
+  font-size: .82rem;
+  font-weight: 600;
+  font-family: var(--sans);
+  color: var(--slate);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  margin-bottom: -2px;
+  transition: color .15s, border-color .15s;
+}
+
+.tab-btn:hover { color: var(--indigo); }
+.tab-btn.active { color: var(--indigo); border-bottom-color: var(--indigo); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Skeleton loader: effen vlak zonder animatie (ZIN rust). */
+.skeleton {
+  background: var(--kleur-vlak-zacht);
+  border-radius: 4px;
+}
+
+/* ── Responsive helpers ─────────────────────────────────────────── */
+.flex   { display: flex; }
+.flex-1 { flex: 1; }
+.gap-sm { gap: .5rem; }
+.gap    { gap: .75rem; }
+.gap-lg { gap: 1.25rem; }
+.items-center { align-items: center; }
+.wrap   { flex-wrap: wrap; }
+.mt-1   { margin-top: .5rem; }
+.mt-2   { margin-top: 1rem; }
+.mt-3   { margin-top: 1.5rem; }
+.mb-1   { margin-bottom: .5rem; }
+.mb-2   { margin-bottom: 1rem; }
+.mb-3   { margin-bottom: 1.5rem; }
+.text-sm { font-size: .78rem; }
+.text-xs { font-size: .72rem; }
+.text-mono { font-family: var(--mono); }
+.text-muted { color: var(--slate); }

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://istandaarden.nl/schema/iwlz/authzen/v1.0/iwlz-authzen-C.schema.json",
+  "title": "iWlz AuthZEN-profiel — versie C (één evaluation per veld, combinatie in de PDP)",
+  "oneOf": [
+    { "$ref": "#/$defs/Request" },
+    { "$ref": "#/$defs/Response" }
+  ],
+  "$defs": {
+    "Request": {
+      "type": "object",
+      "required": ["subject", "action", "context", "evaluations"],
+      "additionalProperties": false,
+      "properties": {
+        "subject":     { "$ref": "#/$defs/Subject" },
+        "action":      { "$ref": "#/$defs/Action" },
+        "context":     { "$ref": "#/$defs/Context" },
+        "options":     { "$ref": "#/$defs/Options" },
+        "evaluations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Evaluation" } }
+      }
+    },
+    "Response": {
+      "type": "object",
+      "required": ["evaluations"],
+      "additionalProperties": false,
+      "properties": {
+        "evaluations": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "required": ["decision"], "additionalProperties": false,
+            "properties": {
+              "decision": { "type": "boolean" },
+              "context":  { "$ref": "#/$defs/DecisionContext" }
+            }
+          }
+        }
+      }
+    },
+    "Subject": {
+      "type": "object",
+      "required": ["type", "id", "properties"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["organization", "user", "system"] },
+        "id":   { "type": "string", "minLength": 1 },
+        "properties": { "$ref": "#/$defs/SubjectProperties" }
+      }
+    },
+    "SubjectProperties": {
+      "type": "object",
+      "required": ["organization_type", "scopes"],
+      "additionalProperties": false,
+      "properties": {
+        "organization_type": { "type": "string", "enum": ["ZORGAANBIEDER", "ZORGKANTOOR", "CIZ", "VECOZO"] },
+        "agb":   { "type": "string", "pattern": "^[0-9]{8}$" },
+        "uzovi": { "type": "string", "pattern": "^[0-9]{4}$" },
+        "kvk":   { "type": "string", "pattern": "^[0-9]{8}$" },
+        "scopes": { "type": "array", "items": { "type": "string", "pattern": "^[A-Za-z0-9/_:-]+$" }, "minItems": 1, "uniqueItems": true },
+        "act":   { "type": "object", "properties": { "sub": { "type": "string", "minLength": 1 } }, "additionalProperties": false }
+      },
+      "allOf": [
+        { "if": { "properties": { "organization_type": { "const": "ZORGAANBIEDER" } } }, "then": { "required": ["agb"] } },
+        { "if": { "properties": { "organization_type": { "const": "ZORGKANTOOR" } } },  "then": { "required": ["uzovi"] } },
+        { "if": { "properties": { "organization_type": { "const": "CIZ" } } },          "then": { "required": ["kvk"] } }
+      ]
+    },
+    "Action": {
+      "type": "object",
+      "required": ["name", "resolvedArguments"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "pattern": "^graphql:(query|mutation)$" },
+        "resolvedArguments": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "Context": {
+      "type": "object",
+      "required": ["time", "traceparent", "audience"],
+      "additionalProperties": true,
+      "properties": {
+        "time":        { "type": "string", "format": "date-time" },
+        "traceparent": { "type": "string", "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$" },
+        "tracestate":  { "type": "string" },
+        "audience":    { "type": "string", "format": "uri", "pattern": "^https://" }
+      }
+    },
+    "Options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evaluations_semantic": { "type": "string", "enum": ["execute_all", "deny_on_first_deny", "permit_on_first_permit"] }
+      }
+    },
+    "Evaluation": {
+      "type": "object",
+      "required": ["resource"],
+      "additionalProperties": false,
+      "properties": {
+        "resource": { "$ref": "#/$defs/Resource" }
+      }
+    },
+    "Resource": {
+      "type": "object",
+      "required": ["type", "id", "properties"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "graphql_field" },
+        "id":   { "type": "string", "pattern": "^(Query|Mutation)(\\.[a-zA-Z][a-zA-Z0-9_]*)+$" },
+        "properties": { "$ref": "#/$defs/ResourceProperties" }
+      }
+    },
+    "ResourceProperties": {
+      "type": "object",
+      "required": ["policy_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "policy_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^((BRA|IRA|LRA)[0-9]{4}|(OPA[0-9]{4}-(BR|IR|LR)))$" }
+        }
+      }
+    },
+    "DecisionContext": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "granted_by": { "type": "string", "pattern": "^((BRA|IRA|LRA)[0-9]{4}|(OPA[0-9]{4}-(BR|IR|LR)))$" },
+        "reason_admin": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "code": { "type": "string", "enum": [
+              "ROLE_MISMATCH", "FILTER_MISMATCH", "ACCESS_EXPIRED",
+              "PIP_NO_MATCH", "PIP_UNAVAILABLE", "REGISTER_MISMATCH",
+              "SCOPE_MISMATCH", "OUT_OF_PROFILE_SCOPE"
+            ] },
+            "evaluated": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["rule", "code"],
+                "additionalProperties": false,
+                "properties": {
+                  "rule": { "type": "string", "pattern": "^((BRA|IRA|LRA)[0-9]{4}|(OPA[0-9]{4}-(BR|IR|LR)))$" },
+                  "code": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

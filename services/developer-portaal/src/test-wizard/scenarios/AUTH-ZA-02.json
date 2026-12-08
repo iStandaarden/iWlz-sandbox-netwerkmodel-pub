@@ -1,0 +1,60 @@
+{
+  "id": "AUTH-ZA-02",
+  "title": "ZA bevraagt onbekende client, lege response",
+  "category": "Autorisatie & Foutafhandeling",
+  "description": "Een zorgaanbieder stuurt een geldig token maar bevraagt een bemiddelingspecificatieID dat niet bestaat. De autorisatie-filtering retourneert een lege array: geen fout, maar ook geen data.",
+  "why": "Dit test het gedrag bij een onbekend UUID. De PDP geeft geen foutmelding maar filtert het resultaat: als er niets te vinden is, krijg je een lege array. Softwareleveranciers moeten dit correct afhandelen en niet als fout interpreteren.",
+  "casus": "Geen specifieke casus: generiek autorisatie-testscenario",
+  "spec_references": [
+    {
+      "type": "autorisatieregel",
+      "label": "BRA0001: ZA raadpleegt eigen toewijzing",
+      "path": "iwlz-specs/bemiddelingsregister-1/regels/autorisatieregel/BRA0001.md"
+    }
+  ],
+  "preconditions": [
+    "PEP-endpoint is bereikbaar",
+    "ZA heeft een geldig token"
+  ],
+  "role": "Zorgaanbieder",
+  "actor_id": "12345678",
+  "doel_organisatie_id": "5515",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer een BR-query uit met een onbestaand bemiddelingspecificatieID",
+      "endpoint": "/pep/bemiddelingsregister/graphql",
+      "query": "query Bemiddelingspecificatie($bemiddelingspecificatieID: UUID!, $instelling: String!) {\n  bemiddelingspecificatie(\n    where: {\n      bemiddelingspecificatieID: { eq: $bemiddelingspecificatieID }\n      instelling: { eq: $instelling }\n    }\n  ) {\n    bemiddelingspecificatieID\n    instelling\n  }\n}",
+      "variables": {
+        "bemiddelingspecificatieID": "00000000-0000-4000-a000-000000000000",
+        "instelling": "12345678"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "HTTP 200 met een lege bemiddelingspecificatie-array. Geen fout, maar ook geen resultaat.",
+    "assertions": [
+      {
+        "path": "data.bemiddelingspecificatie",
+        "operator": "array_length",
+        "value": 0,
+        "description": "Lege array: geen bemiddelingspecificatie gevonden voor onbekend UUID"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "HTTP 403",
+      "cause": "De PDP blokkeert het verzoek in plaats van een lege response te geven.",
+      "fix": "Controleer of de OPA-policy correct omgaat met niet-bestaande UUIDs."
+    },
+    {
+      "symptom": "HTTP 500 of GraphQL errors",
+      "cause": "De resolver kan het UUID niet verwerken.",
+      "fix": "Controleer of de resolver correct omgaat met niet-bestaande UUIDs."
+    }
+  ],
+  "next_scenario": "AUTH-ZA-03"
+}

@@ -1,0 +1,551 @@
+/* ═══════════════════════════════════════════════════════════════════
+   iWlz Developer Portaal , main.css
+   ZIN-huisstijl (ITEM-0225): alle tokens in dit :root-blok zijn
+   aliassen naar zin-tokens.css. Bestaand var(--indigo|--slate|...)
+   gebruik in de rest van de codebase blijft daardoor werken zonder
+   wijziging; de kleur, radius en schaduw komen uit de ZIN-set.
+   Zie ticket ITEM-0225 sectie 3 AC-10 voor de mapping.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Kleur-familie-aliassen naar ZIN-tokens (zin-tokens.css). */
+  --indigo:    var(--kleur-donkergroen);
+  --indigo-d:  var(--knop-primair-vlak-hover);
+  --indigo-l:  var(--nav-actief-vlak);
+  --indigo-m:  var(--kleur-lijn-sterk);
+
+  --violet:    var(--kleur-paars);
+  --violet-l:  var(--kleur-vlak-zacht);
+  --cyan:      var(--status-bezig);
+  --cyan-l:    var(--kleur-vlak-zacht);
+
+  --green:     var(--status-gelukt); --green-l: var(--kleur-vlak-zacht); --green-m: var(--kleur-lijn);
+  --amber:     var(--status-waarschuwing); --amber-l: var(--kleur-vlak-zacht); --amber-m: var(--kleur-lijn);
+  --red:       var(--status-fout); --red-l:   var(--kleur-vlak-zacht); --red-m:   var(--kleur-lijn);
+  --blue:      var(--status-bezig); --blue-l:  var(--kleur-vlak-zacht); --blue-m:  var(--kleur-lijn);
+
+  --slate:     var(--kleur-gedempt);
+  --slate-l:   var(--kleur-vlak-zacht);
+  --slate-m:   var(--kleur-lijn);
+  --slate-d:   var(--kleur-inkt-2);
+  --slate-dd:  var(--code-vlak);
+
+  --text:      var(--kleur-inkt);
+  --border:    var(--kleur-lijn);
+  --radius:    0;
+  --shadow:    none;
+  --shadow-m:  none;
+  --shadow-l:  none;
+
+  --mono:      var(--font-mono);
+  --sans:      var(--font-tekst);
+
+  --sidebar-w: 240px;
+  --header-h:  64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--kleur-wit);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Formulierelementen erven het lettertype (browsers doen dat standaard niet) */
+button, input, select, textarea { font-family: inherit; }
+
+/* Links volgens ZIN-ontwerp: groen, onderstreept */
+a { color: var(--kleur-groen); }
+a:hover { color: var(--kleur-donkergroen); }
+
+/* ── App layout ──────────────────────────────────────────────────── */
+.app {
+  display: grid;
+  grid-template-rows: var(--header-h) 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+.app-header {
+  background: var(--kleur-wit);
+  color: var(--kleur-inkt);
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem 0 1.25rem;
+  gap: 1.25rem;
+  border-bottom: 1px solid var(--kleur-lijn);
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* Logo hangt vanaf de bovenrand, zoals in het ZIN-ontwerp */
+.header-logo {
+  height: 84px;
+  width: auto;
+  align-self: flex-start;
+  display: block;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  text-decoration: none;
+  color: var(--kleur-inkt);
+}
+
+/* Scheidingslijn tussen logo en titel */
+.logo::before {
+  content: '';
+  width: 1px;
+  height: 32px;
+  background: var(--kleur-lijn);
+}
+
+.logo-icon { font-size: 1.25rem; }
+
+.logo-text {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.logo-sub {
+  font-size: .8125rem;
+  color: var(--kleur-gedempt);
+}
+
+.header-spacer { flex: 1; }
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .8125rem;
+  color: var(--kleur-inkt-2);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-gelukt-vlak);
+  flex-shrink: 0;
+}
+.status-dot.warn  { background: var(--status-waarschuwing-vlak); }
+.status-dot.error { background: var(--status-fout-vlak); }
+
+/* ── Body + Sidebar ──────────────────────────────────────────────── */
+.app-body {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────── */
+.sidebar {
+  background: var(--kleur-vlak-zacht);
+  border-right: 1px solid var(--kleur-lijn);
+  padding: .75rem 0 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.nav-section {
+  padding: .4rem .875rem .2rem;
+  font-size: .8125rem;
+  font-weight: 700;
+  color: var(--kleur-gedempt);
+  margin-top: .75rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .4rem .75rem;
+  color: var(--kleur-inkt-2);
+  cursor: pointer;
+  font-size: .875rem;
+  font-family: var(--sans);
+  font-weight: 500;
+  transition: background .12s, color .12s;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+}
+
+.nav-item:hover {
+  background: var(--nav-actief-vlak);
+  color: var(--nav-actief-tekst);
+}
+
+.nav-item.active {
+  background: var(--nav-actief-vlak);
+  color: var(--nav-actief-tekst);
+  font-weight: 600;
+}
+
+.nav-item .nav-icon {
+  font-size: .85rem;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Lucide-icoonvariant voor de zijbalk (ITEM-0230): mask + currentColor, geen
+   font-glyph. */
+/* Lucide-maskericoon buiten de zijbalk (ITEM-0232): basisafmeting en mask-
+   instellingen voor elk element met .nav-icon-lucide. Lage specificiteit, zodat
+   zijbalk-, header- en inline-afmetingen voorgaan. */
+.nav-icon-lucide {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.nav-item .nav-icon.nav-icon-lucide {
+  font-size: 0;
+  height: 16px;
+  display: inline-block;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--indigo);
+  color: white;
+  font-size: .62rem;
+  padding: .05rem .35rem;
+  border-radius: 99px;
+  font-family: var(--mono);
+}
+
+.nav-badge.new {
+  background: var(--green);
+}
+
+.nav-tag {
+  margin-left: auto;
+  font-size: .6875rem;
+  line-height: 1rem;
+  padding: 0 .3rem;
+}
+.nav-tag.soon,
+.nav-tag.beta {
+  background: var(--kleur-wit);
+  border: 1px solid var(--kleur-lijn-sterk);
+  color: var(--kleur-gedempt);
+  font-weight: 400;
+}
+
+/* ── Main content area ───────────────────────────────────────────── */
+.main-area {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--kleur-wit);
+}
+
+#page-container {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ITEM-0161 , Werk-schermen: opt-in vaste bediening bovenin
+   ───────────────────────────────────────────────────────────────
+   Wanneer #page-container de klasse `page--fill` draagt (gezet door
+   de JS-router bij werk-schermen), stopt de globale document-scroll
+   en delegeren we scrollen naar per-zone containers met het attribuut
+   `data-scroll-zone`. Lees-schermen (zonder `page--fill`) blijven
+   ongewijzigd de normale document-scroll gebruiken.
+
+   Sleutel: elke ouder in de keten `min-height:0`, anders krimpt het
+   kind niet. `overscroll-behavior:contain` op scroll-zones voorkomt
+   dat scroll-events doorbubbelen naar de shell.
+   ═══════════════════════════════════════════════════════════════════ */
+#page-container.page--fill {
+  overflow: hidden;
+  padding: 0;
+  /* scroll-padding-top zodat een via Tab bereikt veld niet achter een
+     vaste bedieningszone verdwijnt. Waarde iets ruimer dan de kop-hoogte
+     zodat er visuele lucht overblijft. */
+  scroll-padding-top: 4.5rem;
+}
+
+/* Pagina-root wrapper: vult de container en beheert de flex-keten.
+   Elke werk-scherm-fragment moet met een <div class="page-fill-root">
+   beginnen en eindigen.
+
+   overflow:hidden is nodig zodat de root NIET zelf scrollt (dat is de
+   hele monoliet-scroll die we willen vermijden); scrollen gebeurt in
+   de kinderen met [data-scroll-zone]. */
+#page-container.page--fill > .page-fill-root {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+/* Vaste bedieningszone: neutrale surface met dunne onderrand die
+   subtiel verschijnt zodra er onder wordt gescrold. Geen gekleurde
+   balk, geen zijstrepen, geen glas-effect. */
+#page-container.page--fill .page-fill-vaste-zone {
+  flex: 0 0 auto;
+  background: var(--kleur-wit);
+  border: 1px solid var(--kleur-lijn);
+  border-radius: var(--radius);
+  padding: .75rem 1rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 5;
+}
+
+/* Bedieningszone-rij: primaire actie + modus + kerncontext op één regel. */
+#page-container.page--fill .page-fill-vaste-zone-rij {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+}
+
+/* Scroll-zones: eigenaar van hun eigen overflow. min-height:0 voor
+   flex-krimp; overscroll-behavior:contain voorkomt scroll-doorbubbelen. */
+#page-container.page--fill [data-scroll-zone] {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Werk-scherm-body: neemt de rest van de hoogte en verdeelt hem over
+   kolommen die elk hun eigen scroll-zone kunnen bevatten. */
+#page-container.page--fill .page-fill-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Twee-kolom-body met kolommen die tot de bodem lopen (even hoog).
+   flex-wrap:nowrap voor viewports >= 900px zodat kolommen op één rij
+   blijven en de flex-parent hun hoogte kan bepalen; onder 900px valt
+   de layout in wrap-modus terug (zie @media hieronder). */
+#page-container.page--fill .page-fill-body.page-fill-body-2kol {
+  flex-direction: row;
+  align-items: stretch;
+  flex-wrap: nowrap;
+}
+
+#page-container.page--fill .page-fill-body-2kol > .page-fill-kol {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Onder 900px viewport: kolommen onder elkaar. In dat geval krijgt elke
+   kolom zijn natuurlijke hoogte en scrollt de shell-root; dat is een
+   bewuste concessie voor smalle viewports (buiten scope voor mobiel). */
+@media (max-width: 900px) {
+  #page-container.page--fill .page-fill-body.page-fill-body-2kol {
+    flex-direction: column;
+    flex-wrap: wrap;
+  }
+  #page-container.page--fill > .page-fill-root {
+    overflow-y: auto;
+  }
+}
+
+/* Kaart binnen een pagefill-kolom die verticaal moet meegroeien
+   (kop vast, body scrolt). */
+#page-container.page--fill .page-fill-kaart-vulling {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+#page-container.page--fill .page-fill-kaart-vulling > .card-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Reduced-motion: geen animaties op sticky-/vaste-zone-elementen en
+   geen smooth-scroll. */
+@media (prefers-reduced-motion: reduce) {
+  #page-container.page--fill,
+  #page-container.page--fill * {
+    scroll-behavior: auto !important;
+  }
+  #page-container.page--fill [data-scroll-zone] {
+    scroll-behavior: auto !important;
+  }
+  #page-container.page--fill .page-fill-vaste-zone,
+  #page-container.page--fill [data-sticky-kop] {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ITEM-0161 herwerk , kop-compressie op werk-schermen
+   ───────────────────────────────────────────────────────────────
+   De page-header op werk-schermen (page--fill) is compacter dan op
+   lees-schermen, zodat de vaste bedieningszone hoger begint en de
+   scroll-zones eronder een bruikbare hoogte houden. De informatie
+   blijft aanwezig; extra uitleg verhuist naar een <details>-inklap
+   met de klasse .page-header-inklap, of naar een compactere paragraaf.
+
+   Streefwaarde: primaire bediening + modus-schakelaar volledig in de
+   bovenste helft van de viewport (1280x768: y+h <= 384). Hard
+   criterium (spiegeltest): volledig zichtbaar zonder scrollen.
+   ═══════════════════════════════════════════════════════════════════ */
+#page-container.page--fill .page-header {
+  margin-bottom: .5rem;
+}
+#page-container.page--fill .page-header h1 {
+  font-size: 1.375rem;
+  line-height: 1.1;
+  color: var(--kleur-inkt);
+  margin: 0;
+}
+#page-container.page--fill .page-header .page-subtitle {
+  font-size: .74rem;
+  line-height: 1.4;
+  margin-top: .15rem;
+  color: var(--slate);
+}
+#page-container.page--fill .page-header .page-breadcrumb {
+  margin-bottom: .15rem;
+  font-size: .66rem;
+}
+/* Inklap-uitleg in page-header: klein, onopvallend, tekstueel neutraal.
+   Wordt gebruikt om de langere paragrafen (bronhouder-uitleg,
+   correct-by-construction-uitleg, PEP-vs-mock-uitleg) achter een
+   summary te plaatsen zodat ze de vaste zone niet omlaag duwen. */
+#page-container.page--fill .page-header details.page-header-inklap {
+  margin-top: .2rem;
+  font-size: .72rem;
+}
+#page-container.page--fill .page-header details.page-header-inklap > summary {
+  cursor: pointer;
+  color: var(--kleur-donkergroen);
+  font-weight: 500;
+  font-size: .7rem;
+  list-style: none;
+  display: inline-block;
+  padding: .1rem 0;
+}
+#page-container.page--fill .page-header details.page-header-inklap > summary::-webkit-details-marker {
+  display: none;
+}
+#page-container.page--fill .page-header details.page-header-inklap > summary::before {
+  content: "▸ ";
+  display: inline-block;
+  margin-right: .15rem;
+  transition: transform .12s ease;
+}
+#page-container.page--fill .page-header details.page-header-inklap[open] > summary::before {
+  content: "▾ ";
+}
+#page-container.page--fill .page-header details.page-header-inklap > p,
+#page-container.page--fill .page-header details.page-header-inklap > div {
+  margin-top: .3rem;
+  color: var(--slate);
+  line-height: 1.45;
+  font-size: .72rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-container.page--fill .page-header details.page-header-inklap > summary::before {
+    transition: none !important;
+  }
+}
+
+/* ── Loading state ───────────────────────────────────────────────── */
+#page-loader {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: var(--kleur-wit);
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+#page-loader.visible {
+  display: flex;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--indigo-m);
+  border-top-color: var(--indigo);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Page header (herbruikbaar in elke page) ─────────────────────── */
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--kleur-inkt);
+  line-height: 1.1;
+}
+
+.page-header .page-subtitle {
+  font-size: .9375rem;
+  color: var(--kleur-inkt-2);
+  margin-top: .5rem;
+}
+
+.page-header .page-breadcrumb {
+  font-size: .875rem;
+  color: var(--kleur-gedempt);
+  margin-bottom: .5rem;
+}
+
+/* ── Scrollbar styling ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--kleur-lijn-sterk); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--kleur-gedempt); }

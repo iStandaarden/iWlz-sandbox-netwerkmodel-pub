@@ -1,0 +1,114 @@
+{
+  "_meta": {
+    "beschrijving": "ITEM-0147 spec-regeltabellen — gegenereerd artefact voor spec-regelmotor.js. NIET handmatig editen; draai `node scripts/extract-spec-regeltabellen.js`.",
+    "brontypen": [
+      "iwlz-specs/leveringsregister-1/regels/gegevensregel/LRG*.md — ## Canoniek + Dan-tabellen"
+    ],
+    "regelcodesInScope": [
+      "LRG0003",
+      "LRG0006",
+      "LRG0007",
+      "LRG0008",
+      "LRG0009",
+      "LRG0043",
+      "LRG0013",
+      "LRG0014",
+      "LRG0015",
+      "LRG0025",
+      "LRG0026",
+      "LRG0027",
+      "LRG0030",
+      "LRG0031",
+      "LRG0032",
+      "LRG0033",
+      "LRG0034",
+      "LRG0035",
+      "LRG0036",
+      "LRG0037",
+      "LRG0040",
+      "LRG0041",
+      "LRG0019",
+      "LRG0023"
+    ],
+    "regelcodesMetDanTabel": [
+      "LRG0013",
+      "LRG0014"
+    ],
+    "script": "scripts/extract-spec-regeltabellen.js"
+  },
+  "danTabellen": {
+    "LRG0013": {
+      "12": [
+        "3"
+      ],
+      "18": [
+        "2",
+        "6",
+        "7"
+      ]
+    },
+    "LRG0014": {
+      "2": [
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "3": [
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "6": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "20"
+      ],
+      "7": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
+    }
+  },
+  "uitlegPerRegelcode": {
+    "LRG0003": "Ingangsdatum in Leveringperiode mag niet in de toekomst liggen.",
+    "LRG0006": "Sleuteldatum in Leveringperiode moet kleiner zijn dan ingangsdatum in Leveringperiode.",
+    "LRG0007": "Einddatum in Leveringperiode moet groter dan of gelijk zijn aan ingangsdatum in Leveringperiode.",
+    "LRG0008": "Einddatum in Leveringperiode mag niet in de toekomst liggen.",
+    "LRG0009": "AanbiederBestemming in Leveringperiode moet gevuld zijn als beeindigingReden in Leveringperiode de waarde '17' (Overplaatsing) heeft, anders moet aanbiederBestemming in Leveringperiode leeg zijn.",
+    "LRG0043": "BeeindigingReden in Leveringperiode moet gevuld zijn als einddatum in Leveringperiode gevuld is, anders moet beeindigingReden in Leveringperiode leeg zijn.",
+    "LRG0013": "Leveringsstatus in Uitstelperiode moet toegestaan zijn bij reden in Uitstelperiode.",
+    "LRG0014": "LeveringsstatusClassificatie in Uitstelperiode moet toegestaan zijn bij leveringsstatus in Uitstelperiode.",
+    "LRG0015": "Einddatum in Uitstelperiode moet groter dan of gelijk zijn aan ingangsdatum in Uitstelperiode.",
+    "LRG0025": "Verzoekdatum in Verzoek mag niet in de toekomst liggen.",
+    "LRG0026": "ToewijzingSoort in Verzoek mag niet de waarde '5' (Administratief) hebben.",
+    "LRG0027": "Leveringsvorm in Verzoek mag niet de waarde '2' (Persoonsgebonden budget (PGB)) of de waarde '9' (Verkeerde bed (VKB)) hebben.",
+    "LRG0030": "Volume in Verzoek moet gevuld zijn als eenheid in Verzoek gevuld is, anders moet volume in Verzoek leeg zijn.",
+    "LRG0031": "Volume in Verzoek moet de waarde '3.5' of '4.0' of '4.5' hebben als eenheid in Verzoek de waarde '14' (Etmaal) heeft.",
+    "LRG0032": "Eenheid in Verzoek moet gevuld zijn als leveringsvorm in Verzoek de waarde '8' (Deeltijdverblijf (DTV)) heeft, anders moet eenheid in Verzoek leeg zijn.",
+    "LRG0033": "Frequentie in Verzoek moet gevuld zijn als eenheid in Verzoek gevuld is, anders moet frequentie in Verzoek leeg zijn.",
+    "LRG0034": "Frequentie in Verzoek moet de waarde 'P1W' (Per week) hebben als eenheid in Verzoek de waarde '14' (Etmaal) heeft.",
+    "LRG0035": "Doelmatig in Verzoek moet gevuld zijn als leveringsvorm in Verzoek de waarde '7' (Modulair Pakket Thuis (MPT)) of '8' (Deeltijdverblijf (DTV)) heeft, anders moet doelmatig in Verzoek leeg zijn.",
+    "LRG0036": "Toeslagreden in Verzoek moet gevuld zijn als doelmatig in Verzoek de waarde '2' (Nee) heeft, anders moet toeslagreden in Verzoek leeg zijn.",
+    "LRG0037": "Verantwoord in Verzoek moet gevuld zijn als leveringsvorm in Verzoek de waarde '7' (Modulair Pakket Thuis (MPT)) of de waarde '8' (Deeltijdverblijf (DTV)) heeft, anders moet verantwoord in Verzoek leeg zijn.",
+    "LRG0040": "ToewijzingEinddatum in VerzoekAanbieder moet groter dan of gelijk zijn aan toewijzingIngangsdatum in VerzoekAanbieder.",
+    "LRG0041": "ToewijzingPercentage in VerzoekAanbieder moet in hele procenten gevuld zijn.",
+    "LRG0019": "AanbiederBestemming in Afstel moet gevuld zijn als reden in Afstel de waarde '21' (Overdracht toewijzing) heeft, anders moet aanbiederBestemming in Afstel leeg zijn.",
+    "LRG0023": "Einddatum in Behandelingperiode moet groter dan of gelijk zijn aan ingangsdatum in Behandelingperiode."
+  }
+}

@@ -1,0 +1,260 @@
+/* ═══════════════════════════════════════════════════════════════════
+   nav-profielen.css , zijbalk (leveranciersroute) + Aan de slag + voetstap
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Zijbalk: leveranciersroute (enige profiel van de sandbox) */
+.sidebar-lean { display: flex; flex-direction: column; }
+
+/* ── Lean nav-items (AC-6) ───────────────────────────────────────────
+   Geen decoratieve zijstreep als accent (border-left/right); actief
+   item onderscheiden door achtergrond én vetter font. De nav-icons
+   dragen sinds ITEM-0230 de modifier .nav-icon-lucide (mask-image met
+   Lucide-SVG uit /img/lucide/); de mask-regels staan in main.css. */
+.sidebar-lean .nav-item.nav-lean {
+  border-left-color: transparent !important;
+  border-left-width: 0;
+  padding-left: .875rem;
+}
+.sidebar-lean .nav-item.nav-lean.active {
+  background: var(--nav-actief-vlak);
+  color: var(--nav-actief-tekst);
+  font-weight: 700;
+  border-left-color: transparent !important;
+  border-right-color: transparent !important;
+}
+
+/* Zijbalk-vinkje (ITEM-0150 herwerk-ronde punt 2, mockup 0)
+   Klein groen ✓ rechts in het nav-item; alleen zichtbaar wanneer
+   station 1 is afgerond (feit-gebaseerd, gekoppeld aan hetzelfde
+   criterium als aan-de-slag station 1). Status-indicator, GEEN chip
+   (AC-6 verbiedt nummer-chips en status-chips; ✓ is een indicator). */
+.sidebar-lean .nav-item.nav-lean .nav-vinkje {
+  color: var(--status-gelukt);
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: auto;
+  line-height: 1;
+}
+.sidebar-lean .nav-item.nav-lean .nav-vinkje.nav-icon-lucide {
+  font-size: 0;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: var(--status-gelukt);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+.sidebar-lean .nav-item.nav-lean .nav-vinkje[hidden] {
+  display: none;
+}
+
+/* ── Startscherm "Aan de slag" (ITEM-0150 fase B, mockup 0) ───────── */
+/* ZIN-huisstijl (ITEM-0226): vierkante stapnummers in donkergroen; bij
+   is-afgerond in status-gelukt. Vierkante hoeken (var(--radius) = 0)
+   voor de station-kaarten conform ZIN-Rijkshuisstijl. */
+.ads-page .ads-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 1.25rem 0 .5rem;
+  position: relative;
+}
+.ads-station {
+  position: relative;
+  padding: 14px 16px;
+  border: 1px solid var(--kleur-lijn);
+  background: var(--kleur-wit);
+}
+.ads-station:first-child { border-radius: var(--radius); }
+.ads-station:last-child  { border-radius: var(--radius); }
+.ads-station + .ads-station { border-left: none; }
+.ads-station .ads-stapnr {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: var(--kleur-donkergroen);
+  color: var(--kleur-wit);
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.ads-station.is-afgerond .ads-stapnr {
+  background: var(--status-gelukt);
+}
+.ads-station h3 {
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  color: var(--kleur-inkt);
+}
+.ads-station p {
+  font-size: 12px;
+  color: var(--kleur-gedempt);
+  margin-bottom: 8px;
+  line-height: 1.45;
+}
+.ads-station .ads-status {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--kleur-gedempt);
+}
+.ads-station.is-afgerond .ads-status {
+  color: var(--status-gelukt);
+}
+/* Verbindingsteken tussen stations: één doorlopende reeks (AC-12) */
+.ads-station::after {
+  content: "\203A";
+  position: absolute;
+  right: -7px;
+  top: 44%;
+  color: var(--kleur-gedempt);
+  font-size: 16px;
+  z-index: 2;
+}
+.ads-station:last-child::after { content: ""; }
+
+.ads-persistentie {
+  font-size: 11.5px;
+  color: var(--kleur-gedempt);
+  margin: -.25rem 0 1rem;
+  max-width: 84ch;
+}
+
+.ads-casus-kop {
+  font-size: 14px;
+  margin: .5rem 0 .5rem;
+  color: var(--kleur-inkt);
+}
+.ads-casus-lijst {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+.ads-casus-rij {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--kleur-lijn);
+  border-radius: var(--radius-ui);
+  padding: 9px 12px;
+  background: var(--kleur-wit);
+  flex-wrap: wrap;
+}
+.ads-casus-rij-alles {
+  background: var(--kleur-vlak-zacht);
+}
+.ads-casus-rij b {
+  font-size: 13px;
+  color: var(--kleur-inkt);
+}
+.ads-casus-rij .ads-casus-tag {
+  font-size: 11.5px;
+  color: var(--kleur-gedempt);
+}
+.ads-casus-rij .ads-casus-link {
+  margin-left: auto;
+  color: var(--kleur-donkergroen);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 12.5px;
+}
+.ads-casus-rij .ads-casus-link:hover {
+  text-decoration: underline;
+}
+.ads-casus-laden {
+  color: var(--kleur-gedempt);
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .ads-page .ads-stepper {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Voetstap (ITEM-0150 fase C, AC-22) ────────────────────────────
+   Enige route-"Volgende" per lean-pagina, altijd in lichte
+   (secundaire) stijl. Geen decoratieve zijstreep-accenten. */
+.lean-voetstap {
+  margin-top: 1.25rem;
+  padding-top: .8rem;
+  border-top: 1px dashed var(--kleur-lijn);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.lean-voetstap .lean-voetstap-terug {
+  color: var(--kleur-gedempt);
+  font-size: .82rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: .35rem .5rem;
+  font-family: inherit;
+  text-decoration: none;
+}
+.lean-voetstap .lean-voetstap-terug:hover {
+  color: var(--kleur-inkt);
+  text-decoration: underline;
+}
+.lean-voetstap .lean-voetstap-volgende {
+  display: inline-block;
+  background: var(--kleur-vlak-zacht);
+  color: var(--kleur-donkergroen);
+  border-radius: var(--radius-ui);
+  padding: .45rem .9rem;
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--kleur-lijn-sterk);
+  cursor: pointer;
+  font-family: inherit;
+}
+.lean-voetstap .lean-voetstap-volgende:hover {
+  background: var(--kleur-donkergroen);
+  color: var(--kleur-wit);
+  border-color: var(--kleur-donkergroen);
+}
+
+/* Testdata-blok op "Aan de slag" (laden / leegmaken van de registers) */
+.ads-testdata {
+  margin: 1.25rem 0;
+  padding: 14px 16px;
+  border: 1px solid var(--kleur-lijn);
+  background: var(--kleur-wit);
+}
+.ads-testdata .ads-casus-kop { margin-top: 0; }
+.ads-testdata-uitleg {
+  font-size: 12.5px;
+  color: var(--kleur-gedempt);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.ads-testdata-tellingen {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-size: 12.5px;
+}
+.ads-testdata-tellingen strong { color: var(--kleur-inkt); }
+.ads-testdata-tellingen .is-fout { color: var(--status-fout); }
+.ads-testdata-knoppen {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ads-testdata-melding { font-size: 12px; color: var(--kleur-gedempt); }
+.ads-testdata-melding.is-fout { color: var(--status-fout); font-weight: 600; }
+.ads-testdata-melding.is-gelukt { color: var(--status-gelukt); font-weight: 600; }

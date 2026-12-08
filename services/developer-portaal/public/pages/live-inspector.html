@@ -1,0 +1,716 @@
+<!-- iWlz Architectuur Inspector - ZIN-huisstijl, SVG topology + component modals -->
+<div class="li-root" id="li-root">
+
+  <!-- ══ HEADER ══ -->
+  <div class="li-header">
+    <div class="li-title">
+      <span class="li-eyebrow">Bouwen en testen</span>
+      <h1 class="li-h1">Architectuur-inspector</h1>
+      <span class="li-subtitle">Volg requests door de keten</span>
+    </div>
+    <div class="li-controls">
+      <div class="li-mode-group">
+        <button class="li-mode-btn active" data-mode="kaart"><span class="li-mi" style="mask:url(/img/lucide/map.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/map.svg) center/contain no-repeat"></span>Kaart</button>
+        <button class="li-mode-btn" data-mode="live"><span class="li-live-dot" id="li-live-dot"></span>Live</button>
+        <button class="li-mode-btn" data-mode="replay"><span class="li-mi" style="mask:url(/img/lucide/play.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/play.svg) center/contain no-repeat"></span>Replay</button>
+        <button class="li-mode-btn" data-mode="tijdlijn"><span class="li-mi" style="mask:url(/img/lucide/clock.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/clock.svg) center/contain no-repeat"></span>Tijdlijn</button>
+      </div>
+      <div class="li-badge" id="li-conn-badge"><span class="li-mi li-badge-ic" style="mask:url(/img/lucide/circle-check.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/circle-check.svg) center/contain no-repeat"></span><span class="li-badge-lbl">Offline</span></div>
+      <button class="li-btn-clear" id="li-clear-btn"><span class="li-mi" style="mask:url(/img/lucide/x.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/x.svg) center/contain no-repeat"></span>Wissen</button>
+    </div>
+  </div>
+
+  <!-- ══ BODY ══ -->
+  <div class="li-body">
+
+    <!-- Diagram -->
+    <div class="li-diagram-wrap">
+      <div class="li-replay-bar" id="li-replay-bar" style="display:none">
+        <select id="li-trace-select" class="li-select"><option value="">Kies een trace…</option></select>
+        <button class="li-btn-step" id="li-step-prev"><span class="li-mi" style="mask:url(/img/lucide/arrow-left.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/arrow-left.svg) center/contain no-repeat"></span></button>
+        <button class="li-btn-step" id="li-step-play"><span class="li-mi" style="mask:url(/img/lucide/play.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/play.svg) center/contain no-repeat"></span></button>
+        <button class="li-btn-step" id="li-step-next"><span class="li-mi" style="mask:url(/img/lucide/skip-forward.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/skip-forward.svg) center/contain no-repeat"></span></button>
+        <label class="li-tempo" title="Afspeelsnelheid van de replay">Tempo
+          <select id="li-replay-tempo" class="li-select li-select-smal">
+            <option value="langzaam">Langzaam</option>
+            <option value="normaal">Normaal</option>
+            <option value="snel">Snel</option>
+          </select>
+        </label>
+        <span class="li-step-info" id="li-step-info">Stap 0 / 0</span>
+      </div>
+
+      <!-- SVG-wrap met padding conform mockup (12px 16px 8px). Flex:1 min-height:0
+           zorgt dat het schema de resterende hoogte vult zonder page-scroll. -->
+      <div class="li-svg-wrap">
+      <svg id="li-svg" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="f-glow-blue"  x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="f-glow-green" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="f-glow-red"   x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="f-glow-amber" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="f-glow-lilac" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <marker id="arr-def"    markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" style="fill:var(--kleur-lijn-sterk)"/></marker>
+          <marker id="arr-blue"   markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" style="fill:var(--kleur-lint-blauw)"/></marker>
+          <marker id="arr-green"  markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" style="fill:var(--status-gelukt)"/></marker>
+          <marker id="arr-red"    markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" style="fill:var(--status-fout)"/></marker>
+          <marker id="arr-lilac"  markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" style="fill:var(--component-opa)"/></marker>
+          <marker id="arr-teal"   markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" style="fill:var(--status-gelukt)"/></marker>
+        </defs>
+
+        <!-- ── ZONES ── Mockup-geometrie: afnemers 10,10 880x120; gedeelde 10,145 880x325; registers 10,485 880x205 -->
+        <rect class="li-zone"             x="10" y="10"  width="880" height="120" rx="0"/>
+        <text class="li-zone-lbl"         x="24"  y="32">AFNEMERS</text>
+        <rect class="li-zone li-zone-acc" x="10" y="145" width="880" height="325" rx="0"/>
+        <text class="li-zone-lbl"         x="24"  y="167">GEDEELDE VOORZIENINGEN</text>
+        <rect class="li-zone li-zone-dat" x="10" y="485" width="880" height="205" rx="0"/>
+        <text class="li-zone-lbl"         x="24"  y="507">REGISTERS EN DATA</text>
+        <!-- PDP sub-zone (PDP + OPA): stippelkader, label PDP: OPA / REGO -->
+        <rect class="li-zone-pdp" x="540" y="182" width="355" height="96" rx="0"/>
+        <text class="li-zone-pdp-lbl" x="552" y="198">PDP: OPA / REGO</text>
+
+        <!-- ── EDGES ──
+             In rust neutraal: stroke=var(--kleur-lijn-sterk), stroke-width 1.4 (via .li-edge).
+             PIP-lookup (li-dash): stroke=var(--component-opa), opacity 0.7, dasharray 6 4.
+             Actieve staat (ea / ea-done / ea-err) overschrijft via CSS. -->
+        <!-- Portalen → Adresboek top (95,210), Auth top (265,210), PEP top (445,210) -->
+        <path id="e-zk-adres"  class="li-edge" d="M 185,105 C 185,160 95,160 95,210"/>
+        <path id="e-adres-zk"  class="li-edge" d="M 95,210 C 95,160 185,160 185,105"   style="stroke:none"/>
+        <path id="e-za-adres"  class="li-edge" d="M 445,105 C 445,168 95,168 95,210"/>
+        <path id="e-adres-za"  class="li-edge" d="M 95,210 C 95,168 445,168 445,105"  style="stroke:none"/>
+        <path id="e-zk-auth"   class="li-edge" d="M 185,105 C 185,160 265,160 265,210"/>
+        <path id="e-auth-zk"   class="li-edge" d="M 265,210 C 265,160 185,160 185,105" style="stroke:none"/>
+        <path id="e-za-auth"   class="li-edge" d="M 445,105 C 445,168 265,168 265,210"/>
+        <path id="e-auth-za"   class="li-edge" d="M 265,210 C 265,168 445,168 445,105" style="stroke:none"/>
+        <path id="e-zk-pep"    class="li-edge" d="M 185,105 C 185,160 445,160 445,210"/>
+        <path id="e-za-pep"    class="li-edge" d="M 445,105 L 445,210"/>
+        <!-- PEP ↔ PDP (één zichtbare lijn op y=235): e-pep-authzen zichtbaar; andere stroke=none -->
+        <path id="e-pep-authzen" class="li-edge" d="M 520,235 L 555,235"/>
+        <path id="e-pdp-authzen" class="li-edge" d="M 555,235 L 520,235" style="stroke:none"/>
+        <path id="e-authzen-pdp" class="li-edge" d="M 520,235 L 555,235" style="stroke:none"/>
+        <path id="e-authzen-pep" class="li-edge" d="M 555,235 L 520,235" style="stroke:none"/>
+        <!-- PDP ↔ OPA (één zichtbare lijn op y=235) -->
+        <path id="e-pdp-opa"   class="li-edge" d="M 705,235 L 735,235"/>
+        <path id="e-opa-pdp"   class="li-edge" d="M 735,235 L 705,235" style="stroke:none"/>
+        <!-- OPA → Adresboek / Auth / PEP (PIP-keten, dash + var(--component-opa) via .li-dash). -->
+        <path id="e-opa-adres" class="li-edge li-dash" d="M 810,260 C 810,350 95,350 95,260"/>
+        <path id="e-adres-opa" class="li-edge" d="M 95,260 C 95,350 810,350 810,260" style="stroke:none"/>
+        <path id="e-opa-auth"  class="li-edge li-dash" d="M 810,260 C 810,325 265,325 265,260"/>
+        <path id="e-auth-opa"  class="li-edge" d="M 265,260 C 265,325 810,325 810,260" style="stroke:none"/>
+        <path id="e-opa-pep"   class="li-edge li-dash" d="M 810,260 C 810,305 460,305 445,282"/>
+        <path id="e-pep-opa"   class="li-edge" d="M 445,282 C 460,305 810,305 810,260" style="stroke:none"/>
+        <!-- PEP → BR / LR / IR (hoofdverkeer naar registers; onderkant PEP y=282) -->
+        <path id="e-pep-br"    class="li-edge" d="M 445,282 C 445,420 185,420 185,560"/>
+        <path id="e-pep-lr"    class="li-edge" d="M 445,282 C 445,420 450,420 450,560"/>
+        <path id="e-pep-ir"    class="li-edge" d="M 445,282 C 445,420 715,420 715,560"/>
+        <path id="e-ir-pep"    class="li-edge" d="M 715,560 C 715,420 445,420 445,282" style="stroke:none"/>
+        <path id="e-lr-pep"    class="li-edge" d="M 450,560 C 450,420 445,420 445,282" style="stroke:none"/>
+        <!-- Register → PEP notificatie (zelfde geometrie, stroke=none; wordt actief via JS) -->
+        <path id="e-br-pep"    class="li-edge" d="M 185,560 C 185,420 445,420 445,282" style="stroke:none"/>
+        <path id="e-br-pep-r"  class="li-edge" d="M 185,560 C 185,420 445,420 445,282" style="stroke:none"/>
+        <path id="e-lr-pep-r"  class="li-edge" d="M 450,560 C 450,420 445,420 445,282" style="stroke:none"/>
+        <!-- Register → Auth onderkant (265,260): notificatie-token-ketting. -->
+        <path id="e-br-auth"   class="li-edge" d="M 185,560 C 185,450 265,450 265,260"/>
+        <path id="e-auth-br"   class="li-edge" d="M 265,260 C 265,450 185,450 185,560" style="stroke:none"/>
+        <path id="e-ir-auth"   class="li-edge" d="M 715,560 C 715,450 265,450 265,260"/>
+        <path id="e-auth-ir"   class="li-edge" d="M 265,260 C 265,450 715,450 715,560" style="stroke:none"/>
+        <path id="e-lr-auth"   class="li-edge" d="M 450,560 C 450,450 265,450 265,260"/>
+        <path id="e-auth-lr"   class="li-edge" d="M 265,260 C 265,450 450,450 450,560" style="stroke:none"/>
+        <!-- Register → Adresboek onderkant (95,260): notificatie-ontvanger-lookup. -->
+        <path id="e-br-adres"  class="li-edge" d="M 185,560 C 160,470 95,470 95,260"/>
+        <path id="e-adres-br"  class="li-edge" d="M 95,260 C 95,470 160,470 185,560" style="stroke:none"/>
+        <path id="e-ir-adres"  class="li-edge" d="M 715,560 C 715,480 95,480 95,260"/>
+        <path id="e-adres-ir"  class="li-edge" d="M 95,260 C 95,480 715,480 715,560" style="stroke:none"/>
+        <path id="e-lr-adres"  class="li-edge" d="M 450,560 C 340,478 95,478 95,260"/>
+        <path id="e-adres-lr"  class="li-edge" d="M 95,260 C 95,478 340,478 450,560" style="stroke:none"/>
+        <!-- PEP → portalen notificatie (bovenwaarts) -->
+        <path id="e-pep-za"    class="li-edge" d="M 445,210 C 445,160 445,160 445,105" style="stroke:none"/>
+        <path id="e-pep-za-r"  class="li-edge" d="M 445,210 C 445,160 445,160 445,105" style="stroke:none"/>
+        <path id="e-pep-zk"    class="li-edge" d="M 445,210 C 445,160 185,160 185,105" style="stroke:none"/>
+        <path id="e-pep-zk-r"  class="li-edge" d="M 445,210 C 445,160 185,160 185,105" style="stroke:none"/>
+
+        <!-- Edge labels op mockup-posities (ontwerp-iwlz-portaal-zin.dc.html r683-685):
+             "JWT + GraphQL" x=454 y=160 fontsize 12, "AuthZEN" x=520 y=226 fontsize 11,
+             "policy" x=705 y=226 fontsize 11. Alle via li-elbl (var-token kleur). -->
+        <text class="li-elbl li-elbl-lg" x="454" y="160">JWT + GraphQL</text>
+        <text class="li-elbl" x="520" y="226">AuthZEN</text>
+        <text class="li-elbl" x="705" y="226">policy</text>
+
+        <!-- ── NODES ── Elke node heeft linksboven een type-indicator (20x20) met Lucide-mask -->
+        <!-- Zorgkantoor (gespeeld via Bronhouder spelen) -->
+        <g class="li-node" id="nd-zk" data-node="zk" data-label="Zorgkantoor" transform="translate(110,55)">
+          <rect class="li-nb" width="150" height="50" rx="0"/>
+          <rect class="li-nti" x="10" y="15" width="20" height="20" style="fill:var(--kleur-lint-blauw)"/>
+          <foreignObject x="12" y="17" width="16" height="16"><div xmlns="http://www.w3.org/1999/xhtml" class="li-nti-ic" style="mask:url(/img/lucide/monitor.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/monitor.svg) center/contain no-repeat"></div></foreignObject>
+          <text class="li-nlbl" x="38" y="23">Zorgkantoor</text><text class="li-nsub" x="38" y="40">bronhouder BR</text>
+          <rect width="150" height="50" rx="0" fill="transparent" class="li-nhit"/>
+        </g>
+        <!-- ZA Portaal -->
+        <g class="li-node" id="nd-za" data-node="za" data-label="ZA Portaal" transform="translate(370,55)">
+          <rect class="li-nb" width="150" height="50" rx="0"/>
+          <rect class="li-nti" x="10" y="15" width="20" height="20" style="fill:var(--kleur-lint-blauw)"/>
+          <foreignObject x="12" y="17" width="16" height="16"><div xmlns="http://www.w3.org/1999/xhtml" class="li-nti-ic" style="mask:url(/img/lucide/monitor.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/monitor.svg) center/contain no-repeat"></div></foreignObject>
+          <text class="li-nlbl" x="38" y="23">ZA-portaal</text><text class="li-nsub" x="38" y="40">:3002</text>
+          <rect width="150" height="50" rx="0" fill="transparent" class="li-nhit"/>
+        </g>
+        <!-- Adresboek -->
+        <g class="li-node" id="nd-adres" data-node="adres" data-label="Adresboek" transform="translate(20,210)">
+          <rect class="li-nb" width="150" height="50" rx="0"/>
+          <rect class="li-nti" x="10" y="15" width="20" height="20" style="fill:var(--component-adresboek)"/>
+          <foreignObject x="12" y="17" width="16" height="16"><div xmlns="http://www.w3.org/1999/xhtml" class="li-nti-ic" style="mask:url(/img/lucide/book-user.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/book-user.svg) center/contain no-repeat"></div></foreignObject>
+          <text class="li-nlbl" x="38" y="23">Adresboek</text><text class="li-nsub" x="38" y="40">:4000</text>
+          <rect width="150" height="50" rx="0" fill="transparent" class="li-nhit"/>
+        </g>
+        <!-- Auth-server -->
+        <g class="li-node" id="nd-auth" data-node="auth" data-label="Auth-server" transform="translate(190,210)">
+          <rect class="li-nb" width="150" height="50" rx="0"/>
+          <rect class="li-nti" x="10" y="15" width="20" height="20" style="fill:var(--component-auth)"/>
+          <foreignObject x="12" y="17" width="16" height="16"><div xmlns="http://www.w3.org/1999/xhtml" class="li-nti-ic" style="mask:url(/img/lucide/key-round.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/key-round.svg) center/contain no-repeat"></div></foreignObject>
+          <text class="li-nlbl" x="38" y="23">Auth-server</text><text class="li-nsub" x="38" y="40">:4002</text>
+          <rect width="150" height="50" rx="0" fill="transparent" class="li-nhit"/>
+        </g>
+        <!-- nginx/mTLS (gedimd) -->
+        <g class="li-node" id="nd-nginx" data-node="nginx" data-label="nginx / mTLS" transform="translate(20,380)" opacity="0.55">
+          <rect class="li-nb" width="150" height="50" rx="0" style="stroke-dasharray:4 3"/>
+          <text class="li-nlbl" x="14" y="23">nginx / mTLS</text><text class="li-nsub" x="14" y="40">:443 productie</text>
+          <rect width="150" height="50" rx="0" fill="transparent" class="li-nhit"/>
+        </g>
+        <!-- PEP (uitgebreid: bevat AuthZEN Preprocessor als sub-component) -->
+        <g id="g-pep-outer" transform="translate(370,210)">
+          <rect class="li-nb" width="150" height="72" rx="0"/>
+          <rect class="li-nti" x="10" y="15" width="20" height="20" style="fill:var(--kleur-donkergroen)"/>
+          <foreignObject x="12" y="17" width="16" height="16"><div xmlns="http://www.w3.org/1999/xhtml" class="li-nti-ic" style="mask:url(/img/lucide/shield.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/shield.svg) center/contain no-repeat"></div></foreignObject>
+          <text class="li-nlbl" x="38" y="23">PEP</text>
+          <text class="li-nsub" x="38" y="40">:4004</text>
+          <line x1="8" y1="50" x2="142" y2="50" style="stroke:var(--kleur-lijn)" stroke-width="1"/>
+          <!-- PEP klikgebied (hoofd) -->
+          <g class="li-node" id="nd-pep" data-node="pep" data-label="PEP">
+            <rect width="150" height="48" rx="0" fill="transparent" class="li-nhit"/>
+          </g>
+          <!-- Preprocessor sub-component (klikbaar) -->
+          <g class="li-node li-subnode" id="nd-authzen-pre" data-node="authzen_pre" data-label="Preprocessor">
+            <text x="10" y="65" class="li-npre-lbl">AuthZEN-preprocessor</text>
+            <rect x="5" y="52" width="140" height="19" rx="0" fill="transparent" class="li-nhit"/>
+          </g>
+        </g>
+        <!-- PDP: data-node="authzen" want de PDP service emit events als component:'authzen' via /access/v1/evaluation -->
+        <g class="li-node" id="nd-pdp" data-node="authzen" data-label="PDP" transform="translate(555,210)">
+          <rect class="li-nb" width="150" height="50" rx="0"/>
+          <rect class="li-nti" x="10" y="15" width="20" height="20" style="fill:var(--kleur-paars)"/>
+          <foreignObject x="12" y="17" width="16" height="16"><div xmlns="http://www.w3.org/1999/xhtml" class="li-nti-ic" style="mask:url(/img/lucide/scale.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/scale.svg) center/contain no-repeat"></div></foreignObject>
+          <text class="li-nlbl" x="38" y="23">PDP</text><text class="li-nsub" x="38" y="40">:4003 AuthZEN</text>
+          <rect width="150" height="50" rx="0" fill="transparent" class="li-nhit"/>
+        </g>
+        <!-- OPA -->
+        <g class="li-node" id="nd-opa" data-node="opa" data-label="OPA" transform="translate(735,210)">
+          <rect class="li-nb" width="150" height="50" rx="0"/>
+          <rect class="li-nti" x="10" y="15" width="20" height="20" style="fill:var(--component-opa)"/>
+          <foreignObject x="12" y="17" width="16" height="16"><div xmlns="http://www.w3.org/1999/xhtml" class="li-nti-ic" style="mask:url(/img/lucide/file-code.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/file-code.svg) center/contain no-repeat"></div></foreignObject>
+          <text class="li-nlbl" x="38" y="23">OPA</text><text class="li-nsub" x="38" y="40">:8181</text>
+          <rect width="150" height="50" rx="0" fill="transparent" class="li-nhit"/>
+        </g>
+
+        <!-- Bemiddelingsregister -->
+        <g class="li-node" id="nd-br" data-node="br" data-label="Bemiddelingsregister" transform="translate(110,560)">
+          <rect class="li-nb" width="150" height="50" rx="0"/>
+          <rect class="li-nti" x="10" y="15" width="20" height="20" style="fill:var(--component-register)"/>
+          <foreignObject x="12" y="17" width="16" height="16"><div xmlns="http://www.w3.org/1999/xhtml" class="li-nti-ic" style="mask:url(/img/lucide/database.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/database.svg) center/contain no-repeat"></div></foreignObject>
+          <text class="li-nlbl" x="38" y="23">Bemiddelingsreg.</text><text class="li-nsub" x="38" y="40">:3003</text>
+          <rect width="150" height="50" rx="0" fill="transparent" class="li-nhit"/>
+        </g>
+        <!-- Leveringsregister -->
+        <g class="li-node" id="nd-lr" data-node="lr" data-label="Leveringsregister" transform="translate(375,560)">
+          <rect class="li-nb" width="150" height="50" rx="0"/>
+          <rect class="li-nti" x="10" y="15" width="20" height="20" style="fill:var(--component-register)"/>
+          <foreignObject x="12" y="17" width="16" height="16"><div xmlns="http://www.w3.org/1999/xhtml" class="li-nti-ic" style="mask:url(/img/lucide/database.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/database.svg) center/contain no-repeat"></div></foreignObject>
+          <text class="li-nlbl" x="38" y="23">Leveringsreg.</text><text class="li-nsub" x="38" y="40">:3006</text>
+          <rect width="150" height="50" rx="0" fill="transparent" class="li-nhit"/>
+        </g>
+        <!-- Indicatieregister -->
+        <g class="li-node" id="nd-ir" data-node="ir" data-label="Indicatieregister" transform="translate(640,560)">
+          <rect class="li-nb" width="150" height="50" rx="0"/>
+          <rect class="li-nti" x="10" y="15" width="20" height="20" style="fill:var(--component-register)"/>
+          <foreignObject x="12" y="17" width="16" height="16"><div xmlns="http://www.w3.org/1999/xhtml" class="li-nti-ic" style="mask:url(/img/lucide/database.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/database.svg) center/contain no-repeat"></div></foreignObject>
+          <text class="li-nlbl" x="38" y="23">Indicatiereg.</text><text class="li-nsub" x="38" y="40">:4001</text>
+          <rect width="150" height="50" rx="0" fill="transparent" class="li-nhit"/>
+        </g>
+        <!-- Animated packets container -->
+        <g id="li-start-marker" pointer-events="none"></g>
+        <g id="li-packets"></g>
+      </svg>
+      </div>
+
+      <!-- Legenda, mockup-volgorde: componentkleuren, scheidingslijn, edge-stijlen,
+           rechts "Klik een trace of hop"-hint. In diagram-wrap zodat traces-kolom
+           een eigen scroll heeft en de legenda altijd onder het schema zichtbaar is. -->
+      <div class="li-legend">
+        <span class="li-lg"><span class="li-dot" style="background:var(--kleur-lint-blauw)"></span>Portalen</span>
+        <span class="li-lg"><span class="li-dot" style="background:var(--kleur-donkergroen)"></span>PEP</span>
+        <span class="li-lg"><span class="li-dot" style="background:var(--kleur-paars)"></span>PDP/AuthZEN</span>
+        <span class="li-lg"><span class="li-dot" style="background:var(--component-opa)"></span>OPA</span>
+        <span class="li-lg"><span class="li-dot" style="background:var(--component-adresboek)"></span>Adresboek</span>
+        <span class="li-lg"><span class="li-dot" style="background:var(--component-auth)"></span>Auth-server</span>
+        <span class="li-lg"><span class="li-dot" style="background:var(--component-register)"></span>Registers</span>
+        <span class="li-sep"></span>
+        <span class="li-lg"><span class="li-ldash"></span>PIP-lookup</span>
+        <span class="li-lg"><span class="li-lsol"></span>Afgerond</span>
+        <span class="li-lg"><span class="li-lbezig"></span>Bezig</span>
+        <span class="li-lg"><span class="li-lfout"></span>Fout</span>
+        <span class="li-legend-hint" id="li-hint">Klik een trace of hop</span>
+      </div>
+
+      <!-- ══ TIJDLIJN (waterval-diagram per trace) ══ -->
+      <div class="li-tl-root" id="li-tl-root" style="display:none">
+        <div class="li-tl-bar">
+          <span class="li-tl-lbl">Trace:</span>
+          <select id="li-tl-trace-select" class="li-select"><option value="">Kies een trace…</option></select>
+          <span class="li-tl-stat"><span class="li-tl-stat-lbl">Duur:</span><span id="li-tl-dur">n.v.t.</span></span>
+          <span class="li-tl-stat"><span class="li-tl-stat-lbl">Spans:</span><span id="li-tl-count">0</span></span>
+          <label class="li-tl-toggle"><input type="checkbox" id="li-tl-follow" checked> Live-volgen</label>
+        </div>
+        <div class="li-tl-scroll">
+          <svg id="li-tl-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="li-tl-empty" id="li-tl-empty">Nog geen trace geselecteerd. Schakel <strong>Live</strong> in en voer een query uit, kies dan hierboven een trace.</div>
+      </div>
+    </div>
+
+    <!-- Event log: trace cards -->
+    <div class="li-panel">
+      <div class="li-panel-hdr">
+        <span class="li-panel-ttl">Traces</span>
+        <span class="li-ev-count" id="li-count">0</span>
+        <span style="flex:1"></span>
+        <span class="li-panel-sub" id="li-ev-total"></span>
+        <div id="li-filter-badge" class="li-filter-ind" style="display:none" onclick="document.getElementById('li-trace-select').value='';document.getElementById('li-trace-select').dispatchEvent(new Event('change'))">
+          <span>Gefilterd op 1 trace</span>
+          <span class="li-filter-clr"><span class="li-mi" style="mask:url(/img/lucide/x.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/x.svg) center/contain no-repeat"></span>Toon alle</span>
+        </div>
+      </div>
+      <div class="li-ev-list" id="li-ev-list">
+        <div class="li-empty">Geen events. Schakel <strong>Live</strong> in en voer een query uit.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL ══ -->
+<div class="li-overlay" id="li-overlay">
+  <div class="li-modal" id="li-modal">
+    <div class="li-modal-hdr">
+      <div class="li-modal-badge-wrap">
+        <span class="li-modal-badge" id="li-mbadge"></span>
+        <span class="li-modal-name"  id="li-mname"></span>
+      </div>
+      <div class="li-modal-meta">
+        <span class="li-mtrace" id="li-mtrace"></span>
+      </div>
+      <button class="li-mclose" id="li-mclose"><span class="li-mi" style="mask:url(/img/lucide/x.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/x.svg) center/contain no-repeat"></span></button>
+    </div>
+
+    <!-- Enkelvoudige flow-kolom (vervangt input/output kolommen + tijdlijn) -->
+    <div class="li-modal-body">
+      <div class="li-flow-scroll" id="li-flow-content"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ══ ZIN-huisstijl, licht thema conform mockup "03 Live-inspector". ══
+   Gebruikt uitsluitend var(--...) uit zin-tokens.css voor kleuren.
+   Geen border-left als status/actief-kenmerk, geen schaduw, radius 0.
+*/
+
+/* flow: afzender -> ontvanger */
+.li-tc-flow{display:flex;align-items:center;gap:4px;flex:1;min-width:0;overflow:hidden;}
+.li-tc-afz{font-size:10px;font-weight:700;color:var(--kleur-lint-blauw);white-space:nowrap;}
+.li-tc-arrow{font-size:10px;color:var(--kleur-gedempt);flex-shrink:0;}
+.li-tc-ontv{font-size:10px;font-weight:700;color:var(--status-gelukt);white-space:nowrap;}
+.li-tc-flow-unk{font-size:10px;color:var(--kleur-gedempt);}
+/* eventType / operatie subtitel */
+.li-tc-sub{font-size:9px;color:var(--kleur-gedempt);padding:1px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-mono);}
+
+/* ══ ROOT ══ Pakt 100% hoogte van zijn container (#page-container, binnen de
+   app-grid onder de 64px shell-header). Mockup eist dat het hele scherm
+   (viewport 1440x940) past: header + body + legenda zonder pagina-scroll.
+   Daarvoor moet li-root exact de beschikbare hoogte vullen. */
+.li-root{display:flex;flex-direction:column;height:100%;min-height:0;background:var(--kleur-wit);color:var(--kleur-inkt);font-family:var(--font-tekst);overflow:hidden;}
+
+/* ══ HEADER ══ Mockup: eyebrow + h1 + ondertitel links; controls rechts. */
+.li-header{display:flex;align-items:flex-end;justify-content:space-between;padding:20px 24px 16px;border-bottom:1px solid var(--kleur-lijn);flex-shrink:0;gap:24px;background:var(--kleur-wit);}
+.li-title{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.li-eyebrow{font-size:13px;color:var(--kleur-gedempt);font-family:var(--font-tekst);font-weight:400;line-height:1.2;}
+.li-h1{margin:0;font-family:var(--font-kop);font-size:26px;line-height:1.1;font-weight:700;color:var(--kleur-inkt);}
+.li-subtitle{font-size:15px;color:var(--kleur-inkt-2);font-weight:400;line-height:1.3;}
+.li-controls{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.li-mode-group{display:flex;border:1px solid var(--kleur-lijn-sterk);overflow:hidden;}
+.li-mode-btn{padding:6px 14px;background:var(--kleur-wit);border:none;border-right:1px solid var(--kleur-lijn-sterk);color:var(--kleur-inkt-2);font-size:14px;cursor:pointer;transition:background .15s,color .15s;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.li-mode-btn:last-child{border-right:none;}
+.li-mode-btn:hover{background:var(--kleur-vlak-zacht);}
+.li-mode-btn.active{background:var(--kleur-donkergroen);color:var(--kleur-wit);font-weight:700;}
+.li-mi{width:15px;height:15px;background:currentColor;display:inline-block;flex:none;}
+.li-live-dot{width:8px;height:8px;background:var(--kleur-wit);display:inline-block;transition:background .3s;}
+.li-mode-btn:not(.active) .li-live-dot{background:var(--status-gelukt);}
+.li-mode-btn.active .li-live-dot{background:var(--kleur-wit);animation:pulse 1.2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.li-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);color:var(--kleur-gedempt);transition:border-color .3s,color .3s;}
+.li-badge.conn{border-color:var(--status-gelukt);color:var(--status-gelukt);}
+.li-badge.err{border-color:var(--status-fout);color:var(--status-fout);}
+.li-badge-ic{width:14px;height:14px;flex:none;background:currentColor;}
+.li-btn-clear{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);color:var(--kleur-donkergroen);font-size:14px;font-weight:700;cursor:pointer;}
+.li-btn-clear:hover{background:var(--kleur-vlak-zacht);}
+
+/* ══ BODY ══ */
+.li-body{display:flex;flex:1;overflow:hidden;}
+
+/* ══ DIAGRAM ══ */
+.li-diagram-wrap{flex:1;position:relative;overflow:hidden;background:var(--kleur-wit);display:flex;flex-direction:column;min-width:0;}
+.li-replay-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--kleur-lijn);flex-shrink:0;background:var(--kleur-wit);}
+.li-select{background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);color:var(--kleur-inkt);padding:5px 8px;font-size:13px;flex:1;font-family:var(--font-tekst);}
+.li-btn-step{padding:4px 10px;background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);color:var(--kleur-donkergroen);cursor:pointer;font-size:12px;display:inline-flex;align-items:center;}
+.li-btn-step:hover{background:var(--kleur-vlak-zacht);}
+.li-btn-step .li-mi{width:14px;height:14px;}
+.li-step-info{font-size:12px;color:var(--kleur-gedempt);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.li-tempo{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--kleur-gedempt);}
+.li-select-smal{flex:0 0 auto;width:auto;padding:4px 6px;font-size:12px;}
+/* Startpunt van een flow (replay) */
+.li-start-ring{fill:none;stroke:var(--status-gelukt);stroke-width:2.5;stroke-dasharray:6 4;animation:li-start-puls 1.6s ease-in-out infinite;}
+.li-start-tag{fill:var(--status-gelukt);}
+.li-start-txt{fill:var(--kleur-wit);font-size:10px;font-weight:700;letter-spacing:.08em;font-family:var(--font-tekst);}
+@keyframes li-start-puls{0%,100%{stroke-opacity:1;}50%{stroke-opacity:.35;}}
+@media (prefers-reduced-motion: reduce){.li-start-ring{animation:none;}}
+/* SVG-wrap: zorgt dat #li-svg altijd de resterende hoogte van .li-diagram-wrap
+   krijgt na replay-bar en legenda; min-height:0 is cruciaal zodat de flex-ouder
+   het schema laat krimpen. Padding conform mockup (12px 16px 8px). */
+.li-svg-wrap{flex:1;min-height:0;min-width:0;display:flex;padding:12px 16px 8px;background:var(--kleur-wit);box-sizing:border-box;}
+#li-svg{width:100%;height:100%;display:block;}
+
+/* ── Zone backgrounds ── */
+.li-zone{fill:var(--kleur-vlak-zacht);stroke:none;}
+.li-zone-acc{fill:var(--kleur-vlak-zacht);}
+.li-zone-dat{fill:var(--kleur-vlak-zacht);}
+.li-zone-lbl{font-family:var(--font-tekst);font-size:11px;fill:var(--kleur-gedempt);font-weight:700;text-transform:uppercase;letter-spacing:1.2px;}
+.li-zone-pdp{fill:none;stroke:var(--kleur-lijn-sterk);stroke-width:1;stroke-dasharray:4 3;}
+.li-zone-pdp-lbl{font-family:var(--font-tekst);font-size:10px;fill:var(--kleur-gedempt);font-weight:700;text-transform:uppercase;letter-spacing:.8px;}
+
+/* ── Edges ──
+   Rust: stroke=var(--kleur-lijn-sterk) via base-class; stroke-width 1.4; vol-opaak.
+   PIP-lookup (.li-dash): stroke=var(--component-opa); dasharray 6 4; opacity 0.7.
+   Bezig (.ea): dasharray 6 3; blauw; stroke-width 3.2; dash-flow-animatie.
+   Afgerond (.ea-done): status-gelukt; stroke-width 3; solid.
+   Fout (.ea-err): status-fout; stroke-width 3; solid.
+*/
+.li-edge{fill:none;stroke:var(--kleur-lijn-sterk);stroke-width:1.4;transition:stroke .3s,stroke-width .3s,opacity .3s;}
+.li-dash{stroke:var(--component-opa);stroke-dasharray:6 4;opacity:.7;}
+.li-elbl{font-family:var(--font-tekst);font-size:11px;fill:var(--kleur-inkt-2);}
+.li-elbl-lg{font-size:12px;}
+.li-edge.ea{stroke:var(--status-bezig)!important;stroke-width:3.2!important;stroke-dasharray:6 3!important;opacity:1!important;animation:dash-flow .5s linear infinite;}
+.li-edge.ea-done{stroke:var(--status-gelukt)!important;stroke-width:3!important;stroke-dasharray:none!important;opacity:1!important;}
+.li-edge.ea-err{stroke:var(--status-fout)!important;stroke-width:3!important;stroke-dasharray:none!important;opacity:1!important;}
+@keyframes dash-flow{from{stroke-dashoffset:12;}to{stroke-dashoffset:0;}}
+
+/* ── Nodes ── */
+.li-node{cursor:pointer;}
+.li-nb{fill:var(--kleur-wit);stroke:var(--kleur-lijn-sterk);stroke-width:1;transition:fill .2s,stroke .2s,filter .2s;}
+.li-nb-pre{fill:var(--kleur-vlak-zacht);stroke:var(--kleur-lint-blauw);stroke-width:1;stroke-dasharray:3 2;}
+.li-npre-lbl{font-size:9px;fill:var(--kleur-inkt-2);font-weight:700;font-family:var(--font-tekst);letter-spacing:.3px;}
+.li-nti{opacity:1;}
+.li-nti-ic{width:16px;height:16px;background:var(--kleur-wit);}
+.li-subnode{cursor:pointer;}
+.li-subnode rect:not(.li-nhit){transition:opacity .15s;}
+.li-subnode:hover rect:not(.li-nhit){opacity:.75;}
+.li-nlbl{font-family:var(--font-tekst);font-size:12px;fill:var(--kleur-inkt);font-weight:700;}
+.li-nsub{font-family:var(--font-mono);font-size:10px;fill:var(--kleur-gedempt);}
+.li-nhit{cursor:pointer;}
+.li-node:hover .li-nb{stroke:var(--kleur-donkergroen);}
+.li-node.na .li-nb{stroke:var(--status-bezig);stroke-width:2;filter:url(#f-glow-blue);}
+.li-node.nok .li-nb{stroke:var(--status-gelukt);stroke-width:2;filter:url(#f-glow-green);}
+/* npip: PIP-lookup state op OPA. Bewust vóór .nerr zodat nerr wint. */
+.li-node.npip .li-nb{stroke:var(--component-opa);stroke-width:2;filter:url(#f-glow-lilac);}
+.li-node.nerr .li-nb{stroke:var(--status-fout);stroke-width:2;filter:url(#f-glow-red);}
+/* animated packet (circle that travels along path) */
+.li-pkt{fill:none;}
+
+/* ══ TIJDLIJN (waterval) ══ */
+.li-tl-root{position:absolute;inset:0;background:var(--kleur-wit);display:flex;flex-direction:column;z-index:5;}
+.li-tl-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--kleur-lijn);flex-shrink:0;background:var(--kleur-vlak-zacht);}
+.li-tl-lbl{font-size:13px;color:var(--kleur-inkt-2);font-weight:700;}
+.li-tl-stat{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--kleur-inkt);font-family:var(--font-mono);}
+.li-tl-stat-lbl{color:var(--kleur-gedempt);font-weight:700;font-family:var(--font-tekst);}
+.li-tl-toggle{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--kleur-inkt-2);cursor:pointer;margin-left:auto;}
+.li-tl-toggle input{cursor:pointer;}
+.li-tl-scroll{flex:1;overflow:auto;background:var(--kleur-wit);}
+.li-tl-scroll::-webkit-scrollbar{width:8px;height:8px;}
+.li-tl-scroll::-webkit-scrollbar-thumb{background:var(--kleur-lijn-sterk);}
+#li-tl-svg{display:block;}
+.li-tl-empty{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;color:var(--kleur-gedempt);line-height:1.7;text-align:center;max-width:460px;padding:20px;}
+/* axis + grid */
+.li-tl-axis-bg{fill:var(--kleur-vlak-zacht);}
+.li-tl-axis-ln{stroke:var(--kleur-lijn);stroke-width:1;}
+.li-tl-axis-tick{stroke:var(--kleur-lijn-sterk);stroke-width:1;}
+.li-tl-axis-txt{fill:var(--kleur-gedempt);font-family:var(--font-mono);font-size:11px;}
+.li-tl-grid{stroke:var(--kleur-lijn);stroke-width:1;}
+/* row label column */
+.li-tl-lblcol-bg{fill:var(--kleur-vlak-zacht);}
+.li-tl-lblcol-sep{stroke:var(--kleur-lijn);stroke-width:1;}
+.li-tl-row-sep{stroke:var(--kleur-lijn);stroke-width:1;}
+.li-tl-row-lbl{fill:var(--kleur-inkt);font-family:var(--font-tekst);font-size:12px;font-weight:700;}
+.li-tl-row-tree{stroke:var(--kleur-lijn-sterk);stroke-width:1;fill:none;}
+/* spans */
+.li-tl-span{cursor:pointer;rx:0;ry:0;transition:opacity .15s,filter .15s;}
+.li-tl-span:hover{opacity:1!important;filter:brightness(1.1);}
+.li-tl-span-err{stroke:var(--status-fout);stroke-width:1.4;}
+.li-tl-span-dur{fill:var(--kleur-gedempt);font-family:var(--font-mono);font-size:10px;pointer-events:none;}
+.li-tl-evdot{fill:var(--kleur-inkt);opacity:.85;pointer-events:none;}
+.li-tl-evdot-err{fill:var(--status-fout);}
+/* tooltip */
+.li-tl-tip{position:absolute;background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);padding:8px 12px;font-size:12px;color:var(--kleur-inkt);font-family:var(--font-tekst);pointer-events:none;z-index:20;line-height:1.5;white-space:nowrap;}
+.li-tl-tip-key{color:var(--kleur-gedempt);}
+.li-tl-tip-val{color:var(--kleur-inkt);font-family:var(--font-mono);margin-left:8px;}
+.li-tl-tip-err{border-color:var(--status-fout);}
+.li-tl-tip-err .li-tl-tip-val{color:var(--status-fout);}
+
+/* ══ PANEL (Traces, 260px) ══ */
+.li-panel{width:260px;min-width:260px;border-left:1px solid var(--kleur-lijn);display:flex;flex-direction:column;background:var(--kleur-wit);}
+.li-panel-hdr{display:flex;align-items:center;padding:12px 16px;gap:8px;border-bottom:1px solid var(--kleur-lijn);font-size:12px;color:var(--kleur-gedempt);flex-shrink:0;background:var(--kleur-wit);}
+.li-panel-ttl{font-size:15px;font-weight:700;color:var(--kleur-inkt);font-family:var(--font-tekst);}
+.li-ev-count{font-family:var(--font-mono);font-size:12px;color:var(--kleur-gedempt);}
+.li-ev-list{flex:1;overflow-y:auto;overflow-x:hidden;}
+.li-ev-list::-webkit-scrollbar{width:4px;}
+.li-ev-list::-webkit-scrollbar-thumb{background:var(--kleur-lijn-sterk);}
+.li-empty{padding:18px 14px;font-size:13px;color:var(--kleur-gedempt);line-height:1.6;}
+/* filter badge */
+.li-filter-ind{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--kleur-lint-blauw);background:var(--kleur-vlak-zacht);border:1px solid var(--kleur-lijn-sterk);padding:3px 9px;cursor:pointer;}
+.li-filter-clr{display:inline-flex;align-items:center;gap:3px;color:var(--kleur-gedempt);}
+.li-filter-clr .li-mi{width:11px;height:11px;}
+.li-filter-badge{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:var(--kleur-vlak-zacht);border-bottom:1px solid var(--kleur-lijn);font-size:11px;color:var(--kleur-inkt-2);flex-shrink:0;}
+.li-filter-clear{padding:2px 8px;background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);color:var(--kleur-gedempt);font-size:11px;cursor:pointer;}
+.li-filter-clear:hover{border-color:var(--kleur-donkergroen);color:var(--kleur-donkergroen);}
+
+.li-ev-row{display:flex;align-items:flex-start;padding:7px 12px;border-bottom:1px solid var(--kleur-lijn);gap:7px;cursor:pointer;transition:background .1s;}
+.li-ev-row:hover{background:var(--kleur-vlak-zacht);}
+.li-ev-row.sel{background:var(--kleur-vlak-zacht);}
+.li-ev-comp{font-size:10px;font-weight:700;padding:2px 6px;text-transform:uppercase;flex-shrink:0;margin-top:1px;color:var(--kleur-wit);}
+.cc-pep{background:var(--kleur-donkergroen);}
+.cc-pdp{background:var(--kleur-paars);}
+.cc-authzen{background:var(--kleur-paars);}
+.cc-authzen_pre{background:var(--kleur-lint-blauw);}
+.li-ev-info{flex:1;min-width:0;}
+.li-ev-stap{color:var(--kleur-inkt);font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.li-ev-meta{color:var(--kleur-gedempt);font-size:11px;}
+.li-ev-fase{font-size:10px;padding:1px 6px;flex-shrink:0;background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);color:var(--kleur-inkt-2);}
+.ff-request{color:var(--kleur-lint-blauw);border-color:var(--kleur-lint-blauw);}
+.ff-response{color:var(--status-gelukt);border-color:var(--status-gelukt);}
+.ff-error{color:var(--status-fout);border-color:var(--status-fout);}
+.ff-stap{color:var(--component-adresboek);border-color:var(--component-adresboek);}
+
+/* ── Trace cards ─────────────────────────────────────
+   Mockup r718-734: titel vet 14px inkt links, tijd mono 11px gedempt rechts;
+   onder: hop-pills (6x6 vierkantje componentkleur + mono-afkorting) links,
+   omlijnde status-badge (rand+tekst statuskleur, wit vlak, icoon+woord) rechts.
+   Geselecteerde rij: lichte achtergrondtint. */
+.li-panel-sub{font-size:11px;color:var(--kleur-gedempt);font-family:var(--font-mono);}
+.li-tc{border-bottom:1px solid var(--kleur-lijn);cursor:pointer;transition:background .1s;background:var(--kleur-wit);}
+.li-tc:hover{background:var(--kleur-vlak-zacht);}
+.li-tc.tc-open{background:var(--kleur-vlak-zacht);}
+/* Status wordt getoond via de statusbadge rechtsonder, niet via een
+   rondom-omlijning of balk links. tc-err/tc-live blijven data-markers
+   voor JS maar krijgen geen apart kader. */
+.li-tc-hdr{padding:9px 16px 10px;display:flex;flex-direction:column;gap:3px;}
+.li-tc-top{display:flex;align-items:baseline;gap:8px;min-width:0;}
+/* Titel: vet 14px inkt, flex-1 om de ruimte links te vullen. Geen gekleurd vlak. */
+.li-tc-type{flex:1;min-width:0;font-size:14px;font-weight:700;color:var(--kleur-inkt);line-height:1.3;background:transparent;padding:0;text-transform:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.li-tc-type.tt-raadpleging,
+.li-tc-type.tt-notificatie_br,
+.li-tc-type.tt-notificatie_ciz{background:transparent;color:var(--kleur-inkt);}
+.li-tc-id{display:none;}
+.li-tc-time{flex:none;font-family:var(--font-mono);font-size:11px;color:var(--kleur-gedempt);}
+/* Stap-teller zit niet in de mockup; verborgen. */
+.li-tc-cnt{display:none;}
+/* Onderste rij: pills + status-badge. */
+.li-tc-route{display:flex;align-items:center;gap:8px;min-width:0;}
+.li-tc-pills{flex:1;min-width:0;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;}
+.li-tc-pill{display:inline-flex;align-items:center;gap:3px;font-family:var(--font-mono);font-size:11px;color:var(--kleur-inkt-2);background:transparent;padding:0;}
+.li-tc-pill-dot{width:6px;height:6px;flex:none;display:inline-block;}
+.li-tc-sep{color:var(--kleur-gedempt);font-size:11px;line-height:1;}
+/* Status-badge rechts in de onderste rij: omlijning + icoon + woord, kleur per status. */
+.li-tc-stat{flex:none;display:inline-flex;align-items:center;gap:4px;padding:0 6px;background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);color:var(--kleur-gedempt);font-size:12px;font-weight:700;line-height:18px;}
+.li-tc-stat-ic{width:12px;height:12px;flex:none;background:currentColor;display:inline-block;}
+.li-tc-stat.st-gelukt{border-color:var(--status-gelukt);color:var(--status-gelukt);}
+.li-tc-stat.st-bezig{border-color:var(--status-bezig);color:var(--status-bezig);}
+.li-tc-stat.st-fout{border-color:var(--status-fout);color:var(--status-fout);}
+.li-tc-ok{font-size:10px;margin-left:2px;}
+/* expanded step list */
+.li-tc-steps{display:none;border-top:1px solid var(--kleur-lijn);}
+.li-tc.tc-open .li-tc-steps{display:block;}
+.li-tc-step{display:flex;align-items:center;padding:5px 14px 5px 16px;gap:7px;border-bottom:1px solid var(--kleur-lijn);}
+.li-tc-step:last-child{border-bottom:none;}
+.li-tc-step:hover{background:var(--kleur-vlak-zacht);}
+.li-tc-s-comp{font-size:9px;font-weight:700;padding:1px 5px;text-transform:uppercase;flex-shrink:0;width:36px;text-align:center;color:var(--kleur-wit);}
+.li-tc-s-stap{font-size:12px;color:var(--kleur-inkt);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.li-tc-s-fase{font-size:9px;padding:1px 5px;flex-shrink:0;background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);color:var(--kleur-inkt-2);}
+/* PIP-stap in trace-card. */
+.li-tc-step.li-tc-step-pip .li-tc-s-comp{background:var(--component-opa)!important;color:var(--kleur-wit)!important;}
+.li-tc-step.li-tc-step-pip{background:var(--kleur-vlak-zacht);}
+.li-tc-step.li-tc-step-pip:hover{background:var(--kleur-vlak-zacht);}
+/* PIP-badge in modal-summary. */
+.li-pip-badge{display:inline-flex;align-items:center;font-size:10px;font-weight:800;padding:1px 7px;background:var(--kleur-wit);color:var(--component-opa);border:1px solid var(--component-opa);letter-spacing:.5px;flex-shrink:0;margin-right:2px;}
+
+/* ══ LEGENDA ══ Mockup-balk: componentkleuren, scheidingslijn, edge-stijlen, hint rechts. */
+.li-legend{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:8px 20px;border-top:1px solid var(--kleur-lijn);font-size:12.5px;color:var(--kleur-inkt-2);flex-shrink:0;background:var(--kleur-wit);}
+.li-lg{display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.li-dot{width:12px;height:12px;display:inline-block;}
+.li-lsol{width:18px;height:3px;background:var(--status-gelukt);display:inline-block;}
+.li-lbezig{width:18px;height:0;border-top:3px dashed var(--status-bezig);display:inline-block;}
+.li-lfout{width:18px;height:3px;background:var(--status-fout);display:inline-block;}
+.li-ldash{width:18px;height:0;border-top:2px dashed var(--component-opa);display:inline-block;}
+.li-sep{width:1px;height:14px;background:var(--kleur-lijn-sterk);display:inline-block;}
+.li-legend-hint{margin-left:auto;color:var(--kleur-gedempt);font-size:12.5px;}
+
+/* ══ MODAL ══ */
+.li-overlay{display:none;position:fixed;inset:0;background:color-mix(in srgb, var(--kleur-inkt) 50%, transparent);z-index:9999;align-items:center;justify-content:center;animation:fdin .15s ease;}
+.li-overlay.open{display:flex;}
+@keyframes fdin{from{opacity:0;}to{opacity:1;}}
+.li-modal{background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);width:900px;max-width:96vw;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;animation:slidein .18s ease;}
+@keyframes slidein{from{transform:translateY(14px);opacity:0;}to{transform:none;opacity:1;}}
+
+.li-modal-hdr{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--kleur-lijn);flex-shrink:0;}
+.li-modal-badge-wrap{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+.li-modal-badge{font-size:11px;font-weight:700;padding:4px 10px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;background:var(--kleur-wit);border:1px solid currentColor;}
+.li-modal-name{font-size:20px;font-weight:700;color:var(--kleur-inkt);font-family:var(--font-kop);}
+.li-modal-meta{display:flex;align-items:center;gap:10px;}
+.li-mtrace{font-size:13px;color:var(--kleur-inkt);font-family:var(--font-mono);font-weight:500;}
+.li-trace-nav{display:flex;align-items:center;gap:6px;}
+.li-tnav-btn{padding:4px 10px;background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);color:var(--kleur-donkergroen);cursor:pointer;font-size:12px;}
+.li-tnav-btn:hover{background:var(--kleur-vlak-zacht);}
+.li-tpos{font-size:11px;color:var(--kleur-gedempt);min-width:34px;text-align:center;}
+.li-mclose{padding:6px 10px;background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);color:var(--kleur-donkergroen);cursor:pointer;font-size:14px;margin-left:4px;flex-shrink:0;display:inline-flex;align-items:center;}
+.li-mclose:hover{background:var(--kleur-vlak-zacht);}
+.li-mclose .li-mi{width:18px;height:18px;}
+
+/* Tijdlijn in modal */
+.li-tl{display:flex;align-items:center;padding:24px 16px 10px;border-bottom:1px solid var(--kleur-lijn);flex-shrink:0;overflow-x:auto;gap:0;min-height:50px;}
+.li-tl-dot .tl-tip{display:none;position:absolute;bottom:34px;left:50%;transform:translateX(-50%);background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);padding:4px 9px;font-size:10px;color:var(--kleur-inkt);white-space:nowrap;z-index:100;pointer-events:none;}
+.li-tl-dot:hover .tl-tip{display:block;}
+.li-tl::-webkit-scrollbar{height:3px;}
+.li-tl::-webkit-scrollbar-thumb{background:var(--kleur-lijn-sterk);}
+.li-tl-step{display:flex;align-items:center;flex-shrink:0;}
+.li-tl-dot{width:28px;height:28px;border:2px solid var(--kleur-lijn-sterk);background:var(--kleur-wit);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--kleur-gedempt);cursor:pointer;position:relative;transition:all .2s;flex-shrink:0;}
+.li-tl-dot:hover{border-color:var(--kleur-donkergroen);}
+.li-tl-dot.tl-ok{border-color:var(--status-gelukt);color:var(--status-gelukt);background:var(--kleur-wit);}
+.li-tl-dot.tl-err{border-color:var(--status-fout);color:var(--status-fout);background:var(--kleur-wit);}
+.li-tl-dot.tl-cur{border:2px solid var(--kleur-inkt);color:var(--kleur-inkt);background:var(--kleur-wit);}
+
+.li-tl-line{width:20px;height:2px;background:var(--kleur-lijn-sterk);flex-shrink:0;}
+.li-tl-line.tl-ok{background:var(--status-gelukt);}
+.li-tl-line.tl-err{background:var(--status-fout);}
+
+/* Modal enkelvoudige flow-kolom */
+.li-modal-body{display:flex;flex:1;overflow:hidden;min-height:0;}
+.li-flow-scroll{flex:1;overflow-y:auto;padding:14px 18px;}
+.li-flow-scroll::-webkit-scrollbar{width:4px;}
+.li-flow-scroll::-webkit-scrollbar-thumb{background:var(--kleur-lijn-sterk);}
+
+/* Flow groep (per trace/flow-ID) */
+.li-flow-group{border:1px solid var(--kleur-lijn);margin-bottom:10px;overflow:hidden;}
+.li-flow-group.fg-open .li-flow-events{display:block;}
+.li-flow-events{display:none;}
+/* highlight via outline, geen schaduw */
+.li-flow-group.fg-highlight{outline:2px solid var(--status-gelukt);outline-offset:-2px;border-color:var(--status-gelukt);}
+
+/* Flow groep header */
+.li-flow-hdr{padding:10px 14px;background:var(--kleur-vlak-zacht);cursor:pointer;user-select:none;transition:background .15s;}
+.li-flow-hdr:hover{background:var(--kleur-lijn);}
+.li-flow-hdr-top{display:flex;align-items:center;gap:9px;}
+.li-flow-chevron{width:12px;height:12px;flex-shrink:0;background:var(--kleur-gedempt);display:inline-block;mask:url(/img/lucide/chevron-right.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/chevron-right.svg) center/contain no-repeat;transition:transform .2s;}
+.li-flow-group.fg-open .li-flow-chevron{transform:rotate(90deg);}
+.li-flow-id{font-size:11px;font-family:var(--font-mono);background:var(--kleur-wit);color:var(--kleur-lint-blauw);padding:1px 7px;flex-shrink:0;letter-spacing:.5px;}
+.li-flow-lbl{font-size:13px;color:var(--kleur-inkt);font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.li-flow-cnt{font-size:11px;color:var(--kleur-gedempt);flex-shrink:0;white-space:nowrap;}
+
+/* Hop pills: klik om naar dat component te springen met dezelfde trace */
+.li-flow-hops{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.li-flow-hops-lbl{font-size:11px;color:var(--kleur-gedempt);flex-shrink:0;}
+.li-hop-pill{font-size:11px;font-weight:700;padding:3px 10px;border:1px solid;cursor:pointer;transition:background .15s;text-transform:uppercase;letter-spacing:.4px;line-height:1.5;white-space:nowrap;background:var(--kleur-wit);}
+.li-hop-pill:hover{background:var(--kleur-vlak-zacht);}
+
+/* Individueel event in een flow-groep. Richting via achtergrondtint, geen border-left. */
+.li-flow-ev{border-top:1px solid var(--kleur-lijn);transition:background .15s;}
+.li-flow-ev:first-child{border-top:1px solid var(--kleur-lijn);}
+.li-flow-ev.dir-in    {background:var(--kleur-wit);}
+.li-flow-ev.dir-out   {background:var(--kleur-wit);}
+.li-flow-ev.dir-intern{background:var(--kleur-vlak-zacht);}
+.li-flow-ev.dir-err   {background:var(--kleur-vlak-zacht);}
+.li-flow-ev[open]     {background:var(--kleur-vlak-zacht);}
+
+/* Stap summary (altijd zichtbaar) */
+.li-flow-ev > summary{list-style:none;padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:8px;user-select:none;}
+.li-flow-ev > summary::-webkit-details-marker{display:none;}
+.li-flow-ev > summary:hover{background:var(--kleur-vlak-zacht);}
+.li-flow-ev-chevron{width:10px;height:10px;flex-shrink:0;background:var(--kleur-gedempt);display:inline-block;mask:url(/img/lucide/chevron-right.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/chevron-right.svg) center/contain no-repeat;transition:transform .2s;}
+.li-flow-ev[open] > summary .li-flow-ev-chevron{transform:rotate(90deg);}
+
+/* Stap body */
+.li-flow-ev-body{padding:0 14px 12px 42px;}
+
+/* Step TOC pills bovenaan elke trace-groep */
+.li-step-toc{display:flex;align-items:center;gap:6px;padding:10px 14px 7px;border-bottom:1px solid var(--kleur-lijn);flex-wrap:wrap;background:var(--kleur-wit);}
+.li-step-toc-lbl{font-size:11px;color:var(--kleur-gedempt);flex-shrink:0;text-transform:uppercase;letter-spacing:.5px;margin-right:3px;}
+.li-toc-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 5px;border:1px solid;cursor:pointer;transition:background .15s;flex-shrink:0;max-width:140px;overflow:hidden;background:var(--kleur-wit);}
+.li-toc-pill:hover{background:var(--kleur-vlak-zacht);}
+.li-toc-pill.toc-err{animation:pulse-err .8s ease-in-out 2;}
+@keyframes pulse-err{0%,100%{outline:0;}50%{outline:2px solid var(--status-fout);}}
+.li-toc-pill.dir-in    {color:var(--status-gelukt);border-color:var(--status-gelukt);}
+.li-toc-pill.dir-out   {color:var(--kleur-lint-blauw);border-color:var(--kleur-lint-blauw);}
+.li-toc-pill.dir-intern{color:var(--component-adresboek);border-color:var(--component-adresboek);}
+.li-toc-pill.dir-err   {color:var(--status-fout);border-color:var(--status-fout);}
+.tp-num{font-size:10px;font-weight:800;flex-shrink:0;font-family:var(--font-mono);}
+.tp-ico{width:12px;height:12px;flex-shrink:0;background:currentColor;display:inline-block;}
+.tp-lbl{font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+/* Data-preview in summary (inline key-value hint) */
+.li-ev-preview{display:inline-flex;align-items:center;gap:6px;margin-left:4px;flex:1;overflow:hidden;}
+
+/* Event header row: richting-icoon + stapnummer + label + richting-label + tijd */
+.li-flow-ev-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.li-dir-ico{width:14px;height:14px;flex-shrink:0;background:currentColor;display:inline-block;}
+.li-dir-ico.dir-in    {color:var(--status-gelukt);}
+.li-dir-ico.dir-out   {color:var(--kleur-lint-blauw);}
+.li-dir-ico.dir-intern{color:var(--component-adresboek);}
+.li-dir-ico.dir-err   {color:var(--status-fout);}
+.li-flow-ev-num{font-size:11px;background:var(--kleur-wit);color:var(--kleur-gedempt);border:1px solid var(--kleur-lijn-sterk);width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-family:var(--font-mono);}
+.li-flow-ev-lbl{font-size:13px;font-weight:700;color:var(--kleur-inkt);flex:1;}
+.li-flow-arrow{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;font-size:11px;white-space:nowrap;}
+.li-flow-arrow .fa-sep{color:var(--kleur-gedempt);font-weight:400;font-size:11px;}
+.li-flow-ev-time{font-size:11px;color:var(--kleur-gedempt);font-family:var(--font-mono);flex-shrink:0;}
+
+/* Samenvatting kaart */
+.li-card{background:var(--kleur-wit);border:1px solid var(--kleur-lijn);padding:12px 14px;margin-bottom:12px;}
+.li-card-title{font-size:11px;font-weight:700;color:var(--kleur-inkt);text-transform:uppercase;letter-spacing:.8px;margin-bottom:9px;}
+.li-kv{display:flex;gap:10px;margin-bottom:5px;align-items:baseline;}
+.li-kv:last-child{margin-bottom:0;}
+.li-k{font-size:12px;color:var(--kleur-gedempt);min-width:140px;flex-shrink:0;}
+.li-v{font-size:12px;color:var(--kleur-inkt);font-family:var(--font-mono);word-break:break-all;line-height:1.5;}
+.li-v.vok{color:var(--status-gelukt);font-weight:700;}
+.li-v.verr{color:var(--status-fout);font-weight:700;}
+.li-v.vwarn{color:var(--status-waarschuwing);font-weight:700;}
+.li-v.vdim{color:var(--kleur-gedempt);}
+.li-v.vtag{background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);padding:1px 8px;font-size:11px;font-weight:700;}
+.li-v.vtag.ok{color:var(--status-gelukt);border-color:var(--status-gelukt);display:inline-flex;align-items:center;gap:4px;}
+.li-v.vtag.err{color:var(--status-fout);border-color:var(--status-fout);display:inline-flex;align-items:center;gap:4px;}
+.li-v.vtag.warn{color:var(--status-waarschuwing);border-color:var(--status-waarschuwing);}
+.li-vtag-ico{width:10px;height:10px;background:currentColor;display:inline-block;}
+
+/* Raw code uitklap */
+.li-raw{margin-top:7px;}
+.li-raw summary{font-size:11px;color:var(--kleur-gedempt);cursor:pointer;padding:6px 10px;background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);list-style:none;display:flex;align-items:center;gap:6px;transition:color .15s;}
+.li-raw summary:hover{color:var(--kleur-inkt);border-color:var(--kleur-donkergroen);}
+.li-raw summary::before{content:'';width:8px;height:8px;flex:none;background:currentColor;mask:url(/img/lucide/chevron-right.svg) center/contain no-repeat;-webkit-mask:url(/img/lucide/chevron-right.svg) center/contain no-repeat;transition:transform .2s;display:inline-block;}
+.li-raw[open] summary::before{transform:rotate(90deg);}
+.li-raw pre{margin:5px 0 0;padding:10px 14px;background:var(--code-vlak);border:1px solid var(--code-lijn);font-size:11px;font-family:var(--font-mono);color:var(--code-tekst);overflow-x:auto;line-height:1.6;white-space:pre;}
+.li-raw pre::-webkit-scrollbar{height:3px;}
+.li-raw pre::-webkit-scrollbar-thumb{background:var(--kleur-lijn-sterk);}
+
+/* Geen data placeholder */
+.li-col-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--kleur-gedempt);gap:10px;font-size:13px;}
+.li-col-empty .li-mi{width:32px;height:32px;}
+</style>

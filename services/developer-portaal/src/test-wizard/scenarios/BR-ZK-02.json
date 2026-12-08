@@ -1,0 +1,84 @@
+{
+  "id": "BR-ZK-02",
+  "title": "Raadplegen overlappende Bemiddelingspecificaties met contactgegevens",
+  "category": "Raadplegen Bemiddelingsregister",
+  "description": "Het uitvoerend zorgkantoor raadpleegt een bemiddelingspecificatie én de overlappende toewijzingen van andere aanbieders, inclusief contactgegevens en regiehouder. Dit is QBR-0005-ZKu, de meest uitgebreide ZK-query op het BR.",
+  "why": "Bij multi-aanbieder situaties (bijv. Verblijf + MPT) moet het zorgkantoor alle overlappende toewijzingen zien. BRA0007 staat het raadplegen van overlappende specs toe, BRA0008/BRA0009 geven toegang tot contactgegevens en regiehouder.",
+  "casus": "Casus 03: Mevr. Bakker (BSN 999990032), overbrugging MPT bij ZA2 + ZA3, verblijf wachtlijst bij ZA1",
+  "spec_references": [
+    {
+      "type": "query-template",
+      "label": "QBR-0005-ZKu",
+      "path": "iwlz-specs/bemiddelingsregister-1/graphql/queries/zorgkantoor/QBR-0005-ZKu.md"
+    },
+    {
+      "type": "autorisatieregel",
+      "label": "BRA0007/BRA0008/BRA0009",
+      "path": "iwlz-specs/bemiddelingsregister-1/regels/autorisatieregel/"
+    }
+  ],
+  "preconditions": [
+    "Data Seeder is uitgevoerd",
+    "Er bestaan meerdere bemiddelingspecificaties voor dezelfde client/bemiddeling (multi-aanbieder)"
+  ],
+  "role": "Zorgkantoor",
+  "actor_id": "5515",
+  "doel_organisatie_id": "5515",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer de QBR-0005-ZKu query uit: eigen spec met overlappende specs, contactgegevens en regiehouder",
+      "endpoint": "/pep/bemiddelingsregister/graphql",
+      "query": "query Bemiddelingspecificatie(\n  $bemiddelingspecificatieID: UUID!\n  $uitvoerendZorgkantoor: String!\n  $toewijzingIngangsdatum: Date!\n  $vaststellingMoment: DateTime!\n  $dagVaststellingMoment: Date!\n  $toewijzingEinddatum: Date!\n) {\n  bemiddelingspecificatie(\n    where: {\n      bemiddelingspecificatieID: { eq: $bemiddelingspecificatieID }\n      uitvoerendZorgkantoor: { eq: $uitvoerendZorgkantoor }\n      toewijzingIngangsdatum: { eq: $toewijzingIngangsdatum }\n      vaststellingMoment: { eq: $vaststellingMoment }\n      toewijzingEinddatum: { eq: $toewijzingEinddatum }\n    }\n  ) {\n    bemiddelingspecificatieID\n    leveringsvorm\n    zzpCode\n    toewijzingIngangsdatum\n    toewijzingEinddatum\n    instelling\n    uitvoerendZorgkantoor\n    vaststellingMoment\n    percentage\n    opname\n    redenIntrekking\n    etmalen\n    instellingBestemming\n    soortToewijzing\n    bemiddeling {\n      bemiddelingID\n      wlzIndicatieID\n      verantwoordelijkZorgkantoor\n      verantwoordelijkheidIngangsdatum\n      verantwoordelijkheidEinddatum\n      bemiddelingspecificatie(\n        where: {\n          and: [\n            { or: [{ toewijzingEinddatum: { eq: null } }, { toewijzingEinddatum: { gte: $toewijzingIngangsdatum } }, { toewijzingEinddatum: { gte: $dagVaststellingMoment } }] }\n            { toewijzingIngangsdatum: { ngt: $toewijzingEinddatum } }\n          ]\n        }\n      ) {\n        bemiddelingspecificatieID\n        leveringsvorm\n        zzpCode\n        toewijzingIngangsdatum\n        toewijzingEinddatum\n        instelling\n        uitvoerendZorgkantoor\n        percentage\n        opname\n        soortToewijzing\n      }\n      client {\n        bsn\n        clientID\n        taal\n        communicatievorm\n        huisarts\n        leefeenheid\n        contactpersoon(\n          where: {\n            and: [\n              { or: [{ einddatum: { eq: null } }, { einddatum: { gte: $toewijzingIngangsdatum } }, { einddatum: { gte: $dagVaststellingMoment } }] }\n              { ingangsdatum: { ngt: $toewijzingEinddatum } }\n            ]\n          }\n        ) {\n          contactpersoonID\n          soortRelatie\n          geslachtsnaam\n          voornamen\n          ingangsdatum\n          einddatum\n          contactgegevens(\n            where: {\n              and: [\n                { or: [{ einddatum: { eq: null } }, { einddatum: { gte: $toewijzingIngangsdatum } }, { einddatum: { gte: $dagVaststellingMoment } }] }\n                { ingangsdatum: { ngt: $toewijzingEinddatum } }\n              ]\n            }\n          ) {\n            contactpersoonContactgegevensID\n            adressoort\n            telefoonnummer01\n            emailadres\n          }\n        }\n        contactgegevens(\n          where: {\n            and: [\n              { or: [{ einddatum: { eq: null } }, { einddatum: { gte: $toewijzingIngangsdatum } }, { einddatum: { gte: $dagVaststellingMoment } }] }\n              { ingangsdatum: { ngt: $toewijzingEinddatum } }\n            ]\n          }\n        ) {\n          clientContactgegevensID\n          adressoort\n          telefoonnummer01\n          emailadres\n        }\n      }\n      regiehouder(\n        where: {\n          and: [\n            { or: [{ einddatum: { eq: null } }, { einddatum: { gte: $toewijzingIngangsdatum } }, { einddatum: { gte: $dagVaststellingMoment } }] }\n            { ingangsdatum: { ngt: $toewijzingEinddatum } }\n          ]\n        }\n      ) {\n        regiehouderID\n        instelling\n        ingangsdatum\n        einddatum\n        regierol\n      }\n    }\n  }\n}",
+      "variables": {
+        "bemiddelingspecificatieID": "{{testdata.br.find(bsn=999990032&agbCode=87654321).bemiddelingspecificatieID}}",
+        "uitvoerendZorgkantoor": "5515",
+        "toewijzingIngangsdatum": "{{testdata.br.find(bsn=999990032&agbCode=87654321).toewijzingIngangsdatum}}",
+        "vaststellingMoment": "{{testdata.br.find(bsn=999990032&agbCode=87654321).vaststellingMoment}}",
+        "dagVaststellingMoment": "{{testdata.br.find(bsn=999990032&agbCode=87654321).toewijzingIngangsdatum}}",
+        "toewijzingEinddatum": "{{testdata.br.find(bsn=999990032&agbCode=87654321).toewijzingEinddatum}}"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "De response bevat de eigen bemiddelingspecificatie, overlappende specs, contactgegevens en regiehouder",
+    "assertions": [
+      {
+        "path": "http_status",
+        "operator": "http_status",
+        "value": 200,
+        "description": "HTTP 200 OK"
+      },
+      {
+        "path": "data.bemiddelingspecificatie",
+        "operator": "not_empty_array",
+        "description": "Minstens één bemiddelingspecificatie"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling",
+        "operator": "not_null",
+        "description": "Bemiddeling is aanwezig"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.client",
+        "operator": "not_null",
+        "description": "Client is aanwezig met contactgegevens"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "HTTP 403 Forbidden",
+      "cause": "Uzovi mismatch: uitvoerendZorgkantoor klopt niet",
+      "fix": "Controleer of uzovi 5515 uitvoerend zorgkantoor is in de testdata"
+    },
+    {
+      "symptom": "Lege bemiddelingspecificaties array in bemiddeling",
+      "cause": "De temporele datumfilters matchen geen overlappende specs",
+      "fix": "Controleer of toewijzingIngangsdatum en toewijzingEinddatum een geldig overlaptijdvak vormen"
+    }
+  ],
+  "next_scenario": "LR-ZK-01"
+}

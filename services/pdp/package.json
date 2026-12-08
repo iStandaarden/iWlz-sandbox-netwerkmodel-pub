@@ -1,0 +1,23 @@
+{
+  "name": "iwlz-pdp",
+  "version": "1.0.0",
+  "description": "iWlz Policy Decision Point — RFC0014 conform",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "node --test \"src/**/*.test.js\""
+  },
+  "dependencies": {
+    "axios": "^1.6.7",
+    "express": "^4.18.2",
+    "winston": "^3.11.0",
+    "@opentelemetry/api": "^1.9.0",
+    "jsonwebtoken": "^9.0.2",
+    "jwks-rsa": "^3.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3",
+    "nock": "^13.5.4"
+  }
+}

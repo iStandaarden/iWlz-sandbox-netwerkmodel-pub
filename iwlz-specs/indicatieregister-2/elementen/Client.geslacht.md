@@ -1,0 +1,38 @@
+---
+type: element
+model: indicatieregister-2
+klasse: "[[Client]]"
+attribuut: geslacht
+datatype: "[[LDT_Geslacht]]"
+multipliciteit: "1"
+sleutel: false
+bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-client-geslacht/
+bron-opgehaald: "2026-10-23"
+tags:
+  - iwlz
+  - indicatieregister-2
+  - element
+productset-status: actief
+---
+
+# Client.geslacht
+
+De sekse van een persoon, zoals bij geboorte formeel vastgesteld of nadien formeel gewijzigd.
+
+## Eigenschappen
+
+- **Klasse:** [[Client]]
+- **Datatype:** [[LDT_Geslacht]]
+- **Multipliciteit:** 1
+
+## Regels op element en datatype
+
+| Regel | Titel |
+|-------|-------|
+| [[GGR0014]] | GGR0014: Vullen met een waarde uit de gekoppelde codelijst. |
+| [[RS008]] | RS008: Maximale lengte 1 positie |
+
+## Bron
+
+- Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-client-geslacht/>
+- Opgehaald: 2026-10-23

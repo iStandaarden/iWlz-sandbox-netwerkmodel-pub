@@ -1,0 +1,245 @@
+<!-- ═══════════════════════════════════════════════════════════════════
+     lean-gql-playground.html — GraphQL Playground (casus-gedreven)
+     ITEM-0191 herontwerp: layout + custom dropdowns + variabelen dicht.
+     Structuur volgt docs/opvang-modus/graphql-playground-herontwerp.mockup.html:
+       1. page-header (compacte kop)
+       2. bedieningsbalk (controls): Casus + Vraag (custom dropdowns) +
+          modus-toggle (compacte segmented) + Uitvoeren; PEP-hint eronder
+       3. context-strook (ctxbar): Jouw rol + Verwacht, indigo-getint
+       4. variabelen (varsblok): <details> dicht = compacte balk (badge +
+          preview); open = leesbare tabel Variabele · Waarde · Herkomst
+       5. werkgebied (page-fill-body-2kol): Query links + Resultaat rechts,
+          samen vullen ze de resterende hoogte (main.css page-fill flow)
+       6. voetstap
+     Native selects zijn vervangen door trigger-buttons + ul[role=listbox]
+     popups met volledige a11y (aria-haspopup/expanded, aria-activedescendant,
+     aria-selected, aria-disabled) — zie lean-gql-playground.js.
+═══════════════════════════════════════════════════════════════════ -->
+<div class="page-fill-root">
+<!-- ITEM-0191 A1 — scoped layout-compressie (LOKAAL binnen deze pagina).
+     Met :has(.lgp-controls) targetten we alleen de root van deze
+     playground-pagina; main.css blijft ongewijzigd (A10 lokale fix).
+     De reducties samen (padding root .85rem, kop-margins, controls-,
+     ctxbar- en varsblok-paddings) leveren het werkgebied ≥ 400px hoogte
+     op 1280x768 viewport op. -->
+<style>
+  #page-container.page--fill > .page-fill-root:has(.lgp-controls) {
+    padding: .6rem 1.5rem .5rem;
+  }
+  #page-container.page--fill > .page-fill-root:has(.lgp-controls) .page-header {
+    margin-bottom: .3rem;
+  }
+  #page-container.page--fill > .page-fill-root:has(.lgp-controls) .page-header h1 {
+    font-size: 1rem; margin: 0;
+  }
+  #page-container.page--fill > .page-fill-root:has(.lgp-controls) .page-header .page-subtitle {
+    font-size: .72rem; margin-top: .1rem;
+  }
+  #page-container.page--fill > .page-fill-root:has(.lgp-controls) .page-header-inklap {
+    margin-top: .15rem;
+  }
+  #page-container.page--fill > .page-fill-root:has(.lgp-controls) .page-header-inklap summary {
+    font-size: .72rem;
+  }
+</style>
+
+<!-- ── 1. Kop ──────────────────────────────────────────────────────── -->
+<div class="page-header">
+  <div class="page-breadcrumb">Aan de slag › Stap 2 · Verkennen › GraphQL Playground</div>
+  <h1>GraphQL Playground</h1>
+  <p class="page-subtitle">
+    Kies een casus en een vraag; wij vullen de spec-conforme query en variabelen in.
+  </p>
+  <details class="page-header-inklap">
+    <summary>Meer over de uitvoermodus</summary>
+    <p>
+      Voer uit <b>via de PEP</b> (de toegangspoort van het netwerkmodel die
+      token en autorisatie controleert, zo test je zoals in productie)
+      of <b>direct tegen de mock</b> (snel, zonder token).
+    </p>
+  </details>
+</div>
+
+<!-- ── 2. Bedieningsbalk ───────────────────────────────────────────── -->
+<div class="page-fill-vaste-zone lgp-controls" data-lgp-controls>
+  <div class="lgp-ctl lgp-ctl-grow">
+    <span class="lgp-ctl-lbl">Casus</span>
+    <button type="button" class="lgp-sel" id="lgp-casus-trigger"
+            aria-haspopup="listbox" aria-expanded="false"
+            aria-label="Kies een casus">
+      <span class="lgp-sel-label" data-trigger-label>Laden&hellip;</span>
+      <span class="lgp-sel-caret" aria-hidden="true">&#9662;</span>
+    </button>
+    <ul class="lgp-sel-popup" id="lgp-casus-popup" role="listbox"
+        aria-label="Casussen" hidden></ul>
+  </div>
+
+  <div class="lgp-ctl lgp-ctl-grow">
+    <span class="lgp-ctl-lbl">Vraag</span>
+    <button type="button" class="lgp-sel" id="lgp-vraag-trigger"
+            aria-haspopup="listbox" aria-expanded="false"
+            aria-label="Kies een vraag">
+      <span class="lgp-sel-label" data-trigger-label>Laden&hellip;</span>
+      <span class="lgp-sel-caret" aria-hidden="true">&#9662;</span>
+    </button>
+    <ul class="lgp-sel-popup" id="lgp-vraag-popup" role="listbox"
+        aria-label="Vragen" hidden></ul>
+  </div>
+
+  <div class="lgp-run-group">
+    <div class="lgp-run-row">
+      <div id="lgp-modus" class="lgp-seg" role="tablist" aria-label="Uitvoermodus">
+        <button type="button" class="lgp-seg-btn actief" data-modus="pep">Via PEP</button>
+        <button type="button" class="lgp-seg-btn" data-modus="mock">Direct</button>
+      </div>
+      <button type="button" class="btn btn-primary lgp-btn-run" id="lgp-uitvoer">
+        &#9654; Uitvoeren
+      </button>
+    </div>
+    <div id="lgp-modus-uitleg" class="lgp-run-hint">
+      Via de PEP (poort 4004) met een JWT naar het echte register; het token wordt automatisch geregeld.
+    </div>
+  </div>
+</div>
+
+<!-- ── 3. Context-strook: rol + verwacht (indigo-getint) ─────────── -->
+<div class="lgp-ctxbar" data-lgp-ctxbar>
+  <div class="lgp-ctx-item">
+    <span class="lgp-ctx-lbl">Jouw rol</span>
+    <span class="lgp-ctx-val" id="lgp-jouw-rol"></span>
+  </div>
+  <div class="lgp-ctx-sep" aria-hidden="true"></div>
+  <div class="lgp-ctx-item">
+    <span class="lgp-ctx-lbl">Verwacht</span>
+    <span class="lgp-ctx-val" id="lgp-verwacht"></span>
+  </div>
+</div>
+
+<!-- ── 4. Variabelen (inklapbaar) — standaard DICHT ───────────────── -->
+<details class="card lgp-varsblok" data-lgp-varsblok>
+  <summary class="lgp-vars-sum">
+    <span class="lgp-vars-chev" aria-hidden="true">&#9656;</span>
+    <h3>Variabelen</h3>
+    <span class="lgp-vars-count" data-lgp-vars-count>0</span>
+    <span class="lgp-vars-preview" data-lgp-vars-preview></span>
+    <button type="button" class="linkish lgp-vars-json-toggle"
+            id="lgp-vars-json-toggle">als JSON bewerken</button>
+  </summary>
+  <div class="lgp-vars-body">
+    <table class="lgp-vars-tabel" id="lgp-vars-tabel">
+      <thead>
+        <tr>
+          <th class="lgp-vars-col-naam">Variabele</th>
+          <th class="lgp-vars-col-waarde">Waarde</th>
+          <th class="lgp-vars-col-herkomst">Herkomst</th>
+        </tr>
+      </thead>
+      <tbody id="lgp-vars-tbody"></tbody>
+    </table>
+    <div class="lgp-vars-json" id="lgp-vars-json-wrap" hidden>
+      <label for="lgp-vars">Variabelen (JSON)</label>
+      <textarea id="lgp-vars" spellcheck="false"></textarea>
+    </div>
+  </div>
+</details>
+
+<!-- ── 5. Werkgebied: Query + Resultaat vullen de hoogte ────────── -->
+<div class="page-fill-body page-fill-body-2kol lgp-werkgebied" data-lgp-werkgebied>
+
+  <!-- Linkerkolom: query -->
+  <div class="page-fill-kol">
+    <div class="card page-fill-kaart-vulling">
+      <div class="card-header" style="flex:0 0 auto">
+        <h3>Query</h3>
+        <span id="lgp-query-tag" class="text-muted"
+              style="font-size:.78rem;margin-left:.5rem"></span>
+      </div>
+      <div class="card-body" data-scroll-zone data-lgp-editor-scroll
+           style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column">
+        <div class="form-row lgp-editor-row" style="flex:1 0 auto;display:flex;flex-direction:column;min-height:0">
+          <label for="lgp-query" class="sr-only">Query</label>
+          <textarea id="lgp-query" spellcheck="false"
+                    style="width:100%;flex:1;min-height:6em;font-family:var(--font-mono, monospace);font-size:.8rem"></textarea>
+        </div>
+
+        <!-- Foutmelding (bijv. token mislukt) -->
+        <div id="lgp-fout" class="alert alert-error"
+             style="display:none;margin-top:.75rem;flex:0 0 auto">
+          <span class="alert-icon">&#x2717;</span>
+          <div id="lgp-fout-tekst"></div>
+        </div>
+
+        <!-- Toon-request panel (secundair) -->
+        <details id="lgp-toon-request" style="margin-top:.75rem;flex:0 0 auto">
+          <summary style="cursor:pointer;font-weight:600;font-size:.9rem">
+            Toon request
+            <span style="margin-left:.4rem;color:var(--text-muted);font-size:.78rem;font-weight:normal">
+              endpoint, headers, body en curl-commando
+            </span>
+          </summary>
+          <div style="padding:.5rem 0 0">
+            <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:.3rem .8rem;font-size:.82rem">
+              <div class="text-muted">Endpoint</div>
+              <div><code id="lgp-req-endpoint" class="text-mono"></code></div>
+
+              <div class="text-muted">Method</div>
+              <div><code class="text-mono">POST</code></div>
+
+              <div class="text-muted">Headers</div>
+              <div>
+                <pre id="lgp-req-headers" class="code-block" style="margin:0;font-size:.75rem"></pre>
+                <button type="button" class="btn btn-outline btn-sm" id="lgp-toon-token"
+                        style="margin-top:.35rem" disabled>Toon token</button>
+              </div>
+
+              <div class="text-muted">Body</div>
+              <div><pre id="lgp-req-body" class="code-block scrollable" style="margin:0;font-size:.75rem;max-height:220px"></pre></div>
+
+              <div class="text-muted">curl</div>
+              <div>
+                <pre id="lgp-req-curl" class="code-block scrollable" style="margin:0;font-size:.75rem;max-height:240px"></pre>
+                <button type="button" class="btn btn-outline btn-sm" id="lgp-kopieer-curl"
+                        style="margin-top:.35rem">Kopieer curl</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rechterkolom: resultaat -->
+  <div class="page-fill-kol">
+    <div class="card page-fill-kaart-vulling" id="lgp-resultaat-card" style="display:none">
+      <div class="card-header" style="flex:0 0 auto">
+        <h3>Resultaat</h3>
+        <span id="lgp-resultaat-status" class="text-muted" style="font-size:.78rem"></span>
+      </div>
+      <div class="card-body p0" data-scroll-zone data-lgp-resultaat-scroll
+           style="flex:1;min-height:0;overflow-y:auto">
+        <pre id="lgp-resultaat" class="code-block scrollable"
+             style="border-radius:0;margin:0;font-size:.78rem;background:transparent"></pre>
+      </div>
+    </div>
+    <!-- Placeholder wanneer nog geen resultaat -->
+    <div class="card page-fill-kaart-vulling" data-lgp-resultaat-placeholder>
+      <div class="card-header" style="flex:0 0 auto"><h3>Resultaat</h3></div>
+      <div class="card-body" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
+        <div class="text-muted" style="font-size:.82rem;text-align:center">
+          Kies een casus + vraag en druk op <strong>Uitvoeren</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── 6. Voetstap ─────────────────────────────────────────────── -->
+<nav class="lean-voetstap" data-lean-voetstap style="flex:0 0 auto;margin-top:.5rem">
+  <button type="button" class="lean-voetstap-terug"
+          onclick="navigeer('voorbeelddata')">‹ Casuïstiek &amp; testdata</button>
+  <button type="button" class="lean-voetstap-volgende"
+          data-volgende-page="ketentest-reis"
+          onclick="navigeer('ketentest-reis')">Ketentest-reis →</button>
+</nav>
+</div>

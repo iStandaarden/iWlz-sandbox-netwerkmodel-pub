@@ -1,0 +1,102 @@
+{
+  "id": "BR-ZA-03",
+  "title": "ZA raadpleegt alleen actieve toewijzing bij MPT",
+  "category": "BR Actieve toewijzingen (QBR-0003-ZA)",
+  "description": "Een zorgaanbieder raadpleegt zijn actieve toewijzing (einddatum = null) voor een MPT-cliënt met twee aanbieders. Via de geneste bemiddeling worden ook de informatieve overlappende toewijzingen en regiehouders zichtbaar. Dit is de QBR-0003-ZA query-template.",
+  "why": "Bij Modulaire Persoonlijke Toewijzing (MPT) leveren meerdere aanbieders zorg aan dezelfde cliënt. De QBR-0003-ZA template filtert op actieve toewijzingen (einddatum = null) en geeft via de geneste bemiddeling inzicht in de overlappende toewijzingen. Dit test of de implementatie correct filtert op einddatum en de geneste informatie correct verwerkt.",
+  "casus": "Client 2, Dhr. Jansen: MPT bij ZA1 (60%) en ZA2 (40%). ZA1 (12345678) raadpleegt alleen de eigen actieve toewijzing, maar ziet via de bemiddeling ook de informatieve toewijzingen.",
+  "spec_references": [
+    {
+      "type": "query-template",
+      "label": "QBR-0003-ZA",
+      "path": "iwlz-specs/bemiddelingsregister-1/graphql/queries/zorgaanbieder/QBR-0003-ZA.md"
+    },
+    {
+      "type": "autorisatieregel",
+      "label": "BRA0001: ZA raadpleegt eigen toewijzing",
+      "path": "iwlz-specs/bemiddelingsregister-1/regels/autorisatieregel/BRA0001.md"
+    }
+  ],
+  "preconditions": [
+    "Data Seeder is gedraaid (testdata Client 2 aanwezig)",
+    "Client 2 heeft 2 actieve toewijzingen (ZA1 60%, ZA2 40%)",
+    "ZA1 (AGB 12345678) heeft een actieve toewijzing (einddatum = null)"
+  ],
+  "role": "Zorgaanbieder",
+  "actor_id": "12345678",
+  "doel_organisatie_id": "5515",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer de QBR-0003-ZA query uit: actieve toewijzing + overlappende informatieve toewijzingen + regiehouder",
+      "endpoint": "/pep/bemiddelingsregister/graphql",
+      "query": "query Bemiddelingspecificatie($bemiddelingspecificatieID: UUID!, $instelling: String!, $toewijzingIngangsdatum: Date!, $vaststellingMoment: DateTime!, $dagVaststellingMoment: Date!) {\n  bemiddelingspecificatie(\n    where: {\n      bemiddelingspecificatieID: { eq: $bemiddelingspecificatieID }\n      instelling: { eq: $instelling }\n      toewijzingIngangsdatum: { eq: $toewijzingIngangsdatum }\n      vaststellingMoment: { eq: $vaststellingMoment }\n      toewijzingEinddatum: { eq: null }\n    }\n  ) {\n    bemiddelingspecificatieID\n    leveringsvorm\n    zzpCode\n    toewijzingIngangsdatum\n    toewijzingEinddatum\n    instelling\n    uitvoerendZorgkantoor\n    vaststellingMoment\n    percentage\n    opname\n    soortToewijzing\n    bemiddeling {\n      bemiddelingID\n      wlzIndicatieID\n      verantwoordelijkZorgkantoor\n      verantwoordelijkheidIngangsdatum\n      verantwoordelijkheidEinddatum\n      client {\n        bsn\n        clientID\n      }\n      bemiddelingspecificatie(\n        where: {\n          and: [\n            {\n              or: [\n                { toewijzingEinddatum: { eq: null } }\n                { toewijzingEinddatum: { gte: $toewijzingIngangsdatum } }\n                { toewijzingEinddatum: { gte: $dagVaststellingMoment } }\n              ]\n            }\n          ]\n        }\n      ) {\n        bemiddelingspecificatieID\n        instelling\n        leveringsvorm\n        toewijzingIngangsdatum\n        toewijzingEinddatum\n        percentage\n      }\n      regiehouder(\n        where: {\n          and: [\n            {\n              or: [\n                { einddatum: { eq: null } }\n                { einddatum: { gte: $toewijzingIngangsdatum } }\n                { einddatum: { gte: $dagVaststellingMoment } }\n              ]\n            }\n          ]\n        }\n      ) {\n        regiehouderID\n        instelling\n        regierol\n        ingangsdatum\n        einddatum\n      }\n    }\n  }\n}",
+      "variables": {
+        "bemiddelingspecificatieID": "{{testdata.br.find(bsn=999990020&agbCode=12345678).bemiddelingspecificatieID}}",
+        "instelling": "12345678",
+        "toewijzingIngangsdatum": "{{testdata.br.find(bsn=999990020&agbCode=12345678).toewijzingIngangsdatum}}",
+        "vaststellingMoment": "{{testdata.br.find(bsn=999990020&agbCode=12345678).vaststellingMoment}}",
+        "dagVaststellingMoment": "{{testdata.br.find(bsn=999990020&agbCode=12345678).toewijzingIngangsdatum}}"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "De response bevat de actieve eigen toewijzing met geneste overlappende toewijzingen en regiehouder.",
+    "assertions": [
+      {
+        "path": "data.bemiddelingspecificatie[0].toewijzingEinddatum",
+        "operator": "equals",
+        "value": null,
+        "description": "Toewijzing is actief (einddatum = null)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].instelling",
+        "operator": "equals",
+        "value": "12345678",
+        "description": "Instelling is de eigen AGB-code (ZA1)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.client.bsn",
+        "operator": "equals",
+        "value": "999990020",
+        "description": "BSN is Client 2 (Dhr. Jansen)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.bemiddelingspecificatie",
+        "operator": "not_empty_array",
+        "description": "Informatieve overlappende toewijzingen zijn zichtbaar via bemiddeling"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.regiehouder",
+        "operator": "not_empty_array",
+        "description": "Regiehouder(s) zijn zichtbaar via bemiddeling"
+      },
+      {
+        "path": "data.bemiddelingspecificatie",
+        "operator": "array_length",
+        "value": 1,
+        "description": "Exact één eigen toewijzing (gefilterd op instelling + einddatum=null)"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "HTTP 403 Forbidden",
+      "cause": "De query mist verplichte where-clause velden (toewijzingIngangsdatum, vaststellingMoment) of dagVaststellingMoment filters op sub-entiteiten.",
+      "fix": "Vergelijk de query met de officiële QBR-0003-ZA template. OPA vereist toewijzingIngangsdatum en vaststellingMoment in de root where-clause, en dagVaststellingMoment filters op alle geneste entiteiten onder bemiddeling."
+    },
+    {
+      "symptom": "Lege response (geen bemiddelingspecificatie)",
+      "cause": "Het einddatum-filter werkt niet correct, of de toewijzing heeft onverwacht een einddatum.",
+      "fix": "Controleer of de toewijzing van ZA1 voor Client 2 daadwerkelijk einddatum = null heeft."
+    },
+    {
+      "symptom": "Meerdere toewijzingen in response",
+      "cause": "Het instelling-filter werkt niet correct: ZA1 ziet ook de toewijzing van ZA2.",
+      "fix": "Controleer of het where-filter instelling: { eq: $instelling } correct wordt toegepast."
+    }
+  ],
+  "next_scenario": "BR-ZA-04"
+}

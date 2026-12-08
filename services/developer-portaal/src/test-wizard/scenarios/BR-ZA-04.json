@@ -1,0 +1,105 @@
+{
+  "id": "BR-ZA-04",
+  "title": "ZA raadpleegt als regiehouder",
+  "category": "BR Regiehouder (QBR-0009-ZAr)",
+  "description": "Een zorgaanbieder die als regiehouder is aangewezen raadpleegt zijn regiehouder-record in het Bemiddelingsregister. Dit is de QBR-0009-ZAr query-template: een root-query op de regiehouder-entiteit met geneste bemiddeling en clientgegevens.",
+  "why": "Een zorgaanbieder kan naast de rol van uitvoerend zorgverlener ook de rol van regiehouder (DH of CZT) vervullen. De QBR-0009-ZAr template is een fundamenteel andere query dan QBR-0001: het startpunt is de regiehouder-entiteit, niet de bemiddelingspecificatie. Softwareleveranciers moeten beide query-patronen implementeren.",
+  "casus": "Client 1, Mevr. De Vries: ZA1 (12345678) is aangewezen als DH-regiehouder.",
+  "spec_references": [
+    {
+      "type": "query-template",
+      "label": "QBR-0009-ZAr",
+      "path": "iwlz-specs/bemiddelingsregister-1/graphql/queries/zorgaanbieder/QBR-0009-ZAr.md"
+    },
+    {
+      "type": "autorisatieregel",
+      "label": "BRA0004: Regiehouder mag regiehouder-record raadplegen",
+      "path": "iwlz-specs/bemiddelingsregister-1/regels/autorisatieregel/BRA0004.md"
+    }
+  ],
+  "preconditions": [
+    "Data Seeder is gedraaid",
+    "ZA1 (AGB 12345678) is aangewezen als regiehouder voor minstens één client",
+    "Regiehouder-record heeft regierol DH of CZT"
+  ],
+  "role": "Zorgaanbieder",
+  "actor_id": "12345678",
+  "doel_organisatie_id": "5515",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer de QBR-0009-ZAr query uit: regiehouder root-query met geneste bemiddeling + client",
+      "endpoint": "/pep/bemiddelingsregister/graphql",
+      "query": "query Regiehouder($regiehouderID: UUID!, $instelling: String!) {\n  regiehouder(\n    where: {\n      regiehouderID: { eq: $regiehouderID }\n      instelling: { eq: $instelling }\n    }\n  ) {\n    regiehouderID\n    instelling\n    ingangsdatum\n    einddatum\n    regierol\n    bemiddeling {\n      bemiddelingID\n      wlzIndicatieID\n      verantwoordelijkZorgkantoor\n      verantwoordelijkheidIngangsdatum\n      verantwoordelijkheidEinddatum\n      client {\n        bsn\n        clientID\n        leefeenheid\n      }\n    }\n  }\n}",
+      "variables": {
+        "regiehouderID": "{{testdata.regiehouder.find(agbCode=12345678).regiehouderID}}",
+        "instelling": "12345678"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "De response bevat regiehouder-records voor ZA1 met geneste bemiddeling en clientgegevens.",
+    "assertions": [
+      {
+        "path": "data.regiehouder",
+        "operator": "not_empty_array",
+        "description": "Minstens één regiehouder-record gevonden"
+      },
+      {
+        "path": "data.regiehouder[0].instelling",
+        "operator": "equals",
+        "value": "12345678",
+        "description": "Regiehouder instelling is de eigen AGB-code"
+      },
+      {
+        "path": "data.regiehouder[0].regierol",
+        "operator": "in",
+        "value": [
+          "1",
+          "2"
+        ],
+        "description": "Regierol is CZT (1) of DH (2)"
+      },
+      {
+        "path": "data.regiehouder[0].regiehouderID",
+        "operator": "is_uuid",
+        "description": "regiehouderID is een geldig UUID"
+      },
+      {
+        "path": "data.regiehouder[0].bemiddeling",
+        "operator": "not_null",
+        "description": "Geneste bemiddeling is aanwezig"
+      },
+      {
+        "path": "data.regiehouder[0].bemiddeling.client",
+        "operator": "not_null",
+        "description": "Geneste client binnen bemiddeling is aanwezig"
+      },
+      {
+        "path": "data.regiehouder[0].bemiddeling.client.bsn",
+        "operator": "not_null",
+        "description": "BSN van de client is beschikbaar"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "Lege response (geen regiehouder)",
+      "cause": "De ZA is niet als regiehouder geregistreerd, of het instelling-filter matcht niet.",
+      "fix": "Controleer in de Data Seeder of ZA1 (12345678) als regiehouder is aangemaakt."
+    },
+    {
+      "symptom": "HTTP 403",
+      "cause": "De PDP staat de regiehouder-query niet toe voor deze ZA.",
+      "fix": "Controleer BRA0004/BRA0005: de autorisatieregels voor regiehouder-raadpleging."
+    },
+    {
+      "symptom": "bemiddeling of client is null",
+      "cause": "De resolver lost de geneste relaties niet correct op.",
+      "fix": "Controleer of de regiehouder-resolver de bemiddeling- en client-relaties correct resolvet."
+    }
+  ],
+  "next_scenario": "BR-ZA-05"
+}

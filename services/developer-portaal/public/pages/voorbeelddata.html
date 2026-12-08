@@ -1,0 +1,41 @@
+<!-- ═══════════════════════════════════════════════════════════════════
+     voorbeelddata.html — pagina "Casuïstiek & testdata" (ITEM-0149 fase B)
+     ───────────────────────────────────────────────────────────────────
+     Bestandsnaam blijft `voorbeelddata.html` (data-page/route ongewijzigd,
+     zie AC-B1). Het menu-label en de <h1> heten "Casuïstiek & testdata".
+     De pagina groepeert casussen per casuslijn met een hoofdstukken-
+     tijdlijn, drie actieknoppen per casus, en tellers uit de API-response
+     (30 casussen / 17 casuslijnen / 18 cliënten — datagestuurd, niet
+     hardcoded).
+═══════════════════════════════════════════════════════════════════ -->
+<div class="page-header">
+  <div class="page-breadcrumb">Aan de slag &rsaquo; Stap 2 &middot; Verkennen &rsaquo; Casu&iuml;stiek &amp; testdata</div>
+  <h1>Casuïstiek &amp; testdata</h1>
+  <p id="cst-lead" class="page-subtitle">
+    Bezig met laden van de casuïstiek&#8230;
+  </p>
+</div>
+
+<!-- Code-legenda direct onder de intro (AC-B3). Neutraal omlijnd, geen kleur. -->
+<div id="cst-legenda" class="card mb-2" style="border:1px solid var(--kleur-lijn);border-radius:0;background:var(--kleur-vlak-zacht)">
+  <div class="card-body" style="padding:.7rem 1rem;font-size:.85rem;line-height:1.5;color:var(--kleur-inkt)">
+    <strong>Zo lees je een casus-code:</strong>
+    <b>03</b> = casuslijn &middot; <b>A, B-1, B-2</b> = hoofdstukvolgorde.
+    Casus 03B-1 is dus hoofdstuk 2 van casuslijn 03.
+  </div>
+</div>
+
+<div id="cst-uitvoer">
+  <div class="card" style="padding:1.25rem;color:var(--kleur-gedempt);font-size:.85rem">
+    Bezig met laden van de casuïstiek&#8230;
+  </div>
+</div>
+
+<!-- ── Voetstap: enige route-"Volgende" (ITEM-0150 AC-22) ─────────── -->
+<nav class="lean-voetstap" data-lean-voetstap>
+  <button type="button" class="lean-voetstap-terug"
+          onclick="navigeer('onboarding-leverancier')">&lsaquo; Software aansluiten</button>
+  <button type="button" class="lean-voetstap-volgende"
+          data-volgende-page="lean-gql-playground"
+          onclick="navigeer('lean-gql-playground')">GraphQL Playground &rarr;</button>
+</nav>

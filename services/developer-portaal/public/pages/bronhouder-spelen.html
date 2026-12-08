@@ -1,0 +1,63 @@
+<div class="page-header">
+  <div class="page-breadcrumb">Aan de slag › Stap 3 · Zelf testen › Bronhouder spelen</div>
+  <h1>Bronhouder spelen</h1>
+  <p class="page-subtitle">
+    Speel het zorgkantoor of het CIZ en verander iets in een casus. Het register legt de wijziging vast
+    en stuurt zelf de notificaties, zoals in het echte netwerk. Heb je het AGB van de zorgaanbieder
+    geregistreerd in <em>Software aansluiten</em>, dan ontvangt jouw software ze.
+  </p>
+</div>
+
+<div class="card mb-2">
+  <div class="card-body">
+    <div class="form-row">
+      <div class="field">
+        <label for="bs-casus">Casus</label>
+        <select id="bs-casus" style="width:420px"></select>
+      </div>
+      <div class="field">
+        <label for="bs-indicatie">Indicatie</label>
+        <select id="bs-indicatie" style="width:320px"></select>
+      </div>
+      <div class="field" style="justify-content:flex-end">
+        <button class="btn btn-outline" id="bs-ververs">Ververs</button>
+      </div>
+    </div>
+    <div id="bs-kop" style="margin-top:.5rem;font-size:.85rem"></div>
+  </div>
+</div>
+
+<div class="card mb-2">
+  <div class="card-header"><h3>In de registers</h3></div>
+  <div class="card-body" id="bs-stand"><span class="text-muted">Kies een casus.</span></div>
+</div>
+
+<div class="card mb-2">
+  <div class="card-header"><h3>Wijziging doorvoeren</h3></div>
+  <div class="card-body">
+    <div class="form-row">
+      <div class="field">
+        <label for="bs-actie">Wat doe je?</label>
+        <select id="bs-actie" style="width:420px">
+          <optgroup label="Als zorgkantoor (Bemiddelingsregister)">
+            <option value="zk/bemiddeling">Bemiddeling aanmaken voor deze indicatie</option>
+            <option value="zk/toewijzing">Nieuwe toewijzing aan een zorgaanbieder</option>
+            <option value="zk/wijzigen">Toewijzing wijzigen (percentage of opname)</option>
+            <option value="zk/beeindigen">Toewijzing beëindigen</option>
+            <option value="zk/verwijderen">Toewijzing verwijderen</option>
+            <option value="zk/regiehouder">Regiehouder vastleggen</option>
+          </optgroup>
+          <optgroup label="Als CIZ (Indicatieregister)">
+            <option value="ciz/nieuw">Nieuw indicatiebesluit (bijv. herindicatie)</option>
+            <option value="ciz/vervallen">Deze indicatie laten vervallen</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div id="bs-velden" class="form-row" style="flex-wrap:wrap;margin-top:.5rem"></div>
+    <div style="margin-top:.75rem">
+      <button class="btn btn-primary" id="bs-uitvoeren">Doorvoeren</button>
+    </div>
+    <div id="bs-resultaat" style="margin-top:.75rem"></div>
+  </div>
+</div>

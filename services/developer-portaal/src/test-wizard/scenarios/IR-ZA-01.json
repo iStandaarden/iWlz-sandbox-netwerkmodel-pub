@@ -1,0 +1,106 @@
+{
+  "id": "IR-ZA-01",
+  "title": "ZA raadpleegt indicatie na notificatie",
+  "category": "Raadplegen Indicatieregister",
+  "description": "Een zorgaanbieder raadpleegt een WlzIndicatie in het Indicatieregister nadat hij een notificatie heeft ontvangen over een nieuwe toewijzing. De ZA heeft een toewijzing voor deze cliënt en mag daarom de indicatie inzien.",
+  "why": "Dit is de eerste actie die een ZA doet na het ontvangen van een toewijzingsnotificatie: de indicatie ophalen om te begrijpen welke zorg nodig is. Hiermee test je of je als ZA correct een indicatie kunt ophalen via het PEP-endpoint met het juiste query-template (QIR-0002-ZA).",
+  "casus": "Casus 01A, Mevr. De Vries: eenvoudig scenario met 1 indicatie 5VV, 1 toewijzing verblijf 100% bij ZA1",
+  "spec_references": [
+    {
+      "type": "query-template",
+      "label": "QIR-0002-ZA",
+      "path": "iwlz-specs/indicatieregister-2/graphql/queries/zorgaanbieder/QIR-0002-ZA.md"
+    },
+    {
+      "type": "autorisatieregel",
+      "label": "IRA autorisatie ZA",
+      "path": "iwlz-specs/indicatieregister-2/regels/autorisatieregel/"
+    },
+    {
+      "type": "schema",
+      "label": "IR GraphQL schema",
+      "path": "iwlz-specs/indicatieregister-2/graphql/schema.md"
+    }
+  ],
+  "preconditions": [
+    "Data Seeder is gedraaid (testdata Client 1 aanwezig)",
+    "Er bestaat een indicatie voor BSN 999990019 in het Indicatieregister",
+    "ZA (AGB 12345678) heeft een toewijzing voor deze cliënt in het Bemiddelingsregister"
+  ],
+  "role": "Zorgaanbieder",
+  "actor_id": "12345678",
+  "doel_organisatie_id": "CIZ",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer de QIR-0002-ZA query uit tegen het Indicatieregister PEP-endpoint om de indicatie op te halen",
+      "endpoint": "/pep/indicatieregister/graphql",
+      "query": "query WlzIndicatie($wlzIndicatieID: UUID!) {\n  wlzIndicatie(where: { wlzindicatieID: { eq: $wlzIndicatieID } }) {\n    wlzindicatieID\n    bsn\n    besluitnummer\n    soortWlzindicatie\n    afgiftedatum\n    ingangsdatum\n    einddatum\n    meerzorg\n    grondslag {\n      grondslagID\n      grondslag\n      volgorde\n    }\n    geindiceerdZorgzwaartepakket {\n      geindiceerdZorgzwaartepakketID\n      zzpCode\n      ingangsdatum\n      einddatum\n      voorkeurClient\n      instellingVoorkeur\n      financiering\n    }\n    client {\n      clientID\n      bsn\n      geboorteDatum\n      geslacht\n      geslachtsnaam\n      voornamen\n      roepnaam\n      leefeenheid\n    }\n  }\n}",
+      "variables": {
+        "wlzIndicatieID": "{{testdata.ir.find(bsn=999990019).wlzIndicatieID}}"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "De response bevat de WlzIndicatie met alle gevraagde velden. De ZA mag deze indicatie zien omdat hij een toewijzing heeft.",
+    "assertions": [
+      {
+        "path": "data.wlzIndicatie[0].bsn",
+        "operator": "equals",
+        "value": "999990019",
+        "description": "BSN komt overeen met Client 1 (Mevr. De Vries)"
+      },
+      {
+        "path": "data.wlzIndicatie[0].wlzindicatieID",
+        "operator": "is_uuid",
+        "description": "wlzindicatieID is een geldig UUID"
+      },
+      {
+        "path": "data.wlzIndicatie[0].ingangsdatum",
+        "operator": "is_date",
+        "description": "Ingangsdatum is een geldige datum"
+      },
+      {
+        "path": "data.wlzIndicatie[0].grondslag",
+        "operator": "not_empty_array",
+        "description": "Minstens één grondslag aanwezig"
+      },
+      {
+        "path": "data.wlzIndicatie[0].geindiceerdZorgzwaartepakket",
+        "operator": "not_empty_array",
+        "description": "Minstens één geïndiceerd ZZP aanwezig"
+      },
+      {
+        "path": "data.wlzIndicatie[0].client",
+        "operator": "not_null",
+        "description": "Client-gegevens zijn aanwezig"
+      },
+      {
+        "path": "data.wlzIndicatie",
+        "operator": "array_length",
+        "value": 1,
+        "description": "Exact één indicatie in response"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "Lege response (data.wlzIndicatie = [])",
+      "cause": "De ZA heeft geen toewijzing voor deze cliënt, of het wlzIndicatieID klopt niet.",
+      "fix": "Controleer of de Data Seeder is gedraaid en of je het juiste wlzIndicatieID gebruikt."
+    },
+    {
+      "symptom": "HTTP 403",
+      "cause": "Je token heeft niet de juiste scope of je AGB-code klopt niet.",
+      "fix": "Controleer de JWT-claims. De scope moet 'registers/wlzindicatieregister/indicaties/indicatie:read' bevatten en de sub moet 'agbcode:12345678' zijn."
+    },
+    {
+      "symptom": "Velden ontbreken in de response",
+      "cause": "De OPA policy maskeert velden die je niet mag zien, of de query bevat velden die niet in het schema staan.",
+      "fix": "Vergelijk je query met het voorgeschreven template QIR-0002-ZA."
+    }
+  ],
+  "next_scenario": "BR-ZA-01"
+}

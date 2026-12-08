@@ -1,0 +1,38 @@
+---
+type: datatype
+model: bemiddelingsregister-1
+naam: LDT_SoortRelatie
+primitive: String
+codelijst: "COD472 : Soort relatie"
+bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_soortrelatie/
+bron-opgehaald: "2026-10-23"
+tags:
+  - iwlz
+  - bemiddelingsregister-1
+  - datatype
+productset-status: actief
+---
+
+# LDT_SoortRelatie
+
+De soort relatie die een persoon ten opzichte van de cliënt heeft.
+
+## Eigenschappen
+
+- **Primitive:** String
+- **Codelijst:** COD472 : Soort relatie
+
+## Regels
+
+| Regel | Titel |
+|-------|-------|
+| [[RS009]] | RS009: Maximale lengte 2 posities |
+
+## Wordt gebruikt in
+
+- [[Contactpersoon.soortRelatie]] — Aanduiding van de soort relatie die een persoon heeft ten opzichte van de cliënt.
+
+## Bron
+
+- Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_soortrelatie/>
+- Opgehaald: 2026-10-23

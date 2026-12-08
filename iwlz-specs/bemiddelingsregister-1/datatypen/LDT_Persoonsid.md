@@ -1,0 +1,37 @@
+---
+type: datatype
+model: bemiddelingsregister-1
+naam: LDT_Persoonsid
+primitive: String
+codelijst: null
+bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_persoonsid/
+bron-opgehaald: "2026-10-23"
+tags:
+  - iwlz
+  - bemiddelingsregister-1
+  - datatype
+productset-status: actief
+---
+
+# LDT_Persoonsid
+
+Identificerend nummer van een natuurlijk persoon.
+
+## Eigenschappen
+
+- **Primitive:** String
+
+## Regels
+
+| Regel | Titel |
+|-------|-------|
+| [[RS019]] | RS019: Maximale lengte 20 posities |
+
+## Wordt gebruikt in
+
+- [[Contactpersoon.relatienummer]] — Identificerend nummer van de relatie van de cliënt.
+
+## Bron
+
+- Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_persoonsid/>
+- Opgehaald: 2026-10-23

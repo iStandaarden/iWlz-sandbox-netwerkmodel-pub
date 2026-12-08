@@ -1,0 +1,66 @@
+<!-- ═══════════════════════════════════════════════════════════════════
+     aan-de-slag.html — Startscherm "Aan de slag"
+     ───────────────────────────────────────────────────────────────────
+     ITEM-0162 fase E — drie stappen na samenvoeging van referentie en
+     losse situatie op één scherm met twee tabs. Station 3 combineert
+     "Bekijk de referentie" en "Test je eigen software" tot één
+     zelf-testen-stap; de voortgang volgt de ketentest-reis-historie.
+═══════════════════════════════════════════════════════════════════ -->
+<div class="ads-page">
+  <div class="page-header">
+    <div class="page-breadcrumb">Aan de slag</div>
+    <h1>Test je iWlz-software in drie stappen</h1>
+    <p class="page-subtitle">
+      Deze sandbox toetst of jouw software het iWlz-netwerkmodel correct gebruikt: raadplegen van de registers en het ontvangen &eacute;n versturen van notificaties. <strong>Nog geen software draaien? Stap 2 werkt zonder eigen software, begin daar.</strong>
+    </p>
+  </div>
+
+  <!-- ── Stepper: drie aaneengesloten stations ─────────────────────── -->
+  <section class="ads-stepper" id="ads-stepper" aria-label="Route-stations">
+    <div class="ads-station" data-station="1">
+      <span class="ads-stapnr" data-nr>1</span>
+      <h3>Sluit je software aan</h3>
+      <p>Registreer je endpoints (per AGB of in bulk). Nodig vanaf stap 3.</p>
+      <span class="ads-status" data-status="1">Laden&hellip;</span>
+    </div>
+    <div class="ads-station" data-station="2">
+      <span class="ads-stapnr" data-nr>2</span>
+      <h3>Verken de casu&iuml;stiek</h3>
+      <p>Bekijk de casussen en hun data, oefen vrij met queries.</p>
+      <span class="ads-status" data-status="2">Laden&hellip;</span>
+    </div>
+    <div class="ads-station" data-station="3">
+      <span class="ads-stapnr" data-nr>3</span>
+      <h3>Test je eigen software</h3>
+      <p>Speel een ketentest-reis of test &eacute;&eacute;n losse situatie naast het ijkpunt.</p>
+      <span class="ads-status" data-status="3">Laden&hellip;</span>
+    </div>
+  </section>
+
+  <!-- Persistentie-uitlegzin (letterlijk uit mockup 0) -->
+  <p class="ads-persistentie">
+    Je voortgang staat in deze sandbox-installatie, gekoppeld aan je registraties en gespeelde reizen; een reset van de sandbox wist hem.
+  </p>
+
+  <!-- ── Testdata in de echte registers ───────────────────────────── -->
+  <section class="ads-testdata" id="ads-testdata" aria-label="Testdata in de registers">
+    <h2 class="ads-casus-kop">Testdata in de registers</h2>
+    <p class="ads-testdata-uitleg">
+      De registers (IR, BR, LR) en de portalen starten leeg. Met <strong>Testdata laden</strong> komen er zes basiscli&euml;nten en de achttien cli&euml;nten van de casu&iuml;stiek in, dezelfde als in stap 2. Opnieuw laden zet ze terug in de beginstand; <strong>Testdata leegmaken</strong> verwijdert alleen deze testcli&euml;nten. Zonder browser: <code>scripts/seed-testdata.sh</code>.
+    </p>
+    <ul class="ads-testdata-tellingen" id="ads-testdata-tellingen" aria-live="polite">
+      <li>Tellingen worden opgehaald&hellip;</li>
+    </ul>
+    <div class="ads-testdata-knoppen">
+      <button type="button" class="btn btn-primary btn-sm" data-testdata-actie="laden">Testdata laden</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-testdata-actie="leegmaken">Testdata leegmaken</button>
+      <span class="ads-testdata-melding" id="ads-testdata-melding" role="status"></span>
+    </div>
+  </section>
+
+  <!-- ── Casus-ingang ─────────────────────────────────────────────── -->
+  <h2 class="ads-casus-kop">Of stap in via een casus</h2>
+  <div id="ads-casus-rijen" class="ads-casus-lijst" aria-label="Casus-ingang">
+    <div class="ads-casus-rij ads-casus-laden">De casu&iuml;stiek wordt geladen&hellip;</div>
+  </div>
+</div>

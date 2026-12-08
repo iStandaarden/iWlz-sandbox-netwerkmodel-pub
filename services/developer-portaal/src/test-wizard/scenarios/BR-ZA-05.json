@@ -1,0 +1,96 @@
+{
+  "id": "BR-ZA-05",
+  "title": "ZA ziet alleen eigen toewijzing bij MPT",
+  "category": "Autorisatie-filtering",
+  "description": "Een zorgaanbieder raadpleegt zijn toewijzing voor een MPT-client met twee aanbieders (60/40 split). Door de autorisatie-filtering (BRA0001) ziet ZA1 alleen zijn eigen 60%-toewijzing, niet die van ZA2 (40%). Dit test of het instelling-filter correct werkt.",
+  "why": "Bij MPT (modulaire persoonlijke toewijzing) leveren meerdere aanbieders zorg. De autorisatie-filtering in OPA zorgt ervoor dat elke ZA alleen zijn eigen toewijzing terugkrijgt wanneer gefilterd op instelling. Dit is een cruciaal beveiligingsaspect: ZA1 mag niet de gegevens van ZA2's toewijzing zien.",
+  "casus": "Client 5, Mevr. Pieters: uitgebreid profiel. MPT bij ZA1 (60%) en ZA2 (40%). Meerdere grondslagen, 2 ZZP's (6VG + 5VV).",
+  "spec_references": [
+    {
+      "type": "query-template",
+      "label": "QBR-0001-ZA",
+      "path": "iwlz-specs/bemiddelingsregister-1/graphql/queries/zorgaanbieder/QBR-0001-ZA.md"
+    },
+    {
+      "type": "autorisatieregel",
+      "label": "BRA autorisatie ZA: filtering op instelling",
+      "path": "iwlz-specs/bemiddelingsregister-1/regels/autorisatieregel/"
+    }
+  ],
+  "preconditions": [
+    "Data Seeder is gedraaid (testdata Client 5 aanwezig)",
+    "Er bestaan 2 bemiddelingspecificaties: ZA1 (60%) en ZA2 (40%)",
+    "ZA1 (AGB 12345678) mag alleen zijn eigen toewijzing zien"
+  ],
+  "role": "Zorgaanbieder",
+  "actor_id": "12345678",
+  "doel_organisatie_id": "5515",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer de QBR-0001-ZA query uit voor de complexe client",
+      "endpoint": "/pep/bemiddelingsregister/graphql",
+      "query": "query Bemiddelingspecificatie($bemiddelingspecificatieID: UUID!, $instelling: String!) {\n  bemiddelingspecificatie(\n    where: {\n      bemiddelingspecificatieID: { eq: $bemiddelingspecificatieID }\n      instelling: { eq: $instelling }\n    }\n  ) {\n    bemiddelingspecificatieID\n    leveringsvorm\n    zzpCode\n    toewijzingIngangsdatum\n    toewijzingEinddatum\n    instelling\n    uitvoerendZorgkantoor\n    vaststellingMoment\n    percentage\n    opname\n    soortToewijzing\n    bemiddeling {\n      bemiddelingID\n      wlzIndicatieID\n      verantwoordelijkZorgkantoor\n      verantwoordelijkheidIngangsdatum\n      client {\n        bsn\n        clientID\n        leefeenheid\n      }\n    }\n  }\n}",
+      "variables": {
+        "bemiddelingspecificatieID": "{{testdata.br.find(bsn=999990056&agbCode=12345678).bemiddelingspecificatieID}}",
+        "instelling": "12345678"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "De response bevat alleen de eigen toewijzing (60% MPT) van ZA1. De toewijzing van ZA2 (40%) is niet zichtbaar.",
+    "assertions": [
+      {
+        "path": "data.bemiddelingspecificatie[0].instelling",
+        "operator": "equals",
+        "value": "12345678",
+        "description": "Instelling is de eigen AGB-code (ZA1)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].leveringsvorm",
+        "operator": "equals",
+        "value": "7",
+        "description": "Leveringsvorm is MPT (code 7)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].percentage",
+        "operator": "equals",
+        "value": 6000,
+        "description": "Percentage is 60% (6000 = 60.00%), alleen het eigen deel"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.client.bsn",
+        "operator": "equals",
+        "value": "999990056",
+        "description": "BSN van de client is 999990056 (Mevr. Pieters)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.client.leefeenheid",
+        "operator": "equals",
+        "value": "6",
+        "description": "Leefeenheid is 6 (woont in instelling)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie",
+        "operator": "array_length",
+        "value": 1,
+        "description": "Exact één bemiddelingspecificatie, alleen de eigen toewijzing"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "Lege response",
+      "cause": "De bemiddelingspecificatieID klopt niet, of Client 5 is niet geseeded.",
+      "fix": "Controleer of de Data Seeder Client 5 (Mevr. Pieters) heeft aangemaakt."
+    },
+    {
+      "symptom": "Meerdere bemiddelingspecificaties in response",
+      "cause": "De autorisatie-filtering werkt niet correct: je zou ook de toewijzing van ZA2 zien.",
+      "fix": "Controleer de OPA-policy: de BRA-regels moeten filteren op instelling van de raadpleger."
+    }
+  ],
+  "next_scenario": null
+}

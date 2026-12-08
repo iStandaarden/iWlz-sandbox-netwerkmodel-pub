@@ -1,0 +1,171 @@
+/* ============================================================
+   iWlz Developer Portaal: ZIN-huisstijl tokens (ITEM-0225)
+   Basis: Zorginstituut Nederland Design System.
+   Regel: tekst op een kleurvlak is altijd --kleur-wit.
+
+   Bronkopie: .pipeline/projectleider/zin-huisstijl/zin-portaal-tokens.css
+   Afwijkingen die de user heeft besloten (zie OVERDRACHT.md en
+   ticket ITEM-0225):
+   - --font-tekst en --font-kop: "Fira Sans", Calibri, Verdana, Arial,
+     sans-serif (SIL OFL, zelf gehost in /fonts, geen RO Sans of
+     Source Sans 3, geen CDN).
+   - --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas,
+     monospace (systeemfallback; JetBrains Mono is nog niet lokaal
+     opgenomen en valt daarom door naar ui-monospace).
+
+   Fira Sans wordt via @font-face onderaan dit bestand geladen
+   vanuit /fonts (latin; 400, 600, 700 en italic 400). De
+   OFL-licentietekst staat in /fonts/OFL.txt.
+   ============================================================ */
+
+:root {
+  /* Merk */
+  --kleur-donkergroen:  #275937;  /* primaire actie, actief menu-item (tekst) */
+  --kleur-groen:        #39870c;  /* links, hover, focus-ring */
+  --kleur-paars:        #42145f;  /* accent; pay-off; "de sandbox" in routering */
+  --kleur-lint-blauw:   #154273;  /* alleen logo + "jouw software" in routering */
+  --kleur-wit:          #ffffff;
+
+  /* Componentkleuren live-inspector (ITEM-0229).
+     Overige componenten gebruiken bestaande merkkleuren:
+     portalen (ZA/ZK) via --kleur-lint-blauw, PEP via --kleur-donkergroen,
+     PDP/AuthZEN via --kleur-paars. */
+  --component-opa:        #a90061;
+  --component-adresboek:  #94710a;
+  --component-auth:       #777c00;
+  --component-register:   #673327;
+
+  /* Neutraal */
+  --kleur-inkt:         #0a0a0a;  /* primaire tekst */
+  --kleur-inkt-2:       #2a2f2c;  /* secundaire tekst */
+  --kleur-gedempt:      #5b6360;  /* meta, labels (4,8:1 op wit) */
+  --kleur-vlak-zacht:   #f5f7f4;  /* zijbalk, zones, invoerblokken */
+  --kleur-lijn:         #e6e7e3;  /* onderverdeling */
+  --kleur-lijn-sterk:   #c9ccc4;  /* nadruk, invoervelden, knop-omlijning */
+
+  /* Interactie */
+  --knop-primair-vlak:        var(--kleur-donkergroen);
+  --knop-primair-vlak-hover:  #1d4329;
+  --knop-primair-tekst:       var(--kleur-wit);
+  --knop-secundair-lijn:      var(--kleur-lijn-sterk);
+  --knop-secundair-tekst:     var(--kleur-donkergroen);
+  --nav-actief-vlak:          #e9f0e6;  /* donkergroen 8% op wit, tint, geen balk */
+  --nav-actief-tekst:         var(--kleur-donkergroen);
+  --focus-ring:               2px solid var(--kleur-groen);
+  --focus-offset:             2px;
+
+  /* Status, bewust buiten de merkgroen-familie.
+     Status is nooit een vlak met tekst: altijd lijn + icoon + woord.
+     Alleen stippen/tellers gebruiken het -vlak (met witte tekst). */
+  --status-gelukt:            #0a7470;  /* 5,5:1 op wit */
+  --status-gelukt-vlak:       #0a7470;
+  --status-waarschuwing:      #a14f00;  /* 5,8:1 op wit */
+  --status-waarschuwing-vlak: #c25e00;
+  --status-fout:              #b42318;  /* 6,5:1 op wit */
+  --status-fout-vlak:         #b42318;
+  --status-bezig:             #01689b;  /* 5,9:1 op wit */
+  --status-bezig-vlak:        #01689b;
+  --status-neutraal:          #5b6360;
+  --status-lijndikte:         1px;
+
+  /* Code en JSON (donker toegestaan) */
+  --code-vlak:        #0d1418;
+  --code-lijn:        #1f2a2f;
+  --code-tekst:       #d6dcd2;
+  --code-sleutel:     #7dbcd9;
+  --code-string:      #8acc7a;
+  --code-getal:       #f5c45e;
+  --code-leesteken:   #8a948e;
+
+  /* GraphQL Playground donker-thema aliassen (ITEM-0231):
+     Playground blijft donker; de --pg-* tokens zijn aliassen op --code-*
+     en status-tokens, zodat er geen literale hex meer in de pagina staat. */
+  --pg-bg:        var(--code-vlak);
+  --pg-bg-card:   color-mix(in srgb, var(--code-vlak) 92%, var(--kleur-wit));
+  --pg-bg-code:   var(--code-vlak);
+  --pg-border:    var(--code-lijn);
+  --pg-text:      var(--code-tekst);
+  --pg-text-muted:var(--code-leesteken);
+  --pg-accent:    var(--status-gelukt);
+  --pg-blue:      var(--status-bezig);
+  --pg-warn:      var(--code-getal);
+  --pg-title:     var(--code-sleutel);
+  --pg-radius:    var(--radius);
+
+  /* Autorisatie-viewer syntax-highlighting tokens (ITEM-0231):
+     mapping van Gherkin/Rego/ODRL-syntaxkleuren op ZIN-tokens; visuele
+     match met oorspronkelijke pastel-palet is secundair aan huisstijl. */
+  --av-syntax-paars:       var(--kleur-paars);
+  --av-syntax-blauw:       var(--status-bezig);
+  --av-syntax-groen:       var(--status-gelukt);
+  --av-syntax-grijs:       var(--kleur-gedempt);
+  --av-syntax-oranje:      var(--status-waarschuwing);
+  --av-syntax-rood:        var(--status-fout);
+  --av-syntax-licht-paars: var(--code-sleutel);
+  --av-syntax-licht-groen: var(--code-string);
+  --av-syntax-licht-blauw: var(--code-sleutel);
+  --av-syntax-roze:        var(--kleur-gedempt);
+  --av-syntax-licht-grijs: var(--code-tekst);
+  --av-syntax-geel:        var(--code-getal);
+
+  /* Typografie (ZIN + user-besluit).
+     Fira Sans (SIL OFL) lokaal via /fonts. Geen CDN, geen RO Sans. */
+  --font-tekst:   "Fira Sans", Calibri, Verdana, Arial, sans-serif;
+  --font-kop:     "Fira Sans", Calibri, Verdana, Arial, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --fs-meta:   12px;
+  --fs-klein:  14px;
+  --fs-tekst:  16px;
+  --fs-lead:   18px;
+  --fs-h3:     18px;
+  --fs-h2:     24px;
+  --fs-h1:     40px;
+  --fs-h1-werk: 28px;
+
+  --lh-kop:    1.1;
+  --lh-tekst:  1.5;
+  --fw-regulier: 400;
+  --fw-vet:      700;
+
+  /* Ruimte (8-pt) en vorm */
+  --ruimte-1: 4px;  --ruimte-2: 8px;  --ruimte-3: 12px; --ruimte-4: 16px;
+  --ruimte-5: 24px; --ruimte-6: 32px; --ruimte-7: 48px; --ruimte-8: 64px;
+  --radius:   0;     /* Rijkshuisstijl: vierkant */
+  --radius-ui: 2px;  /* invoervelden */
+  --schaduw:  none;
+  --zijbalk-breedte: 256px;
+  --kop-hoogte:      64px;
+}
+
+/* Fira Sans, SIL OFL, zelf gehost. Bestanden in /fonts, licentietekst
+   in /fonts/OFL.txt. font-display:swap voorkomt dat tekst onzichtbaar
+   is tijdens het laden. */
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/fira-sans-latin-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/fira-sans-latin-400italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/fira-sans-latin-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/fira-sans-latin-700.woff2") format("woff2");
+}

@@ -1,0 +1,91 @@
+{
+  "id": "LR-ZA-02",
+  "title": "Raadplegen VerzoekAanbieder als zorgaanbieder",
+  "category": "Raadplegen Leveringsregister",
+  "description": "Een zorgaanbieder raadpleegt een specifieke verzoekaanbieder via QLR-0002-ZA. Dit geeft inzicht in een verzoek voor een toewijzing dat voor hen bestemd is.",
+  "why": "Na ontvangst van een NIEUW_VERZOEKAANBIEDER_AANBIEDER notificatie wil de aanbieder de verzoekdetails raadplegen. LRA0006 vereist dat de aanbieder-parameter overeenkomt met de eigen AGB-code uit het token.",
+  "casus": "Casus 01A: Verzoek voor aanbieder 12345678",
+  "spec_references": [
+    {
+      "type": "query-template",
+      "label": "QLR-0002-ZA",
+      "path": "iwlz-specs/leveringsregister-1/graphql/queries/aanbieder/QLR-0002-ZA.md"
+    },
+    {
+      "type": "autorisatieregel",
+      "label": "LRA0006: ZA raadpleegt eigen verzoekaanbieder",
+      "path": "iwlz-specs/leveringsregister-1/regels/autorisatieregel/"
+    }
+  ],
+  "preconditions": [
+    "Data Seeder is uitgevoerd",
+    "Er bestaat een verzoekaanbieder voor AGB-code 12345678"
+  ],
+  "role": "Zorgaanbieder",
+  "actor_id": "12345678",
+  "doel_organisatie_id": "12345678",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer de QLR-0002-ZA query uit om de verzoekaanbieder en bijbehorend verzoek op te vragen",
+      "endpoint": "/pep/leveringsregister/graphql",
+      "query": "query VerzoekAanbieder(\n    $verzoekAanbiederID: UUID!\n    $aanbieder: String!\n){\n    verzoekAanbieder(\n        where:{\n            verzoekAanbiederID: {eq: $verzoekAanbiederID}\n            aanbieder: {eq: $aanbieder}\n        }\n    ){\n        verzoekAanbiederID\n        aanbieder\n        toewijzingIngangsdatum\n        toewijzingEinddatum\n        toewijzingPercentage\n        opname\n        regiehouder\n        verzoek{\n            verzoekID\n            verzoekdatum\n            product\n            toewijzingSoort\n            leveringsvorm\n            volume\n            eenheid\n            frequentie\n            doelmatig\n            toeslagreden\n            verantwoord\n            verzoekAanbieders{\n                verzoekAanbiederID\n                aanbieder\n                toewijzingIngangsdatum\n                toewijzingEinddatum\n                toewijzingPercentage\n                opname\n                regiehouder\n            }\n            levering{\n                leveringID\n                client{\n                    clientID\n                    bsn\n                }\n            }\n        }\n    }\n}",
+      "variables": {
+        "verzoekAanbiederID": "{{testdata.lrVerzoekAanbieder.find(aanbieder=12345678).verzoekAanbiederID}}",
+        "aanbieder": "12345678"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "De response bevat de verzoekaanbieder met verzoekdetails, alle verzoekaanbieders, en de levering/client",
+    "assertions": [
+      {
+        "path": "http_status",
+        "operator": "http_status",
+        "value": 200,
+        "description": "HTTP 200 OK"
+      },
+      {
+        "path": "data.verzoekAanbieder",
+        "operator": "not_empty_array",
+        "description": "Minstens één verzoekaanbieder"
+      },
+      {
+        "path": "data.verzoekAanbieder[0].aanbieder",
+        "operator": "equals",
+        "value": "12345678",
+        "description": "Aanbieder is de eigen AGB-code (LRA0006)"
+      },
+      {
+        "path": "data.verzoekAanbieder[0].verzoek",
+        "operator": "not_null",
+        "description": "Verzoek is aanwezig (LRA0006)"
+      },
+      {
+        "path": "data.verzoekAanbieder[0].verzoek.levering",
+        "operator": "not_null",
+        "description": "Levering is aanwezig via verzoek"
+      },
+      {
+        "path": "data.verzoekAanbieder[0].verzoek.levering.client",
+        "operator": "not_null",
+        "description": "Client is bereikbaar via levering"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "HTTP 403 Forbidden",
+      "cause": "LRA0006 vereist dat de aanbieder-parameter overeenkomt met de AGB-code uit het token",
+      "fix": "Controleer dat $aanbieder gelijk is aan actor_id (12345678)"
+    },
+    {
+      "symptom": "bemiddelingspecificatieID ontbreekt in levering",
+      "cause": "LRA0006 staat NIET toe dat bemiddelingspecificatieID zichtbaar is op Levering niveau",
+      "fix": "Dit is correct gedrag: verwijder bemiddelingspecificatieID uit de query"
+    }
+  ],
+  "next_scenario": null
+}

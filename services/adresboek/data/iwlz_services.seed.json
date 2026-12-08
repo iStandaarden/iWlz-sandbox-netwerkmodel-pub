@@ -1,0 +1,1752 @@
+{
+  "_comment": "iWlz service lijst - Demo omgeving - conform RFC0003 Adresboek",
+  "_versie": "0.2",
+  "_datum": "2026-03-04",
+  "_beheer": "Zie README.md voor beheerinstructies",
+  "electronicServices": [
+    {
+      "description": "DEMO OMGEVING - Voor het raadplegen van het Wlz Indicatieregister (CIZ bronhouder)",
+      "gegevensdienstId": "CIZ_REGISTER_TST",
+      "weergavenaam": "DEMO - Wlz Indicatieregister",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/ir/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://indicatieregister:4001/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Wlz Bemiddelingsregister ZK UZOVI 5509 (Utrecht)",
+      "gegevensdienstId": "5509_REGISTER_TST",
+      "weergavenaam": "DEMO - Wlz Bemiddelingsregister ZK 5509",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Wlz Bemiddelingsregister ZK UZOVI 5521 (Rotterdam)",
+      "gegevensdienstId": "5521_REGISTER_TST",
+      "weergavenaam": "DEMO - Wlz Bemiddelingsregister ZK 5521",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5509 (Utrecht)",
+      "gegevensdienstId": "5509_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5509",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5521 (Rotterdam)",
+      "gegevensdienstId": "5521_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5521",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgaanbieder AGB 12345678",
+      "gegevensdienstId": "12345678_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZA 12345678",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://zorgaanbieder-portaal:3002/api/notificaties"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://zorgaanbieder-portaal:3002/api/notificaties"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://zorgaanbieder-portaal:3002/api/notificaties"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgaanbieder AGB 87654321",
+      "gegevensdienstId": "87654321_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZA 87654321",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://zorgaanbieder-portaal:3002/api/notificaties"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://zorgaanbieder-portaal:3002/api/notificaties"
+          }
+        }
+      ]
+    },
+    {
+      "description": "Notificatie-endpoint voor zorgaanbieder AGB 09090001.",
+      "gegevensdienstId": "09090001_NOTIFICATIE_TST",
+      "weergavenaam": "Notificatie-ontvanger zorgaanbieder AGB 09090001",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/flowtest/ontvang-notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/flowtest/ontvang-notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - CIZ notificatie-endpoint (sandbox-ontvanger)",
+      "gegevensdienstId": "CIZ_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor CIZ",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5501 (Amsterdam e.o.)",
+      "gegevensdienstId": "5501_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5501",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5503 (Noord-Holland Noord)",
+      "gegevensdienstId": "5503_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5503",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5504 (Friesland)",
+      "gegevensdienstId": "5504_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5504",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5505 (Groningen)",
+      "gegevensdienstId": "5505_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5505",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5506 (Apeldoorn/Zutphen e.o.)",
+      "gegevensdienstId": "5506_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5506",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5507 (Arnhem e.o.)",
+      "gegevensdienstId": "5507_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5507",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5508 (Nijmegen e.o.)",
+      "gegevensdienstId": "5508_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5508",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5510 (Zeeland)",
+      "gegevensdienstId": "5510_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5510",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5511 ('s-Hertogenbosch e.o.)",
+      "gegevensdienstId": "5511_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5511",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5512 (Midden-Brabant)",
+      "gegevensdienstId": "5512_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5512",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5513 (Eindhoven/Zuidoost-Brabant)",
+      "gegevensdienstId": "5513_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5513",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5515 (Noord- en Midden-Limburg)",
+      "gegevensdienstId": "5515_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5515",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5516 (Zuid-Limburg)",
+      "gegevensdienstId": "5516_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5516",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5517 (West-Brabant)",
+      "gegevensdienstId": "5517_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5517",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5518 (Haaglanden)",
+      "gegevensdienstId": "5518_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5518",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5519 (Holland Rijnland)",
+      "gegevensdienstId": "5519_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5519",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5520 (Kennemerland/Amstelland e.o.)",
+      "gegevensdienstId": "5520_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5520",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5532 (Midden-IJssel)",
+      "gegevensdienstId": "5532_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5532",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5533 (Friesland)",
+      "gegevensdienstId": "5533_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5533",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5524 (Twente)",
+      "gegevensdienstId": "5524_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5524",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5525 (Drenthe)",
+      "gegevensdienstId": "5525_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5525",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5527 (Flevoland/Gooi en Vechtstreek)",
+      "gegevensdienstId": "5527_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5527",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5501 (Zilveren Kruis (Noord))",
+      "gegevensdienstId": "5501_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5501",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5502 (VGZ (Groningen))",
+      "gegevensdienstId": "5502_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5502",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5502 (VGZ (Groningen))",
+      "gegevensdienstId": "5502_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5502",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5503 (Menzis (Groningen))",
+      "gegevensdienstId": "5503_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5503",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5504 (Zilveren Kruis (Friesland))",
+      "gegevensdienstId": "5504_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5504",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5505 (Zilveren Kruis (Drenthe))",
+      "gegevensdienstId": "5505_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5505",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5506 (Menzis (Twente))",
+      "gegevensdienstId": "5506_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5506",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5507 (Menzis (Apeldoorn))",
+      "gegevensdienstId": "5507_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5507",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5508 (Zilveren Kruis (Zwolle))",
+      "gegevensdienstId": "5508_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5508",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5510 (VGZ (Nijmegen))",
+      "gegevensdienstId": "5510_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5510",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5511 (CZ (Den Bosch))",
+      "gegevensdienstId": "5511_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5511",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5512 (CZ (Tilburg))",
+      "gegevensdienstId": "5512_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5512",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5513 (CZ (Zeeland))",
+      "gegevensdienstId": "5513_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5513",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5514 (CZ (West-Brabant))",
+      "gegevensdienstId": "5514_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5514",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5514 (CZ (West-Brabant))",
+      "gegevensdienstId": "5514_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5514",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5515 (DSW (Haaglanden))",
+      "gegevensdienstId": "5515_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5515",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5516 (Zilveren Kruis (Zuid-Holland Noord))",
+      "gegevensdienstId": "5516_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5516",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5517 (DSW (Rotterdam))",
+      "gegevensdienstId": "5517_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5517",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5518 (CZ (Zuid-Holland Zuid))",
+      "gegevensdienstId": "5518_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5518",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5519 (Zilveren Kruis (Amsterdam))",
+      "gegevensdienstId": "5519_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5519",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5520 (Zilveren Kruis (Kennemerland))",
+      "gegevensdienstId": "5520_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5520",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5532 (Midden-IJssel)",
+      "gegevensdienstId": "5532_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5532",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5533 (Friesland)",
+      "gegevensdienstId": "5533_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5533",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5523 (Zilveren Kruis (Flevoland))",
+      "gegevensdienstId": "5523_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5523",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5523 (Zilveren Kruis (Flevoland))",
+      "gegevensdienstId": "5523_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5523",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5524 (VGZ (Midden-Brabant))",
+      "gegevensdienstId": "5524_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5524",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5525 (CZ (Noord-Limburg))",
+      "gegevensdienstId": "5525_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5525",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5526 (CZ (Zuid-Limburg))",
+      "gegevensdienstId": "5526_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5526",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5526 (CZ (Zuid-Limburg))",
+      "gegevensdienstId": "5526_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5526",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5527 (VGZ (Eindhoven))",
+      "gegevensdienstId": "5527_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5527",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5528 (VGZ (Nijmegen-Arnhem))",
+      "gegevensdienstId": "5528_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5528",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5528 (VGZ (Nijmegen-Arnhem))",
+      "gegevensdienstId": "5528_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5528",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5529 (Zilveren Kruis (Gelderland))",
+      "gegevensdienstId": "5529_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5529",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5529 (Zilveren Kruis (Gelderland))",
+      "gegevensdienstId": "5529_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5529",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5530 (Menzis (Enschede))",
+      "gegevensdienstId": "5530_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5530",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5530 (Menzis (Enschede))",
+      "gegevensdienstId": "5530_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5530",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Notificatie-endpoint Zorgkantoor UZOVI 5531 (Zilveren Kruis (Almere))",
+      "gegevensdienstId": "5531_NOTIFICATIE_TST",
+      "weergavenaam": "DEMO - Notificaties voor ZK 5531",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/notificatie"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "NOTIFICATIE_INDICATIE",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_BEMIDDELING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        },
+        {
+          "systeemrolcode": "NOTIFICATIE_LEVERING",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://developer-portaal:3010/api/sandbox-partij/notificatie"
+          }
+        }
+      ]
+    },
+    {
+      "description": "DEMO OMGEVING - Bemiddelingsregister raadplegen als ZK UZOVI 5531 (Zilveren Kruis (Almere))",
+      "gegevensdienstId": "5531_REGISTER_TST",
+      "weergavenaam": "DEMO - Bemiddelingsregister voor ZK 5531",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/br/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://bemiddelingsregister:3003/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "description": "Leveringsregister voor zorgaanbieder AGB 09090001.",
+      "gegevensdienstId": "09090001_REGISTER_TST",
+      "weergavenaam": "Leveringsregister zorgaanbieder AGB 09090001",
+      "authorizationEndpoint": {
+        "authorizationEndpointuri": "http://pep:4004/lr/graphql"
+      },
+      "tokenEndpoint": {
+        "tokenEndpointuri": "http://auth-server:4002/token"
+      },
+      "systeemrollen": [
+        {
+          "systeemrolcode": "REGISTER",
+          "resourceEndpoint": {
+            "resourceEndpointuri": "http://leveringsregister:3006/graphql"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iWlz Portaal — Zorgaanbieder</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=4">
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-icon">🏥</span>
+        <span class="logo-text">iWlz Portaal</span>
+      </div>
+      <span style="color:rgba(255,255,255,.3);margin:0 4px">|</span>
+      <span style="font-size:.78rem;color:rgba(255,255,255,.6)">Zorgaanbieder</span>
+      <span style="color:rgba(255,255,255,.3);margin:0 4px">|</span>
+      <span style="font-size:.78rem;color:rgba(255,255,255,.6);margin-right:4px">Instelling:</span>
+      <div class="agb-selector">
+        <select id="agb-select" onchange="wisselInstelling(this.value)"
+          style="background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3);border-radius:5px;padding:.25rem .5rem;font-size:.78rem;font-family:var(--sans);cursor:pointer;min-width:160px">
+          <option value="" style="color:#0f172a;background:white">— laden… —</option>
+        </select>
+      </div>
+      <span id="header-instelling-naam" style="font-size:1.05rem;font-weight:700;color:white;margin-left:10px;letter-spacing:.01em"></span>
+    </div>
+    <div class="header-right">
+      <span class="status-dot connected"></span>
+      <span style="font-size:.8rem;color:rgba(255,255,255,.7)">Verbonden</span>
+    </div>
+  </header>
+
+  <!-- ═══ BREADCRUMB ═══ -->
+  <div class="breadcrumb" id="breadcrumb">
+    <span class="bc-current">Dashboard</span>
+  </div>
+
+  <div class="body">
+
+    <!-- ═══ SIDEBAR — Hoofdmenu (donker, zichtbaar als GEEN dossier open) ═══ -->
+    <aside id="sidebar-main" class="sidebar-dark">
+      <nav>
+        <div class="nav-section-label">OVERZICHT</div>
+        <button class="nav-item active" onclick="nav('dashboard',this)">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+
+        <div class="nav-section-label">CLIËNTEN</div>
+        <button class="nav-item" onclick="nav('inbox',this)">
+          <span class="nav-icon">📬</span> Nieuwe toewijzingen
+          <span id="nb-inbox" class="nav-badge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" onclick="nav('clienten',this)">
+          <span class="nav-icon">👥</span> Cliënten
+          <span id="nb-clienten" class="nav-badge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" onclick="nav('verzoeken-nieuw',this)">
+          <span class="nav-icon">📨</span> Verzoeken nieuwe cliënten
+          <span id="nb-vzknieuw" class="nav-badge" style="display:none">0</span>
+        </button>
+
+        <div class="nav-section-label">LEVERINGSREGISTER</div>
+        <button class="nav-item" onclick="nav('sync',this)">
+          <span class="nav-icon">🔄</span> Synchronisatie
+          <span id="nb-sync" class="nav-badge" style="display:none">0</span>
+        </button>
+
+        <div class="nav-section-label">NOTIFICATIES</div>
+        <button class="nav-item" onclick="nav('notificaties',this)">
+          <span class="nav-icon">🔔</span> Notificaties
+          <span id="nb-notif" class="nav-badge" style="display:none">0</span>
+        </button>
+
+        <div class="nav-section-label">SYSTEEM</div>
+        <button class="nav-item" onclick="nav('developer',this)">
+          <span class="nav-icon">🔑</span> Developer
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ═══ SIDEBAR — Cliëntdossier (wit, zichtbaar als dossier open) ═══ -->
+    <aside id="sidebar-dossier" class="sidebar-white" style="display:none">
+      <nav>
+        <button class="nav-item nav-back" onclick="sluitDossier()">
+          <span class="nav-icon">←</span> Terug naar overzicht
+        </button>
+        <div class="nav-section-label" id="dossier-client-label" style="margin-top:.5rem">CLIËNTDOSSIER</div>
+
+        <button class="nav-item active" onclick="dossierNav('toewijzingen',this)">
+          <span class="nav-icon">📋</span> Toewijzingen
+          <span id="nb-d-tw" class="nav-badge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" onclick="dossierNav('informatief',this)">
+          <span class="nav-icon">👥</span> Informatief
+        </button>
+        <button class="nav-item" onclick="dossierNav('contact',this)">
+          <span class="nav-icon">📇</span> Contactgegevens
+        </button>
+        <button class="nav-item" onclick="dossierNav('regiehouders',this)">
+          <span class="nav-icon">👑</span> Regiehouders
+        </button>
+        <button class="nav-item" onclick="dossierNav('verzoeken-voor-mij',this)">
+          <span class="nav-icon">📨</span> Verzoeken voor mij
+          <span id="nb-d-vvm" class="nav-badge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" onclick="dossierNav('d-notificaties',this)">
+          <span class="nav-icon">🔔</span> Notificaties
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ═══ MAIN CONTENT ═══ -->
+    <main>
+
+      <!-- ── Dashboard ── -->
+      <div id="v-dashboard" class="active">
+        <div class="view-header"><h1>Dashboard</h1></div>
+        <div class="main-content" id="dash-content"></div>
+      </div>
+
+      <!-- ── Inbox (nieuwe toewijzingen) ── -->
+      <div id="v-inbox">
+        <div class="view-header">
+          <h1>Nieuwe toewijzingen <span class="subtitle">Specs zonder registratie</span></h1>
+          <div class="view-actions">
+            <button class="btn btn-outline" onclick="laadInbox()">↻ Verversen</button>
+          </div>
+        </div>
+        <div class="main-content" id="inbox-content"></div>
+      </div>
+
+      <!-- ── Cliënten overzicht ── -->
+      <div id="v-clienten">
+        <div class="view-header">
+          <h1>Cliënten</h1>
+          <input type="text" id="cl-search" placeholder="BSN of naam zoeken…" style="width:220px;margin-left:.5rem" oninput="filterClienten()">
+          <div class="view-actions">
+            <button class="btn btn-outline" onclick="laadClienten()">↻ Vernieuwen</button>
+          </div>
+        </div>
+        <div class="main-content" id="clienten-content"></div>
+      </div>
+
+      <!-- ── Verzoeken voor nieuwe cliënten (LRA0006, geen za_client) ── -->
+      <div id="v-verzoeken-nieuw">
+        <div class="view-header">
+          <h1>Verzoeken voor nieuwe cliënten <span class="subtitle">Nog geen cliëntdossier — verzoeken via LR ontvangen</span></h1>
+          <div class="view-actions">
+            <button class="btn btn-outline" onclick="laadVerzoekenNieuw()">↻ Verversen</button>
+          </div>
+        </div>
+        <div class="main-content" id="vzknieuw-content"></div>
+      </div>
+
+      <!-- ── Synchronisatie ── -->
+      <div id="v-sync">
+        <div class="view-header">
+          <h1>Synchronisatie <span class="subtitle">Vier-ogen review</span></h1>
+          <div class="view-actions">
+            <button class="btn btn-outline" onclick="laadSync()">↻ Verversen</button>
+          </div>
+        </div>
+        <div class="main-content" id="sync-content"></div>
+      </div>
+
+      <!-- ── Notificaties ── -->
+      <div id="v-notificaties">
+        <div class="view-header">
+          <h1>Notificaties</h1>
+          <div class="view-actions">
+            <button class="btn btn-outline" onclick="laadNotificaties()">↻ Verversen</button>
+          </div>
+        </div>
+        <div class="main-content" id="notif-content"></div>
+      </div>
+
+      <!-- ── Developer ── -->
+      <div id="v-developer">
+        <div class="view-header"><h1>Developer Portal</h1></div>
+        <div class="main-content">
+          <div class="card" style="margin-bottom:1.2rem">
+            <h3 style="margin:0 0 .75rem;font-size:14px;font-weight:700">🔑 Actief token</h3>
+            <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin-bottom:.75rem">
+              <label style="font-size:.82rem;font-weight:600">AGB-code</label>
+              <input id="dev-agb" type="text" placeholder="12345678" style="width:120px;font-family:var(--mono)">
+              <button class="btn btn-primary" onclick="devGetToken()">Token ophalen</button>
+            </div>
+            <div id="dev-token-display" style="background:#0f172a;border-radius:6px;padding:.75rem;font-family:var(--mono);font-size:.72rem;color:#7dd3fc;word-break:break-all;min-height:48px;max-height:120px;overflow-y:auto">
+              <em style="color:#64748b">Klik op "Token ophalen"</em>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:1.2rem">
+            <h3 style="margin:0 0 .75rem;font-size:14px;font-weight:700">🔍 JWT Decoder</h3>
+            <textarea id="dev-jwt-input" placeholder="Plak hier een JWT token..."
+              style="width:100%;height:80px;font-family:var(--mono);font-size:.72rem;padding:.5rem;border:1px solid var(--border);border-radius:5px;resize:vertical;box-sizing:border-box"></textarea>
+            <button class="btn btn-primary" onclick="devDecodeJwt()" style="margin-top:.5rem">Decoderen</button>
+            <div id="dev-jwt-result" style="margin-top:.75rem"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:1.2rem;border-color:#7f1d1d;background:#1c0a0a">
+            <h3 style="margin:0 0 .5rem;color:#f87171;font-size:14px;font-weight:700">⚠ Reset testomgeving</h3>
+            <p style="margin:0 0 1rem;font-size:.82rem;color:#94a3b8">
+              Maakt <strong>alle</strong> lokale ZA tabellen leeg (25 data-tabellen, za_instellingen bewaard).
+            </p>
+            <button onclick="devReset()"
+              style="background:#7f1d1d;color:#fca5a5;border:1px solid #991b1b;border-radius:6px;padding:.4rem 1rem;cursor:pointer;font-weight:600;font-family:var(--sans)">
+              🗑 ZA database leegmaken
+            </button>
+            <div id="dev-reset-result" style="margin-top:.75rem;font-family:var(--mono);font-size:.75rem;color:#94a3b8"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 .75rem;font-size:14px;font-weight:700">🌐 API Console</h3>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem">
+              <select id="dev-endpoint" style="font-family:var(--mono);flex:1;min-width:200px">
+                <option value="/api/dashboard">GET /api/dashboard</option>
+                <option value="/api/instellingen">GET /api/instellingen</option>
+                <option value="/api/inbox">GET /api/inbox</option>
+                <option value="/api/clienten">GET /api/clienten</option>
+                <option value="/api/sync/queue">GET /api/sync/queue</option>
+                <option value="/api/notificaties/ontvangen">GET /api/notificaties/ontvangen</option>
+                <option value="/api/notificaties/verzonden">GET /api/notificaties/verzonden</option>
+                <option value="/api/developer/token">GET /api/developer/token</option>
+              </select>
+              <button class="btn btn-primary" onclick="devCallApi()">Uitvoeren</button>
+            </div>
+            <div id="dev-api-result" style="background:#0f172a;border-radius:6px;padding:.75rem;font-family:var(--mono);font-size:.72rem;color:#86efac;min-height:100px;max-height:400px;overflow-y:auto;white-space:pre">
+              <em style="color:#64748b">Kies een endpoint en klik op Uitvoeren</em>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ CLIËNTDOSSIER ═══ -->
+      <div id="v-dossier">
+        <!-- Client header — altijd zichtbaar bovenin (JSX-stijl) -->
+        <div id="dossier-header" class="client-header"></div>
+        <!-- Indicatie context-header — klikbaar voor detail modal -->
+        <div id="indicatie-context" style="margin:0 0 4px"></div>
+        <!-- Dossier content — vult op basis van actieve sectie -->
+        <div class="main-content" id="dossier-content"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══ MODAL OVERLAY ═══ -->
+<div id="modal-overlay" style="display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center">
+  <div style="position:absolute;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(4px)" onclick="sluitModal()"></div>
+  <div id="modal-box" style="position:relative;background:#fff;border-radius:14px;width:560px;max-height:85vh;overflow:auto;box-shadow:0 25px 60px rgba(0,0,0,.2)">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--border)">
+      <h3 id="modal-title" style="margin:0;font-size:15px;font-weight:700"></h3>
+      <button onclick="sluitModal()" style="background:none;border:none;font-size:18px;color:var(--text-light);cursor:pointer;padding:4px 8px;border-radius:6px">✕</button>
+    </div>
+    <div id="modal-body" style="padding:24px"></div>
+  </div>
+</div>
+
+<!-- ═══ JS MODULES ═══ -->
+<script src="/js/codelijsten.js?v=5"></script>
+<script src="/js/codelijsten-sync.js?v=1"></script>
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// Globale state + navigatie
+// ═══════════════════════════════════════════════════════════════════════════
+const state = {
+  agbCode: null,
+  dossierOpen: false,
+  activeDossierClient: null,
+  dossierData: null,
+  activeBemiddelingId: null,
+};
+
+function agbHeader() {
+  return state.agbCode ? { 'x-agb-code': state.agbCode } : {};
+}
+async function api(url, opts = {}) {
+  const r = await fetch(url, { ...opts, headers: { ...agbHeader(), 'Content-Type': 'application/json', ...(opts.headers||{}) } });
+  return r.json();
+}
+
+// ── Breadcrumb ──
+function updateBreadcrumb(parts) {
+  // parts = [{label, onclick?}, ...] — laatste is current
+  const el = document.getElementById('breadcrumb');
+  let html = '';
+  parts.forEach((p, i) => {
+    if (i > 0) html += '<span class="bc-sep">›</span>';
+    if (i < parts.length - 1 && p.onclick) {
+      html += `<span class="bc-link" onclick="${p.onclick}">${p.label}</span>`;
+    } else if (i < parts.length - 1) {
+      html += `<span>${p.label}</span>`;
+    } else {
+      html += `<span class="bc-current">${p.label}</span>`;
+    }
+  });
+  el.innerHTML = html;
+}
+
+// ── Hoofdnavigatie ──
+function nav(view, btn) {
+  document.querySelectorAll('#sidebar-main .nav-item').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('main > div').forEach(d => d.classList.remove('active'));
+  const el = document.getElementById('v-' + view);
+  if (el) el.classList.add('active');
+
+  // Zorg dat hoofdsidebar zichtbaar is
+  document.getElementById('sidebar-main').style.display = '';
+  document.getElementById('sidebar-dossier').style.display = 'none';
+  state.dossierOpen = false;
+
+  // Breadcrumb
+  const labels = { dashboard:'Dashboard', inbox:'Nieuwe toewijzingen', clienten:'Cliënten', 'verzoeken-nieuw':'Verzoeken nieuwe cliënten', sync:'Synchronisatie', notificaties:'Notificaties', developer:'Developer' };
+  updateBreadcrumb([{label: labels[view] || view}]);
+
+  // ITEM-0031 + ITEM-0032 (AC-1/2): persist laatst-geopende hoofd-view zodat
+  // een harde refresh (Cmd+Shift+R) terugkeert naar dezelfde view in plaats
+  // van het dashboard. ITEM-0032 breidt het formaat uit naar een JSON-object
+  // {view, dossierClient, dossierSectie}. Bij elke hoofd-view-switch worden
+  // dossierClient en dossierSectie op null gezet zodat een eerder opgeslagen
+  // dossier niet onterecht hersteld wordt na bewuste navigatie weg.
+  // Try/catch dekt private-mode.
+  try {
+    localStorage.setItem('iwlz_last_view', JSON.stringify({
+      view, dossierClient: null, dossierSectie: null
+    }));
+  } catch {}
+
+  // Laad data per view
+  if (view === 'dashboard') laadDashboard();
+  else if (view === 'inbox') laadInbox();
+  else if (view === 'clienten') laadClienten();
+  else if (view === 'verzoeken-nieuw') laadVerzoekenNieuw();
+  else if (view === 'sync') laadSync();
+  else if (view === 'notificaties') laadNotificaties();
+}
+
+// ── Cliëntdossier navigatie ──
+function dossierNav(sectie, btn) {
+  document.querySelectorAll('#sidebar-dossier .nav-item').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  // Update breadcrumb met sectielabel
+  const sLabels = { toewijzingen:'Toewijzingen', informatief:'Informatief', contact:'Contactgegevens', regiehouders:'Regiehouders', 'verzoeken-voor-mij':'Verzoeken voor mij', indicatie:'Indicatie', levering:'Levering', andere:'Andere aanbieders', verzoeken:'Verzoeken', 'd-notificaties':'Notificaties' };
+  const naam = state.dossierData?._clientNaam || 'Cliënt';
+  updateBreadcrumb([
+    {label:'Cliënten', onclick:"sluitDossier()"},
+    {label: naam, onclick:`openDossier('${state.activeDossierClient}')`},
+    {label: sLabels[sectie] || sectie},
+  ]);
+
+  // ITEM-0032 (AC-4): persist actieve dossier-sectie naar
+  // iwlz_last_view.dossierSectie. Merge in bestaand JSON-object om view en
+  // dossierClient niet weg te vegen. Try/catch dekt private-mode en legacy-
+  // string-fallback.
+  try {
+    const raw = localStorage.getItem('iwlz_last_view');
+    let cur = {};
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
+          cur = parsed;
+        } else {
+          cur = { view: raw };
+        }
+      } catch {
+        cur = { view: raw };
+      }
+    }
+    cur.dossierSectie = sectie;
+    localStorage.setItem('iwlz_last_view', JSON.stringify(cur));
+  } catch {}
+
+  laadDossierSectie(sectie);
+}
+
+function openDossier(zaClientId, sectieOverride) {
+  state.dossierOpen = true;
+  state.activeDossierClient = zaClientId;
+  state.activeBemiddelingId = null; // reset bij nieuw dossier
+
+  // ITEM-0032 (AC-3): persist geopend dossier naar iwlz_last_view.dossierClient.
+  // Schrijf vóór de API-call (de API-call is asynchroon; write mag niet wachten
+  // op de response). Merge in bestaand JSON-object; reset dossierSectie tenzij
+  // we expliciet een override hebben (restore-pad geeft sectieOverride mee).
+  try {
+    const raw = localStorage.getItem('iwlz_last_view');
+    let cur = {};
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
+          cur = parsed;
+        } else {
+          cur = { view: raw };
+        }
+      } catch {
+        cur = { view: raw };
+      }
+    }
+    cur.dossierClient = zaClientId;
+    // Bij expliciet openen van een dossier zonder override wordt sectie pas
+    // gezet door de dossierNav('toewijzingen')-call in de .then-handler.
+    // We schrijven hier NIET sectieOverride; de .then-handler doet dat via
+    // dossierNav.
+    localStorage.setItem('iwlz_last_view', JSON.stringify(cur));
+  } catch {}
+
+  // Wissel sidebar
+  document.getElementById('sidebar-main').style.display = 'none';
+  document.getElementById('sidebar-dossier').style.display = '';
+
+  // Toon dossier view
+  document.querySelectorAll('main > div').forEach(d => d.classList.remove('active'));
+  document.getElementById('v-dossier').classList.add('active');
+
+  // Reset dossier sidebar active state
+  document.querySelectorAll('#sidebar-dossier .nav-item').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#sidebar-dossier .nav-item')[1].classList.add('active'); // eerste echte item
+
+  document.getElementById('dossier-header').innerHTML = '<div class="loading"><div class="loader"></div>Dossier laden…</div>';
+  document.getElementById('indicatie-context').innerHTML = '';
+  document.getElementById('dossier-content').innerHTML = '';
+  updateBreadcrumb([{label:'Cliënten', onclick:"sluitDossier()"}, {label:'Laden…'}]);
+
+  // Laad compleet dossier
+  api(`/api/clienten/${zaClientId}`).then(r => {
+    if (!r.success) {
+      document.getElementById('dossier-header').innerHTML = `<div class="msg msg-err">${r.error}</div>`;
+      // ITEM-0032 AC-16: bij niet-success → sluit dossier zodat user op
+      // cliënten-hoofd-view landt i.p.v. lege dossier-view.
+      try { sluitDossier(); } catch {}
+      return;
+    }
+    state.dossierData = r.data;
+    // Bereken clientnaam voor breadcrumb
+    const ind = r.data.indicatie?.snapshot;
+    let naam = `BSN ${r.data.zaClient.bsn}`;
+    if (ind?.client) {
+      const cl = ind.client;
+      const parts = [cl.voornamen || cl.voorletters, cl.voorvoegselGeslachtsnaam, cl.geslachtsnaam].filter(Boolean);
+      if (parts.length) naam = parts.join(' ');
+    }
+    state.dossierData._clientNaam = naam;
+    renderDossierHeader(r.data);
+    // ITEM-0032 AC-12/17: gebruik sectieOverride als die geldig is, anders
+    // default 'toewijzingen'. Geldige secties uit de sidebar-knoppen.
+    const geldigeSecties = ['toewijzingen','informatief','contact','regiehouders','verzoeken-voor-mij','d-notificaties'];
+    const sectie = (typeof sectieOverride === 'string' && geldigeSecties.includes(sectieOverride))
+      ? sectieOverride : 'toewijzingen';
+    // Zoek de juiste sidebar-knop op de sectie-naam zodat de active-state
+    // klopt na restore. Sidebar-items 1..6 mappen op de zes secties hierboven.
+    const sectieIdx = geldigeSecties.indexOf(sectie);
+    const btn = document.querySelectorAll('#sidebar-dossier .nav-item')[sectieIdx + 1];
+    dossierNav(sectie, btn);
+  }).catch(e => {
+    document.getElementById('dossier-header').innerHTML = `<div class="msg msg-err">Fout: ${e.message}</div>`;
+  });
+}
+
+function sluitDossier() {
+  state.dossierOpen = false;
+  state.activeDossierClient = null;
+  state.dossierData = null;
+  state.activeBemiddelingId = null;
+  nav('clienten', document.querySelectorAll('#sidebar-main .nav-item')[3]); // Cliënten knop
+}
+
+// ── Bemiddeling wisselen ──
+function wisselBemiddeling(bemiddelingId) {
+  state.activeBemiddelingId = bemiddelingId;
+  if (state.dossierData) {
+    renderDossierHeader(state.dossierData);
+    // Herlaad actieve sectie
+    const activeBtn = document.querySelector('#sidebar-dossier .nav-item.active');
+    if (activeBtn) activeBtn.click();
+  }
+}
+
+// ── Modal ──
+function openModal(titel, inhoud, breed) {
+  document.getElementById('modal-title').textContent = titel;
+  document.getElementById('modal-body').innerHTML = inhoud;
+  document.getElementById('modal-box').style.width = breed ? '800px' : '560px';
+  document.getElementById('modal-overlay').style.display = 'flex';
+}
+function sluitModal() {
+  document.getElementById('modal-overlay').style.display = 'none';
+}
+
+// Indicatie detail modal — toont alle velden uit IR snapshot (klikbaar vanuit context-header)
+function openIndicatieModal() {
+  const d = state.dossierData;
+  if (!d?.indicatie?.snapshot) { openModal('Indicatie', '<p>Geen indicatie in cache.</p>'); return; }
+  const ind = d.indicatie.snapshot;
+  const ip = (l,v,m) => `<div class="info-pair"><div class="ip-label">${l}</div><div class="${m?'ip-value mono':'ip-value'}">${v||'—'}</div></div>`;
+  const dt = (v) => v ? String(v).substring(0,10) : '—';
+  const c = typeof cl==='function' ? cl : (a,b)=>b||'—';
+
+  let h = '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">';
+  h += ip('Besluitnummer', ind.besluitnummer, true);
+  h += ip('Soort indicatie', c('soortIndicatie', ind.soortWlzindicatie));
+  h += ip('Ingangsdatum', dt(ind.ingangsdatum));
+  h += ip('Einddatum', dt(ind.einddatum));
+  h += ip('Afgiftedatum', dt(ind.afgiftedatum));
+  h += ip('Vervaldatum', dt(ind.vervaldatum));
+  h += ip('Meerzorg', ind.meerzorg ? c('jaNee', ind.meerzorg) : '—');
+  h += ip('Initieel verantw. ZK', ind.initieelVerantwoordelijkZorgkantoor || '—');
+  h += '</div>';
+
+  // Client uit IR
+  const clir = ind.client;
+  if (clir) {
+    const naam = [clir.voornamen||clir.voorletters, clir.voorvoegselGeslachtsnaam, clir.geslachtsnaam].filter(Boolean).join(' ') || '—';
+    h += '<h4 style="font-size:13px;font-weight:600;margin:12px 0 8px;border-top:1px solid var(--border);padding-top:12px">Cliënt (uit IR)</h4>';
+    h += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">';
+    h += ip('Naam', naam);
+    h += ip('BSN', clir.bsn, true);
+    h += ip('Geboortedatum', dt(clir.geboorteDatum||clir.geboortedatum));
+    h += ip('Geslacht', c('geslacht', clir.geslacht));
+    h += ip('Burgerlijke staat', c('burgerlijkeStaat', clir.burgerlijkeStaat));
+    h += ip('Leefeenheid', clir.leefeenheid||'—');
+    h += ip('Communicatievorm', clir.communicatievorm||'—');
+    h += ip('Taal', clir.taal||'—');
+    h += '</div>';
+  }
+
+  // ZZP's
+  const zzps = ind.geindiceerdZorgzwaartepakket || [];
+  if (zzps.length) {
+    h += '<h4 style="font-size:13px;font-weight:600;margin:12px 0 8px;border-top:1px solid var(--border);padding-top:12px">Geïndiceerde zorgzwaartepakketten</h4>';
+    h += '<table style="width:100%;font-size:12px;border-collapse:collapse"><thead><tr style="text-align:left;border-bottom:1px solid var(--border)"><th style="padding:4px 8px">ZZP</th><th style="padding:4px 8px">Ingang</th><th style="padding:4px 8px">Einde</th><th style="padding:4px 8px">Voorkeur</th><th style="padding:4px 8px">Instelling</th><th style="padding:4px 8px">Financiering</th></tr></thead><tbody>';
+    zzps.forEach(z => {
+      h += `<tr style="border-bottom:1px solid var(--border-light)"><td style="padding:4px 8px;font-weight:600">${c('zzpCode',z.zzpCode)}</td><td style="padding:4px 8px">${dt(z.ingangsdatum)}</td><td style="padding:4px 8px">${dt(z.einddatum)}</td><td style="padding:4px 8px">${c('voorkeurClient',z.voorkeurClient)}</td><td style="padding:4px 8px">${z.instellingVoorkeur||'—'}</td><td style="padding:4px 8px">${c('financiering',z.financiering)}</td></tr>`;
+    });
+    h += '</tbody></table>';
+  }
+
+  // Grondslagen
+  const gs = ind.grondslag || [];
+  if (gs.length) {
+    h += '<h4 style="font-size:13px;font-weight:600;margin:12px 0 8px;border-top:1px solid var(--border);padding-top:12px">Grondslagen</h4>';
+    h += gs.map(g => `<span class="pill pill-neutral" style="margin:0 4px 4px 0">${c('grondslag',g.grondslag)}${g.volgorde?' (volgorde '+g.volgorde+')':''}</span>`).join('');
+  }
+
+  // Beperkingen
+  const bps = ind.beperking || [];
+  if (bps.length) {
+    h += '<h4 style="font-size:13px;font-weight:600;margin:12px 0 8px;border-top:1px solid var(--border);padding-top:12px">Beperkingen</h4>';
+    bps.forEach(b => {
+      h += `<div style="padding:6px 10px;margin-bottom:6px;background:var(--bg);border-radius:6px;font-size:12px"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${ip('Categorie',c('beperkingCategorie',b.categorie))}${ip('Duur',c('beperkingDuur',b.duur))}${ip('Commentaar',b.commentaar||'—')}</div>`;
+      if (b.beperkingScore?.length) {
+        h += '<div style="margin-top:4px;font-size:11px;color:var(--text-mid)">Scores: ' + b.beperkingScore.map(s=>`${s.beperkingVraag}=${s.beperkingScore}`).join(', ') + '</div>';
+      }
+      h += '</div>';
+    });
+  }
+
+  // Stoornissen
+  const sts = ind.stoornis || [];
+  if (sts.length) {
+    h += '<h4 style="font-size:13px;font-weight:600;margin:12px 0 8px;border-top:1px solid var(--border);padding-top:12px">Stoornissen</h4>';
+    h += '<table style="width:100%;font-size:12px;border-collapse:collapse"><thead><tr style="text-align:left;border-bottom:1px solid var(--border)"><th style="padding:4px 8px">Grondslag</th><th style="padding:4px 8px">Diagnose</th><th style="padding:4px 8px">Ziektebeeld</th><th style="padding:4px 8px">Prognose</th></tr></thead><tbody>';
+    sts.forEach(s => {
+      h += `<tr style="border-bottom:1px solid var(--border-light)"><td style="padding:4px 8px">${c('grondslag',s.grondslag)}</td><td style="padding:4px 8px">${s.diagnoseCodelijst||'—'}</td><td style="padding:4px 8px">${s.ziektebeeldStoornis||'—'}</td><td style="padding:4px 8px">${c('prognose',s.prognose)}</td></tr>`;
+    });
+    h += '</tbody></table>';
+  }
+
+  // WZD
+  const wzds = ind.wzd || [];
+  if (wzds.length) {
+    h += '<h4 style="font-size:13px;font-weight:600;margin:12px 0 8px;border-top:1px solid var(--border);padding-top:12px">Wzd-verklaringen</h4>';
+    wzds.forEach(w => {
+      h += `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px">${ip('Verklaring',c('wzdVerklaring',w.wzdVerklaring))}${ip('Ingang',dt(w.ingangsdatum))}${ip('Einde',dt(w.einddatum))}</div>`;
+    });
+  }
+
+  if (d.indicatie?.opgehaald_op) {
+    h += `<p style="font-size:11px;color:var(--text-light);text-align:right;margin-top:12px">Laatst opgehaald: ${d.indicatie.opgehaald_op ? String(d.indicatie.opgehaald_op).substring(0,16).replace('T',' ') : '—'}</p>`;
+  }
+
+  openModal('Indicatie — volledig detail', h, true);
+}
+
+// ── AGB wisselen ──
+function wisselInstelling(val) {
+  if (!val || val === '__manual__') { toonHandmatigeInvoer(); return; }
+  state.agbCode = val;
+  // ITEM-0030 (iteratie 2): persist de keuze in localStorage zodat een harde
+  // refresh (Cmd+Shift+R) niet terugvalt op instellingen[0]. De runtime-versie
+  // van wisselInstelling die de browser uitvoert is deze definitie in
+  // index.html — niet die in utils.js (laatstgenoemde wordt nergens via
+  // <script src> ingeladen). Init-blok hieronder (regel ~1220) leest dezelfde
+  // sleutel terug. Try/catch dekt private-mode waar localStorage geblokkeerd is.
+  try { localStorage.setItem('iwlz_agb', val); } catch {}
+  state.dossierData = null;
+  updateHeaderInstellingNaam(val);
+  const activeView = document.querySelector('main > div.active')?.id?.replace('v-', '');
+  if (state.dossierOpen) sluitDossier();
+  else if (activeView) nav(activeView, document.querySelector('#sidebar-main .nav-item.active'));
+  else laadDashboard();
+}
+function updateHeaderInstellingNaam(agb) {
+  const el = document.getElementById('header-instelling-naam');
+  if (el) el.textContent = typeof agbNaam === 'function' ? agbNaam(agb) : (agb || '');
+}
+
+function toonHandmatigeInvoer() {
+  const sel = document.querySelector('.agb-selector');
+  sel.innerHTML = `<form onsubmit="bevestigHandmatigeAgb(event)" style="display:flex;gap:.3rem;align-items:center">
+    <input id="agb-manual" type="text" maxlength="8" pattern="\\d{8}" autocomplete="off"
+      placeholder="AGB-code (8 cijfers)"
+      style="width:155px;font-family:var(--mono);font-size:.78rem;padding:.22rem .45rem;
+             border:1px solid rgba(255,255,255,.4);border-radius:5px;
+             background:rgba(255,255,255,.15);color:white;outline:none">
+    <button type="submit"
+      style="background:rgba(255,255,255,.2);color:white;border:1px solid rgba(255,255,255,.3);
+             border-radius:5px;padding:.22rem .55rem;font-size:.82rem;cursor:pointer"
+      title="Bevestigen">✓</button>
+  </form>`;
+  setTimeout(() => document.getElementById('agb-manual')?.focus(), 60);
+}
+
+function bevestigHandmatigeAgb(e) {
+  e.preventDefault();
+  const input = document.getElementById('agb-manual');
+  const val = (input?.value || '').trim();
+  if (!val || !/^\d{8}$/.test(val)) { if (input) { input.style.border='1px solid #ff6b6b'; input.focus(); } return; }
+  const sel = document.querySelector('.agb-selector');
+  sel.innerHTML = `<select id="agb-select" onchange="wisselInstelling(this.value)"
+    style="background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3);
+           border-radius:5px;padding:.25rem .5rem;font-size:.78rem;font-family:var(--sans);
+           cursor:pointer;min-width:160px">
+    <option value="${val}" style="color:#0f172a;background:white">AGB ${val}</option>
+    <option value="__manual__" style="color:#0f172a;background:white">✏️ Andere AGB-code…</option>
+  </select>`;
+  wisselInstelling(val);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Dashboard
+// ═══════════════════════════════════════════════════════════════════════════
+async function laadDashboard() {
+  const el = document.getElementById('dash-content');
+  el.innerHTML = '<div class="loading"><div class="loader"></div>Laden…</div>';
+  try {
+    const r = await api('/api/dashboard');
+    if (!r.success) { el.innerHTML = `<div class="msg msg-err">${r.error}</div>`; return; }
+    const d = r.data;
+    el.innerHTML = `
+      <div class="stats">
+        <div class="stat"><div class="val">${d.clienten}</div><div class="lbl">Cliënten</div></div>
+        <div class="stat"><div class="val">${d.toewijzingen}</div><div class="lbl">Toewijzingen (BR)</div></div>
+        <div class="stat"><div class="val">${d.leveringen}</div><div class="lbl">Leveringen (LR)</div></div>
+        <div class="stat green"><div class="val">${d.inboxNieuw || 0}</div><div class="lbl">Inbox (nieuw)</div></div>
+      </div>
+      <div class="stats">
+        <div class="stat amber"><div class="val">${d.clientenActie || 0}</div><div class="lbl">Cliënten actie vereist</div></div>
+        <div class="stat"><div class="val">${d.syncQueue}</div><div class="lbl">Sync queue</div></div>
+        <div class="stat"><div class="val">${d.notificaties.nieuw}</div><div class="lbl">Notificaties nieuw</div></div>
+        <div class="stat red"><div class="val">${d.notificaties.fout}</div><div class="lbl">Fouten</div></div>
+      </div>`;
+    setBadge('nb-inbox', d.inboxNieuw);
+    setBadge('nb-clienten', d.clientenActie);
+    setBadge('nb-vzknieuw', d.verzoekenNieuw || 0);
+    setBadge('nb-sync', d.syncQueue);
+    setBadge('nb-notif', d.notificaties.nieuw);
+  } catch(e) { el.innerHTML = `<div class="msg msg-err">Fout: ${e.message}</div>`; }
+}
+
+function setBadge(id, count) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (count > 0) { el.textContent = count; el.style.display = ''; }
+  else { el.style.display = 'none'; }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Inbox
+// ═══════════════════════════════════════════════════════════════════════════
+async function laadInbox() {
+  const el = document.getElementById('inbox-content');
+  el.innerHTML = '<div class="loading"><div class="loader"></div>Laden…</div>';
+  try {
+    const r = await api('/api/inbox');
+    if (!r.success) { el.innerHTML = `<div class="msg msg-err">${r.error}</div>`; return; }
+    if (!r.data.length) { el.innerHTML = '<div class="empty"><div class="icon">📬</div><p>Geen nieuwe toewijzingen — alle specs zijn geregistreerd.</p></div>'; return; }
+    let html = '<div class="data-table"><table><thead><tr><th>BSN</th><th>ZZP</th><th>Leveringsvorm</th><th>Soort</th><th>Ingangsdatum</th><th>ZK</th><th></th></tr></thead><tbody>';
+    r.data.forEach(s => {
+      html += `<tr>
+        <td style="font-family:var(--mono)">${s.bsn}</td>
+        <td>${typeof cl==='function' ? cl('zzpCode', s.zzp_code) : s.zzp_code}</td>
+        <td>${typeof clOmschr==='function' ? clOmschr('leveringsvorm', s.leveringsvorm) : s.leveringsvorm}</td>
+        <td>${typeof clOmschr==='function' ? clOmschr('soortToewijzing', s.soort_toewijzing) : s.soort_toewijzing}</td>
+        <td>${typeof datum==='function' ? datum(s.toewijzing_ingangsdatum) : (s.toewijzing_ingangsdatum ? String(s.toewijzing_ingangsdatum).substring(0,10) : '—')}</td>
+        <td>${typeof zkNaam==='function' ? zkNaam(s.verantwoordelijk_zorgkantoor) : (s.verantwoordelijk_zorgkantoor||'—')}</td>
+        <td><button class="btn btn-primary" onclick="registreerClient('${s.bsn}','${s.bemiddelingspecificatie_id}')">Registreren</button></td>
+      </tr>`;
+    });
+    html += '</tbody></table></div>';
+    el.innerHTML = html;
+  } catch(e) { el.innerHTML = `<div class="msg msg-err">Fout: ${e.message}</div>`; }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Verzoeken voor nieuwe cliënten (LR — LRA0006, geen za_client)
+// ═══════════════════════════════════════════════════════════════════════════
+async function laadVerzoekenNieuw() {
+  const el = document.getElementById('vzknieuw-content');
+  el.innerHTML = '<div class="loading"><div class="loader"></div>Laden…</div>';
+  try {
+    const r = await api('/api/verzoeken-nieuwe-clienten');
+    if (!r.success) { el.innerHTML = `<div class="msg msg-err">${r.error}</div>`; return; }
+    setBadge('nb-vzknieuw', r.count);
+    if (!r.data.length) {
+      el.innerHTML = '<div class="empty"><div class="icon">📨</div><p>Geen openstaande verzoeken voor nog onbekende cliënten.</p></div>';
+      return;
+    }
+    let html = '<div class="msg msg-info" style="margin-bottom:12px">Verzoeken voor cliënten waarvoor u nog geen cliëntdossier heeft. Voor cliënten die u al kent: open het cliëntdossier → "Verzoeken voor mij".</div>';
+    html += '<div class="data-table"><table><thead><tr><th>BSN</th><th>ZZP</th><th>Leveringsvorm</th><th>Verzoekdatum</th><th>Ingangsdatum</th><th>%</th><th>Regiehouder</th><th></th></tr></thead><tbody>';
+    r.data.forEach(va => {
+      const bsnMasked = va.client_bsn?.length >= 4 ? '***' + va.client_bsn.slice(-4) : '***';
+      const pct = (parseInt(va.toewijzing_percentage)||0)/100;
+      const regie = va.regiehouder === '1' ? 'Ja' : (va.regiehouder === '2' ? 'Nee' : '—');
+      const lv = (typeof clOmschr==='function') ? clOmschr('leveringsvorm', va.leveringsvorm) : (va.leveringsvorm || '—');
+      const zzp = (typeof cl==='function') ? cl('zzpCode', va.product) : (va.product || '—');
+      const dt = (typeof datum==='function') ? datum(va.verzoekdatum) : String(va.verzoekdatum||'').slice(0,10);
+      const dti = (typeof datum==='function') ? datum(va.toewijzing_ingangsdatum) : String(va.toewijzing_ingangsdatum||'').slice(0,10);
+      html += `<tr class="tr-hover" onclick="openVerzoekNieuwDetail('${va.verzoekaanbieder_id}')">
+        <td style="font-family:var(--mono);font-size:.75rem">${bsnMasked}</td>
+        <td>${zzp}</td>
+        <td>${lv}</td>
+        <td>${dt}</td>
+        <td>${dti}</td>
+        <td>${pct}%</td>
+        <td>${regie}</td>
+        <td><button class="btn btn-ghost" onclick="event.stopPropagation();openVerzoekNieuwDetail('${va.verzoekaanbieder_id}')">Detail →</button></td>
+      </tr>`;
+    });
+    html += '</tbody></table></div>';
+    el.innerHTML = html;
+  } catch(e) { el.innerHTML = `<div class="msg msg-err">Fout: ${e.message}</div>`; }
+}
+
+// Detailmodal voor portaal-niveau lijst (geen za_client beschikbaar)
+async function openVerzoekNieuwDetail(vaId) {
+  openModal('Verzoek voor nieuwe cliënt — detail', '<div class="loading"><div class="loader"></div>Laden…</div>', true);
+  try {
+    const r = await api('/api/verzoeken-nieuwe-clienten');
+    if (!r.success) { openModal('Fout', `<div class="msg msg-err">${r.error}</div>`); return; }
+    const va = r.data.find(c => c.verzoekaanbieder_id === vaId);
+    if (!va) { openModal('Niet gevonden', '<div class="msg msg-warn">VerzoekAanbieder niet gevonden in lr_cache.</div>'); return; }
+
+    const ip = (l,v,m) => `<div class="info-pair"><div class="ip-label">${l}</div><div class="${m?'ip-value mono':'ip-value'}">${v||'—'}</div></div>`;
+    const fmtClz = (lijst, key, val) => (typeof cl==='function') ? cl(key, val) : (val || '—');
+    const fmtD = (d) => (typeof datum==='function') ? datum(d) : String(d||'').slice(0,10);
+    const pct = (parseInt(va.toewijzing_percentage)||0)/100;
+
+    let h = '<div class="msg msg-warn" style="margin-bottom:12px">Voor deze cliënt is nog geen cliëntdossier. Een dossier ontstaat zodra de bijbehorende bemiddelingspecificatie via het Bemiddelingsregister wordt geregistreerd.</div>';
+    h += '<div style="font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:8px">Verzoek</div>';
+    h += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">';
+    h += ip('Verzoekdatum', fmtD(va.verzoekdatum));
+    h += ip('Product', fmtClz(null,'zzpCode', va.product));
+    h += ip('Soort toewijzing', fmtClz(null,'soortToewijzing', va.toewijzing_soort));
+    h += ip('Leveringsvorm', fmtClz(null,'leveringsvorm', va.leveringsvorm));
+    h += va.eenheid ? ip('Eenheid', fmtClz(null,'eenheid', va.eenheid)) : '';
+    h += va.volume ? ip('Volume', va.volume) : '';
+    h += va.frequentie ? ip('Frequentie', fmtClz(null,'frequentie', va.frequentie)) : '';
+    h += va.doelmatig ? ip('Doelmatig', fmtClz(null,'jaNee', va.doelmatig)) : '';
+    h += va.verantwoord ? ip('Verantwoord', fmtClz(null,'jaNee', va.verantwoord)) : '';
+    h += va.toeslagreden ? ip('Toeslagreden', fmtClz(null,'toeslagreden', va.toeslagreden)) : '';
+    h += '</div>';
+
+    h += '<div style="font-size:12px;font-weight:600;color:var(--text-mid);margin:0 0 8px;border-top:1px solid var(--border);padding-top:12px">Uw toewijzing (VerzoekAanbieder)</div>';
+    h += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">';
+    h += ip('Aanbieder', va.aanbieder, true);
+    h += ip('Ingangsdatum', fmtD(va.toewijzing_ingangsdatum));
+    h += ip('Einddatum', fmtD(va.toewijzing_einddatum));
+    h += ip('Percentage', pct + '%');
+    h += va.opname ? ip('Opname', fmtClz(null,'jaNee', va.opname)) : '';
+    h += ip('Regiehouder', fmtClz(null,'jaNee', va.regiehouder));
+    h += '</div>';
+
+    h += ip('Client BSN', va.client_bsn, true);
+    h += '<p style="font-size:11px;color:var(--text-light);margin-top:12px">Bron: Leveringsregister (LR-cache) · LRA0006: alleen Verzoek + VerzoekAanbieder zichtbaar</p>';
+    openModal('Verzoek voor nieuwe cliënt — detail', h, true);
+  } catch (e) {
+    openModal('Fout', `<div class="msg msg-err">${e.message}</div>`);
+  }
+}
+
+// Vanuit notificatie: stuur naar bestaand cliëntdossier of portaal-niveau lijst
+async function openVerzoekVoorMij(vaId) {
+  try {
+    const r = await api(`/api/verzoek-voor-mij-locatie/${vaId}`);
+    if (!r.success) { alert('Fout: ' + r.error); return; }
+    if (r.data.zaClientId) {
+      openDossier(r.data.zaClientId);
+      setTimeout(() => {
+        const btn = document.querySelector('#sidebar-dossier .nav-item[onclick*="verzoeken-voor-mij"]');
+        if (btn) dossierNav('verzoeken-voor-mij', btn);
+        setTimeout(() => window.openVvmDetailModal && window.openVvmDetailModal(vaId), 200);
+      }, 300);
+    } else {
+      const btn = document.querySelector('#sidebar-main .nav-item[onclick*="verzoeken-nieuw"]');
+      nav('verzoeken-nieuw', btn);
+      setTimeout(() => openVerzoekNieuwDetail(vaId), 200);
+    }
+  } catch (e) { alert('Fout: ' + e.message); }
+}
+
+async function registreerClient(bsn, specId) {
+  try {
+    const r = await api('/api/inbox/registreer', {
+      method: 'POST',
+      body: JSON.stringify({ bsn, bemiddelingspecificatieId: specId }),
+    });
+    if (r.success) {
+      // Spring direct naar het dossier van de net aangemaakte/gevonden client
+      const zaClientId = r.data.zaClient?.za_client_id;
+      if (zaClientId) {
+        laadDashboard(); // badges bijwerken op achtergrond
+        openDossier(zaClientId);
+      } else {
+        alert('Cliënt geregistreerd, maar geen ID ontvangen.');
+        laadInbox();
+        laadDashboard();
+      }
+    } else { alert('Fout: ' + r.error); }
+  } catch(e) { alert('Fout: ' + e.message); }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Cliënten overzicht
+// ═══════════════════════════════════════════════════════════════════════════
+let _clientenData = [];
+const _lvMap = {
+  '1':'Woont alleen/zelfstandig','2':'Kind bij ouder(s)',
+  '3':'Huishouden met partner','4':'Huishouden met partner+kinderen',
+  '5':'Huishouden met kind(eren)','6':'Ander meerpersoonshh.',
+  '7':'Zorginstelling verblijf','9':'Onbekend'
+};
+
+async function laadClienten() {
+  const el = document.getElementById('clienten-content');
+  el.innerHTML = '<div class="loading"><div class="loader"></div>Laden…</div>';
+  const search = document.getElementById('cl-search');
+  if (search) search.value = '';
+  try {
+    const r = await api('/api/clienten');
+    if (!r.success) { el.innerHTML = `<div class="msg msg-err">${r.error}</div>`; return; }
+    if (!r.data.length) { el.innerHTML = '<div class="empty"><div class="icon">👥</div><p>Nog geen cliënten geregistreerd. Registreer een toewijzing via de inbox.</p></div>'; return; }
+    _clientenData = r.data;
+    renderClientenTabel(_clientenData);
+    setBadge('nb-clienten', r.data.length);
+  } catch(e) { el.innerHTML = `<div class="msg msg-err">Fout: ${e.message}</div>`; }
+}
+
+function filterClienten() {
+  const q = (document.getElementById('cl-search')?.value || '').toLowerCase();
+  renderClientenTabel(_clientenData.filter(c => {
+    if (c.bsn.includes(q)) return true;
+    const ic = c.indicatie_snapshot?.client;
+    if (!ic) return false;
+    const naam = [ic.voornamen, ic.voorvoegselGeslachtsnaam, ic.geslachtsnaam].filter(Boolean).join(' ').toLowerCase();
+    return naam.includes(q);
+  }));
+}
+
+function renderClientenTabel(data) {
+  const el = document.getElementById('clienten-content');
+  if (!data.length) { el.innerHTML = '<div class="empty"><div class="icon">👥</div><p>Geen cliënten gevonden</p></div>'; return; }
+  el.innerHTML = `<div class="data-table"><table>
+    <thead><tr><th>BSN</th><th>Naam (IR)</th><th>Geboortedatum</th><th>Leefeenheid</th><th>Actie</th><th>Sync</th><th></th></tr></thead>
+    <tbody>${data.map(c => {
+      const ic = c.indicatie_snapshot?.client;
+      const vv = ic?.voorvoegselGeslachtsnaam ? ic.voorvoegselGeslachtsnaam + ' ' : '';
+      const naam = ic?.geslachtsnaam
+        ? `${ic.voornamen ? ic.voornamen + ' ' : ''}${vv}${ic.geslachtsnaam}`.trim()
+        : '—';
+      const actie = c.nieuwe_toewijzingen > 0
+        ? `<span class="badge badge-red">${c.nieuwe_toewijzingen} nieuw</span>`
+        : '<span class="badge badge-green">OK</span>';
+      const sync = c.sync_status === 'GESYNCHRONISEERD' ? '<span class="badge badge-green">✓ sync</span>'
+        : c.sync_status === 'SYNC_FOUT' ? '<span class="badge badge-red">⚠ fout</span>'
+        : '<span class="badge badge-slate">⏳ wacht</span>';
+      const bsnMasked = c.bsn?.length >= 4 ? '***' + c.bsn.slice(-4) : '***';
+      const gd = ic?.geboorteDatum ? String(ic.geboorteDatum).slice(0, 10) : '—';
+      return `<tr class="tr-hover" onclick="openDossier('${c.za_client_id}')">
+        <td style="font-family:var(--mono);font-size:.75rem">${bsnMasked}</td>
+        <td>${naam}</td>
+        <td>${gd}</td>
+        <td>${ic?.leefeenheid ? _lvMap[ic.leefeenheid] || ic.leefeenheid : '—'}</td>
+        <td>${actie}</td>
+        <td>${sync}</td>
+        <td><button class="btn btn-ghost" onclick="event.stopPropagation();openDossier('${c.za_client_id}')">Openen →</button></td>
+      </tr>`;
+    }).join('')}</tbody></table></div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Synchronisatie
+// ═══════════════════════════════════════════════════════════════════════════
+async function laadSync() {
+  const el = document.getElementById('sync-content');
+  el.innerHTML = '<div class="loading"><div class="loader"></div>Laden…</div>';
+  try {
+    const [queueR, statsR] = await Promise.all([
+      api('/api/sync/queue'),
+      api('/api/sync/stats'),
+    ]);
+
+    if (!queueR.success) { el.innerHTML = `<div class="msg msg-err">${queueR.error}</div>`; return; }
+
+    const stats = statsR.success ? statsR.data : [];
+    const queue = queueR.data || [];
+
+    let html = '';
+
+    // ── Stats overzicht ──
+    if (stats.length) {
+      html += '<div style="font-size:13px;font-weight:600;margin-bottom:8px">Overzicht per entiteittype</div>';
+      html += '<div class="data-table" style="margin-bottom:20px"><table><thead><tr><th>Type</th><th style="text-align:right">Totaal</th><th style="text-align:right">Wacht</th><th style="text-align:right">Bezig</th><th style="text-align:right">Gesync</th><th style="text-align:right">Fout</th></tr></thead><tbody>';
+      let totW=0, totB=0, totG=0, totF=0, totT=0;
+      stats.forEach(s => {
+        totW+=s.wacht; totB+=s.bezig; totG+=s.gesync; totF+=s.fout; totT+=s.totaal;
+        html += `<tr>
+          <td><span class="badge badge-blue">${s.type}</span></td>
+          <td style="text-align:right">${s.totaal}</td>
+          <td style="text-align:right">${s.wacht||'—'}</td>
+          <td style="text-align:right">${s.bezig||'—'}</td>
+          <td style="text-align:right;color:var(--success)">${s.gesync||'—'}</td>
+          <td style="text-align:right;color:var(--danger)">${s.fout||'—'}</td>
+        </tr>`;
+      });
+      html += `<tr style="font-weight:600;border-top:2px solid var(--border)">
+        <td>Totaal</td><td style="text-align:right">${totT}</td><td style="text-align:right">${totW||'—'}</td><td style="text-align:right">${totB||'—'}</td><td style="text-align:right;color:var(--success)">${totG||'—'}</td><td style="text-align:right;color:var(--danger)">${totF||'—'}</td>
+      </tr>`;
+      html += '</tbody></table></div>';
+    }
+
+    // ── Queue detail ──
+    if (!queue.length) {
+      html += '<div class="empty"><div class="icon">✅</div><p>Sync queue is leeg — alle records wachten op sync of zijn gesynchroniseerd.</p></div>';
+    } else {
+      html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-size:13px;font-weight:600">Te synchroniseren records (${queue.length})</div>
+        <button class="btn btn-sm btn-outline" onclick="retryAllSync()">↻ Alle fouten opnieuw</button>
+      </div>`;
+      html += '<div class="data-table"><table><thead><tr><th>Type</th><th>Mutatie</th><th>Status</th><th>Aangemaakt</th><th>Fout</th><th></th></tr></thead><tbody>';
+      queue.forEach(row => {
+        const isFout = row.sync_status === 'SYNC_FOUT';
+        html += `<tr>
+          <td><span class="badge badge-blue">${row.record_type}</span></td>
+          <td>${row.mutatie_type}</td>
+          <td><span class="badge badge-${isFout?'red':'amber'}">${row.sync_status}</span></td>
+          <td style="font-size:.75rem">${new Date(row.aangemaakt_op).toLocaleString('nl-NL')}</td>
+          <td style="font-size:.75rem;color:var(--danger);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${(row.sync_fout_melding||'').replace(/"/g,'&quot;')}">${row.sync_fout_melding||'—'}</td>
+          <td>${isFout ? `<button class="btn btn-ghost" style="font-size:.75rem" onclick="retrySyncRecord('${row.record_type}','${row.pk_kolom}','${row[row.pk_kolom]}')">Opnieuw</button>` : ''}</td>
+        </tr>`;
+      });
+      html += '</tbody></table></div>';
+    }
+    el.innerHTML = html;
+  } catch(e) { el.innerHTML = `<div class="msg msg-err">Fout: ${e.message}</div>`; }
+}
+
+async function retrySyncRecord(type, pkKolom, id) {
+  const tabelMap = {
+    Client:'za_client', Levering:'za_levering', Leveringperiode:'za_leveringperiode',
+    Behandelingperiode:'za_behandelingperiode', Uitstelperiode:'za_uitstelperiode',
+    Afstel:'za_afstel', Verzoek:'za_verzoek', VerzoekAanbieder:'za_verzoekaanbieder',
+  };
+  try {
+    await api('/api/sync/retry', {
+      method: 'POST', body: JSON.stringify({ tabel: tabelMap[type], pkKolom, id }),
+    });
+    laadSync();
+  } catch(e) { alert('Retry mislukt: ' + e.message); }
+}
+
+async function retryAllSync() {
+  const r = await api('/api/sync/queue');
+  if (!r.success || !r.data?.length) return;
+  const fouten = r.data.filter(row => row.sync_status === 'SYNC_FOUT');
+  for (const row of fouten) {
+    const tabelMap = {
+      Client:'za_client', Levering:'za_levering', Leveringperiode:'za_leveringperiode',
+      Behandelingperiode:'za_behandelingperiode', Uitstelperiode:'za_uitstelperiode',
+      Afstel:'za_afstel', Verzoek:'za_verzoek', VerzoekAanbieder:'za_verzoekaanbieder',
+    };
+    await api('/api/sync/retry', {
+      method: 'POST', body: JSON.stringify({ tabel: tabelMap[row.record_type], pkKolom: row.pk_kolom, id: row[row.pk_kolom] }),
+    });
+  }
+  laadSync();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Notificaties
+// ═══════════════════════════════════════════════════════════════════════════
+async function laadNotificaties() {
+  const el = document.getElementById('notif-content');
+  el.innerHTML = '<div class="loading"><div class="loader"></div>Laden…</div>';
+  try {
+    const [ontv, verz] = await Promise.all([
+      api('/api/notificaties/ontvangen'),
+      api('/api/notificaties/verzonden'),
+    ]);
+    let html = '<h3 style="margin:0 0 .75rem;font-size:14px;font-weight:700">Ontvangen</h3>';
+    if (ontv.data?.length) {
+      html += '<div class="data-table"><table><thead><tr><th>Type</th><th>Register</th><th>Status</th><th>Ontvangen</th><th></th></tr></thead><tbody>';
+      ontv.data.forEach(n => {
+        const sc = n.status==='VERWERKT'?'green':n.status==='FOUT'?'red':n.status==='IN_BEHANDELING'?'amber':'blue';
+        const acties = [];
+        if (n.event_type === 'NIEUW_VERZOEKAANBIEDER_AANBIEDER' && n.referentie_id) {
+          acties.push(`<button class="btn btn-outline" onclick="openVerzoekVoorMij('${n.referentie_id}')">📨 Open verzoek</button>`);
+        }
+        if (n.status === 'FOUT') {
+          acties.push(`<button class="btn btn-ghost" onclick="retryNotificatie('${n.notificatie_id}')">Opnieuw</button>`);
+        }
+        html += `<tr>
+          <td style="font-size:.73rem">${n.event_type}</td>
+          <td>${n.register}</td>
+          <td><span class="badge badge-${sc}">${n.status}</span></td>
+          <td style="font-size:.75rem">${new Date(n.ontvangen_op).toLocaleString('nl-NL')}</td>
+          <td>${acties.join(' ')}</td>
+        </tr>`;
+      });
+      html += '</tbody></table></div>';
+    } else { html += '<p style="color:var(--text-light);font-size:.82rem">Geen ontvangen notificaties.</p>'; }
+
+    html += '<h3 style="margin:1.5rem 0 .75rem;font-size:14px;font-weight:700">Verzonden</h3>';
+    if (verz.data?.length) {
+      html += '<div class="data-table"><table><thead><tr><th>Type</th><th>Ontvanger</th><th>Status</th><th>Aangemaakt</th></tr></thead><tbody>';
+      verz.data.forEach(n => {
+        html += `<tr>
+          <td style="font-size:.73rem">${n.event_type}</td>
+          <td style="font-family:var(--mono)">${n.ontvanger_id} (${n.ontvanger_id_type})</td>
+          <td><span class="badge badge-${n.status==='VERZONDEN'?'green':n.status==='FOUT'?'red':'amber'}">${n.status}</span></td>
+          <td style="font-size:.75rem">${new Date(n.aangemaakt_op).toLocaleString('nl-NL')}</td>
+        </tr>`;
+      });
+      html += '</tbody></table></div>';
+    } else { html += '<p style="color:var(--text-light);font-size:.82rem">Geen verzonden notificaties.</p>'; }
+    el.innerHTML = html;
+  } catch(e) { el.innerHTML = `<div class="msg msg-err">Fout: ${e.message}</div>`; }
+}
+
+async function retryNotificatie(id) {
+  await fetch(`/api/notificaties/${id}/retry`, { method: 'PUT', headers: agbHeader() });
+  laadNotificaties();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Dossier — header (JSX-stijl)
+// ═══════════════════════════════════════════════════════════════════════════
+function renderDossierHeader(data) {
+  const zc = data.zaClient;
+  const br = data.brClient;
+  const ind = data.indicatie?.snapshot;
+  const bsn = zc.bsn;
+  const naam = data._clientNaam || `BSN ${bsn}`;
+  const initial = (naam.charAt(0)||'?').toUpperCase();
+
+  document.getElementById('dossier-client-label').textContent = naam;
+
+  // Bemiddelingen — sorteer op ingangsdatum (nieuwste eerst)
+  const bems = (data.bemiddelingen || []).sort((a,b) =>
+    (b.verantwoordelijkheid_ingangsdatum||'').localeCompare(a.verantwoordelijkheid_ingangsdatum||''));
+
+  // Actieve bemiddeling selecteren (of eerste)
+  if (!state.activeBemiddelingId && bems.length) {
+    // Kies de bemiddeling zonder einddatum (actief), anders nieuwste
+    const actief = bems.find(b => !b.verantwoordelijkheid_einddatum) || bems[0];
+    state.activeBemiddelingId = actief.bemiddeling_id;
+  }
+  const bem = bems.find(b => b.bemiddeling_id === state.activeBemiddelingId) || bems[0];
+
+  // Regiehouders filteren op actieve bemiddeling
+  const regiehouders = (data.regiehouders || []).filter(r =>
+    !bem || r.bemiddeling_id === bem.bemiddeling_id || !r.bemiddeling_id);
+  const dh = regiehouders.find(r => r.regierol === '1' && !r.einddatum);
+  const czt = regiehouders.find(r => r.regierol === '2' && !r.einddatum);
+
+  // Geboortedatum + ZZP uit IR snapshot
+  const geboortedatum = ind?.client?.geboorteDatum || ind?.client?.geboortedatum || '';
+  const zzpLijst = ind?.geindiceerdZorgzwaartepakket || [];
+  const actieveZzp = zzpLijst.find(z => !z.einddatum) || zzpLijst[0];
+  const zzp = actieveZzp?.zzpCode || data.specs?.[0]?.zzp_code || '';
+  const indVanaf = ind?.ingangsdatum || '';
+  const indSoort = ind?.soortWlzindicatie ? 'Wlz' : '—';
+
+  // Levering samenvatting (gefilterd op actieve bemiddeling)
+  const bemSpecs = (data.specs||[]).filter(s => s._eigen && (!bem || s.bemiddeling_id === bem.bemiddeling_id));
+  const levs = (data.leveringen||[]).filter(l => bemSpecs.some(s => s.bemiddelingspecificatie_id === l.bemiddelingspecificatie_id));
+  const eersteLev = levs[0];
+  const levSpec = eersteLev?._brSpec;
+  const levLabel = levSpec ? `${typeof cl==='function' ? cl('leveringsvorm', levSpec.leveringsvorm) : levSpec.leveringsvorm}` : '';
+  const levDatum = eersteLev?._leveringperiodes?.[0]?.ingangsdatum || '';
+
+  // Bemiddeling selector HTML (alleen als er > 1 bemiddeling is)
+  let bemSelector = '';
+  if (bems.length > 1) {
+    let opts = '';
+    bems.forEach(b => {
+      const isActief = !b.verantwoordelijkheid_einddatum;
+      const sel = b.bemiddeling_id === state.activeBemiddelingId ? ' selected' : '';
+      const toLocalDate = (d) => { if (!d) return ''; const dt = new Date(d); return dt.toLocaleDateString('nl-NL', { year:'numeric', month:'2-digit', day:'2-digit' }); };
+      const ingang = toLocalDate(b.verantwoordelijkheid_ingangsdatum);
+      const einde = b.verantwoordelijkheid_einddatum ? toLocalDate(b.verantwoordelijkheid_einddatum) : '';
+      const label = `${isActief ? '● Actief' : '○ Afgesloten'} — ${typeof zkNaam==='function' ? zkNaam(b.verantwoordelijk_zorgkantoor) : 'ZK '+b.verantwoordelijk_zorgkantoor} — ${ingang||'?'}${einde ? ' t/m '+einde : ''}`;
+      opts += `<option value="${b.bemiddeling_id}"${sel}>${label}</option>`;
+    });
+    bemSelector = `<div style="padding:8px 0 0;display:flex;align-items:center;gap:10px">
+      <span style="font-size:11px;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:.05em">Bemiddeling:</span>
+      <select onchange="wisselBemiddeling(this.value)" style="flex:1;max-width:500px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-size:12.5px;font-family:var(--sans);color:var(--text);background:var(--bg)">${opts}</select>
+      <span class="pill pill-neutral" style="font-size:10px">${bems.length} bemiddelingen</span>
+    </div>`;
+  }
+
+  document.getElementById('dossier-header').innerHTML = `
+    <div class="client-header-top">
+      <div class="client-header-info">
+        <div class="client-avatar">${initial}</div>
+        <div>
+          <h1 class="client-header-name">${naam}</h1>
+          <div class="client-header-meta">
+            <span class="mono">BSN ${bsn}</span>
+            ${geboortedatum ? `<span class="dot">•</span><span style="font-size:12.5px;color:var(--text-mid)">Geb. ${geboortedatum}</span>` : ''}
+            ${zzp ? `<span class="dot">•</span><span class="pill pill-primary">ZZP ${zzp}${typeof clOmschr==='function' ? ' — '+clOmschr('zzpCode',zzp) : ''}</span>` : ''}
+            ${ind ? '<span class="pill pill-success">Indicatie geldig</span>' : ''}
+          </div>
+        </div>
+      </div>
+      <div class="client-header-actions">
+        <button class="btn btn-outline" onclick="vernieuwDossier('${zc.za_client_id}')">↻ Dossier vernieuwen</button>
+        <button class="btn btn-outline" onclick="vernieuwIndicatie('${zc.za_client_id}')">↻ Indicatie vernieuwen</button>
+      </div>
+    </div>
+    ${bemSelector}
+    <div class="key-facts" style="margin-top:${bemSelector?'8':'0'}px">
+      <div class="key-fact">
+        <div class="key-fact-label">Verantwoordelijk ZK</div>
+        <div class="key-fact-value">${bem?.verantwoordelijk_zorgkantoor ? zkNaam(bem.verantwoordelijk_zorgkantoor) : '—'}</div>
+        ${bem?.verantwoordelijk_zorgkantoor ? `<div class="key-fact-sub">${bem.verantwoordelijk_zorgkantoor}</div>` : ''}
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-label">Dossierhouder</div>
+        <div class="key-fact-value">${dh ? (typeof agbNaam==='function' ? agbNaam(dh.instelling) : `Instelling ${dh.instelling}`) : '—'}</div>
+        ${dh ? `<div class="key-fact-sub">${dh.instelling}</div>` : ''}
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-label">Coördinator zorg thuis</div>
+        <div class="key-fact-value">${czt ? (typeof agbNaam==='function' ? agbNaam(czt.instelling) : `Instelling ${czt.instelling}`) : '—'}</div>
+        ${czt ? `<div class="key-fact-sub">${czt.instelling}</div>` : ''}
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-label">Leefeenheid <span style="background:#E1F5EE;color:#085041;font-size:8px;padding:1px 4px;border-radius:3px;margin-left:2px;vertical-align:1px">BR</span></div>
+        <div class="key-fact-value">${br?.leefeenheid ? (typeof clOmschr==='function' ? clOmschr('leefeenheid', br.leefeenheid) : br.leefeenheid) : (ind?.client?.leefeenheid ? (typeof clOmschr==='function' ? clOmschr('leefeenheidIR', ind.client.leefeenheid) : ind.client.leefeenheid) : '—')}</div>
+        <div class="key-fact-sub">${br?.communicatievorm || ind?.client?.communicatieVorm ? (typeof clOmschr==='function' ? clOmschr('communicatievorm', br?.communicatievorm || ind?.client?.communicatieVorm) : (br?.communicatievorm || ind?.client?.communicatieVorm)) : ''}${br?.taal || ind?.client?.taal ? (br?.communicatievorm || ind?.client?.communicatieVorm ? ' · ' : '') + (br?.taal || ind?.client?.taal) : ''}</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-label">Huisarts <span style="background:#E1F5EE;color:#085041;font-size:8px;padding:1px 4px;border-radius:3px;margin-left:2px;vertical-align:1px">BR</span></div>
+        <div class="key-fact-value">${br?.huisarts ? (typeof agbNaam==='function' ? agbNaam(br.huisarts) : br.huisarts) : (ind?.client?.agbcodeHuisarts ? (typeof agbNaam==='function' ? agbNaam(ind.client.agbcodeHuisarts) : ind.client.agbcodeHuisarts) : '—')}</div>
+        ${ind?.client?.burgerlijkeStaat ? `<div class="key-fact-sub">${typeof clOmschr==='function' ? clOmschr('burgerlijkeStaat', ind.client.burgerlijkeStaat) : ind.client.burgerlijkeStaat} <span style="background:#E6F1FB;color:#0C447C;font-size:8px;padding:1px 4px;border-radius:3px;vertical-align:1px">IR</span></div>` : ''}
+      </div>
+    </div>`;
+
+  // Render indicatie context-header (klikbaar voor detail modal)
+  const ctxEl = document.getElementById('indicatie-context');
+  if (ctxEl) {
+    if (ind) {
+      const gs = ind.grondslag || [];
+      const grondslagLabel = gs.length ? (typeof cl==='function' ? cl('grondslag', gs[0].grondslag) : gs[0].grondslag) : '';
+      const zzpLabel = zzp ? `ZZP ${zzp}` : '';
+      const vervaldatum = ind.vervaldatum ? `Vervalt ${datum(ind.vervaldatum)}` : '';
+      const geldig = ind.vervaldatum && new Date(ind.vervaldatum) < new Date() ? '<span class="pill pill-danger">Vervallen</span>' : '<span class="pill pill-success">Geldig</span>';
+      ctxEl.innerHTML = `<div onclick="openIndicatieModal()" style="cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;margin:0 0 8px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:12.5px;transition:background .15s" onmouseenter="this.style.background='var(--border-light)'" onmouseleave="this.style.background='var(--bg)'">`
+        + `<span style="font-weight:600;color:var(--text-mid);text-transform:uppercase;font-size:10px;letter-spacing:.06em">Indicatie</span>`
+        + `<span style="font-weight:600">Nr. ${ind.besluitnummer || '?'}</span>`
+        + (zzpLabel ? `<span class="pill pill-primary">${zzpLabel}</span>` : '')
+        + (grondslagLabel ? `<span>${grondslagLabel}</span>` : '')
+        + `<span>Ingang ${datum(ind.ingangsdatum)}</span>`
+        + (vervaldatum ? `<span>${vervaldatum}</span>` : '')
+        + geldig
+        + `<span style="margin-left:auto;color:var(--text-light);font-size:11px">Klik voor detail ›</span>`
+        + `</div>`;
+    } else {
+      ctxEl.innerHTML = `<div style="padding:8px 14px;margin:0 0 8px;background:var(--bg);border:1px dashed var(--border);border-radius:8px;font-size:12.5px;color:var(--text-light)">Geen indicatie in cache — <a href="javascript:void(0)" onclick="vernieuwIndicatie('${zc.za_client_id}')" style="color:var(--primary)">ophalen via IR</a></div>`;
+    }
+  }
+}
+
+function laadDossierSectie(sectie) {
+  // Stub — overschreven door dossier.js
+  const el = document.getElementById('dossier-content');
+  const d = state.dossierData;
+  if (!d) { el.innerHTML = '<div class="msg msg-warn">Geen dossierdata geladen.</div>'; return; }
+  el.innerHTML = `<div class="msg msg-info">Sectie <strong>${sectie}</strong> laden…</div>`;
+}
+
+async function vernieuwDossier(id) {
+  try {
+    const r = await api(`/api/clienten/${id}/vernieuw-dossier`, { method: 'POST' });
+    if (r.success) { alert('Dossier vernieuwd: ' + JSON.stringify(r.data.opgeslagen)); openDossier(id); }
+    else alert('Fout: ' + r.error);
+  } catch(e) { alert('Fout: ' + e.message); }
+}
+async function vernieuwIndicatie(id) {
+  try {
+    const r = await api(`/api/clienten/${id}/vernieuw-indicatie`, { method: 'POST' });
+    if (r.success) { alert('Indicatie vernieuwd!'); openDossier(id); }
+    else alert('Fout: ' + r.error);
+  } catch(e) { alert('Fout: ' + e.message); }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Developer endpoints
+// ═══════════════════════════════════════════════════════════════════════════
+async function devGetToken() {
+  const agb = document.getElementById('dev-agb').value || state.agbCode;
+  const el = document.getElementById('dev-token-display');
+  try {
+    const r = await api(`/api/developer/token?agb=${agb}`);
+    el.textContent = r.token || JSON.stringify(r);
+  } catch(e) { el.textContent = 'Fout: ' + e.message; }
+}
+async function devDecodeJwt() {
+  const token = document.getElementById('dev-jwt-input').value.trim();
+  const el = document.getElementById('dev-jwt-result');
+  if (!token) { el.innerHTML = '<span style="color:var(--danger)">Plak eerst een token</span>'; return; }
+  try {
+    const r = await api('/api/developer/decode', { method: 'POST', body: JSON.stringify({ token }) });
+    el.innerHTML = `<pre style="max-height:200px;overflow:auto">${JSON.stringify(r.data||r, null, 2)}</pre>`;
+  } catch(e) { el.innerHTML = `<span style="color:var(--danger)">Fout: ${e.message}</span>`; }
+}
+async function devReset() {
+  if (!confirm('ALLE data wordt verwijderd. Doorgaan?')) return;
+  const el = document.getElementById('dev-reset-result');
+  try {
+    const r = await api('/api/developer/reset', { method: 'POST' });
+    el.textContent = r.bericht || JSON.stringify(r);
+    laadDashboard();
+  } catch(e) { el.textContent = 'Fout: ' + e.message; }
+}
+async function devCallApi() {
+  const endpoint = document.getElementById('dev-endpoint').value;
+  const el = document.getElementById('dev-api-result');
+  el.textContent = 'Laden...';
+  try {
+    const r = await api(endpoint);
+    el.textContent = JSON.stringify(r, null, 2);
+  } catch(e) { el.textContent = 'Fout: ' + e.message; }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// BOOTSTRAP
+// ═══════════════════════════════════════════════════════════════════════════
+async function init() {
+  // Laad AGB namenlijst (159 KB, eenmalig)
+  if (typeof loadAgbNamen === 'function') await loadAgbNamen();
+
+  let instellingen = [];
+  try {
+    const r = await fetch('/api/instellingen');
+    const j = await r.json();
+    if (j.data?.length) instellingen = j.data;
+  } catch {}
+
+  if (!instellingen.length) { toonHandmatigeInvoer(); laadDashboard(); return; }
+
+  const sel = document.getElementById('agb-select');
+  sel.innerHTML = '';
+  instellingen.forEach(item => {
+    const o = document.createElement('option');
+    o.value = typeof item === 'string' ? item : item.agbCode;
+    o.textContent = typeof item === 'string' ? `AGB ${item}` : (item.naam ? `${item.naam} (${item.agbCode})` : `AGB ${item.agbCode}`);
+    o.style.color = '#0f172a'; o.style.background = 'white';
+    sel.appendChild(o);
+  });
+  const manOpt = document.createElement('option');
+  manOpt.value = '__manual__'; manOpt.textContent = '✏️ Andere AGB-code…';
+  manOpt.style.color = '#0f172a'; manOpt.style.background = 'white';
+  sel.appendChild(manOpt);
+
+  // ITEM-0030: respecteer eerder gekozen AGB uit localStorage zodat een harde
+  // refresh (Cmd+Shift+R) niet terugvalt op instellingen[0]. Alleen overnemen
+  // als de bewaarde AGB ook daadwerkelijk in de huidige set instellingen zit;
+  // anders default op de eerste instelling (= huidige baseline-gedrag).
+  const beschikbareAgbs = instellingen.map(i => typeof i === 'string' ? i : i.agbCode);
+  const bewaardeAgb = (() => { try { return localStorage.getItem('iwlz_agb'); } catch { return null; } })();
+  const defaultAgb  = instellingen[0].agbCode || instellingen[0];
+  state.agbCode = (bewaardeAgb && beschikbareAgbs.includes(bewaardeAgb)) ? bewaardeAgb : defaultAgb;
+  sel.value = state.agbCode;
+  updateHeaderInstellingNaam(state.agbCode);
+  laadDashboard();
+
+  // ITEM-0031 + ITEM-0032: herstel laatst-geopende hoofd-view na harde refresh.
+  // Hoofd-views in ZA komen overeen met de sidebar-knoppen (dashboard, inbox,
+  // clienten, verzoeken-nieuw, sync, notificaties, developer). Alleen
+  // herstellen als de waarde geldig is en niet 'dashboard' (= default).
+  //
+  // ITEM-0032 (AC-11/12/20): formaat is nu JSON-object {view, dossierClient,
+  // dossierSectie}. Backward-compat: legacy plain-string-waarden uit ITEM-0031
+  // worden bij JSON.parse-SyntaxError behandeld als {view: rawString}. Na de
+  // hoofd-view-restore volgt optionele dossier-restore via openDossier().
+  // Try/catch dekt private-mode waar localStorage geblokkeerd is.
+  try {
+    const raw = localStorage.getItem('iwlz_last_view');
+    if (raw) {
+      let parsed;
+      try {
+        parsed = JSON.parse(raw);
+        // Guard: niet-object-resultaten (numerieke strings, arrays) als
+        // legacy behandelen.
+        if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+          parsed = { view: raw, dossierClient: null, dossierSectie: null };
+        }
+      } catch {
+        // Legacy ITEM-0031 plain-string-fallback (AC-20).
+        parsed = { view: raw, dossierClient: null, dossierSectie: null };
+      }
+      const { view: lastView, dossierClient, dossierSectie } = parsed;
+      const hoofdViews = ['dashboard','inbox','clienten','verzoeken-nieuw','sync','notificaties','developer'];
+      // Hoofd-view-restore: alleen niet-dashboard whitelist-views overschrijven
+      // de default laadDashboard()-call uit init.
+      if (lastView && lastView !== 'dashboard' && hoofdViews.includes(lastView)) {
+        nav(lastView);
+      }
+      // ITEM-0032 (AC-11): tweede restore-laag — open dossier als
+      // dossierClient is opgeslagen. openDossier() doet de sectie-restore
+      // intern via de tweede parameter.
+      if (dossierClient) {
+        openDossier(dossierClient, dossierSectie);
+      }
+    }
+  } catch {}
+}
+init();
+</script>
+<script src="/js/dossier.js?v=10"></script>
+</body>
+</html>

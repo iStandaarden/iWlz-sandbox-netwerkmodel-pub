@@ -1,0 +1,6 @@
+{
+  "bemiddelingsregister-1": { "status": "actief", "label": "Bemiddelingsregister 1" },
+  "indicatieregister-2":   { "status": "actief", "label": "Indicatieregister 2" },
+  "indicatieregister-3":   { "status": "toekomst", "label": "Indicatieregister 3", "actieve-tegenhanger": "indicatieregister-2" },
+  "leveringsregister-1":   { "status": "actief", "label": "Leveringsregister 1" }
+}

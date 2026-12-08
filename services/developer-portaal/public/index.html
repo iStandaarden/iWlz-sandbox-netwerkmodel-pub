@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iWlz Developer Portaal</title>
+  <link rel="stylesheet" href="/css/zin-tokens.css">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/nav-profielen.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Header ──────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <img class="header-logo" src="/img/zn-logo-pos.png" alt="Zorginstituut Nederland" width="160" height="79">
+    <div class="logo">
+      <span class="logo-text">iWlz Developer Portaal</span>
+    </div>
+    <span class="logo-sub">sandbox</span>
+    <div class="header-spacer"></div>
+    <div class="header-status" id="header-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Verbinding controleren…</span>
+    </div>
+  </header>
+
+  <!-- ── Body ────────────────────────────────────────────────────── -->
+  <div class="app-body">
+
+    <!-- ── Sidebar ─────────────────────────────────────────────── -->
+    <aside class="sidebar">
+
+      <!-- ── Zijbalk: leveranciersroute (lean) ───────────────────── -->
+      <div class="sidebar-lean">
+        <div class="nav-section">Leveranciersroute</div>
+        <button class="nav-item nav-lean" data-page="aan-de-slag">
+          <span class="nav-icon nav-icon-lucide" style="mask-image:url('/img/lucide/house.svg');-webkit-mask-image:url('/img/lucide/house.svg')" aria-hidden="true"></span> Aan de slag
+        </button>
+
+        <div class="nav-section">Stap 1 · Aansluiten</div>
+        <button class="nav-item nav-lean" data-page="onboarding-leverancier">
+          <span class="nav-icon nav-icon-lucide" style="mask-image:url('/img/lucide/plug.svg');-webkit-mask-image:url('/img/lucide/plug.svg')" aria-hidden="true"></span> Software aansluiten
+          <span class="nav-vinkje nav-icon-lucide" data-lean-vinkje="onboarding-leverancier" hidden aria-label="Station 1 afgerond" style="mask-image:url('/img/lucide/check.svg');-webkit-mask-image:url('/img/lucide/check.svg')"></span>
+        </button>
+
+        <div class="nav-section">Stap 2 · Verkennen</div>
+        <button class="nav-item nav-lean" data-page="voorbeelddata">
+          <span class="nav-icon nav-icon-lucide" style="mask-image:url('/img/lucide/library.svg');-webkit-mask-image:url('/img/lucide/library.svg')" aria-hidden="true"></span> Casuïstiek &amp; testdata
+        </button>
+        <button class="nav-item nav-lean" data-page="lean-gql-playground">
+          <span class="nav-icon nav-icon-lucide" style="mask-image:url('/img/lucide/telescope.svg');-webkit-mask-image:url('/img/lucide/telescope.svg')" aria-hidden="true"></span> GraphQL Playground
+        </button>
+
+        <div class="nav-section">Stap 3 · Zelf testen</div>
+        <button class="nav-item nav-lean" data-page="ketentest-reis">
+          <span class="nav-icon nav-icon-lucide" style="mask-image:url('/img/lucide/route.svg');-webkit-mask-image:url('/img/lucide/route.svg')" aria-hidden="true"></span> Ketentest-reis
+        </button>
+        <button class="nav-item nav-lean" data-page="losse-situatie-testen" data-lean-rol="losse-situatie">
+          <span class="nav-icon nav-icon-lucide" style="mask-image:url('/img/lucide/target.svg');-webkit-mask-image:url('/img/lucide/target.svg')" aria-hidden="true"></span> Losse situatie testen
+        </button>
+
+        <button class="nav-item nav-lean" data-page="bronhouder-spelen">
+          <span class="nav-icon nav-icon-lucide" style="mask-image:url('/img/lucide/book-user.svg');-webkit-mask-image:url('/img/lucide/book-user.svg')" aria-hidden="true"></span> Bronhouder spelen
+        </button>
+
+        <div class="nav-section">Hulpmiddelen</div>
+        <button class="nav-item nav-lean" data-page="snel-token">
+          <span class="nav-icon nav-icon-lucide" style="mask-image:url('/img/lucide/key-round.svg');-webkit-mask-image:url('/img/lucide/key-round.svg')" aria-hidden="true"></span> Token voor eigen queries
+        </button>
+        <button class="nav-item nav-lean" data-page="live-inspector">
+          <span class="nav-icon nav-icon-lucide" style="mask-image:url('/img/lucide/radio.svg');-webkit-mask-image:url('/img/lucide/radio.svg')" aria-hidden="true"></span> Live Inspector
+        </button>
+      </div>
+
+
+    </aside>
+
+    <!-- ── Main area ────────────────────────────────────────────── -->
+    <div class="main-area">
+      <div id="page-loader">
+        <div class="spinner"></div>
+      </div>
+      <div id="page-container">
+        <!-- Pagina-inhoud wordt hier geladen door app.js -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+<!-- lean-vinkje.js MOET vóór nav-profielen.js laden — die roept
+     window.LeanVinkje.actualiseer() aan (ITEM-0150 herwerk punt 2). -->
+<script src="/js/lean-vinkje.js"></script>
+<!-- lean-tooltip.js — gedeelde bronhouder-tooltip (ITEM-0154 AC-B5).
+     Pre-load zodat init_onboarding_leverancier en init_test_adresboek
+     window.LeanTooltip.pasBronhouderTooltipToe kunnen aanroepen. -->
+<script src="/js/lean-tooltip.js"></script>
+<script src="/js/nav-profielen.js"></script>
+<!-- Gedeelde helpers voor losse-situatie-testen (window._cflApi /
+     LeanRichtingBadge). Zonder deze pre-load vindt de pagina ze niet
+     op eerste navigatie. Beide bestanden hebben een double-
+     load-guard, dus opnieuw laden door app.js is een no-op. -->
+<script src="/js/lean-richting-badge.js"></script>
+<script src="/js/flowtest-ui.js"></script>
+<!-- ITEM-0178 Deel A — LR-veldcatalogus. Gedeelde bron voor
+     ketentest-reis (scherm C3) en losse-situatie-testen (invul-
+     instructies-blok in "Test met mijn software"-tab). Preload zodat
+     beide pagina's window.LrVeldCatalogus vinden op eerste navigatie. -->
+<script src="/js/lr-veldcatalogus.js"></script>
+<!-- Test-adresboek-tabellen staan in blok 2 van Software aansluiten;
+     init_test_adresboek wordt vanuit init_onboarding_leverancier aangeroepen. -->
+<script src="/js/test-adresboek.js"></script>
+<!-- ITEM-0201 — ketentest-reis.js preloaden. Losse-situatie-testen
+     hergebruikt window.KetentestReis.renderVeldTabel (en de vier
+     bijbehorende helpers: nuJijTekst, NU_JIJ_TEKSTEN, formatFixtureWaarde,
+     veldKlassificatie) voor het "Registreer record"-vak op de bronhouder-
+     tab. De double-load-guard (window._krLoaded) zorgt dat een tweede
+     laad door app.js op de ketentest-reis-pagina zelf een no-op is. -->
+<script src="/js/ketentest-reis.js"></script>
+</body>
+</html>

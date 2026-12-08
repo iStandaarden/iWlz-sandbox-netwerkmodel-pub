@@ -1,0 +1,52 @@
+{
+  "id": "AUTH-ZK-01",
+  "title": "Ongeautoriseerd raadplegen Bemiddelingsregister (ZK zonder token)",
+  "category": "Autorisatie",
+  "description": "Een zorgkantoor probeert het Bemiddelingsregister te raadplegen ZONDER geldig Bearer token. De PEP moet dit blokkeren met HTTP 401.",
+  "why": "Basistest voor de autorisatieketen: zonder token mag geen enkele query worden uitgevoerd. Conform RFC0014 is een geldig nID JWT altijd vereist.",
+  "casus": "Negatieve test: geen token (ZK-perspectief)",
+  "spec_references": [
+    {
+      "type": "rfc",
+      "label": "RFC0014: Authenticatie",
+      "path": "iwlz-specs/rfcs/RFC0014.md"
+    }
+  ],
+  "preconditions": [
+    "PEP service is actief"
+  ],
+  "role": "Zorgkantoor",
+  "actor_id": "5515",
+  "doel_organisatie_id": "5515",
+  "token_override": "none",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Probeer een bemiddelingspecificatie op te vragen ZONDER Authorization header",
+      "endpoint": "/pep/bemiddelingsregister/graphql",
+      "query": "query { bemiddelingspecificatie(where: { bemiddelingspecificatieID: { eq: \"00000000-0000-0000-0000-000000000000\" } }) { bemiddelingspecificatieID } }",
+      "variables": {}
+    }
+  ],
+  "expected_result": {
+    "http_status": 401,
+    "description": "De PEP weigert het verzoek met HTTP 401 Unauthorized",
+    "assertions": [
+      {
+        "path": "http_status",
+        "operator": "http_status",
+        "value": 401,
+        "description": "HTTP 401: geen geldig token aanwezig"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "HTTP 200 in plaats van 401",
+      "cause": "De PEP valideert het token niet correct of staat anonieme verzoeken toe",
+      "fix": "Controleer de PEP-configuratie en of de Authorization header daadwerkelijk ontbreekt"
+    }
+  ],
+  "next_scenario": "BR-ZK-01"
+}

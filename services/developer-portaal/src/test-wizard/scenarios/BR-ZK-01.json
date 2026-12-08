@@ -1,0 +1,101 @@
+{
+  "id": "BR-ZK-01",
+  "title": "Raadplegen eigen Bemiddelingspecificatie als uitvoerend zorgkantoor",
+  "category": "Raadplegen Bemiddelingsregister",
+  "description": "Het uitvoerend zorgkantoor raadpleegt een specifieke bemiddelingspecificatie via QBR-0004-ZKu. Dit is de basisquery waarmee het zorgkantoor de details van een zorgtoewijzing opvraagt.",
+  "why": "Na ontvangst van een notificatie (bijv. NIEUWE_BEMIDDELINGSPECIFICATIE) wil het uitvoerend zorgkantoor de details van de zorgtoewijzing raadplegen: welke leveringsvorm, welk ZZP, welke aanbieder, en de clientgegevens.",
+  "casus": "Casus 01A: Mevr. De Vries (BSN 999990019), bekeken door zorgkantoor Utrecht",
+  "spec_references": [
+    {
+      "type": "query-template",
+      "label": "QBR-0004-ZKu",
+      "path": "iwlz-specs/bemiddelingsregister-1/graphql/queries/zorgkantoor/QBR-0004-ZKu.md"
+    },
+    {
+      "type": "autorisatieregel",
+      "label": "BRA0006: uitvoerend ZK raadpleegt eigen spec",
+      "path": "iwlz-specs/bemiddelingsregister-1/regels/autorisatieregel/"
+    }
+  ],
+  "preconditions": [
+    "Data Seeder is uitgevoerd (testdata beschikbaar in het Bemiddelingsregister)",
+    "Het zorgkantoor (uzovi 5515) is uitvoerend zorgkantoor voor minstens één bemiddelingspecificatie"
+  ],
+  "role": "Zorgkantoor",
+  "actor_id": "5515",
+  "doel_organisatie_id": "5515",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer de QBR-0004-ZKu query uit om de bemiddelingspecificatie op te vragen als uitvoerend zorgkantoor",
+      "endpoint": "/pep/bemiddelingsregister/graphql",
+      "query": "query Bemiddelingspecificatie(\n  $bemiddelingspecificatieID: UUID!\n  $uitvoerendZorgkantoor: String!\n) {\n  bemiddelingspecificatie(\n    where: {\n      bemiddelingspecificatieID: { eq: $bemiddelingspecificatieID }\n      uitvoerendZorgkantoor: { eq: $uitvoerendZorgkantoor }\n    }\n  ) {\n    bemiddelingspecificatieID\n    leveringsvorm\n    zzpCode\n    toewijzingIngangsdatum\n    toewijzingEinddatum\n    instelling\n    uitvoerendZorgkantoor\n    vaststellingMoment\n    percentage\n    opname\n    redenIntrekking\n    etmalen\n    instellingBestemming\n    soortToewijzing\n    bemiddeling {\n      bemiddelingID\n      wlzIndicatieID\n      verantwoordelijkZorgkantoor\n      verantwoordelijkheidIngangsdatum\n      verantwoordelijkheidEinddatum\n      client {\n        bsn\n        clientID\n        taal\n        communicatievorm\n        huisarts\n        leefeenheid\n      }\n    }\n  }\n}",
+      "variables": {
+        "bemiddelingspecificatieID": "{{testdata.br.find(uitvoerendZorgkantoor=5515).bemiddelingspecificatieID}}",
+        "uitvoerendZorgkantoor": "5515"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "De response bevat de bemiddelingspecificatie met toewijzingdetails en clientgegevens",
+    "assertions": [
+      {
+        "path": "http_status",
+        "operator": "http_status",
+        "value": 200,
+        "description": "HTTP 200 OK, query is succesvol"
+      },
+      {
+        "path": "data.bemiddelingspecificatie",
+        "operator": "not_empty_array",
+        "description": "Minstens één bemiddelingspecificatie in de response"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddelingspecificatieID",
+        "operator": "is_uuid",
+        "description": "bemiddelingspecificatieID is een geldig UUID"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].uitvoerendZorgkantoor",
+        "operator": "equals",
+        "value": "5515",
+        "description": "uitvoerendZorgkantoor is het eigen zorgkantoor (5515)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling",
+        "operator": "not_null",
+        "description": "Bemiddeling (parent) is aanwezig in de response"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.client",
+        "operator": "not_null",
+        "description": "Client is aanwezig via bemiddeling"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.client.bsn",
+        "operator": "not_null",
+        "description": "BSN van de client is zichtbaar (BRA0006)"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "HTTP 401 Unauthorized",
+      "cause": "Geen geldig token meegestuurd of token is verlopen",
+      "fix": "Controleer of de Token Inspector een geldig token genereert voor uzovi 5515"
+    },
+    {
+      "symptom": "HTTP 403 Forbidden",
+      "cause": "Het zorgkantoor is niet geautoriseerd voor deze bemiddelingspecificatie (uzovi mismatch)",
+      "fix": "Controleer of uzovi 5515 daadwerkelijk uitvoerend zorgkantoor is voor deze specificatie"
+    },
+    {
+      "symptom": "Lege response (data.bemiddelingspecificatie = [])",
+      "cause": "Geen bemiddelingspecificatie gevonden met deze combinatie van ID + uitvoerendZorgkantoor",
+      "fix": "Controleer via Data Seeder of er testdata is voor uzovi 5515"
+    }
+  ],
+  "next_scenario": "BR-ZK-02"
+}

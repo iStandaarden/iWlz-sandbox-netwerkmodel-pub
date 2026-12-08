@@ -1,0 +1,585 @@
+# =============================================================
+# iWlz Netwerkmodel — Docker Compose
+# Alle 14 services voor het volledige netwerkmodel
+# Start met: docker compose up -d
+# =============================================================
+
+services:
+
+  # ============================================================
+  # DATABASES (5x PostgreSQL — één per service)
+  # ============================================================
+
+  db-indicatieregister:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: db_indicatieregister
+      POSTGRES_USER: ${DB_IR_USER:-ir_user}
+      POSTGRES_PASSWORD: ${DB_IR_PASSWORD:-ir_secret}
+      TZ: Europe/Amsterdam
+    volumes:
+      - db_indicatieregister_data:/var/lib/postgresql/data
+      - ./services/indicatieregister/migrations:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "${DB_IR_HOST_PORT:-5432}:5432"
+    networks:
+      - iwlz-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_IR_USER:-ir_user} -d db_indicatieregister"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  db-bemiddelingsregister:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: db_bemiddelingsregister
+      POSTGRES_USER: ${DB_BR_USER:-br_user}
+      POSTGRES_PASSWORD: ${DB_BR_PASSWORD:-br_secret}
+      TZ: Europe/Amsterdam
+    volumes:
+      - db_bemiddelingsregister_data:/var/lib/postgresql/data
+      - ./services/bemiddelingsregister/migrations:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "${DB_BR_HOST_PORT:-5433}:5432"
+    networks:
+      - iwlz-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_BR_USER:-br_user} -d db_bemiddelingsregister"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  db-zorgaanbieder:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: db_zorgaanbieder
+      POSTGRES_USER: ${DB_ZA_USER:-za_user}
+      POSTGRES_PASSWORD: ${DB_ZA_PASSWORD:-za_secret}
+      TZ: Europe/Amsterdam
+    volumes:
+      - db_zorgaanbieder_data:/var/lib/postgresql/data
+      - ./services/zorgaanbieder-portaal/migrations:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "${DB_ZA_HOST_PORT:-5436}:5432"
+    networks:
+      - iwlz-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_ZA_USER:-za_user} -d db_zorgaanbieder"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+  # ============================================================
+  # OPA — Open Policy Agent
+  # ============================================================
+
+  opa:
+    image: openpolicyagent/opa:1.23.0
+    command:
+      - run
+      - --server
+      - --watch
+      - --addr=0.0.0.0:8181
+      - --log-level=info
+      - /policies
+    environment:
+      TZ: Europe/Amsterdam
+    volumes:
+      - ./opa/policies:/policies:ro
+    ports:
+      - "${OPA_HOST_PORT:-8181}:8181"
+    networks:
+      - iwlz-network
+    healthcheck:
+      # OPA-image is distroless en heeft geen /bin/sh — een CMD-SHELL
+      # healthcheck faalt daarom altijd. We schakelen 'm uit; de service
+      # zelf wordt indirect gemonitord doordat PEP/PDP HTTP-calls naar
+      # http://opa:8181/v1/data doen en daar een 200 op vereisen.
+      disable: true
+
+
+  # ============================================================
+  # PEP — Policy Enforcement Point (Fase 3)
+  # Node.js reverse proxy achter nginx-mtls.
+  # Valideert JWT, checkt scopes, roept PDP aan, stelt X-Claims
+  # header samen en stuurt request door naar het juiste register.
+  #
+  # Endpoints:
+  #   POST /ir/graphql     → Indicatieregister
+  #   POST /br/graphql     → Bemiddelingsregister
+  #   POST /notificatie    → Notificatie-routing via adresboek
+  #   GET  /health
+  # ============================================================
+  pep:
+    build:
+      context: ./services/pep
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 4004
+      PDP_URL: http://pdp:4003
+      INSPECTOR_URL: http://developer-portaal:3010/api/inspector/event
+      INSPECTOR_SECRET: ${INSPECTOR_SECRET:-inspector_secret_dev}
+      INDICATIEREGISTER_URL: http://indicatieregister:4001/graphql
+      BEMIDDELINGSREGISTER_URL: http://bemiddelingsregister:3003/graphql
+      LEVERINGSREGISTER_URL: http://leveringsregister:3006/graphql
+      # ITEM-0070: lean-sandbox mock-routes /ir-mock, /br-mock, /lr-mock
+      # forwarden na de volledige PEP-keten naar de developer-portaal-mock
+      # (ITEM-0069 fixture-endpoint) i.p.v. het echte register. Alleen voor
+      # de lean GraphQL Playground; echte routes ongewijzigd.
+      MOCK_INDICATIEREGISTER_URL: http://developer-portaal:3010/mock/ir/graphql
+      MOCK_BEMIDDELINGSREGISTER_URL: http://developer-portaal:3010/mock/br/graphql
+      MOCK_LEVERINGSREGISTER_URL: http://developer-portaal:3010/mock/lr/graphql
+      # ITEM-0071: mock-adresboek-basisURL voor PIP cross-register-lookups in
+      # mockMode. De PEP stuurt deze door als `context.pip_adresboek_url` in
+      # het AuthZEN-bericht; helpers.rego (OPA) gebruikt de override i.p.v. de
+      # bootstrap-URL uit data.iwlz.config.adresboek_url, zodat IRA0003/LRA0005
+      # ZORGAANBIEDER PIP-lookups naar de mock-fixtures gaan i.p.v. de echte,
+      # lege register-DB. Alleen op /-mock/-routes gezet.
+      MOCK_ADRESBOEK_URL: http://developer-portaal:3010/mock/adresboek
+      ADRESBOEK_URL: http://adresboek:4000
+      NID_AUTH_URL: http://auth-server:4002
+      # Host-poorten van de registers: een leverancier op de host zet de
+      # token-audience op http://localhost:<poort>/graphql; de PEP vertaalt
+      # die naar het interne register (normaliseertAudience).
+      IR_HOST_PORT_EXPOSED: ${IR_HOST_PORT:-4001}
+      BR_HOST_PORT_EXPOSED: ${BR_HOST_PORT:-3003}
+      LR_HOST_PORT_EXPOSED: ${LR_HOST_PORT:-3006}
+      REQUIRE_MTLS: "false"
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      TZ: Europe/Amsterdam
+    ports:
+      - "${PEP_HOST_PORT:-4004}:4004"
+    # Leverancier-software op de host-machine (localhost-adressen worden
+    # naar host.docker.internal vertaald). Docker Desktop kent deze naam al;
+    # op Linux is deze regel nodig.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - iwlz-network
+    depends_on:
+      pdp:
+        condition: service_healthy
+      indicatieregister:
+        condition: service_started
+      bemiddelingsregister:
+        condition: service_started
+      adresboek:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:4004/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\" "]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================
+  # NGINX — mTLS Proxy
+  # ============================================================
+
+  # Optioneel: alleen met `docker compose --profile mtls up -d`, na
+  # `certs/generate-certs.sh`. Zie nginx/nginx.conf.
+  nginx-mtls:
+    image: nginx:1.31-alpine
+    profiles: ["mtls"]
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    ports:
+      - "443:443"
+    networks:
+      - iwlz-network
+    depends_on:
+      - pep
+    healthcheck:
+      test: ["CMD-SHELL", "nginx -t && echo ok"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # ============================================================
+  # AUTH-SERVER — nID simulatie (VECOZO OAuth 2.0)
+  # Geeft nID-conforme JWTs uit voor ZK- en ZA-portalen.
+  # JWT structuur conform wlz.atlassian.net/wiki/spaces/IWLZAS/pages/229441537
+  # ============================================================
+
+  auth-server:
+    build:
+      context: ./services/auth-server
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 4002
+      NESTED_JWT_SECRET: ${NESTED_JWT_SECRET:-nid_nested_secret_dev}
+      TZ: Europe/Amsterdam
+      INSPECTOR_URL: http://developer-portaal:3010/api/inspector/event
+      INSPECTOR_SECRET: ${INSPECTOR_SECRET:-inspector_secret_dev}
+      TOKEN_TTL_SECONDS: ${TOKEN_TTL_SECONDS:-5}
+      # ITEM-0048 AC-B2: secret voor de `opa-pdp-service`-client (client-credentials).
+      # Gebruikt door de drietraps-pip_lookup-keten vanuit OPA-Rego policies.
+      OPA_PDP_CLIENT_SECRET: ${OPA_PDP_CLIENT_SECRET:-opa_pdp_secret_dev}
+    ports:
+      - "${AUTH_HOST_PORT:-4002}:4002"
+    networks:
+      - iwlz-network
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:4002/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\"  "]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # ============================================================
+  # PDP — Policy Decision Point (Fase 1)
+  # RFC0014: JWT parsing (incl. nested _claim_sources), OPA aanroep,
+  #          17 foutcodes, instantie_type check, notificatie-validatie
+  # RFC0022a: OpenTelemetry X-B3-TraceId/SpanId
+  # ============================================================
+
+  pdp:
+    build:
+      context: ./services/pdp
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 4003
+      OPA_URL: http://opa:8181
+      OPA_TIMEOUT: 3000
+      NID_AUTH_URL: http://auth-server:4002
+      NESTED_JWT_SECRET: ${NESTED_JWT_SECRET:-nid_nested_secret_dev}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      INSPECTOR_URL: http://developer-portaal:3010/api/inspector/event
+      INSPECTOR_SECRET: ${INSPECTOR_SECRET:-inspector_secret_dev}
+      TZ: Europe/Amsterdam
+    ports:
+      - "${PDP_HOST_PORT:-4003}:4003"
+    networks:
+      - iwlz-network
+    depends_on:
+      opa:
+        condition: service_started
+      auth-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:4003/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\"  "]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # ============================================================
+  # ADRESBOEK — RFC0003 diensten-registry
+  # Tijdelijk alternatief voor ZorgAB
+  # ============================================================
+
+  adresboek:
+    build:
+      context: ./services/adresboek
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      TZ: Europe/Amsterdam
+      # Alle 8-cijferige AGB-codes worden automatisch opgelost (geen whitelist nodig)
+      ZA_NOTIFICATIE_URL: "http://zorgaanbieder-portaal:3002/api/notificaties"
+      OMGEVING: "TST"
+      INSPECTOR_URL: http://developer-portaal:3010/api/inspector/event
+      INSPECTOR_SECRET: ${INSPECTOR_SECRET:-inspector_secret_dev}
+      # ITEM-0221 — opt-in guard voor POST /admin/reset-to-seed. Default
+      # `false` (route retourneert 404). Zet lokaal op `true` als je de
+      # runtime-adresboekdata expliciet naar seed wilt terugbrengen.
+      ADRESBOEK_RESET_ENABLED: ${ADRESBOEK_RESET_ENABLED:-false}
+    volumes:
+      # Datbestand gemount als volume zodat wijzigingen direct zichtbaar zijn.
+      # Runtime `iwlz_services.json` staat in `.gitignore` (ITEM-0221);
+      # de entrypoint-wrapper legt hem aan uit `iwlz_services.seed.json`
+      # als hij ontbreekt.
+      - ./services/adresboek/data:/app/data
+    ports:
+      - "${ADRESBOEK_HOST_PORT:-4000}:4000"
+    networks:
+      - iwlz-network
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:4000/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\"  "]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================
+  # INDICATIEREGISTER — GraphQL API (Node.js / Apollo)
+  # ============================================================
+
+  indicatieregister:
+    build:
+      context: ./services/indicatieregister
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 4001
+      DB_HOST: db-indicatieregister
+      DB_PORT: 5432
+      DB_NAME: db_indicatieregister
+      DB_USER: ${DB_IR_USER:-ir_user}
+      DB_PASSWORD: ${DB_IR_PASSWORD:-ir_secret}
+      OPA_URL: http://opa:8181
+      NID_AUTH_URL: http://auth-server:4002
+      NESTED_JWT_SECRET: ${NESTED_JWT_SECRET:-nid_nested_secret_dev}
+      NOTIFICATION_SECRET: ${NOTIFICATION_SECRET:-notif_secret}
+      BR_DB_HOST: db-bemiddelingsregister
+      BR_DB_NAME: db_bemiddelingsregister
+      BR_DB_USER: ${DB_BR_USER:-br_user}
+      BR_DB_PASSWORD: ${DB_BR_PASSWORD:-br_secret}
+      ADRESBOEK_URL: http://adresboek:4000
+      BR_CLIENT_ID: bemiddelingsregister
+      IR_CLIENT_ID: indicatieregister
+      INSPECTOR_URL: http://developer-portaal:3010/api/inspector/event
+      INSPECTOR_SECRET: ${INSPECTOR_SECRET:-inspector_secret_dev}
+      BR_CLIENT_SECRET: ${BR_CLIENT_SECRET:-br_secret}
+      TZ: Europe/Amsterdam
+    ports:
+      - "${IR_HOST_PORT:-4001}:4001"
+    networks:
+      - iwlz-network
+    depends_on:
+      db-indicatieregister:
+        condition: service_healthy
+      opa:
+        condition: service_started
+      adresboek:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:4001/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\"  "]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================
+  # BEMIDDELINGSREGISTER — GraphQL API (Node.js / Apollo)
+  # ============================================================
+
+  bemiddelingsregister:
+    build:
+      context: ./services/bemiddelingsregister
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 3003
+      DB_HOST: db-bemiddelingsregister
+      DB_PORT: 5432
+      DB_NAME: db_bemiddelingsregister
+      DB_USER: ${DB_BR_USER:-br_user}
+      DB_PASSWORD: ${DB_BR_PASSWORD:-br_secret}
+      OPA_URL: http://opa:8181
+      NID_AUTH_URL: http://auth-server:4002
+      NESTED_JWT_SECRET: ${NESTED_JWT_SECRET:-nid_nested_secret_dev}
+      NOTIFICATION_SECRET: ${NOTIFICATION_SECRET:-notif_secret}
+      BR_DB_HOST: db-bemiddelingsregister
+      BR_DB_NAME: db_bemiddelingsregister
+      BR_DB_USER: ${DB_BR_USER:-br_user}
+      BR_DB_PASSWORD: ${DB_BR_PASSWORD:-br_secret}
+      ADRESBOEK_URL: http://adresboek:4000
+      BR_CLIENT_ID: bemiddelingsregister
+      IR_CLIENT_ID: indicatieregister
+      INSPECTOR_URL: http://developer-portaal:3010/api/inspector/event
+      BR_CLIENT_SECRET: ${BR_CLIENT_SECRET:-br_secret}
+      TZ: Europe/Amsterdam
+      INSPECTOR_SECRET: ${INSPECTOR_SECRET:-inspector_secret_dev}
+    ports:
+      - "${BR_HOST_PORT:-3003}:3003"
+    networks:
+      - iwlz-network
+    depends_on:
+      db-bemiddelingsregister:
+        condition: service_healthy
+      opa:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:3003/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\"  "]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  zorgaanbieder-portaal:
+    build:
+      context: ./services/zorgaanbieder-portaal
+      dockerfile: Dockerfile
+    environment:
+      PORT: 3002
+      NID_AUTH_URL: http://auth-server:4002
+      NESTED_JWT_SECRET: ${NESTED_JWT_SECRET:-nid_nested_secret_dev}
+      DB_HOST: db-zorgaanbieder
+      DB_PORT: 5432
+      DB_NAME: db_zorgaanbieder
+      DB_USER: ${DB_ZA_USER:-za_user}
+      DB_PASSWORD: ${DB_ZA_PASSWORD:-za_secret}
+      BEMIDDELINGSREGISTER_URL: http://pep:4004/br/graphql
+      INDICATIEREGISTER_URL: http://pep:4004/ir/graphql
+      NID_CLIENT_ID: zorgaanbieder-portaal
+      NOTIFICATION_SECRET: ${NOTIFICATION_SECRET:-notif_secret}
+      OWN_AGB: ${ZA_AGB:-12345678}
+      PEP_BR_URL: http://pep:4004/br/graphql
+      PEP_IR_URL: http://pep:4004/ir/graphql
+      LOG_LEVEL: info
+      INSPECTOR_URL: http://developer-portaal:3010/api/inspector/event
+      INSPECTOR_SECRET: ${INSPECTOR_SECRET:-inspector_secret_dev}
+      TZ: Europe/Amsterdam
+    ports:
+      - "${ZA_HOST_PORT:-3002}:3002"
+    volumes:
+      # Read-only mount zodat services/zorgaanbieder-portaal/src bij gedeelde
+      # libraries (shared/) kan zonder rebuild bij wijziging.
+      - ./shared:/app/shared:ro
+
+      - ./iwlz-codelijsten:/app/iwlz-codelijsten:ro
+    networks:
+      - iwlz-network
+    depends_on:
+      db-zorgaanbieder:
+        condition: service_healthy
+      auth-server:
+        condition: service_healthy
+      pep:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:3002/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\"  "]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+
+  # ============================================================
+  # DEVELOPER PORTAAL — Sandbox en documentatie (poort 3010)
+  # ============================================================
+  developer-portaal:
+    build:
+      context: ./services/developer-portaal
+      dockerfile: Dockerfile
+    environment:
+      PORT: 3010
+      NID_AUTH_URL: http://auth-server:4002
+      PEP_URL: http://pep:4004
+      INSPECTOR_URL: http://developer-portaal:3010/api/inspector/event
+      INSPECTOR_SECRET: ${INSPECTOR_SECRET:-inspector_secret_dev}
+      NODE_ENV: development
+      TZ: Europe/Amsterdam
+      # ITEM-0115: opt-in-guard voor de test-isolatie-endpoints
+      # (/api/modus/test-begin en /api/modus/test-end). Default false,
+      # zodat productie/reguliere-dev geen toegang heeft. Zet op `true`
+      # in CI of tijdens het draaien van de reis-Playwright-suite.
+      TEST_MODUS_RESET_ENABLED: ${TEST_MODUS_RESET_ENABLED:-false}
+      # Testdata-knop op "Aan de slag" (src/testdata-beheer.js): zelfde
+      # SQL als scripts/seed-testdata.sh, rechtstreeks in de databases.
+      TESTDATA_DIR: /app/seed
+      DB_IR_USER: ${DB_IR_USER:-ir_user}
+      DB_IR_PASSWORD: ${DB_IR_PASSWORD:-ir_secret}
+      DB_BR_USER: ${DB_BR_USER:-br_user}
+      DB_BR_PASSWORD: ${DB_BR_PASSWORD:-br_secret}
+      DB_LR_USER: ${DB_LR_USER:-lr_user}
+      DB_LR_PASSWORD: ${DB_LR_PASSWORD:-lr_secret}
+      DB_ZA_USER: ${DB_ZA_USER:-za_user}
+      DB_ZA_PASSWORD: ${DB_ZA_PASSWORD:-za_secret}
+      # Host-poorten voor het downloadbare test-adresboek en blok 2 van
+      # Software aansluiten (adressen zoals de leverancier ze bereikt).
+      DEV_HOST_PORT_EXPOSED: ${DEV_HOST_PORT:-3010}
+      AUTH_HOST_PORT_EXPOSED: ${AUTH_HOST_PORT:-4002}
+      PEP_HOST_PORT_EXPOSED: ${PEP_HOST_PORT:-4004}
+      IR_HOST_PORT_EXPOSED: ${IR_HOST_PORT:-4001}
+      BR_HOST_PORT_EXPOSED: ${BR_HOST_PORT:-3003}
+      LR_HOST_PORT_EXPOSED: ${LR_HOST_PORT:-3006}
+    volumes:
+      - ./shared:/app/shared:ro
+      - ./iwlz-codelijsten:/app/iwlz-codelijsten:ro
+      # ITEM-0114: schrijfbare bind-mount voor de file-backed mode-store
+      # (leverancier-onboarding overleeft `docker compose up -d --build`).
+      # Runtime-writeable, buiten git (zie .gitignore).
+      - ./services/developer-portaal/data:/app/data
+      # Testdata (basisset + casuïstiek) voor de testdata-knop.
+      - ./seed/testdata:/app/seed:ro
+    ports:
+      - "${DEV_HOST_PORT:-3010}:3010"
+    # Leverancier-software op de host-machine (localhost-adressen worden
+    # naar host.docker.internal vertaald). Docker Desktop kent deze naam al;
+    # op Linux is deze regel nodig.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - iwlz-network
+    depends_on:
+      auth-server:
+        condition: service_healthy
+      pep:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:3010/health', r => process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+
+  # ============================================================
+  # Database — Leveringsregister
+  # PostgreSQL 16, port 5437, LRB0002: aanbieder is bronhouder
+  # ============================================================
+  db-leveringsregister:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: db_leveringsregister
+      POSTGRES_USER: ${DB_LR_USER:-lr_user}
+      POSTGRES_PASSWORD: ${DB_LR_PASSWORD:-lr_secret}
+      TZ: Europe/Amsterdam
+    volumes:
+      - db_leveringsregister_data:/var/lib/postgresql/data
+      - ./services/leveringsregister/migrations:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "${DB_LR_HOST_PORT:-5437}:5432"
+    networks:
+      - iwlz-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_LR_USER:-lr_user} -d db_leveringsregister"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================
+  # Leveringsregister — Fase 1 register-kern
+  # Node.js + Apollo Server, port 3006
+  # Bronhouder: Zorgaanbieder (LRB0002)
+  # ============================================================
+  leveringsregister:
+    build:
+      context: ./services/leveringsregister
+      dockerfile: Dockerfile
+    environment:
+      PORT: 3006
+      DB_HOST: db-leveringsregister
+      DB_PORT: 5432
+      DB_NAME: db_leveringsregister
+      DB_USER: ${DB_LR_USER:-lr_user}
+      DB_PASSWORD: ${DB_LR_PASSWORD:-lr_secret}
+      INTERNAL_SECRET: ${LR_INTERNAL_SECRET:-lr_internal_secret_dev}
+      LOG_LEVEL: info
+      NODE_ENV: development
+      INSPECTOR_URL: http://developer-portaal:3010/api/inspector/event
+      INSPECTOR_SECRET: ${INSPECTOR_SECRET:-inspector_secret_dev}
+      TZ: Europe/Amsterdam
+    ports:
+      - "${LR_HOST_PORT:-3006}:3006"
+    networks:
+      - iwlz-network
+    depends_on:
+      db-leveringsregister:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:3006/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_leveringsregister_data:
+  db_indicatieregister_data:
+  db_bemiddelingsregister_data:
+  db_zorgaanbieder_data:
+
+networks:
+  iwlz-network:
+    driver: bridge

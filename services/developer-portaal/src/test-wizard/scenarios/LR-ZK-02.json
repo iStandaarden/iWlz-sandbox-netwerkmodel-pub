@@ -1,0 +1,90 @@
+{
+  "id": "LR-ZK-02",
+  "title": "Raadplegen Verzoek als zorgkantoor",
+  "category": "Raadplegen Leveringsregister",
+  "description": "Het zorgkantoor raadpleegt een verzoek (aanvraag voor nieuwe toewijzingen) via QLR-0004-ZK. Dit geeft inzicht in welke zorg er door de aanbieder is aangevraagd, inclusief product, leveringsvorm, volume en de betrokken aanbieders.",
+  "why": "Het verantwoordelijk zorgkantoor ontvangt een NIEUW_VERZOEK_ZORGKANTOOR notificatie en wil de details van het verzoek raadplegen voor verantwoorde zorgbemiddeling (LRA0003).",
+  "casus": "Casus 01A: Mevr. De Vries, verzoek voor nieuwe zorgtoewijzing",
+  "spec_references": [
+    {
+      "type": "query-template",
+      "label": "QLR-0004-ZK",
+      "path": "iwlz-specs/leveringsregister-1/graphql/queries/zorgkantoor/QLR-0004-ZK.md"
+    },
+    {
+      "type": "autorisatieregel",
+      "label": "LRA0003: ZK raadpleegt verzoek",
+      "path": "iwlz-specs/leveringsregister-1/regels/autorisatieregel/"
+    }
+  ],
+  "preconditions": [
+    "Data Seeder is uitgevoerd",
+    "Er bestaat een verzoek voor een levering waarbij uzovi 5515 verantwoordelijk ZK is"
+  ],
+  "role": "Zorgkantoor",
+  "actor_id": "5515",
+  "doel_organisatie_id": "12345678",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer de QLR-0004-ZK query uit om verzoekdetails op te vragen",
+      "endpoint": "/pep/leveringsregister/graphql",
+      "query": "query Verzoek(\n    $verzoekID: UUID!\n    $bemiddelingspecificatieID: UUID!\n){\n    verzoek(\n        where:{\n            verzoekID: {eq: $verzoekID}\n        }\n    ){\n        verzoekID\n        verzoekdatum\n        product\n        toewijzingSoort\n        leveringsvorm\n        volume\n        eenheid\n        frequentie\n        doelmatig\n        toeslagreden\n        verantwoord\n        verzoekAanbieders{\n            verzoekAanbiederID\n            aanbieder\n            toewijzingIngangsdatum\n            toewijzingEinddatum\n            toewijzingPercentage\n            opname\n            regiehouder\n        }\n        levering(\n            where: {\n                bemiddelingspecificatieID: {eq: $bemiddelingspecificatieID}\n            }\n        ){\n            leveringID\n            bemiddelingspecificatieID\n            client{\n                clientID\n                bsn\n            }\n        }\n    }\n}",
+      "variables": {
+        "verzoekID": "{{testdata.lrVerzoek.find(verantwoordelijkZorgkantoor=5515).verzoekID}}",
+        "bemiddelingspecificatieID": "{{testdata.lrVerzoek.find(verantwoordelijkZorgkantoor=5515).bemiddelingspecificatieID}}"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "De response bevat het verzoek met product, leveringsvorm, verzoekaanbieders en de gekoppelde levering/client",
+    "assertions": [
+      {
+        "path": "http_status",
+        "operator": "http_status",
+        "value": 200,
+        "description": "HTTP 200 OK"
+      },
+      {
+        "path": "data.verzoek",
+        "operator": "not_empty_array",
+        "description": "Minstens één verzoek in de response"
+      },
+      {
+        "path": "data.verzoek[0].verzoekID",
+        "operator": "is_uuid",
+        "description": "verzoekID is een geldig UUID"
+      },
+      {
+        "path": "data.verzoek[0].verzoekdatum",
+        "operator": "is_date",
+        "description": "verzoekdatum is een geldige datum"
+      },
+      {
+        "path": "data.verzoek[0].verzoekAanbieders",
+        "operator": "not_empty_array",
+        "description": "Minstens één verzoekaanbieder gekoppeld"
+      },
+      {
+        "path": "data.verzoek[0].levering",
+        "operator": "not_null",
+        "description": "Levering is aanwezig (LRA0003)"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "HTTP 403 Forbidden",
+      "cause": "LRA0003 vereist dat het ZK verantwoordelijk is: PIP-check mislukt",
+      "fix": "Controleer of uzovi 5515 verantwoordelijk ZK is voor de levering van dit verzoek"
+    },
+    {
+      "symptom": "verzoekAanbieders is leeg",
+      "cause": "Geen verzoekaanbieders gekoppeld aan dit verzoek",
+      "fix": "Controleer via Database Manager of er verzoekAanbieders bestaan"
+    }
+  ],
+  "next_scenario": "LR-ZK-03"
+}

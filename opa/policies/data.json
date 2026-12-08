@@ -1,0 +1,9 @@
+{
+  "iwlz": {
+    "config": {
+      "adresboek_url": "http://adresboek:4000",
+      "pip_client_id": "opa-pdp-service",
+      "pip_client_secret": "opa_pdp_secret_dev"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+---
+type: datatype
+model: bemiddelingsregister-1
+naam: LDT_Communicatievorm
+primitive: String
+codelijst: "COD747 : Communicatievorm"
+bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_communicatievorm/
+bron-opgehaald: "2026-10-23"
+tags:
+  - iwlz
+  - bemiddelingsregister-1
+  - datatype
+productset-status: actief
+---
+
+# LDT_Communicatievorm
+
+Gecodeerde aanduiding van de bijzondere vorm van communicatie die gebruikt dient te worden.
+
+## Eigenschappen
+
+- **Primitive:** String
+- **Codelijst:** COD747 : Communicatievorm
+
+## Regels
+
+| Regel | Titel |
+|-------|-------|
+| [[RS008]] | RS008: Maximale lengte 1 positie |
+
+## Wordt gebruikt in
+
+- [[Client.communicatievorm]] — Aanduiding van de bijzondere vorm van communicatie die gebruikt moet worden om met de cliënt te communiceren.
+
+## Bron
+
+- Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_communicatievorm/>
+- Opgehaald: 2026-10-23

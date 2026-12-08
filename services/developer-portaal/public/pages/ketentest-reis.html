@@ -1,0 +1,2140 @@
+<!-- ITEM-0161 fase C — page-fill-root wrapper zodat de vaste tabs, de
+     vaste bediening per scherm en de scroll-zones werken. Het bestaande
+     display:none-schermwissel-mechanisme (scherm A/B/E) blijft
+     ongewijzigd; renderStappenStrip() / _renderStappenStripHtml() zijn
+     niet aangeraakt. -->
+<div class="page-fill-root">
+<!-- ITEM-0161 herwerk — kop-compressie. De correct-by-construction-uitleg
+     en de routerings-toelichting zitten nu in <details> zodat de tabs +
+     scherm-inhoud eronder hoger beginnen en de detail-scroll-zone in
+     scherm B een bruikbare hoogte houdt. -->
+<div class="page-header" style="flex:0 0 auto">
+  <div class="page-breadcrumb">Aan de slag › Stap 3 · Zelf testen › Ketentest-reis</div>
+  <h1>Ketentest-reis</h1>
+  <p class="page-subtitle">
+    Loop een testgeval van begin tot eind als één cliënt-reis: een reeks
+    bedrijfssituaties met notificaties en raadplegingen, gekoppeld aan één
+    cliënt en één aanbieder.
+  </p>
+  <details class="page-header-inklap">
+    <summary>Meer over de reis</summary>
+    <p>
+      Correct-by-construction: cliënt, BSN én aanbieder-AGB horen bij het
+      testgeval. Uw software speelt tijdens de reis de aanbieder uit het
+      testgeval, dus het aanbieder-AGB van de casus is meteen de
+      routeringssleutel; er hoeft niets ingevuld te worden.
+    </p>
+  </details>
+</div>
+
+<!-- ── Tabblad-navigatie: Huidige reis | Eerdere reizen ─────────────── -->
+<!-- ITEM-0103 · fase 4 — twee tabbladen; "Huidige reis" activeert scherm A
+     of B (afhankelijk van state.actieveReis), "Eerdere reizen" activeert
+     scherm E. Actief tabblad krijgt de kr-tab-actief-klasse.
+     ITEM-0161 — flex:0 0 auto zodat de tabs boven de scrollbare inhoud
+     blijven staan. -->
+<nav id="kr-tabs" class="kr-tabs" role="tablist" aria-label="Ketentest-reis onderdelen"
+     style="flex:0 0 auto">
+  <button type="button" id="kr-tab-huidige" class="kr-tab kr-tab-actief"
+          role="tab" aria-selected="true" data-tab="huidige">
+    Huidige reis
+  </button>
+  <button type="button" id="kr-tab-eerdere" class="kr-tab"
+          role="tab" aria-selected="false" data-tab="eerdere">
+    Eerdere reizen
+  </button>
+</nav>
+
+<!-- ── Scherm A: reis-selectie ─────────────────────────────────────── -->
+<!-- ITEM-0161 AC-C.7 — het actieve scherm krijgt flex:1;min-height:0;
+     display:flex;flex-direction:column via CSS die alleen matcht zolang
+     de section NIET inline display:none draagt. Zie scoped style
+     onderaan. -->
+<section id="kr-scherm-a" class="kr-schermtoken">
+
+  <!-- ITEM-0161 fase C — Vaste bediening bovenaan scherm A:
+       aansluit-indicator (read-only) + Start-knop + uitleg.
+       Blijft binnen viewport ongeacht scroll in catalogus/info. -->
+  <div class="page-fill-vaste-zone kr-scherm-a-vaste-zone" data-kr-a-vaste-zone>
+    <!-- ITEM-0158 — Read-only indicator van de aansluit-schakelaars
+         (LR + PEP). De bediening staat uitsluitend op "Software
+         aansluiten"; hier tonen we de actuele stand en linken naar de
+         onboarding-pagina om ze te wijzigen. Klik navigeert; geen toggle. -->
+    <div id="kr-aansluit-indicator-card" data-aansluit-indicator
+         style="display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;font-size:.82rem;margin-bottom:.6rem">
+      <span class="text-muted" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.05em">Aansluit-stand:</span>
+      <span id="kr-aansluit-lr" class="kr-aansluit-pill" data-aansluit-lr>LR: —</span>
+      <span id="kr-aansluit-pep" class="kr-aansluit-pill" data-aansluit-pep>PEP: —</span>
+      <button type="button" id="kr-aansluit-nav"
+              onclick="if(typeof navigeer==='function'){navigeer('onboarding-leverancier');}else{window.location.hash='#onboarding-leverancier';}"
+              class="btn btn-outline btn-sm"
+              style="font-size:.72rem;padding:.2rem .55rem;margin-left:auto">
+        Wijzigen op Software aansluiten →
+      </button>
+    </div>
+
+    <button id="kr-start" class="btn btn-primary" disabled
+            style="width:100%;text-align:center">
+      Start ketentest
+    </button>
+    <div id="kr-start-uitleg" class="text-muted" style="font-size:.72rem;margin-top:.35rem">
+      Zodra u een reis kiest, gebruikt de sandbox het aanbieder-AGB uit
+      het testgeval als routeringssleutel voor notificatie-ontvangst.
+    </div>
+    <div id="kr-start-fout" class="alert alert-error" style="display:none;margin-top:.6rem">
+      <span class="alert-icon">✗</span>
+      <div id="kr-start-fout-tekst"></div>
+    </div>
+  </div>
+
+  <!-- ── Werkgebied: catalogus links + informatie rechts, elk eigen scroll -->
+  <div class="page-fill-body page-fill-body-2kol">
+
+    <!-- Linkerkolom: catalogus in eigen scroll-zone -->
+    <div class="page-fill-kol">
+      <div class="card page-fill-kaart-vulling">
+        <div class="card-header" style="flex:0 0 auto">
+          <h3>Kies een reis</h3>
+        </div>
+        <div class="card-body" data-scroll-zone data-kr-catalogus-scroll
+             style="flex:1;min-height:0;overflow-y:auto">
+
+          <!-- Foutmelding bij mislukte catalogus-fetch -->
+          <div id="kr-lijst-fout" class="alert alert-error" style="display:none;margin-bottom:.75rem">
+            <span class="alert-icon">✗</span>
+            <div id="kr-lijst-fout-tekst"></div>
+          </div>
+
+          <div id="kr-catalogus" role="radiogroup" aria-label="Reistypen"
+               style="display:flex;flex-direction:column;gap:.35rem">
+            <div class="text-muted" style="font-size:.82rem">Reis-catalogus laden…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rechterkolom: informatief zijpaneel per geselecteerde reis -->
+    <div class="page-fill-kol">
+      <div class="card page-fill-kaart-vulling">
+        <div class="card-header" style="flex:0 0 auto">
+          <h3>Reis-informatie</h3>
+        </div>
+        <div class="card-body" data-scroll-zone data-kr-info-scroll
+             style="flex:1;min-height:0;overflow-y:auto">
+          <div id="kr-info-panel">
+            <div class="text-muted" style="font-size:.82rem">
+              Kies links een reis om cliënt, aanbieder en reispad te zien.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Scherm B: reis-overzicht ────────────────────────────────────── -->
+<section id="kr-scherm-b" class="kr-schermtoken" style="display:none">
+
+  <!-- ITEM-0161 fase C — Sticky kop-wrapper voor scherm B.
+       Bevat aansluit-indicator + casuslijn-strip + situatie-strip +
+       slot-hint. Deze wrapper is zelf sticky (position:sticky;top:0);
+       de bestaande sticky-CSS op .kr-situatie-strip is overbodig zolang
+       de wrapper sticky is, maar blijft staan omdat andere plekken
+       (zoals scherm E-detail) de strip niet altijd in de wrapper hebben.
+       Geen animatie (AC-0.4). -->
+  <div class="kr-sticky-kop" data-sticky-kop data-kr-sticky-kop>
+    <!-- ITEM-0158 — Read-only aansluit-indicator binnen de lopende reis.
+         Toont de LR- en PEP-stand die deze reis daadwerkelijk gebruikt en
+         verwijst naar "Software aansluiten" voor bediening. Geen toggle. -->
+    <!-- ITEM-0161 herwerk — compactere aansluit-indicator zodat de sticky
+         kop scherm B minder verticale ruimte pakt en de detail-scroll-
+         zone een bruikbare hoogte overhoudt. Padding en font-size iets
+         kleiner; label ingekort. Functie ongewijzigd. -->
+    <div id="kr-aansluit-indicator-reis" class="kr-aansluit-indicator-reis"
+         data-aansluit-indicator-reis
+         style="margin:0 0 .3rem 0;padding:.25rem .55rem;background:var(--kleur-vlak-zacht);border:1px solid var(--kleur-lijn);display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;font-size:.72rem">
+      <span class="text-muted" style="font-size:.62rem;text-transform:uppercase;letter-spacing:.05em">Aansluit-stand:</span>
+      <span id="kr-aansluit-lr-reis" class="kr-aansluit-pill" data-aansluit-lr-reis>LR: —</span>
+      <span id="kr-aansluit-pep-reis" class="kr-aansluit-pill" data-aansluit-pep-reis>PEP: —</span>
+      <button type="button" id="kr-aansluit-nav-reis"
+              onclick="if(typeof navigeer==='function'){navigeer('onboarding-leverancier');}else{window.location.hash='#onboarding-leverancier';}"
+              class="btn btn-outline btn-sm"
+              style="font-size:.64rem;padding:.1rem .45rem;margin-left:auto">
+        Wijzigen op Software aansluiten →
+      </button>
+    </div>
+
+    <!-- ITEM-0153 fase C AC-C1 — Casuslijn-strip (hoofdstukken van de casus).
+         Verborgen bij enkelvoudige casus (renderCasuslijnStrip guard). -->
+    <div id="kr-casuslijn-strip" class="kr-casuslijn-strip"></div>
+
+    <!-- ITEM-0153 fase A — Reisstap-strip (mockup 4, `.stappenstrip`). Bevat
+         één klikbare .staptegel per reisstap; vergrendelde tegels tonen
+         "na reisstap N" en zijn gedempt, de actieve is de "nu"-tegel,
+         afgeronde zijn aanklikbaar voor read-only terugkijken. Wordt gevuld
+         door renderStappenStrip() → _renderStappenStripHtml(). Container-id
+         blijft `kr-situatie-strip` voor backward-compat met de tab-navigatie
+         en Playwright-hooks (window._krTest.renderStappenStrip). -->
+    <div id="kr-situatie-strip" class="kr-situatie-strip" aria-label="Reisstap-strip"></div>
+
+    <!-- ITEM-0153 fase A AC-A6 — aria-live-region voor de vergrendel-hint.
+         Wordt gevuld door toonSlotHint() zodra een .staptegel.slot wordt
+         aangeklikt. Nooit stilte: de leverancier krijgt altijd een
+         beschrijvende hint (het woord "wacht" is gereserveerd voor het
+         echte wachten op de sandbox). -->
+    <div id="kr-slot-hint" class="kr-slot-hint" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Scroll-zone met tijdlijn + context-rail eronder de sticky kop -->
+  <div data-scroll-zone data-kr-b-scroll
+       style="flex:1;min-height:0;overflow-y:auto">
+  <div class="form-row" style="align-items:flex-start;gap:1.25rem;flex-wrap:wrap;margin-bottom:1rem">
+    <div style="flex:2;min-width:340px">
+      <div class="card">
+        <div class="card-header" style="align-items:flex-start;gap:.75rem;flex-wrap:wrap">
+          <div>
+            <h3 style="margin:0" id="kr-b-titel">Reis-overzicht</h3>
+            <div id="kr-b-subtitel" class="text-muted" style="font-size:.78rem;margin-top:.25rem;font-weight:normal"></div>
+          </div>
+          <span id="kr-bewaard-badge"
+                style="flex-shrink:0;display:inline-block;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:.2rem .55rem;background:var(--kleur-wit);border:1px solid var(--kleur-lijn-sterk);color:var(--kleur-inkt-2)">
+            Reis bewaard, overleeft herladen
+          </span>
+        </div>
+        <div class="card-body">
+          <div id="kr-b-eindstatus" class="alert" style="display:none;margin-bottom:.75rem">
+            <span class="alert-icon" id="kr-b-eindstatus-icon"></span>
+            <div id="kr-b-eindstatus-tekst"></div>
+          </div>
+
+          <div id="kr-b-voortgang" class="text-muted" style="font-size:.82rem;margin-bottom:.5rem">
+            Reis wordt geladen…
+          </div>
+
+          <!-- ITEM-0119 — Routerings-legenda + partij-overzicht (mockup §1+§2).
+               Teal = jouw software, indigo = de sandbox. De schakelaar per
+               andere-aanbieder-partij stuurt bij reis-start de partijOverrides
+               mee (ITEM-0117-contract). Ná start blijft de weergave zichtbaar
+               maar niet meer wijzigbaar. -->
+          <div id="kr-routerings-legenda" class="kr-routerings-legenda"></div>
+          <div id="kr-partij-overzicht" class="kr-partij-overzicht"></div>
+
+          <!-- Situatie-tijdlijn -->
+          <ol id="kr-tijdlijn" class="kr-tijdlijn" aria-label="Situatie-tijdlijn"></ol>
+
+          <div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap">
+            <button id="kr-stop" class="btn btn-outline">Reis stoppen</button>
+            <button id="kr-nieuw" class="btn btn-secondary" style="display:none">Nieuwe ketentest starten</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1;min-width:280px">
+      <!-- ITEM-0140 fase 3c — Rechter context-rail partijen-sectie.
+           READ-ONLY overzicht van de betrokken partijen (rol +
+           identificator). De schakelaar zit LINKS in het partij-overzicht
+           (`kr-partij-overzicht`, `renderPartijOverzicht`); hier zonder
+           interactie zodat de leverancier altijd ziet met welke partijen
+           de reis loopt. Wordt bijgewerkt in dezelfde poll-cyclus als
+           de "Gecorreleerde IDs" (`bijwerkSchermB`). -->
+      <div class="card" style="margin-bottom:1rem">
+        <div class="card-header">
+          <h3>Betrokken partijen</h3>
+        </div>
+        <div class="card-body">
+          <div class="text-muted" style="font-size:.72rem;margin-bottom:.5rem">
+            Rollen en codes in deze reis. Voor de schakelaar: zie het
+            partij-overzicht bovenaan links.
+          </div>
+          <dl id="kr-rail-partijen" class="kr-idlijst kr-rail-partijen"></dl>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h3>Gecorreleerde IDs</h3>
+        </div>
+        <div class="card-body">
+          <div class="text-muted" style="font-size:.72rem;margin-bottom:.5rem">
+            Deze IDs lopen door de hele reis.
+          </div>
+          <dl class="kr-idlijst">
+            <dt>bemiddelingspecificatieID</dt>
+            <dd id="kr-id-bemspec"><code>—</code></dd>
+            <dt>wlzIndicatieID</dt>
+            <dd id="kr-id-wlzind"><code>—</code></dd>
+            <dt>leveringID</dt>
+            <dd id="kr-id-leveringid"><span class="kr-id-placeholder">Beschikbaar na S8 (zorgaanbieder registreert Levering)</span></dd>
+          </dl>
+          <div class="text-muted" style="font-size:.72rem;margin-top:.5rem">
+            Rode draad door de reis. Pas gevuld nadat de eerste situatie is
+            afgerond of nadat een leverancier-notificatie is ontvangen.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Detail-paneel (C1/C2/C3) — ITEM-0102 · fase 3b ───────────── -->
+  <!-- Wordt open/dicht geschakeld door een klik op een tijdlijn-item.
+       Inhoud vanuit renderDetailPaneel(): C1 notificatie-blok,
+       C2 raadpleeg-blok + verschilblok, C3 luister-veldtabel. -->
+  <section id="kr-detail-paneel" class="kr-detail-paneel" style="display:none"></section>
+
+  <!-- ── Scherm D — Eindoordeel ─────────────────────────────────────── -->
+  <!-- Verschijnt onderaan scherm B zodra de reis-sessie terminale status
+       `voltooid` heeft. Bevat per situatie het oordeel + totaaloordeel +
+       download-knop voor het JSON-rapport. -->
+  <section id="kr-eindoordeel" style="display:none;margin-top:1rem"></section>
+  </div><!-- /data-kr-b-scroll -->
+</section>
+
+<!-- ── Scherm E — Reis-historie ────────────────────────────────────── -->
+<!-- ITEM-0103 · fase 4 — lijst van afgeronde reizen (nieuwste eerst) +
+     wis-bevestiging (twee-stap in-place) + herbekijk-detailweergave.
+     Client-side: leest en schrijft alleen naar localStorage['ketentest-
+     reis-historie']. De lopende-reis-sleutel wordt NIET aangeraakt. -->
+<section id="kr-scherm-e" class="kr-schermtoken" style="display:none">
+<!-- ITEM-0161 fase C — data-scroll-zone rondom de lijst/detail-blokken
+     zodat scherm E niet meegaat in monoliet-scroll. -->
+<div data-scroll-zone data-kr-e-scroll
+     style="flex:1;min-height:0;overflow-y:auto">
+
+  <!-- Lijst-weergave (zichtbaar zolang geen record is geopend voor herbekijk) -->
+  <div id="kr-scherm-e-lijst">
+    <div class="card">
+      <div class="card-header" style="align-items:flex-start;gap:.75rem;flex-wrap:wrap">
+        <div>
+          <h3 style="margin:0">Eerdere reizen</h3>
+          <div class="text-muted" style="font-size:.78rem;margin-top:.25rem;font-weight:normal">
+            Afgeronde ketentesten blijven bewaard totdat je ze wist. Klik een
+            reis aan om het eindoordeel opnieuw te bekijken.
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="kr-historie-lijst"></div>
+
+        <!-- Actieregel: wis-knop + twee-staps bevestiging (in-place). -->
+        <div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+          <button id="kr-wis-historie" class="btn btn-outline" type="button">
+            Wis eerdere reizen
+          </button>
+          <div id="kr-wis-status" class="text-muted" style="font-size:.78rem"></div>
+        </div>
+
+        <!-- Bevestigingssectie: verborgen totdat "Wis eerdere reizen" is geklikt.
+             Twee-stap: eerst waarschuwing tonen, dan "Ja, alles wissen" bevestigt. -->
+        <div id="kr-wis-bevestig" class="alert alert-warning"
+             style="display:none;margin-top:.75rem" role="alertdialog"
+             aria-labelledby="kr-wis-bevestig-tekst">
+          <span class="alert-icon">⚠</span>
+          <div style="flex:1">
+            <div id="kr-wis-bevestig-tekst" style="font-weight:600;margin-bottom:.35rem">
+              Wis alle eerdere reizen? Dit kan niet ongedaan worden gemaakt.
+            </div>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.35rem">
+              <button id="kr-wis-bevestig-ok" class="btn btn-primary btn-sm" type="button">
+                Ja, alles wissen
+              </button>
+              <button id="kr-wis-bevestig-annuleer" class="btn btn-outline btn-sm" type="button">
+                Annuleren
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail-weergave (zichtbaar zodra een record is geopend voor herbekijk) -->
+  <div id="kr-scherm-e-detail" style="display:none">
+    <div class="card">
+      <div class="card-header" style="align-items:flex-start;gap:.75rem;flex-wrap:wrap">
+        <div>
+          <h3 style="margin:0" id="kr-herbekijk-titel">Herbekijk reis</h3>
+          <div id="kr-herbekijk-sub" class="text-muted" style="font-size:.78rem;margin-top:.25rem;font-weight:normal"></div>
+        </div>
+        <button id="kr-herbekijk-terug" class="btn btn-outline btn-sm" type="button">
+          ← Terug naar lijst
+        </button>
+      </div>
+      <div class="card-body">
+        <div id="kr-herbekijk-inhoud"></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /data-kr-e-scroll -->
+</section>
+
+<!-- ── Voetstap: enige route-"Volgende" (ITEM-0150 AC-22) ─────────── -->
+<nav class="lean-voetstap" data-lean-voetstap style="flex:0 0 auto;margin-top:1rem">
+  <button type="button" class="lean-voetstap-terug"
+          onclick="navigeer('lean-gql-playground')">‹ GraphQL Playground</button>
+  <button type="button" class="lean-voetstap-volgende"
+          data-volgende-page="losse-situatie-testen"
+          onclick="navigeer('losse-situatie-testen')">Losse situatie testen →</button>
+</nav>
+</div><!-- /page-fill-root -->
+
+<!-- ── Scoped styling voor de tijdlijn en badges ──────────────────── -->
+<style>
+  /* ═════════════════════════════════════════════════════════════════
+     ITEM-0161 fase C — page-fill-shell hooks voor ketentest-reis
+     ─────────────────────────────────────────────────────────────────
+     - Elk scherm (A/B/E) vult de resterende hoogte ALLEEN wanneer het
+       ZICHTBAAR is. De inline `display:none` van de bestaande
+       schermwissel-mechaniek wint tegen deze CSS-regel (specificity van
+       inline style > class), dus verborgen schermen blijven verborgen.
+       Zichtbare schermen krijgen flex-column met min-height:0 zodat hun
+       kinderen (vaste zone + scroll-zone) de hoogte correct verdelen.
+     - .kr-sticky-kop: sticky wrapper rondom aansluit-indicator +
+       casuslijn-strip + situatie-strip + slot-hint. Blijft plakken
+       zolang de gebruiker door de kr-tijdlijn scrolt (AC-C.4).
+     ═════════════════════════════════════════════════════════════════ */
+  #page-container.page--fill .kr-schermtoken {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  /* Scherm A — vaste zone bovenaan, twee kolommen scrollen daaronder. */
+  #page-container.page--fill #kr-scherm-a .page-fill-body {
+    flex: 1;
+    min-height: 0;
+  }
+  /* Scherm B — sticky kop plakt binnen data-kr-b-scroll. Wrapper krijgt
+     een neutrale surface, dunne onderrand die zichtbaar wordt bij
+     scrollen; geen animatie/kleur (lean §5).
+     ITEM-0161 herwerk — kop compacter (padding + margin kleiner) zodat
+     de detail-scroll-zone eronder een bruikbare hoogte behoudt
+     (streef >= ~300px op 768px viewport). */
+  .kr-sticky-kop {
+    position: sticky;
+    top: 0;
+    z-index: 22;
+    background: var(--kleur-wit);
+    border-bottom: 1px solid var(--kleur-lijn);
+    padding-bottom: .2rem;
+    margin: 0 0 .3rem;
+  }
+  /* Scherm E — data-kr-e-scroll neemt de resterende hoogte. */
+  #page-container.page--fill #kr-scherm-e [data-kr-e-scroll] {
+    flex: 1;
+    min-height: 0;
+  }
+  /* ITEM-0138 fase 1a — Reis-strip (Zone A). Sticky bovenaan scherm B,
+     horizontaal scrollbaar; één klikbare kaart per kaart-groep. De strip
+     vervangt de oude bolletjes-strip uit ITEM-0106 (historische klasse-
+     namen weggelaten om AC-7 negatief-bewijs-scan niet te triggeren).
+     CSS-klassen zijn semantisch benoemd: -actief, -afgerond, -toekomst;
+     pijlen tussen kaarten geven de reis-richting. */
+  .kr-situatie-strip {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    /* ITEM-0161 herwerk — compactere marges/padding zodat de sticky kop
+       minder verticale ruimte pakt en de detail-zone eronder ruimer wordt. */
+    margin: 0 0 .35rem;
+    padding: 3px 0;
+    background: var(--kleur-wit);
+    border-bottom: 1px solid var(--kleur-vlak-zacht);
+  }
+  /* ITEM-0155 fase B AC 17 (c) — .kr-kaart-* CSS is verwijderd.
+     De ITEM-0138 kaart-strip is vervangen door de reisstap-tegels van
+     ITEM-0153 (.stappenstrip / .staptegel, lager in dit bestand). De
+     .kr-situatie-strip-container hierboven blijft omdat de tegel-strip
+     hem hergebruikt (sticky-gedrag geldt nu voor .stappenstrip). */
+
+  /* ITEM-0158 — Aansluit-indicator pill (read-only, geen decoratieve
+     zijstreep; kleur uitsluitend voor de stand-tekst). */
+  .kr-aansluit-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .1rem .5rem;
+    border-radius: 0;
+    background: var(--kleur-wit);
+    color: var(--kleur-inkt-2);
+    font-size: .74rem;
+    font-weight: 600;
+    border: 1px solid var(--kleur-lijn);
+  }
+
+  /* ITEM-0158 — Gedimde reisstap-tegel bij LR-uit. Blijft in de DOM
+     (tegelCount ongewijzigd), maar visueel duidelijk minder prominent.
+     Geen kleur-signaal (kleur uitsluitend voor uitkomsten conform
+     lean-samenhang-plan §5); dimming via opacity + gestreepte rand. */
+  .staptegel.staptegel-lr-uit {
+    opacity: .45;
+    background: var(--kleur-vlak-zacht);
+    cursor: not-allowed;
+  }
+  .staptegel.staptegel-lr-uit:hover { opacity: .55; }
+
+  /* Tijdlijn — sinds ITEM-0153 gedegradeerd tot stap-paneel-container.
+     De historische verticale zijstreep (border-left) is verwijderd
+     conform lean-samenhang-plan §5 (kleur uitsluitend voor uitkomsten;
+     geen decoratieve zijstrepen). AC-A12. */
+  .kr-tijdlijn {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  .kr-tijdlijn-item {
+    position: relative;
+    padding: .35rem 0 .85rem 0;
+  }
+  .kr-tijdlijn-item::before {
+    content: '';
+    position: absolute;
+    left: -1.94rem;
+    top: .55rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 0;
+    background: var(--kleur-lijn-sterk);
+    border: 2px solid var(--kleur-wit);
+    box-shadow: 0 0 0 1px var(--kleur-lijn-sterk);
+  }
+  .kr-tijdlijn-item.kr-afgerond::before {
+    background: var(--kleur-paars);
+    box-shadow: 0 0 0 1px var(--kleur-paars);
+  }
+  .kr-tijdlijn-item.kr-actief::before {
+    background: var(--kleur-paars);
+    box-shadow: 0 0 0 3px var(--kleur-paars);
+  }
+  .kr-tijdlijn-item.kr-toekomst {
+    opacity: .55;
+  }
+  .kr-tijdlijn-kop {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem;
+    flex-wrap: wrap;
+  }
+  .kr-tijdlijn-titel {
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--kleur-inkt-2);
+  }
+  .kr-tijdlijn-meta {
+    font-size: .74rem;
+    color: var(--kleur-gedempt);
+  }
+  /* ITEM-0104 — status-kleurcodering op de tijdlijn-meta. Wachten ≠ fail:
+     wachten is violet/amber (dezelfde tint als .kr-wacht-indicator),
+     geslaagd is groen, afgekeurd/niet-ontvangen zijn rood. */
+  .kr-tijdlijn-meta.kr-meta-geslaagd       { color: var(--status-gelukt); font-weight: 600; }
+  .kr-tijdlijn-meta.kr-meta-afgekeurd      { color: var(--status-fout); font-weight: 600; }
+  .kr-tijdlijn-meta.kr-meta-niet-ontvangen { color: var(--status-fout); font-weight: 600; }
+  .kr-tijdlijn-meta.kr-meta-wachtend       { color: var(--kleur-paars); font-weight: 600; }
+  /* ITEM-0142 — overgeslagen: neutraal-grijs (leverancier speelt zelf). */
+  .kr-tijdlijn-meta.kr-meta-overgeslagen   { color: var(--kleur-gedempt); font-weight: 600; }
+  .kr-wacht-indicator {
+    margin-top: .35rem;
+    font-size: .78rem;
+    color: var(--kleur-paars);
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+  }
+  .kr-wacht-indicator::before {
+    content: '⏳';
+  }
+  /* Staptype-badges. Indigo = ontvangend (sandbox → leverancier),
+     Violet = bronhouder (leverancier → sandbox), grijs = informerend. */
+  .kr-staptype {
+    display: inline-block;
+    font-size: .64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    padding: .15rem .5rem;
+    border-radius: 0;
+  }
+  .kr-staptype-ontvangend  { background: var(--kleur-vlak-zacht); color: var(--kleur-paars); }
+  .kr-staptype-bronhouder  { background: var(--kleur-vlak-zacht); color: var(--kleur-paars); }
+  .kr-staptype-informerend { background: var(--kleur-vlak-zacht);                  color: var(--kleur-gedempt); }
+
+  .kr-idlijst { margin: 0; padding: 0; font-size: .82rem; }
+  .kr-idlijst dt { font-weight: 600; margin-top: .25rem; color: var(--kleur-inkt-2); }
+  .kr-idlijst dd { margin: 0 0 .25rem 0; color: var(--kleur-gedempt); word-break: break-all; }
+  .kr-idlijst dd code { font-family: var(--font-mono, monospace); font-size: .78rem; }
+
+  /* Info-panel op scherm A. */
+  .kr-info-titel { font-weight: 600; font-size: .95rem; margin-bottom: .35rem; }
+  .kr-info-tabel { width: 100%; font-size: .82rem; border-collapse: collapse; margin: .25rem 0 .75rem 0; }
+  .kr-info-tabel th, .kr-info-tabel td { text-align: left; padding: .25rem .35rem; }
+  .kr-info-tabel th { color: var(--kleur-gedempt); font-weight: 500; width: 8.5rem; }
+  .kr-info-pad {
+    background: var(--kleur-vlak-zacht);
+    padding: .5rem .65rem;
+    border-radius: 0;
+    font-size: .82rem;
+    line-height: 1.5;
+  }
+
+  /* ── ITEM-0102 · fase 3b — klikbare tijdlijn + detail-paneel ─── */
+  .kr-tijdlijn-item.kr-klikbaar { cursor: pointer; }
+  .kr-tijdlijn-item.kr-klikbaar:hover { background: var(--nav-actief-vlak); border-radius: 0; }
+  .kr-tijdlijn-item.kr-geopend {
+    background: var(--kleur-vlak-zacht);
+    border-radius: 0;
+    padding-left: .35rem;
+  }
+  .kr-tijdlijn-hint {
+    font-size: .68rem;
+    color: var(--kleur-paars);
+    margin-top: .15rem;
+    letter-spacing: .02em;
+    opacity: .75;
+  }
+
+  .kr-detail-paneel {
+    margin-top: 1rem;
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-lijn-sterk);
+    border-radius: 0;
+    padding: 1rem 1.25rem;
+    box-shadow: none;
+  }
+  .kr-detail-kop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    border-bottom: 1px solid var(--kleur-lijn-sterk);
+    padding-bottom: .5rem;
+    margin-bottom: .75rem;
+  }
+  .kr-detail-koptitel {
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--kleur-inkt-2);
+  }
+  .kr-detail-blok {
+    margin-bottom: 1rem;
+    padding: .75rem 0;
+    border-top: 1px dashed var(--kleur-lijn);
+  }
+  .kr-detail-blok:first-of-type { border-top: 0; padding-top: 0; }
+  .kr-detail-titel {
+    font-weight: 600;
+    font-size: .88rem;
+    color: var(--kleur-paars);
+    margin-bottom: .35rem;
+  }
+  .kr-detail-uitleg {
+    font-size: .78rem;
+    color: var(--kleur-gedempt);
+    margin-bottom: .5rem;
+    line-height: 1.45;
+  }
+  .kr-detail-label {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    font-weight: 700;
+    color: var(--kleur-gedempt);
+    margin-top: .5rem;
+    margin-bottom: .25rem;
+  }
+  .kr-detail-mono {
+    background: var(--kleur-vlak-zacht);
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    padding: .5rem .65rem;
+    font-family: var(--font-mono, monospace);
+    font-size: .74rem;
+    line-height: 1.4;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .kr-detail-onbekend {
+    background: var(--kleur-vlak-zacht);
+    color: var(--kleur-gedempt);
+    padding: .5rem .65rem;
+    border-radius: 0;
+    font-size: .78rem;
+    font-style: italic;
+  }
+  .kr-detail-tweekolom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+  }
+  @media (max-width: 780px) {
+    .kr-detail-tweekolom { grid-template-columns: 1fr; }
+  }
+  .kr-detail-kernvelden {
+    background: var(--kleur-vlak-zacht);
+    padding: .5rem .65rem;
+    border-radius: 0;
+    margin-bottom: .5rem;
+  }
+  .kr-detail-rij {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+    font-size: .76rem;
+    padding: .1rem 0;
+    color: var(--kleur-inkt-2);
+  }
+  .kr-detail-key {
+    font-weight: 600;
+    color: var(--kleur-gedempt);
+    flex-shrink: 0;
+  }
+  .kr-detail-status code { font-size: .82rem; font-weight: 600; }
+  .kr-detail-verschil-ok {
+    background: var(--kleur-wit);
+    color: var(--status-gelukt);
+    padding: .5rem .65rem;
+    border-radius: 0;
+    font-size: .8rem;
+    margin-top: .5rem;
+    font-weight: 500;
+  }
+  .kr-detail-verschil-fail {
+    background: var(--kleur-wit);
+    color: var(--status-fout);
+    padding: .5rem .65rem;
+    border-radius: 0;
+    font-size: .8rem;
+    margin-top: .5rem;
+    font-weight: 500;
+  }
+  .kr-detail-tabel {
+    width: 100%;
+    font-size: .78rem;
+    border-collapse: collapse;
+    margin-top: .35rem;
+  }
+  .kr-detail-tabel th, .kr-detail-tabel td {
+    text-align: left;
+    padding: .35rem .5rem;
+    border-bottom: 1px solid var(--kleur-lijn);
+    vertical-align: top;
+  }
+  .kr-detail-tabel th {
+    background: var(--kleur-vlak-zacht);
+    color: var(--kleur-gedempt);
+    font-weight: 600;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .kr-detail-tabel code { font-size: .74rem; }
+  .kr-detail-klasse { margin-top: .75rem; }
+  .kr-detail-klasseregel {
+    font-size: .74rem;
+    color: var(--kleur-gedempt);
+    margin: .15rem 0 .35rem 0;
+    font-style: italic;
+  }
+  .kr-detail-errors {
+    margin: .5rem 0 0 1.25rem;
+    padding: 0;
+    font-size: .78rem;
+    color: var(--status-fout);
+  }
+  .kr-detail-errors li { margin-bottom: .2rem; }
+
+  /* ── ITEM-0147 Fase C — Regeltoetsing-sectie in stap-paneel ── */
+  /* Kleur uitsluitend op de uitkomst-badges (LEAN-plan §5): groen voor
+     conform, rood voor overtreden. De code-tekst en sectie-kop blijven
+     neutraal, zonder decoratieve accenten. */
+  .kr-detail-regeltoets {
+    margin-top: .65rem;
+    padding-top: .55rem;
+    border-top: 1px solid var(--kleur-lijn);
+  }
+  .kr-detail-regeltoets .kr-detail-label {
+    text-transform: uppercase;
+    font-size: .7rem;
+    letter-spacing: .04em;
+    color: var(--kleur-gedempt);
+    font-weight: 700;
+    margin-bottom: .35rem;
+  }
+  .kr-regeltoets-lijst { list-style: none; padding: 0; margin: 0; }
+  .kr-regeltoets-item {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: .55rem;
+    align-items: baseline;
+    padding: .3rem 0;
+    border-bottom: 1px solid var(--kleur-vlak-zacht);
+    font-size: .78rem;
+  }
+  .kr-regeltoets-item:last-child { border-bottom: 0; }
+  .kr-regeltoets-code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: var(--kleur-inkt-2);
+    font-weight: 600;
+  }
+  .kr-regeltoets-badge {
+    display: inline-block;
+    font-weight: 600;
+    padding: .05em .5em;
+    border-radius: 0;
+    font-size: .72rem;
+  }
+  .kr-regeltoets-badge.conform    { background: var(--kleur-wit); color: var(--status-gelukt); border: 1px solid var(--status-gelukt); }
+  .kr-regeltoets-badge.overtreden { background: var(--kleur-wit); color: var(--status-fout); border: 1px solid var(--status-fout); }
+  .kr-regeltoets-uitleg { color: var(--kleur-inkt-2); font-size: .78rem; }
+
+  /* ITEM-0147 Fase C AC 16 — tegel-meta voor inhoudelijke overtreding.
+     Zelfde rode familie als afgekeurd; iets fellere rand-tint voor visueel
+     onderscheid in de reisstap-strip. */
+  .kr-meta-inhoud-overtreden {
+    background: var(--kleur-wit);
+    color: var(--status-fout);
+    border-color: var(--status-fout);
+  }
+
+  /* ── ITEM-0139 fase 2a — Drie sub-blokken binnen "Registreer record" ── */
+  /* Sub-blok = vaste ordening (Nu jij / Waarden / Sandbox-reactie) binnen
+     de wacht-op-leverancier-invoerkaart. Elk sub-blok krijgt een discrete
+     header (kleine caps, indigo) en een compacte content-strook.        */
+  .kr-subblok {
+    margin-top: .85rem;
+    padding-top: .55rem;
+    border-top: 1px solid var(--kleur-lijn);
+  }
+  .kr-subblok:first-of-type { border-top: 0; padding-top: .35rem; margin-top: .35rem; }
+  .kr-subblok-titel {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    font-weight: 700;
+    color: var(--kleur-paars);
+    margin-bottom: .35rem;
+  }
+  .kr-subblok-uitleg {
+    margin: .1rem 0 .35rem 0;
+    font-size: .82rem;
+    line-height: 1.5;
+    color: var(--kleur-inkt-2);
+  }
+  .kr-nu-jij .kr-subblok-uitleg {
+    background: var(--kleur-vlak-zacht);
+    padding: .55rem .7rem;
+    border-radius: 0;
+    color: var(--kleur-paars);
+    font-weight: 500;
+  }
+  .kr-sandbox-reactie .kr-subblok-uitleg {
+    background: var(--kleur-wit);
+    padding: .55rem .7rem;
+    border-radius: 0;
+    color: var(--status-gelukt);
+    font-size: .8rem;
+  }
+
+  /* ── ITEM-0139 fase 2a — 2-koloms veld+waarde-tabel ─────────── */
+  /* Vervangt de eerdere 4/5-koloms .kr-detail-tabel-structuur in de
+     wacht-op-leverancier-invoerkaart. Alleen veldnaam en waarde zijn
+     kolommen; datatype/verplicht/regel verhuizen naar de ⓘ-tooltip.  */
+  .kr-veldtabel {
+    width: 100%;
+    font-size: .8rem;
+    border-collapse: collapse;
+    margin-top: .35rem;
+  }
+  .kr-veldtabel td {
+    padding: .4rem .5rem;
+    border-bottom: 1px solid var(--kleur-vlak-zacht);
+    vertical-align: top;
+  }
+  .kr-veldtabel tr:last-child td { border-bottom: 0; }
+  .kr-veldtabel code { font-size: .78rem; }
+  .kr-veldnaam-cel {
+    width: 45%;
+    color: var(--kleur-inkt-2);
+  }
+  .kr-veldwaarde-cel {
+    color: var(--kleur-inkt-2);
+    word-break: break-word;
+  }
+  .kr-veld-verplicht {
+    color: var(--status-fout);
+    font-weight: 700;
+    margin-left: .15rem;
+  }
+
+  /* ── ITEM-0139 fase 2a — ⓘ-tooltip per veld ─────────────────── */
+  /* De tooltip toont datatype, verplicht-status en regelcode(s). De TR-
+     codes uit VELD_KLASSEN blijven bereikbaar via hover én focus (user-
+     eis: geen dekkingsverlies).                                        */
+  .kr-veld-tooltip {
+    display: inline-block;
+    position: relative;
+    margin-left: .35rem;
+    cursor: help;
+    color: var(--kleur-paars);
+    font-size: .8rem;
+    line-height: 1;
+    user-select: none;
+  }
+  .kr-veld-tooltip:focus { outline: 2px solid var(--kleur-paars); outline-offset: 2px; border-radius: 0; }
+  .kr-veld-tooltip-inhoud {
+    display: none;
+    position: absolute;
+    top: 1.4em;
+    left: 0;
+    z-index: 20;
+    min-width: 16rem;
+    max-width: 24rem;
+    background: var(--kleur-inkt-2);
+    color: var(--kleur-vlak-zacht);
+    padding: .5rem .65rem;
+    border-radius: 0;
+    font-size: .74rem;
+    line-height: 1.4;
+    box-shadow: 0 6px 20px rgba(15,23,42,.25);
+    white-space: normal;
+    text-align: left;
+  }
+  .kr-veld-tooltip:hover .kr-veld-tooltip-inhoud,
+  .kr-veld-tooltip:focus .kr-veld-tooltip-inhoud,
+  .kr-veld-tooltip:focus-within .kr-veld-tooltip-inhoud { display: block; }
+  .kr-veld-tooltip-regel {
+    display: block;
+    margin-bottom: .2rem;
+  }
+  .kr-veld-tooltip-regel:last-child { margin-bottom: 0; }
+  .kr-veld-tooltip-key {
+    display: inline-block;
+    min-width: 4.5rem;
+    color: var(--kleur-gedempt);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: .68rem;
+    letter-spacing: .04em;
+  }
+  .kr-veld-tooltip code { background: var(--kleur-inkt-2); padding: 0 .25rem; border-radius: 0; font-size: .72rem; }
+
+  /* ── ITEM-0139 fase 2b — Systeem-gegenereerde veld-chips ────── */
+  /* Drie chip-varianten: 'gegenereerd' (verse PK), 'overgenomen' (FK),
+     'vastlegging' (vaststellingMoment). Auto-velden zijn read-only,
+     krijgen een klok/tandwiel-icoon en tonen géén verplicht-indicator.  */
+  .kr-veldrij.kr-auto-veld td.kr-veldnaam-cel {
+    background: var(--kleur-vlak-zacht);
+  }
+  .kr-veldrij.kr-auto-veld td.kr-veldwaarde-cel {
+    color: var(--kleur-gedempt);
+    font-style: italic;
+  }
+  .kr-veld-chip {
+    display: inline-block;
+    font-size: .66rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: .1rem .45rem;
+    border-radius: 0;
+    margin-left: .35rem;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .kr-veld-chip::before {
+    margin-right: .25rem;
+    font-style: normal;
+    font-weight: normal;
+  }
+  .kr-veld-chip-gegenereerd {
+    background: var(--kleur-vlak-zacht);
+    color: var(--kleur-paars);
+  }
+  .kr-veld-chip-gegenereerd::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    mask: url('/img/lucide/settings.svg') center/contain no-repeat;
+    -webkit-mask: url('/img/lucide/settings.svg') center/contain no-repeat;
+    vertical-align: middle;
+    margin-right: .2rem;
+  }
+  .kr-veld-chip-overgenomen {
+    background: var(--kleur-vlak-zacht);
+    color: var(--status-bezig);
+  }
+  .kr-veld-chip-overgenomen::before { content: '↺'; }
+  .kr-veld-chip-vastlegging {
+    background: var(--kleur-wit);
+    color: var(--status-waarschuwing);
+  }
+  .kr-veld-chip-vastlegging::before { content: '⏱'; }
+
+  /* ── ITEM-0139 dev-iteratie 2 — Twee visueel gescheiden veldgroepen ── */
+  /* Sub-blok "Waarden die je invult" bevat twee groepen: leverancier-
+     invoer (bovenaan, geen extra kop — sub-blok-titel dekt) en auto-
+     gezette velden (gedempt, met expliciete groepskop). Projectleider-
+     bevinding: kop en inhoud moeten overeenkomen; systeem-gegenereerde
+     velden staan apart (redesign-doc Zone B).                          */
+  .kr-veldgroep { margin-top: .35rem; }
+  .kr-veldgroep-invoer { margin-top: .25rem; }
+  .kr-veldgroep-auto {
+    margin-top: .75rem;
+    padding-top: .45rem;
+    border-top: 1px dashed var(--kleur-lijn);
+    opacity: .92;
+  }
+  .kr-veldgroep-kop {
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    font-weight: 700;
+    color: var(--kleur-gedempt);
+    margin-bottom: .2rem;
+  }
+  .kr-veldtabel.kr-veldtabel-auto {
+    font-size: .76rem;
+    opacity: .95;
+  }
+  .kr-veldtabel.kr-veldtabel-auto td {
+    padding: .3rem .5rem;
+  }
+
+  /* ── Scherm D — Eindoordeel ────────────────────────────────── */
+  /* ITEM-0153 fase A AC-A12 — .kr-eindoordeel-*: border-left vervangen door
+     border rondom conform lean-samenhang-plan §5 (geen decoratieve zijstrepen). */
+  .kr-eindoordeel { margin-top: 1rem; }
+  .kr-eindoordeel-ok   { background: var(--kleur-wit); color: var(--status-gelukt); border: 2px solid var(--status-gelukt); }
+  .kr-eindoordeel-fail { background: var(--kleur-wit); color: var(--status-fout); border: 2px solid var(--status-fout); }
+  .kr-eindoordeel-rij-ok td:nth-child(2) { color: var(--status-gelukt); font-weight: 600; }
+  .kr-eindoordeel-rij-fail td:nth-child(2) { color: var(--status-fout); font-weight: 600; }
+
+  /* ── ITEM-0103 · fase 4 — Tabbladen + Scherm E ──────────────── */
+  .kr-tabs {
+    display: flex;
+    gap: .35rem;
+    border-bottom: 1px solid var(--kleur-lijn-sterk);
+    /* ITEM-0161 herwerk — kleinere margin zodat scherm B sticky-kop hoger begint. */
+    margin-bottom: .4rem;
+  }
+  .kr-tab {
+    background: transparent;
+    border: 0;
+    /* ITEM-0161 herwerk — compactere padding + font-size. */
+    padding: .35rem .7rem;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--kleur-gedempt);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .kr-tab:hover { color: var(--kleur-paars); }
+  .kr-tab.kr-tab-actief {
+    color: var(--kleur-inkt);
+    border-bottom-color: var(--kleur-donkergroen);
+  }
+
+  .kr-historie-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: .65rem .8rem;
+    margin-bottom: .5rem;
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-lijn-sterk);
+    border-radius: 0;
+    cursor: pointer;
+    transition: background .1s;
+  }
+  .kr-historie-item:hover {
+    background: var(--kleur-vlak-zacht);
+  }
+  .kr-historie-item-titel {
+    font-weight: 600;
+    font-size: .9rem;
+    color: var(--kleur-inkt-2);
+    margin-bottom: .25rem;
+  }
+  .kr-historie-item-meta {
+    font-size: .76rem;
+    color: var(--kleur-gedempt);
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .kr-historie-item-oordeel-ok {
+    color: var(--status-gelukt);
+    font-weight: 600;
+  }
+  .kr-historie-item-oordeel-fail {
+    color: var(--status-fout);
+    font-weight: 600;
+  }
+  .kr-historie-leeg {
+    padding: 1.5rem .5rem;
+    text-align: center;
+    color: var(--kleur-gedempt);
+    font-size: .88rem;
+    font-style: italic;
+  }
+  .kr-herbekijk-fallback {
+    padding: 1rem 1.25rem;
+    background: var(--kleur-wit);
+    color: var(--status-waarschuwing);
+    border-radius: 0;
+    border: 1px solid var(--status-waarschuwing);
+    font-size: .88rem;
+  }
+
+  /* ── ITEM-0110 — Situatie-kaarten met openklapbare deelstappen ─── */
+  /* Elke situatie is een kaart met kop (nummer + naam + badges + status);
+     na openklap komen daaronder de deelstap-rijen. Klik op een deelstap-rij
+     opent inline het detail (notificatie-payload of query/vars/response).
+     Stijl gespiegeld aan docs/opvang-modus/ketentest-reis-ontwerp.artifact.html
+     §2 (.sit-card / .steps / .step / .sq).                            */
+  .kr-situatie-body {
+    margin-top: .5rem;
+    padding: .65rem .75rem;
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-lijn-sterk);
+    border-radius: 0;
+  }
+  .kr-deelstappen {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .kr-deelstap {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .55rem;
+    border-radius: 0;
+    background: var(--kleur-vlak-zacht);
+    font-size: .82rem;
+    color: var(--kleur-gedempt);
+    cursor: pointer;
+    transition: background .1s, box-shadow .1s;
+  }
+  .kr-deelstap:hover {
+    background: var(--kleur-vlak-zacht);
+  }
+  .kr-deelstap:focus-visible {
+    outline: 2px solid var(--kleur-paars);
+    outline-offset: 2px;
+  }
+  .kr-deelstap.kr-deelstap-open {
+    background: var(--kleur-vlak-zacht);
+    box-shadow: inset 0 0 0 1px var(--kleur-lijn-sterk);
+  }
+  .kr-deelstap-naam {
+    flex: 1 1 auto;
+    color: var(--kleur-inkt-2);
+  }
+  .kr-deelstap-query {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: .72rem;
+    color: var(--kleur-gedempt);
+    background: transparent;
+    padding: 0;
+  }
+  .kr-deelstap-status {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: .72rem;
+    font-weight: 700;
+    padding: .1rem .45rem;
+    border-radius: 0;
+    background: var(--kleur-vlak-zacht);
+    color: var(--kleur-gedempt);
+    white-space: nowrap;
+  }
+  .kr-deelstap-status.kr-deelstap-status-ok {
+    background: var(--kleur-wit);
+    color: var(--status-gelukt);
+  }
+  .kr-deelstap-status.kr-deelstap-status-fail {
+    background: var(--kleur-wit);
+    color: var(--status-fout);
+  }
+  .kr-deelstap-status.kr-deelstap-status-neutraal {
+    background: var(--kleur-vlak-zacht);
+    color: var(--kleur-gedempt);
+  }
+  .kr-deelstap-detail {
+    margin-top: .75rem;
+    padding: .75rem .85rem;
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Notificatie-badge — violet, analoog aan het artifact (.pill.notif). */
+  .kr-staptype-notificatie {
+    background: var(--kleur-vlak-zacht);
+    color: var(--kleur-paars);
+  }
+  /* Raadpleeg-badge — cyaan/indigo, analoog aan het artifact (.pill.raad). */
+  .kr-staptype-raadpleeg {
+    background: var(--kleur-vlak-zacht);
+    color: var(--status-bezig);
+  }
+
+  /* Placeholder voor nog-niet-gevulde gecorreleerde ID (leveringID S8). */
+  .kr-id-placeholder {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: .78rem;
+    color: var(--kleur-gedempt);
+    font-style: italic;
+  }
+
+  /* ── ITEM-0119 — Routerings-legenda + partij-overzicht + flow-diagrammen
+     Bron: docs/opvang-modus/reis-routing-ontwerp.mockup.html
+     Teal (--jij) = jouw software, indigo (--sandbox) = de sandbox.        */
+  .kr-tijdlijn {
+    /* De situatie-kaarten (ITEM-0119) hebben hun eigen omlijning; de
+       verticale spine van de tijdlijn (::before-marker) staat drift met
+       de kaart-lay-out in de weg. We laten de tijdlijn een kale lijst
+       zijn en de kaarten dragen zelf de visuele structuur. */
+    border-left: 0;
+    padding-left: 0;
+  }
+  .kr-tijdlijn-item::before { display: none; }
+
+  :root {
+    --kr-jij: var(--status-gelukt);
+    --kr-jij-soft: var(--kleur-vlak-zacht);
+    --kr-jij-ink: var(--status-gelukt);
+    --kr-sandbox: var(--kleur-paars);
+    --kr-sandbox-soft: var(--kleur-vlak-zacht);
+    --kr-sandbox-ink: var(--kleur-paars);
+  }
+
+  .kr-legenda-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .85rem;
+    margin-bottom: .85rem;
+  }
+  @media (max-width: 620px) {
+    .kr-legenda-card { grid-template-columns: 1fr; }
+  }
+  .kr-dest {
+    border-radius: 0;
+    padding: .85rem 1rem;
+    border: 1px solid transparent;
+  }
+  .kr-dest-jij {
+    background: var(--kr-jij-soft);
+    border-color: color-mix(in srgb, var(--kr-jij) 30%, transparent);
+  }
+  .kr-dest-sandbox {
+    background: var(--kr-sandbox-soft);
+    border-color: color-mix(in srgb, var(--kr-sandbox) 30%, transparent);
+  }
+  .kr-dest h4 {
+    margin: 0 0 .3rem;
+    font-size: .95rem;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+  }
+  .kr-dest-jij h4 { color: var(--kr-jij-ink); }
+  .kr-dest-sandbox h4 { color: var(--kr-sandbox-ink); }
+  .kr-dest p {
+    margin: 0;
+    font-size: .82rem;
+    color: var(--kleur-gedempt);
+  }
+  .kr-dot {
+    width: .7rem;
+    height: .7rem;
+    border-radius: 0;
+    display: inline-block;
+    flex: none;
+  }
+  .kr-dot-jij { background: var(--kr-jij); }
+  .kr-dot-sandbox { background: var(--kr-sandbox); }
+
+  /* Partij-overzicht */
+  .kr-partijen-card {
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    padding: .75rem 1rem;
+    margin-bottom: .85rem;
+  }
+  .kr-partijen-lijst {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .kr-partij {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+    padding: .5rem .65rem;
+    border-radius: 0;
+    background: var(--kleur-vlak-zacht);
+    border: 1px solid var(--kleur-lijn);
+  }
+  .kr-partij-rol {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--kleur-gedempt);
+    min-width: 8.5rem;
+  }
+  .kr-partij-naam { font-weight: 600; color: var(--kleur-inkt-2); }
+  .kr-partij-code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: .78rem;
+    color: var(--kleur-gedempt);
+  }
+  .kr-partij-spacer { flex: 1; }
+  .kr-switch-hint {
+    margin: .35rem 0 0;
+    font-size: .78rem;
+    color: var(--kleur-gedempt);
+  }
+
+  .kr-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .74rem;
+    font-weight: 700;
+    padding: .18rem .5rem;
+    border-radius: 0;
+    white-space: nowrap;
+  }
+  .kr-chip-jij { background: var(--kr-jij-soft); color: var(--kr-jij-ink); }
+  .kr-chip-sandbox { background: var(--kr-sandbox-soft); color: var(--kr-sandbox-ink); }
+  .kr-chip .kr-dot { width: .5rem; height: .5rem; }
+
+  /* Schakelaar (mockup .switch/.seg) */
+  .kr-switch {
+    display: inline-flex;
+    border: 1px solid var(--kleur-lijn-sterk);
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--kleur-wit);
+  }
+  .kr-seg {
+    font-family: inherit;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    border: 0;
+    background: transparent;
+    color: var(--kleur-gedempt);
+    padding: .32rem .72rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .32rem;
+    transition: background .15s ease, color .15s ease;
+  }
+  .kr-seg:focus-visible {
+    outline: 2px solid var(--kleur-paars);
+    outline-offset: -2px;
+  }
+  .kr-seg-dot {
+    width: .5rem;
+    height: .5rem;
+    border-radius: 0;
+    opacity: .55;
+    background: currentColor;
+  }
+  .kr-seg[data-mode="sandbox"] .kr-seg-dot { background: var(--kr-sandbox); }
+  .kr-seg[data-mode="jij"] .kr-seg-dot { background: var(--kr-jij); }
+  .kr-seg-actief { color: var(--kleur-wit); }
+  .kr-seg-actief .kr-seg-dot { opacity: 1; background: var(--kleur-wit); }
+  .kr-seg-actief[data-mode="sandbox"] { background: var(--kr-sandbox); }
+  .kr-seg-actief[data-mode="jij"] { background: var(--kr-jij); }
+
+  /* Situatie-kop (mockup .sit-head/.sit-code/.sit-title) */
+  .kr-sit-head {
+    display: flex;
+    align-items: baseline;
+    gap: .6rem;
+    flex-wrap: wrap;
+    margin-bottom: .15rem;
+  }
+  .kr-sit-code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: .74rem;
+    font-weight: 700;
+    color: var(--kleur-gedempt);
+    border: 1px solid var(--kleur-lijn-sterk);
+    border-radius: 0;
+    padding: .1rem .4rem;
+  }
+  .kr-sit-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+
+  /* Rol-uitleg boven het flow-diagram */
+  .kr-rol-uitleg {
+    color: var(--kleur-gedempt);
+    font-size: .88rem;
+    margin: .1rem 0 .8rem;
+  }
+  .kr-rol-uitleg b { color: var(--kleur-inkt-2); font-weight: 600; }
+
+  /* Stroom (mockup .stroom/.stap/.rail/.bol/.lijn) */
+  .kr-stroom {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: .35rem 0 .5rem;
+  }
+  .kr-stap {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    column-gap: .7rem;
+  }
+  .kr-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .kr-bol {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 0;
+    flex: none;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--kleur-wit);
+  }
+  .kr-bol-uit { background: var(--kr-jij); }
+  .kr-bol-in  { background: var(--kr-sandbox); }
+  .kr-lijn {
+    width: 2px;
+    flex: 1;
+    background: var(--kleur-lijn-sterk);
+    min-height: .5rem;
+  }
+  .kr-stap-body {
+    padding-bottom: 1rem;
+  }
+  .kr-stap:last-child .kr-stap-body {
+    padding-bottom: 0;
+  }
+  .kr-richting {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    flex-wrap: wrap;
+    font-size: .92rem;
+    font-weight: 600;
+    margin-bottom: .2rem;
+  }
+  .kr-van, .kr-naar { color: var(--kleur-inkt-2); }
+  .kr-naar-arrow { color: var(--kleur-gedempt); }
+  .kr-msg {
+    font-size: .86rem;
+    color: var(--kleur-gedempt);
+    margin: 0;
+  }
+  .kr-msg code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: .78rem;
+    color: var(--kleur-inkt-2);
+    background: var(--kleur-vlak-zacht);
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    padding: .05rem .32rem;
+  }
+  /* ITEM-0153 fase A AC-A12 — .kr-noot: border-left verwijderd; achter-
+     grondkleur + volledige rand houden de noot visueel onderscheidend. */
+  .kr-noot {
+    margin-top: .4rem;
+    font-size: .84rem;
+    color: var(--kleur-gedempt);
+    background: var(--kleur-vlak-zacht);
+    border: 1px solid var(--kleur-lijn-sterk);
+    padding: .45rem .6rem;
+    border-radius: 0;
+  }
+  .kr-noot-neutraal { border-color: var(--kleur-gedempt); }
+  .kr-noot b { color: var(--kleur-inkt-2); }
+
+  .kr-velden {
+    margin-top: .55rem;
+    font-size: .82rem;
+    color: var(--kleur-gedempt);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .55rem;
+  }
+  .kr-kv {
+    background: var(--kleur-vlak-zacht);
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    padding: .1rem .45rem;
+  }
+  .kr-kv b { color: var(--kleur-inkt-2); font-weight: 600; }
+  .kr-kv code { font-family: var(--font-mono, ui-monospace, monospace); }
+
+  /* Mismatch-chip (amber/informatief — NOOIT rood). */
+  .kr-mismatch-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    background: var(--kleur-wit);
+    color: var(--status-waarschuwing);
+    border: 1px solid var(--status-waarschuwing);
+    border-radius: 0;
+    padding: .35rem .55rem;
+    margin-top: .35rem;
+    font-size: .82rem;
+  }
+  .kr-mismatch-icoon { font-size: 1rem; }
+  .kr-mismatch-chip code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: .78rem;
+    background: transparent;
+    padding: 0;
+  }
+
+  /* Situatie-kaart-omlijning (mockup .card). */
+  .kr-tijdlijn-item {
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    padding: 1rem 1.15rem;
+    margin-bottom: .85rem;
+    box-shadow: none;
+  }
+  .kr-tijdlijn-item.kr-actief {
+    border-color: color-mix(in srgb, var(--kleur-paars) 35%, transparent);
+  }
+  .kr-tijdlijn-item.kr-afgerond {
+    border-color: color-mix(in srgb, var(--kr-jij) 35%, transparent);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ITEM-0141 4e — Polish (AC-22/24/25)
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* AC-22 — Responsief: op smal scherm (< 640 px) krijgt de linkerkolom
+     (kr-b-hoofd + tijdlijn) volle breedte; de rechter context-rail
+     (Zone C: betrokken partijen + gecorreleerde IDs) wordt onder de
+     hoofdkolom gestapeld i.p.v. ernaast. Dit voorkomt dat de tijdlijn
+     op mobiel tot 1 kolom van 100 px wordt geknepen.
+
+     Grondslag: de form-row (regel 98) heeft flex-wrap:wrap; deze media-
+     query zet expliciet flex-basis:100% op de twee kinderen zodat de
+     stacking-volgorde: (1) linkerkolom volledig, (2) rechter rail
+     eronder. */
+  @media (max-width: 639px) {
+    #kr-scherm-b .form-row > div[style*="flex:2"],
+    #kr-scherm-b .form-row > div[style*="flex:1"] {
+      flex: 1 1 100% !important;
+      min-width: 0 !important;
+    }
+    /* Detail-paneel op smal scherm: extra padding-inset zodat de kop
+       niet aan de rand plakt en de code-tags niet horizontaal overflowen. */
+    .kr-detail-paneel { padding-left: 0; padding-right: 0; }
+  }
+
+  /* AC-24 — Éénmalige "geslaagd"-transitie. Wordt toegevoegd door
+     applyEindoordeelTransitie() als de reis-status voor het eerst
+     op allesOk uitkomt; wordt NIET opnieuw gezet bij elke poll.
+     De keyframes definiëren een 500ms fade-in met een subtiele
+     lift; na de animatie blijft de eindtoestand behouden (forwards).
+
+     Motion-guard: bij `prefers-reduced-motion: reduce` schakelen we
+     de animation-name uit, zodat gebruikers met vestibulair-gevoeligheid
+     of platte OS-instellingen geen bewegend element te zien krijgen. */
+  @keyframes krEindoordeelIn {
+    0%   { opacity: 0; transform: translateY(-4px); }
+    100% { opacity: 1; transform: translateY(0);    }
+  }
+  .kr-eindoordeel-ok.kr-transitie-fade {
+    animation: krEindoordeelIn 500ms ease-out both;
+  }
+  /* AC-24 motion-guard — GEEN animatie voor gebruikers die reduced-motion
+     hebben ingeschakeld. De klasse blijft toegevoegd (idempotentie
+     ongestoord); alleen de visuele transitie is uit. */
+  @media (prefers-reduced-motion: reduce) {
+    .kr-eindoordeel-ok.kr-transitie-fade { animation: none; }
+  }
+
+  /* AC-25 — Kopieerknoppen tonen de volledige UUID-waarde zonder
+     afkapping. `word-break: break-all` op de code-tag naast een
+     kopieerknop; `min-width:0` op het id-blok zodat flex-kinderen
+     niet horizontaal overflowen. */
+  .kr-detail-idblok {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .kr-detail-idblok > .kr-recordid-code {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .kr-kopieer-btn { flex: none; }
+
+  /* AC-14 — kleine secundaire query-code tag (Raadpleging-kop). */
+  .kr-detail-querycode {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: .72rem;
+    font-weight: 500;
+    color: var(--kleur-gedempt);
+    background: var(--kleur-vlak-zacht);
+    padding: .1rem .4rem;
+    border-radius: 0;
+    margin-left: .35rem;
+    vertical-align: middle;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ITEM-0153 fase A — Reisstap-tegels (.stappenstrip / .staptegel)
+     Bron: docs/opvang-modus/lean-samenhang-ontwerp.mockup.html mockup 4
+     ═══════════════════════════════════════════════════════════════ */
+  .stappenstrip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    /* ITEM-0161 herwerk — kleinere gap + strakkere marge zodat de sticky
+       kop scherm B minder verticale ruimte pakt. renderStappenStrip zelf
+       is niet aangepast (AC-C.10); alleen de container-CSS. */
+    gap: 5px;
+    margin: 3px 0 4px;
+    align-items: stretch;
+  }
+  .staptegel {
+    /* Reset button-styling zodat de tegel gewoon een tegel is (AC-A10). */
+    all: unset;
+    box-sizing: border-box;
+    display: block;
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    background: var(--kleur-wit);
+    /* ITEM-0161 herwerk — kleinere padding zodat de sticky-kop op scherm B
+       minder hoog is en de detail-scroll-zone eronder ruimer wordt. */
+    padding: 5px 9px;
+    cursor: pointer;
+    position: relative;
+    color: inherit;
+    font: inherit;
+    /* AC-A4: alleen color/border-color transitioneren (geen layout). */
+    transition: color 200ms, border-color 200ms;
+  }
+  .staptegel b {
+    display: block;
+    font-size: 12.5px;
+    margin: 2px 0;
+    color: var(--kleur-inkt-2);
+  }
+  .staptegel .tegelnr {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 0;
+    background: var(--kleur-lijn);
+    color: var(--kleur-gedempt);
+    font-size: 11px;
+    font-weight: 700;
+    transition: color 200ms, background-color 200ms;
+  }
+  .staptegel .tegelsub {
+    display: block;
+    font-size: 11px;
+    color: var(--kleur-gedempt);
+    margin-top: 2px;
+  }
+  .staptegel .tegelstatus {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 4px;
+    color: var(--kleur-gedempt);
+  }
+  /* AC-A4: vier tegel-states. */
+  .staptegel.klaar { border-color: var(--status-gelukt); }
+  .staptegel.klaar .tegelnr { background: var(--status-gelukt); color: var(--kleur-wit); }
+  .staptegel.klaar .tegelstatus { color: var(--status-gelukt); }
+  .staptegel.nu {
+    border-color: var(--kleur-lijn-sterk);
+    background: var(--kleur-vlak-zacht);
+    box-shadow: 0 0 0 2px var(--kleur-vlak-zacht);
+  }
+  .staptegel.nu .tegelnr { background: var(--kleur-paars); color: var(--kleur-wit); }
+  .staptegel.nu .tegelstatus { color: var(--kleur-paars); }
+  .staptegel.slot {
+    opacity: .55;
+    cursor: default;
+  }
+  .staptegel.gekozen {
+    border-color: var(--kleur-gedempt);
+    box-shadow: 0 0 0 2px var(--kleur-lijn);
+  }
+  /* AC-A10: hover subtiele border-kleur, alleen op hover:hover-devices. */
+  @media (hover: hover) {
+    .staptegel:hover {
+      border-color: var(--kleur-lijn-sterk);
+      transition: border-color 150ms;
+    }
+    .staptegel.slot:hover { border-color: var(--kleur-lijn); }
+  }
+  .staptegel:focus-visible {
+    outline: 2px solid var(--kleur-paars);
+    outline-offset: 2px;
+  }
+
+  /* AC-A6: aria-live-hint region (permanent zichtbaar bij niet-lege inhoud). */
+  .kr-slot-hint {
+    min-height: 1.35rem;
+    font-size: .82rem;
+    color: var(--kleur-paars);
+    margin-bottom: .5rem;
+    padding: 0 .35rem;
+  }
+  .kr-slot-hint:empty { display: none; }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ITEM-0153 fase A — Stap-paneel (.stappaneel)
+     ═══════════════════════════════════════════════════════════════ */
+  .stappaneel {
+    border: 1px solid var(--kleur-lijn-sterk);
+    border-radius: 0;
+    background: var(--kleur-wit);
+    padding: 16px;
+    min-height: 260px;
+    /* AC-A8: paneel-wissel via opacity-crossfade ≤120 ms. */
+    transition: opacity 120ms ease-out;
+  }
+  .stappaneel-kop {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--kleur-paars);
+    margin-bottom: 4px;
+  }
+  .stappaneel-instructie {
+    font-size: 15px;
+    margin: 3px 0 8px;
+    color: var(--kleur-inkt-2);
+  }
+  .stappaneel-uitleg {
+    font-size: 12.5px;
+    color: var(--kleur-gedempt);
+    max-width: 88ch;
+    margin: 0 0 12px;
+  }
+  .stappaneel-inhoud { margin-top: 10px; }
+  .stappaneel-voet {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--kleur-lijn);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kr-slot-uitleg {
+    padding: 1rem;
+    background: var(--kleur-vlak-zacht);
+    border-radius: 0;
+    color: var(--kleur-gedempt);
+    font-style: italic;
+    text-align: center;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ITEM-0153 fase B — Statusregel + eindresultaat-animatie
+     ═══════════════════════════════════════════════════════════════ */
+  .kr-statusregel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--kleur-gedempt);
+    margin-top: 10px;
+    padding: .5rem .65rem;
+    background: var(--kleur-vlak-zacht);
+    border: 1px solid var(--kleur-vlak-zacht);
+    border-radius: 0;
+  }
+  .kr-statusregel-spinner {
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--kleur-vlak-zacht);
+    border-top-color: var(--kleur-paars);
+    border-radius: 0;
+    display: inline-block;
+    animation: kr-spin 1s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes kr-spin { to { transform: rotate(360deg); } }
+  .kr-statusregel-sec {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-weight: 700;
+  }
+  /* AC-B4: eindresultaat-blok animeert bij binnenkomst (250 ms ease-out,
+     opacity + translateY(8px)). Prefers-reduced-motion schakelt de
+     translate-verschuiving uit; de opacity-fade blijft actief. */
+  @keyframes kr-eindresultaat-in {
+    0%   { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes kr-eindresultaat-in-fade {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  .kr-eindresultaat {
+    margin-top: 12px;
+    padding: .55rem .75rem;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 600;
+  }
+  .kr-eindresultaat-ok   { background: var(--kleur-wit); color: var(--status-gelukt); border: 1px solid var(--status-gelukt); }
+  .kr-eindresultaat-fail { background: var(--kleur-wit); color: var(--status-fout); border: 1px solid var(--status-fout); }
+  .kr-eindresultaat-fade { animation: kr-eindresultaat-in 250ms ease-out both; }
+  @media (prefers-reduced-motion: reduce) {
+    /* AC-B4 herwerk — alleen de translateY-verschuiving vervalt; de
+       opacity-fade blijft actief (250 ms). Plan §5 punt 7. */
+    .kr-eindresultaat-fade {
+      animation: kr-eindresultaat-in-fade 250ms ease-out both;
+    }
+    .staptegel { transition: none; }
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ITEM-0153 fase B — Foutstates (verlopen / RAADPLEGING_MISLUKT)
+     ═══════════════════════════════════════════════════════════════ */
+  .kr-foutstate {
+    margin-top: 12px;
+    padding: .75rem .85rem;
+    border-radius: 0;
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start;
+  }
+  .kr-foutstate-verlopen {
+    background: var(--kleur-wit);
+    color: var(--status-waarschuwing);
+    border: 1px solid var(--status-waarschuwing);
+  }
+  .kr-foutstate-raadpleging {
+    background: var(--kleur-wit);
+    color: var(--status-fout);
+    border: 1px solid var(--status-fout);
+  }
+  .kr-foutstate-icoon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .kr-foutstate-inhoud { flex: 1; min-width: 0; }
+  .kr-foutstate-titel {
+    font-weight: 700;
+    font-size: .9rem;
+    margin-bottom: .35rem;
+  }
+  .kr-foutstate-uitleg {
+    font-size: .82rem;
+    line-height: 1.45;
+    margin: 0 0 .55rem;
+  }
+  .kr-foutstate-details {
+    font-size: .78rem;
+    margin: .35rem 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .25rem .75rem;
+  }
+  .kr-foutstate-details dt {
+    font-weight: 700;
+    color: inherit;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-size: .68rem;
+    padding-top: .1rem;
+  }
+  .kr-foutstate-details dd { margin: 0; word-break: break-word; }
+  .kr-foutstate-acties {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-top: .5rem;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ITEM-0153 fase C — Casuslijn-strip (.kr-casuslijn-strip)
+     ═══════════════════════════════════════════════════════════════ */
+  .kr-casuslijn-strip:empty { display: none; }
+  /* ITEM-0161 herwerk — casuslijn-strip compacter (marge en padding
+     kleiner) zodat de sticky kop scherm B minder verticale ruimte pakt
+     en de detail-scroll-zone eronder een bruikbare hoogte overhoudt. */
+  .kr-casuslijn-strip .hoofdstukken {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    flex-wrap: wrap;
+    margin: 4px 0 6px;
+  }
+  .kr-casuslijn-strip .hoofdstuk {
+    border: 1px solid var(--kleur-lijn);
+    background: var(--kleur-vlak-zacht);
+    padding: 4px 10px;
+    font-size: 11px;
+    min-width: 150px;
+  }
+  .kr-casuslijn-strip .hoofdstuk:first-child { border-radius: 0; }
+  .kr-casuslijn-strip .hoofdstuk:last-child  { border-radius: 0; }
+  .kr-casuslijn-strip .hoofdstuk b {
+    display: block;
+    font-size: 11px;
+    color: var(--kleur-inkt-2);
+  }
+  .kr-casuslijn-strip .hoofdstuk .hoofdstuk-nr {
+    color: var(--kleur-gedempt);
+    font-size: 10px;
+  }
+  .kr-casuslijn-strip .hoofdstuk.actueel {
+    background: var(--kleur-vlak-zacht);
+    border-color: var(--kleur-lijn-sterk);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ITEM-0153 fase C — Vervolgcasus-blok (.kr-vervolgblok)
+     ═══════════════════════════════════════════════════════════════ */
+  .kr-vervolgblok {
+    border: 1px solid var(--kleur-lijn-sterk);
+    border-radius: 0;
+    background: var(--kleur-vlak-zacht);
+    padding: 13px 16px;
+    margin-top: 12px;
+  }
+  .kr-vervolgblok h5 {
+    font-size: 13px;
+    margin: 0 0 4px;
+    color: var(--kleur-paars);
+  }
+  .kr-vervolgblok p {
+    font-size: 12.5px;
+    color: var(--kleur-paars);
+    margin: 0 0 8px;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ITEM-0155 fase A — Eerdere-reizen-lijst (mockup 7 frame 1)
+     - Casus-naam, cliënt-meta, rechts uitkomst-badge + reisstap-telling
+     - Twee acties per record: bekijk verloop / rapport
+     - Geen border-left/zijstreep (plan §5); kleur alleen op badge
+     ═══════════════════════════════════════════════════════════════ */
+  .kr-historie-leeg {
+    padding: 1rem;
+    background: var(--kleur-vlak-zacht);
+    border: 1px dashed var(--kleur-lijn-sterk);
+    border-radius: 0;
+    color: var(--kleur-gedempt);
+    font-size: .9rem;
+    text-align: center;
+  }
+  .kr-historie-item {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 12px 14px;
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    margin-bottom: 10px;
+    transition: border-color 150ms;
+  }
+  .kr-historie-item:hover { border-color: var(--kleur-lijn-sterk); }
+  .kr-historie-item-hoofd {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .kr-historie-item-tekst { flex: 1; min-width: 240px; }
+  .kr-historie-item-titel {
+    font-weight: 600;
+    color: var(--kleur-inkt-2);
+    font-size: 14px;
+  }
+  .kr-historie-item-meta {
+    color: var(--kleur-gedempt);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .kr-historie-item-uitkomst {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 11.5px;
+    color: var(--kleur-gedempt);
+  }
+  .kr-historie-item-telling { font-size: 11.5px; color: var(--kleur-gedempt); }
+  .kr-historie-badge {
+    display: inline-block;
+    font-weight: 700;
+    padding: 1px 10px;
+    border-radius: 0;
+    font-size: 11.5px;
+    letter-spacing: .02em;
+  }
+  .kr-historie-badge-geslaagd { background: var(--kleur-wit); color: var(--status-gelukt); border: 1px solid var(--status-gelukt); }
+  .kr-historie-badge-afgekeurd { background: var(--kleur-wit); color: var(--status-fout); border: 1px solid var(--status-fout); }
+  .kr-historie-item-acties {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .kr-historie-actie {
+    background: none;
+    border: none;
+    color: var(--kleur-paars);
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 0;
+  }
+  .kr-historie-actie:hover { text-decoration: underline; }
+  .kr-historie-actie:focus-visible { outline: 2px solid var(--kleur-paars); outline-offset: 2px; border-radius: 0; }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ITEM-0155 fase A — quota-melding (schrijfHistorie fallback)
+     ═══════════════════════════════════════════════════════════════ */
+  .kr-quota-melding {
+    padding: 10px 14px;
+    background: var(--kleur-wit);
+    border: 1px solid var(--status-waarschuwing);
+    border-radius: 0;
+    color: var(--status-waarschuwing);
+    font-size: .9rem;
+    margin: 12px 20px;
+    font-weight: 500;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ITEM-0155 fase B — Archief-weergave (mockup 7 frame 2)
+     - Permanente archief-balk boven de tegel-strip
+     - Eigen "geopend"-stijl: neutrale grijze ring (geen paars "bezig")
+     - Animatie-vrij (AC 15)
+     ═══════════════════════════════════════════════════════════════ */
+  .kr-archief {
+    /* Animatie-vrij (AC 15): geen transitions op tegels of stap-paneel binnen dit blok. */
+  }
+  .kr-archief .staptegel,
+  .kr-archief .stappaneel,
+  .kr-archief .kr-archief-stappaneel {
+    transition: none !important;
+    animation: none !important;
+  }
+  .kr-archiefbalk {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--kleur-vlak-zacht);
+    border: 1px solid var(--kleur-lijn-sterk);
+    border-radius: 0;
+    color: var(--kleur-inkt-2);
+    font-weight: 600;
+    font-size: 12.5px;
+    margin: 0 0 10px;
+  }
+  /* AC 13 — archief-open: neutrale grijze ring, GEEN paars "bezig". */
+  .kr-staptegel-archief-open {
+    border-color: var(--kleur-gedempt) !important;
+    box-shadow: 0 0 0 2px var(--kleur-lijn-sterk) !important;
+    background: var(--kleur-wit) !important;
+  }
+  .kr-archief-stappaneel {
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+  }
+  .kr-archief-stappaneel-kop {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--kleur-gedempt);
+    margin-bottom: 6px;
+  }
+  .kr-archief-kolommen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  @media (max-width: 720px) {
+    .kr-archief-kolommen { grid-template-columns: 1fr; }
+  }
+  .kr-archief-antwoord {
+    background: var(--kleur-vlak-zacht);
+    padding: 8px 10px;
+    border-radius: 0;
+    border: 1px solid var(--kleur-lijn);
+    font-size: 12px;
+  }
+  .kr-archief-antwoord summary {
+    cursor: pointer;
+    color: var(--kleur-paars);
+    font-weight: 600;
+  }
+  .kr-archief-antwoord pre {
+    margin: 6px 0 0;
+    padding: 8px 10px;
+    background: var(--kleur-inkt);
+    color: var(--kleur-lijn);
+    border-radius: 0;
+    overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px;
+    max-height: 360px;
+  }
+  .kr-archief-antwoord-leeg {
+    color: var(--kleur-gedempt);
+    font-style: italic;
+    font-size: 12px;
+  }
+  .kr-archief-transparantie {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--kleur-lijn-sterk);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ITEM-0155 fase A — Rapport inline weergave (m7c-styling
+     wordt door _rapportHtml zelf ingesloten; hier alleen de
+     wrapper zodat de scoped rapport-CSS naast de reis-CSS werkt). */
+  .kr-herbekijk-rapport { color: var(--kleur-inkt); }
+  .kr-herbekijk-rapport main { margin-top: 0; }
+</style>

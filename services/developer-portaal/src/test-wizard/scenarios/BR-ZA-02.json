@@ -1,0 +1,100 @@
+{
+  "id": "BR-ZA-02",
+  "title": "ZA raadpleegt toewijzing met contactpersoon en contactgegevens",
+  "category": "BR Contactgegevens (QBR-0002-ZA)",
+  "description": "Een zorgaanbieder raadpleegt zijn toewijzing inclusief de contactpersonen en contactgegevens van de client. Dit test de geneste relaties uit QBR-0002-ZA: naast de basisvelden worden ook geneste contactpersonen met hun adres- en telefoongegevens opgehaald.",
+  "why": "Voor adequate zorgverlening moet een softwareleverancier niet alleen de toewijzing kennen, maar ook de contactgegevens van de client en diens contactpersonen. De QBR-0002-ZA template haalt dit op via geneste relaties in één query. Dit is een complexere query dan QBR-0001 en test of de implementatie correct omgaat met meervoudig geneste objecten.",
+  "casus": "Client 5, Mevr. Pieters: 2 contactpersonen (partner + dochter), elk met contactgegevens. MPT bij 2 aanbieders.",
+  "spec_references": [
+    {
+      "type": "query-template",
+      "label": "QBR-0002-ZA",
+      "path": "iwlz-specs/bemiddelingsregister-1/graphql/queries/zorgaanbieder/QBR-0002-ZA.md"
+    },
+    {
+      "type": "autorisatieregel",
+      "label": "BRA0002: ZA mag contactgegevens raadplegen",
+      "path": "iwlz-specs/bemiddelingsregister-1/regels/autorisatieregel/BRA0002.md"
+    }
+  ],
+  "preconditions": [
+    "Data Seeder is gedraaid (testdata Client 5 aanwezig)",
+    "Client 5 heeft minstens 1 contactpersoon met contactgegevens",
+    "ZA (AGB 12345678) heeft een toewijzing voor deze client"
+  ],
+  "role": "Zorgaanbieder",
+  "actor_id": "12345678",
+  "doel_organisatie_id": "5515",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer de QBR-0002-ZA query uit: toewijzing + contactpersonen + contactgegevens",
+      "endpoint": "/pep/bemiddelingsregister/graphql",
+      "query": "query BemiddelingspecificatieMetContact($bemiddelingspecificatieID: UUID!, $instelling: String!, $toewijzingIngangsdatum: Date!, $vaststellingMoment: DateTime!, $dagVaststellingMoment: Date!) {\n  bemiddelingspecificatie(\n    where: {\n      bemiddelingspecificatieID: { eq: $bemiddelingspecificatieID }\n      instelling: { eq: $instelling }\n      toewijzingIngangsdatum: { eq: $toewijzingIngangsdatum }\n      vaststellingMoment: { eq: $vaststellingMoment }\n      toewijzingEinddatum: { eq: null }\n    }\n  ) {\n    bemiddelingspecificatieID\n    leveringsvorm\n    zzpCode\n    toewijzingIngangsdatum\n    toewijzingEinddatum\n    instelling\n    percentage\n    soortToewijzing\n    bemiddeling {\n      bemiddelingID\n      verantwoordelijkZorgkantoor\n      client {\n        bsn\n        clientID\n        leefeenheid\n        contactpersoon(\n          where: {\n            and: [\n              {\n                or: [\n                  { einddatum: { eq: null } }\n                  { einddatum: { gte: $toewijzingIngangsdatum } }\n                  { einddatum: { gte: $dagVaststellingMoment } }\n                ]\n              }\n            ]\n          }\n        ) {\n          contactpersoonID\n          relatienummer\n          volgorde\n          soortRelatie\n          rol\n          geslachtsnaam\n          voornamen\n          roepnaam\n          ingangsdatum\n          einddatum\n          contactgegevens(\n            where: {\n              and: [\n                {\n                  or: [\n                    { einddatum: { eq: null } }\n                    { einddatum: { gte: $toewijzingIngangsdatum } }\n                    { einddatum: { gte: $dagVaststellingMoment } }\n                  ]\n                }\n              ]\n            }\n          ) {\n            contactpersoonContactgegevensID\n            adressoort\n            straatnaam\n            huisnummer\n            postcode\n            plaatsnaam\n            telefoonnummer01\n            emailadres\n            ingangsdatum\n            einddatum\n          }\n        }\n        contactgegevens(\n          where: {\n            and: [\n              {\n                or: [\n                  { einddatum: { eq: null } }\n                  { einddatum: { gte: $toewijzingIngangsdatum } }\n                  { einddatum: { gte: $dagVaststellingMoment } }\n                ]\n              }\n            ]\n          }\n        ) {\n          clientContactgegevensID\n          adressoort\n          straatnaam\n          huisnummer\n          postcode\n          plaatsnaam\n          telefoonnummer01\n          emailadres\n          ingangsdatum\n          einddatum\n        }\n      }\n    }\n  }\n}",
+      "variables": {
+        "bemiddelingspecificatieID": "{{testdata.br.find(bsn=999990056&agbCode=12345678).bemiddelingspecificatieID}}",
+        "instelling": "12345678",
+        "toewijzingIngangsdatum": "{{testdata.br.find(bsn=999990056&agbCode=12345678).toewijzingIngangsdatum}}",
+        "vaststellingMoment": "{{testdata.br.find(bsn=999990056&agbCode=12345678).vaststellingMoment}}",
+        "dagVaststellingMoment": "{{testdata.br.find(bsn=999990056&agbCode=12345678).toewijzingIngangsdatum}}"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "De response bevat de toewijzing met geneste contactpersonen en contactgegevens van de client.",
+    "assertions": [
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddelingspecificatieID",
+        "operator": "is_uuid",
+        "description": "bemiddelingspecificatieID is een geldig UUID"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.client.bsn",
+        "operator": "equals",
+        "value": "999990056",
+        "description": "BSN is Client 5 (Mevr. Pieters)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.client.contactpersoon",
+        "operator": "not_empty_array",
+        "description": "Minstens één contactpersoon aanwezig"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.client.contactpersoon[0].geslachtsnaam",
+        "operator": "not_null",
+        "description": "Contactpersoon heeft een geslachtsnaam"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.client.contactgegevens",
+        "operator": "not_empty_array",
+        "description": "Client heeft contactgegevens (adres/telefoon)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie",
+        "operator": "array_length",
+        "value": 1,
+        "description": "Exact één bemiddelingspecificatie in response"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "contactpersoon is null of lege array",
+      "cause": "De query bevat geen geneste contactpersoon-selectie, of de OPA-policy filtert contactpersonen voor de ZA-rol.",
+      "fix": "Controleer of de query contactpersoon ophaalt via client { contactpersoon { ... } } en of BRA0002 dit toestaat."
+    },
+    {
+      "symptom": "contactgegevens van contactpersoon ontbreken",
+      "cause": "De geneste contactgegevens binnen contactpersoon worden niet opgehaald.",
+      "fix": "Voeg contactgegevens { ... } toe binnen het contactpersoon-blok in de query."
+    },
+    {
+      "symptom": "HTTP 403",
+      "cause": "De OPA-policy blokkeert de query vanwege ontbrekende datumfilters op geneste entiteiten.",
+      "fix": "Controleer dat contactpersoon en contactgegevens dagVaststellingMoment-filters hebben in hun where-clausule."
+    }
+  ],
+  "next_scenario": "BR-ZA-03"
+}

@@ -1,0 +1,90 @@
+{
+  "id": "LR-ZK-03",
+  "title": "Raadplegen Leveringperiode als zorgkantoor",
+  "category": "Raadplegen Leveringsregister",
+  "description": "Het zorgkantoor raadpleegt een specifieke leveringperiode via QLR-0006-ZK. Dit geeft het volledige leveringoverzicht vanuit de leveringperiode, inclusief alle gerelateerde entiteiten van de bovenliggende levering.",
+  "why": "Na ontvangst van een NIEUWE_LEVERINGPERIODE of GEWIJZIGDE_LEVERINGPERIODE notificatie wil het zorgkantoor de details en het totaaloverzicht raadplegen.",
+  "casus": "Casus 01A: Mevr. De Vries, leveringperiode-details",
+  "spec_references": [
+    {
+      "type": "query-template",
+      "label": "QLR-0006-ZK",
+      "path": "iwlz-specs/leveringsregister-1/graphql/queries/zorgkantoor/QLR-0006-ZK.md"
+    },
+    {
+      "type": "autorisatieregel",
+      "label": "LRA0001/LRA0002: ZK raadpleegt leveringperiode",
+      "path": "iwlz-specs/leveringsregister-1/regels/autorisatieregel/"
+    }
+  ],
+  "preconditions": [
+    "Data Seeder is uitgevoerd",
+    "Er bestaat een leveringperiode in het Leveringsregister voor een bemiddelingspecificatie waarbij uzovi 5515 betrokken is"
+  ],
+  "role": "Zorgkantoor",
+  "actor_id": "5515",
+  "doel_organisatie_id": "12345678",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer de QLR-0006-ZK query uit om de leveringperiode met volledig leveringoverzicht op te vragen",
+      "endpoint": "/pep/leveringsregister/graphql",
+      "query": "query Leveringperiode (\n    $leveringperiodeID: UUID!\n    $bemiddelingspecificatieID: UUID!\n  )\n  {\n    leveringperiode(\n        where: {\n            leveringperiodeID: { eq: $leveringperiodeID}\n        }\n    ) {\n      leveringperiodeID\n      ingangsdatum\n      vaststellingMoment\n      sleuteldatum\n      einddatum\n      beeindigingReden\n      aanbiederBestemming\n      behandelingperiodes{\n        behandelingperiodeID\n        ingangsdatum\n        einddatum\n      }\n      levering(\n        where: {\n          bemiddelingspecificatieID: { eq: $bemiddelingspecificatieID}\n        }\n      ) {\n        leveringID\n        bemiddelingspecificatieID\n        client{\n          clientID\n          bsn\n        }\n        leveringperiodes{\n          leveringperiodeID\n          ingangsdatum\n          vaststellingMoment\n          sleuteldatum\n          einddatum\n          beeindigingReden\n          aanbiederBestemming\n          behandelingperiodes{\n            behandelingperiodeID\n            ingangsdatum\n            einddatum\n          }\n        }\n        uitstelperiodes{\n          uitstelperiodeID\n          ingangsdatum\n          vaststellingMoment\n          reden\n          leveringsstatus\n          leveringsstatusClassificatie\n          einddatum\n        }\n        afstel{\n          afstelID\n          afsteldatum\n          vaststellingMoment\n          reden\n          aanbiederBestemming\n        }\n      }\n    }\n  }",
+      "variables": {
+        "leveringperiodeID": "{{testdata.lrLeveringperiode.find(uitvoerendZorgkantoor=5515).leveringperiodeID}}",
+        "bemiddelingspecificatieID": "{{testdata.lrLeveringperiode.find(uitvoerendZorgkantoor=5515).bemiddelingspecificatieID}}"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "De response bevat de leveringperiode met behandelingperiodes en het volledige leveringoverzicht",
+    "assertions": [
+      {
+        "path": "http_status",
+        "operator": "http_status",
+        "value": 200,
+        "description": "HTTP 200 OK"
+      },
+      {
+        "path": "data.leveringperiode",
+        "operator": "not_empty_array",
+        "description": "Minstens één leveringperiode"
+      },
+      {
+        "path": "data.leveringperiode[0].leveringperiodeID",
+        "operator": "is_uuid",
+        "description": "leveringperiodeID is een geldig UUID"
+      },
+      {
+        "path": "data.leveringperiode[0].ingangsdatum",
+        "operator": "is_date",
+        "description": "ingangsdatum is een geldige datum"
+      },
+      {
+        "path": "data.leveringperiode[0].levering",
+        "operator": "not_null",
+        "description": "Parent levering is aanwezig"
+      },
+      {
+        "path": "data.leveringperiode[0].levering.client",
+        "operator": "not_null",
+        "description": "Client is bereikbaar via levering"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "HTTP 403 Forbidden",
+      "cause": "ZK is niet betrokken bij de bemiddelingspecificatie (PIP-check mislukt)",
+      "fix": "Controleer of de bemiddelingspecificatieID gekoppeld is aan uzovi 5515"
+    },
+    {
+      "symptom": "levering is null",
+      "cause": "De bemiddelingspecificatieID filter op levering matcht niet",
+      "fix": "Controleer of leveringperiodeID en bemiddelingspecificatieID bij dezelfde levering horen"
+    }
+  ],
+  "next_scenario": null
+}

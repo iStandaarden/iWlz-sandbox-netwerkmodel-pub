@@ -1,0 +1,28 @@
+{
+  "name": "iwlz-pep",
+  "version": "1.0.0",
+  "description": "iWlz Policy Enforcement Point — RFC0014 conform Node.js reverse proxy",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "node --test \"src/**/*.test.js\" \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "axios": "^1.6.7",
+    "express": "^4.18.2",
+    "graphql": "^16.8.1",
+    "jsonwebtoken": "^9.0.2",
+    "jwks-rsa": "^3.1.0",
+    "winston": "^3.11.0",
+    "@opentelemetry/api": "^1.9.0"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "nodemon": "^3.0.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,0 +1,1256 @@
+<!-- ═══════════════════════════════════════════════════════════════════
+     losse-situatie-testen.html — Stap 3 in de leveranciersroute
+     ───────────────────────────────────────────────────────────────────
+     ITEM-0162: één scherm met twee tabs.
+
+       • Tab "Voorbeeldrun" (voorheen "Zo hoort het") — altijd zichtbaar.
+         Het ijkpunt wordt door de sandbox gespeeld (mode='gefaked').
+         Lineaire stap-blokken met, per raadpleeg-stap, alle velden van
+         het opgehaalde record inclusief codelijst-decodering.
+       • Tab "Test met mijn software" — vergrendeld tot de leverancier
+         een AGB met notificatie- én LR-raadpleeg-adres in de mode-store
+         heeft. Aangesloten: per stap een twee-kolommen-vergelijker
+         (ijkpunt ↔ jouw software), "komt overeen" of "wijkt af" met
+         veld-toelichting; bij een afleverfout wordt de gedeelde helper
+         `bouwAfleverfoutToelichting` uit flowtest-ui.js
+         (ITEM-0164) aangeroepen.
+
+     Situatie- en AGB-keuze zijn eigen dropdowns met een richting-stip
+     (indigo = de sandbox notificeert jou; teal = jij notificeert).
+     De volledige situatielijst blijft.
+
+     Vormreferentie: docs/opvang-modus/losse-situatie-referentie-ontwerp.mockup.html
+═══════════════════════════════════════════════════════════════════ -->
+<div class="page-fill-root lst-root" data-lst-tab="ref" data-lst-onboard="nee">
+<div class="page-header" style="flex:0 0 auto">
+  <div class="page-breadcrumb">Aan de slag › Stap 3 · Zelf testen › Losse situatie testen</div>
+  <h1>Losse situatie testen</h1>
+  <p class="page-subtitle">
+    De voorbeeldrun, naast wat jouw software deed. Eén scherm met twee tabs:
+    de voorbeeldrun is er altijd; testen met je eigen software is beschikbaar
+    zodra je bent aangesloten.
+    <a href="#" onclick="navigeer('ketentest-reis');return false" class="lst-lead-link">Complete casus? Ketentest-reis.</a>
+  </p>
+</div>
+
+<!-- ── Config-strip: keuzelijsten + read-only indicatoren ───────── -->
+<div class="lst-configstrip" data-lst-vaste-zone>
+
+  <!-- Foutmelding (fetch-fouten) -->
+  <div id="lst-fout" class="alert alert-error" style="display:none;margin-bottom:.4rem;grid-column:1/-1">
+    <span class="alert-icon">✗</span>
+    <div id="lst-fout-tekst"></div>
+  </div>
+
+  <!-- ITEM-0203 — Casus-selector (vervangt AGB-selector). Native <select>
+       met het formaat "{code} · {clientnaam}"; opties worden gevuld door
+       renderCasusSelect() uit state.data.registry.casuistiek. Default 01A.
+       De AGB (state.gekozenAgb) wordt bij elke casus-wissel automatisch
+       afgeleid uit casuistiek.find(c=>c.code===gekozenCasus).aanbieders[0]
+       via de aanbieders-registry (AC-11 · Optie A: casus dicteert de AGB). -->
+  <span class="lst-cfg-label">Casus</span>
+  <div class="lst-veld-wrap">
+    <select id="lst-casus" class="lst-input" data-lst-casus-select aria-label="Kies een casus">
+      <option value="">Aan het laden</option>
+    </select>
+  </div>
+
+  <span class="lst-cfg-label">Situatie</span>
+  <div class="lst-dropdown" id="lst-situatie-dd" data-lst-situatie-dd>
+    <button class="lst-dd-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <span class="lst-lbl-dot lst-dot-in" data-lst-lbl-dot></span>
+      <span class="lst-lbl-nm" data-lst-lbl-nm>Aan het laden</span>
+      <span class="lst-dd-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="lst-dd-menu" role="listbox" data-lst-dd-menu>
+      <div class="text-muted" style="padding:.4rem .55rem;font-size:.78rem">Aan het laden</div>
+    </div>
+  </div>
+
+  <span class="lst-cfg-label">Leveringsregister</span>
+  <div id="lst-lr-indicator" data-lst-lr-indicator
+       role="note" aria-live="polite" class="lst-veld-wrap">
+    <span id="lst-lr-stand" data-lst-lr-stand class="lst-lr-pill">LR: —</span>
+    <button type="button" id="lst-lr-nav"
+            onclick="if(typeof navigeer==='function'){navigeer('onboarding-leverancier');}else{window.location.hash='#onboarding-leverancier';}"
+            class="btn btn-outline btn-sm lst-lr-nav-knop"
+            title="Bediening staat op Software aansluiten">
+      Wijzigen →
+    </button>
+  </div>
+
+  <span class="lst-cfg-label">Notificatie</span>
+  <div class="lst-veld-wrap">
+    <span id="lst-notif-modus-stand" data-lst-notif-modus-stand class="lst-notif-pill">via PEP</span>
+  </div>
+</div>
+
+<!-- ── ITEM-0204 — Rolbalk: "Jouw rol" + "Verwacht" ─────────────
+     Datagestuurd afgeleid uit de gekozen casus en situatie. Zichtbaar
+     op beide tabs, direct onder de configstrip en boven de tabs (buiten
+     de tab-panelen). renderRolbalk() vult .rolbalk-tekst bij (a) init,
+     (b) casus-wissel, (c) situatiewissel. Fallback: "(onbekend)".
+     Mockup: docs/opvang-modus/losse-situatie-herontwerp-casus-model.mockup.html. -->
+<div id="lst-rolbalk" class="rolbalk" data-lst-rolbalk style="flex:0 0 auto">
+  <span><span class="lab">Jouw rol</span> <span data-lst-rol-tekst>(onbekend)</span></span>
+  <span><span class="lab">Verwacht</span> <span data-lst-verwacht-tekst>(onbekend)</span></span>
+</div>
+
+<!-- ── Tabs ─────────────────────────────────────────────────────── -->
+<div class="lst-tabs" role="tablist" style="flex:0 0 auto">
+  <button type="button" class="lst-tab lst-tab-actief" data-lst-tab-knop="ref"
+          role="tab" aria-selected="true">Voorbeeldrun</button>
+  <button type="button" class="lst-tab" data-lst-tab-knop="test"
+          role="tab" aria-selected="false">
+    Test met mijn software <span class="lst-lockicon" data-lst-lockicon aria-hidden="true" style="display:inline-block;width:14px;height:14px;background:currentColor;mask:url('/img/lucide/lock.svg') center/contain no-repeat;-webkit-mask:url('/img/lucide/lock.svg') center/contain no-repeat;vertical-align:middle"></span>
+  </button>
+</div>
+
+<!-- ── Werkgebied: één van de tabs is actief via data-lst-tab ────── -->
+<div class="page-fill-body lst-panelen">
+
+  <!-- TAB 1: Voorbeeldrun (altijd) -->
+  <div class="lst-paneel" id="lst-tab-ref" data-lst-paneel="ref">
+    <div class="lst-knopbalk">
+      <button type="button" class="btn btn-primary" id="lst-run-ref">
+        Voer voorbeeldrun uit
+      </button>
+      <span id="lst-status-ref" class="text-muted lst-status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="card lst-resultaatkaart" data-scroll-zone data-lst-ref-scroll>
+      <div class="card-body" data-scroll-zone-inner>
+        <div id="lst-ref-resultaat" tabindex="-1" class="lst-ref-resultaat">
+          <div class="text-muted" style="font-size:.85rem">
+            Kies een situatie en druk op <strong>Voer voorbeeldrun uit</strong>.
+            Het ijkpunt wordt gespeeld door de sandbox (gesimuleerd referentieverkeer).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: Test met mijn software (gegated) -->
+  <div class="lst-paneel" id="lst-tab-test" data-lst-paneel="test">
+
+    <!-- Vergrendel-bericht (bij niet-aangesloten) -->
+    <div class="lst-lockmsg" data-lst-lockmsg>
+      <span class="lst-lockmsg-ic" aria-hidden="true" style="display:inline-block;width:16px;height:16px;background:currentColor;mask:url('/img/lucide/lock.svg') center/contain no-repeat;-webkit-mask:url('/img/lucide/lock.svg') center/contain no-repeat"></span>
+      <div class="lst-lockmsg-body">
+        <strong>Eerst aansluiten om met je eigen software te testen.</strong>
+        <div>Je hebt nog geen AGB met notificatie- én LR-raadpleeg-adres in de mode-store. Vul die in bij Software aansluiten, dan verschijnt hier jouw resultaat naast het ijkpunt. Zonder aansluiting kun je alleen de Voorbeeldrun bekijken.</div>
+        <a class="lst-lockmsg-knop" href="#" onclick="navigeer('onboarding-leverancier');return false">Naar Software aansluiten →</a>
+      </div>
+    </div>
+
+    <!-- Vergelijker (bij aangesloten) -->
+    <div class="lst-vergelijker" data-lst-vergelijker>
+      <!-- ITEM-0201 — "Registreer record"-vak (bronhouder-flows S7-S9).
+           Inklapbaar; standaard open bij situatiewisseling; klapt vanzelf
+           in zodra het eerste luister-resultaat binnenkomt. De body wordt
+           gevuld door renderVeldTabel uit window.KetentestReis (preload
+           in index.html) met sit.fixtureWaarden uit /api/reis/catalogus.
+           Voor afnemer-flows is dit vak verborgen (style.display = none). -->
+      <details id="lst-registreer-vak" class="lst-registreer-vak" style="display:none" open>
+        <summary class="lst-registreer-sum">
+          <span class="lst-registreer-sumtitel">Registreer record</span>
+          <span class="lst-registreer-sumhint">, wat je in je eigen leveringsregister vastlegt (klap in als je het al weet)</span>
+        </summary>
+        <div id="lst-registreer-body" class="lst-registreer-body"></div>
+      </details>
+      <!-- ITEM-0201 — Luister-console (bronhouder-flows S7-S9).
+           De kop toont de sessie-toestand (idle/listen/ok/mis/verlopen)
+           in kleur + één van vier titels; de start/stop-knop leeft in de
+           kop (Beslispunt 2 Optie A: knop-verplaatsing). De body toont
+           bij listen-toestand de endpoint-instructie en bij ontvangst
+           het vergelijker-resultaat: bijwerkSpoorUi verplaatst
+           #lst-test-resultaat runtime naar .lst-console-body zodra
+           bronhouder-flow actief is, zodat renderBronhouderVergelijker
+           zonder wijziging blijft rekenen op $('lst-test-resultaat').
+           Voor afnemer-flows is dit vak verborgen en zit
+           #lst-test-resultaat weer in de originele .lst-resultaatkaart. -->
+      <div id="lst-luister-console" class="lst-console lst-console-idle" style="display:none">
+        <div class="lst-console-kop">
+          <span class="lst-state-ic" aria-hidden="true" style="display:inline-block;width:16px;height:16px;background:currentColor;mask:url('/img/lucide/headphones.svg') center/contain no-repeat;-webkit-mask:url('/img/lucide/headphones.svg') center/contain no-repeat"></span>
+          <div class="lst-console-kop-tekst">
+            <div class="lst-console-titel">Klaar om te luisteren</div>
+            <div class="lst-console-sub"></div>
+          </div>
+          <span class="lst-console-spacer"></span>
+          <!-- #lst-run-test wordt hierin gehangen door bijwerkSpoorUi bij
+               bronhouder-flow; voor afnemer-flows staat de knop in
+               .lst-knopbalk (zie hieronder). -->
+        </div>
+        <div class="lst-console-body" id="lst-console-body"></div>
+      </div>
+      <!-- Knopbalk (default positie #lst-run-test). Bij bronhouder-flows
+           verhuist #lst-run-test naar de console-kop hierboven; bij afnemer-
+           flows staat de knop hier. #lst-status-test blijft in de DOM voor
+           afnemer-toestand-teksten en toegankelijkheid; bronhouder-toestand
+           staat in .lst-console-titel/.lst-console-sub, niet meer hier. -->
+      <div class="lst-knopbalk" id="lst-knopbalk">
+        <button type="button" class="btn btn-primary" id="lst-run-test">
+          Test opnieuw
+        </button>
+        <span id="lst-status-test" class="text-muted lst-status" role="status" aria-live="polite"></span>
+      </div>
+      <!-- Bronhouder-instructie (afnemer-legacy pad — bij bronhouder-flows
+           wordt dit element verborgen door bijwerkSpoorUi omdat de instructie
+           in de console-body staat, ITEM-0201). Blijft in de DOM voor
+           backward-compat en eventuele toekomstige informatieve alerts. -->
+      <div id="lst-bronhouder-hint" class="alert alert-info" style="display:none;margin-top:.35rem;font-size:.76rem"></div>
+      <!-- ITEM-0178 Deel A — Invulinstructies (afnemer-legacy pad — bij
+           bronhouder-flows na ITEM-0201 verborgen; de "Registreer record"-
+           inhoud staat in #lst-registreer-vak hierboven). renderInvulInstructies
+           wordt niet meer aangeroepen vanuit bijwerkSpoorUi voor bronhouder-
+           flows; de functie blijft in de source voor eventuele hergebruik-
+           consumers en unit-testbaarheid (AC-3). -->
+      <div id="lst-lr-invulinstructies" class="lst-invul-instructies" style="display:none;margin-top:.35rem"></div>
+      <div class="card lst-resultaatkaart" data-scroll-zone data-lst-test-scroll id="lst-resultaatkaart">
+        <div class="card-body" data-scroll-zone-inner id="lst-resultaatkaart-body">
+          <div id="lst-test-resultaat" tabindex="-1" class="lst-test-resultaat">
+            <div class="text-muted" style="font-size:.85rem">
+              Kies een casus, kies een situatie en druk op <strong>Test opnieuw</strong>.
+              Links het ijkpunt, rechts wat jouw software deed.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ── Voetstap ─────────────────────────────────────────────────── -->
+<nav class="lean-voetstap" data-lean-voetstap style="flex:0 0 auto;margin-top:1rem">
+  <button type="button" class="lean-voetstap-terug"
+          onclick="navigeer('ketentest-reis')">‹ Ketentest-reis</button>
+  <button type="button" class="lean-voetstap-volgende"
+          data-volgende-page="aan-de-slag"
+          onclick="navigeer('aan-de-slag')">Terug naar Aan de slag →</button>
+</nav>
+</div>
+
+<style>
+  /* ── Config-strip ─────────────────────────────────────────────── */
+  .lst-configstrip {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: .35rem .5rem;
+    align-items: center;
+    padding: .55rem .75rem;
+    background: var(--kleur-vlak-zacht);
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    font-size: .82rem;
+    flex: 0 0 auto;
+  }
+  .lst-cfg-label {
+    font-size: .68rem; font-weight: 700; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--kleur-gedempt);
+  }
+  .lst-veld-wrap { display: flex; align-items: center; gap: .35rem; min-width: 0; }
+  .lst-input {
+    width: 100%; font: inherit; font-size: .84rem;
+    padding: .25rem .5rem;
+    border: 1px solid var(--kleur-lijn-sterk); border-radius: 0;
+    background: var(--kleur-wit);
+  }
+  .lst-lr-pill, .lst-notif-pill {
+    display: inline-flex; align-items: center; gap: .3rem;
+    padding: .05rem .5rem; border-radius: 0;
+    background: var(--kleur-vlak-zacht); color: var(--kleur-inkt-2);
+    font-weight: 600; border: 1px solid var(--kleur-lijn); font-size: .72rem;
+  }
+  .lst-lr-nav-knop {
+    font-size: .62rem; padding: .1rem .4rem;
+  }
+
+  /* ── Eigen situatie-dropdown (custom, geen native select) ─────── */
+  .lst-dropdown { position: relative; min-width: 0; }
+  .lst-dd-trigger {
+    display: inline-flex; align-items: center; gap: .45rem;
+    background: var(--kleur-wit); border: 1px solid var(--kleur-lijn-sterk);
+    border-radius: 0; padding: .25rem .5rem;
+    font: inherit; font-size: .84rem; font-weight: 600;
+    color: var(--kleur-inkt-2); cursor: pointer;
+    transition: border-color .12s, box-shadow .12s;
+    width: 100%; max-width: 100%;
+    text-align: left;
+  }
+  .lst-dd-trigger:hover { border-color: var(--kleur-paars); }
+  .lst-dropdown.open .lst-dd-trigger {
+    border-color: var(--kleur-paars);
+    box-shadow: 0 0 0 2px var(--kleur-groen);
+  }
+  .lst-lbl-dot { width: .58rem; height: .58rem; border-radius: 0; flex: none; display: inline-block; }
+  .lst-dot-in, .lst-opt-dot-in { background: var(--kleur-paars); }
+  .lst-dot-uit, .lst-opt-dot-uit { background: var(--status-gelukt); }
+  .lst-lbl-nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lst-dd-caret { color: var(--kleur-gedempt); font-size: .7rem; transition: transform .15s ease; flex: none; }
+  .lst-dropdown.open .lst-dd-caret { transform: rotate(180deg); }
+  .lst-dd-menu {
+    position: absolute; top: calc(100% + .35rem); left: 0;
+    min-width: 340px; max-width: 480px;
+    max-height: 340px; overflow-y: auto;
+    background: var(--kleur-wit); border: 1px solid var(--kleur-lijn);
+    border-radius: 0; box-shadow: 0 14px 34px rgba(20, 22, 40, .16);
+    padding: .3rem; z-index: 30;
+    opacity: 0; transform: translateY(-4px); pointer-events: none;
+    transition: opacity .13s ease, transform .13s ease;
+  }
+  .lst-dropdown.open .lst-dd-menu {
+    opacity: 1; transform: translateY(0); pointer-events: auto;
+  }
+  .lst-dd-opt {
+    display: flex; align-items: flex-start; gap: .55rem;
+    width: 100%; text-align: left;
+    background: transparent; border: 0; border-radius: 0;
+    padding: .45rem .5rem; cursor: pointer;
+    font: inherit; color: var(--kleur-inkt-2);
+  }
+  .lst-dd-opt:hover { background: var(--kleur-vlak-zacht); }
+  .lst-dd-opt.sel { background: var(--nav-actief-vlak); }
+  /* Situatie-opties zonder data voor de gekozen casus zijn zichtbaar
+     maar niet-kiesbaar. De grijstint + cursor-not-allowed signaleren
+     dat de casus geen record voor deze situatie heeft; de subtekst
+     toont "geen [type] bij casus [code]" (renderSituatieDropdown). */
+  .lst-dd-opt.disabled { opacity: .55; cursor: not-allowed; background: var(--kleur-vlak-zacht); }
+  .lst-dd-opt.disabled:hover { background: var(--kleur-vlak-zacht); }
+  .lst-dd-opt.disabled .lst-opt-sub { color: var(--status-fout); font-style: italic; }
+  .lst-opt-dot { width: .55rem; height: .55rem; border-radius: 0; flex: none; margin-top: .3rem; }
+  .lst-opt-txt { flex: 1; line-height: 1.3; min-width: 0; }
+  .lst-opt-nm { display: block; font-weight: 600; font-size: .87rem; }
+  .lst-opt-sub { display: block; font-size: .74rem; color: var(--kleur-gedempt); }
+  .lst-opt-check { color: var(--kleur-paars); opacity: 0; font-weight: 700; margin-left: auto; }
+  .lst-dd-opt.sel .lst-opt-check { opacity: 1; }
+
+  /* ── Rolbalk (Jouw rol + Verwacht) ────────────────────────────
+     Twee spans naast elkaar (flex-wrap bij smalle viewport). Kleurpalet
+     conform ZIN-mockup: wit vlak met lijn, labels
+     in kapitalen indigo-dark, sleutelwaarden in slate-dark <b>. */
+  .rolbalk {
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-lijn-sterk);
+    border-radius: 0;
+    padding: .55rem .85rem;
+    margin-top: 1rem;
+    display: flex; flex-wrap: wrap; gap: .3rem 1.6rem;
+    font-size: .84rem;
+    color: var(--kleur-gedempt);
+  }
+  .rolbalk .lab {
+    font-size: .62rem; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--kleur-paars);
+    margin-right: .35rem;
+  }
+  .rolbalk b { color: var(--kleur-inkt); font-weight: 600; }
+
+  /* ── Tabs ─────────────────────────────────────────────────────── */
+  .lst-tabs {
+    display: flex; gap: .3rem; margin-top: 1rem;
+    border-bottom: 2px solid var(--kleur-lijn);
+  }
+  .lst-tab {
+    position: relative;
+    font: inherit; font-size: .9rem; font-weight: 700;
+    border: 0; background: transparent; color: var(--kleur-gedempt);
+    padding: .55rem .9rem; cursor: pointer;
+    border-bottom: 2px solid transparent; margin-bottom: -2px;
+    display: inline-flex; align-items: center; gap: .4rem;
+  }
+  .lst-tab.lst-tab-actief { color: var(--kleur-inkt-2); }
+  .lst-tab.lst-tab-actief[data-lst-tab-knop="ref"] { border-bottom-color: var(--kleur-paars); }
+  .lst-tab.lst-tab-actief[data-lst-tab-knop="test"] { border-bottom-color: var(--status-gelukt); }
+  .lst-lockicon { font-size: .82rem; }
+  .lst-root[data-lst-onboard="ja"] .lst-lockicon { display: none; }
+
+  /* ── Panelen: display via data-lst-tab ────────────────────────── */
+  .lst-panelen { display: block; flex: 1; min-height: 0; margin-top: 1rem; }
+  .lst-paneel { display: none; height: 100%; flex-direction: column; }
+  .lst-root[data-lst-tab="ref"] #lst-tab-ref { display: flex; }
+  .lst-root[data-lst-tab="test"] #lst-tab-test { display: flex; }
+
+  /* ── Vergrendel-bericht vs. vergelijker ───────────────────────── */
+  .lst-lockmsg {
+    display: flex; gap: .7rem; align-items: flex-start;
+    background: var(--kleur-vlak-zacht);
+    border: 1px solid var(--kleur-lijn-sterk);
+    border-radius: 0; padding: 1rem 1.1rem;
+  }
+  .lst-lockmsg-ic { font-size: 1.3rem; }
+  .lst-lockmsg-body { font-size: .9rem; color: var(--kleur-gedempt); }
+  .lst-lockmsg-body strong { color: var(--kleur-inkt-2); display: block; margin-bottom: .3rem; }
+  .lst-lockmsg-knop {
+    display: inline-block; margin-top: .6rem;
+    background: var(--kleur-paars); color: var(--kleur-wit);
+    text-decoration: none; border-radius: 0;
+    font-weight: 700; font-size: .84rem; padding: .4rem .8rem;
+  }
+  .lst-vergelijker { display: none; flex-direction: column; flex: 1; min-height: 0; }
+  .lst-root[data-lst-onboard="ja"] .lst-lockmsg { display: none; }
+  .lst-root[data-lst-onboard="ja"] .lst-vergelijker { display: flex; }
+
+  .lst-knopbalk {
+    display: flex; align-items: center; gap: .6rem;
+    margin: 0 0 .6rem; flex-wrap: wrap; flex: 0 0 auto;
+  }
+  .lst-status { font-size: .78rem; min-height: 1em; }
+
+  .lst-resultaatkaart { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .lst-resultaatkaart > .card-body { flex: 1; min-height: 0; overflow-y: auto; padding: .8rem 1rem; }
+
+  /* ── Ref-tab: enkelvoudige kolommen per stap ──────────────────── */
+  .lst-ref-marker {
+    display: inline-block; font-size: .68rem; font-weight: 700;
+    letter-spacing: .05em; text-transform: uppercase;
+    padding: .12rem .5rem; border-radius: 0;
+    background: var(--kleur-wit); color: var(--kleur-paars);
+    border: 1px solid var(--kleur-paars);
+    margin-bottom: .55rem;
+  }
+  .lst-sit-head {
+    display: flex; align-items: baseline; gap: .5rem;
+    flex-wrap: wrap; margin-bottom: .3rem;
+  }
+  .lst-sit-title { font-size: 1rem; font-weight: 700; margin: 0; }
+  .lst-sit-sub { color: var(--kleur-gedempt); font-size: .86rem; margin: .1rem 0 .9rem; }
+  .lst-stapkop {
+    display: flex; align-items: center; gap: .5rem;
+    flex-wrap: wrap; margin: .9rem 0 .4rem;
+  }
+  .lst-stapkop:first-of-type { margin-top: .2rem; }
+  .lst-bol {
+    width: 1.4rem; height: 1.4rem; border-radius: 0;
+    display: grid; place-items: center;
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .74rem; font-weight: 700; color: var(--kleur-wit); flex: none;
+  }
+  .lst-bol-in  { background: var(--kleur-paars); }
+  .lst-bol-uit { background: var(--status-gelukt); }
+  .lst-stap-naam { font-weight: 600; font-size: .92rem; }
+  .lst-stap-rich {
+    font-size: .78rem; color: var(--kleur-gedempt);
+  }
+  .lst-stap-rich code {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .76rem;
+  }
+  .lst-refbody {
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-lijn-sterk);
+    border-radius: 0; padding: .55rem .7rem;
+  }
+  .lst-refbody .lst-q {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .78rem; margin: 0 0 .3rem;
+  }
+  .lst-kv {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .76rem; color: var(--kleur-gedempt); display: block;
+  }
+  .lst-kv b { color: var(--kleur-inkt-2); font-weight: 600; }
+  .lst-kv.bad, .lst-kv.bad b { color: var(--status-fout); }
+
+  /* ── Test-tab: twee kolommen per stap ─────────────────────────── */
+  .lst-cols {
+    display: grid; grid-template-columns: 1fr 1fr; gap: .6rem;
+    margin-top: .35rem;
+  }
+  .lst-col {
+    border-radius: 0; padding: .55rem .7rem;
+    border: 1px solid transparent;
+  }
+  .lst-col-label {
+    font-size: .66rem; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; margin-bottom: .3rem;
+    display: flex; align-items: center; gap: .3rem;
+  }
+  .lst-col-dot { width: .5rem; height: .5rem; border-radius: 0; }
+  .lst-col-ref {
+    background: var(--kleur-wit);
+    border-color: var(--kleur-paars);
+  }
+  .lst-col-ref .lst-col-label { color: var(--kleur-paars); }
+  .lst-col-ref .lst-col-dot   { background: var(--kleur-paars); }
+  .lst-col-jij {
+    background: var(--kleur-wit);
+    border-color: var(--status-gelukt);
+  }
+  .lst-col-jij .lst-col-label { color: var(--status-gelukt); }
+  .lst-col-jij .lst-col-dot   { background: var(--status-gelukt); }
+  .lst-col-jij.lst-mis {
+    background: var(--kleur-wit);
+    border-color: var(--status-fout);
+  }
+  .lst-col-jij.lst-mis .lst-col-label { color: var(--status-fout); }
+  .lst-col-jij.lst-mis .lst-col-dot   { background: var(--status-fout); }
+  .lst-col .lst-q {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .78rem; margin: 0 0 .3rem;
+  }
+  .lst-verdict { margin-top: .4rem; font-size: .78rem; font-weight: 700; }
+  .lst-verdict-ok  { color: var(--status-gelukt); }
+  .lst-verdict-mis { color: var(--status-fout); }
+  .lst-toel {
+    margin-top: .5rem;
+    background: var(--kleur-wit);
+    border: 1px solid var(--status-fout);
+    padding: .5rem .7rem; font-size: .82rem;
+  }
+  .lst-toel b { color: var(--status-fout); }
+  .lst-toel .lst-fix {
+    display: block; margin-top: .25rem;
+    color: var(--kleur-gedempt);
+  }
+  .lst-toel code, .lst-fix code {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    background: var(--kleur-wit); border: 1px solid var(--kleur-lijn);
+    border-radius: 0; padding: .02rem .28rem;
+  }
+
+  .lst-lead-link {
+    color: var(--kleur-paars); font-weight: 600; text-decoration: none;
+  }
+  .lst-lead-link:hover { text-decoration: underline; }
+
+  /* ── Master-detail voor de referentie-tab ─────────────────────── */
+  .lst-md {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 0;
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--kleur-wit);
+    flex: 1; min-height: 0;
+  }
+  .lst-md-nav {
+    border-right: 1px solid var(--kleur-lijn);
+    overflow-y: auto;
+    background: var(--kleur-vlak-zacht);
+    min-height: 0;
+  }
+  .lst-md-nav-kop {
+    font-size: .68rem; font-weight: 700;
+    letter-spacing: .05em; text-transform: uppercase;
+    color: var(--kleur-gedempt);
+    padding: .7rem .8rem .4rem;
+  }
+  .lst-md-detail {
+    overflow-y: auto;
+    padding: 1rem 1.15rem;
+    min-height: 0;
+  }
+  .lst-md-navrow {
+    display: flex; align-items: flex-start; gap: .55rem;
+    width: 100%; text-align: left;
+    border: 0; background: transparent;
+    padding: .6rem .8rem;
+    cursor: pointer;
+    font: inherit;
+  }
+  .lst-md-navrow:hover { background: var(--kleur-wit); }
+  .lst-md-navrow.actief {
+    background: var(--kleur-wit);
+    color: var(--kleur-paars);
+    font-weight: 700;
+  }
+  .lst-md-bol {
+    width: 1.4rem; height: 1.4rem;
+    border-radius: 0; display: grid; place-items: center;
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .72rem; font-weight: 700; color: var(--kleur-wit); flex: none;
+    margin-top: .05rem;
+  }
+  .lst-md-bol-in  { background: var(--kleur-paars); }
+  .lst-md-bol-uit { background: var(--status-gelukt); }
+  .lst-md-navrow .lst-md-txt {
+    display: flex; flex-direction: column; gap: .1rem; min-width: 0;
+  }
+  .lst-md-navrow .lst-md-nm {
+    display: block; font-weight: 600; font-size: .85rem; line-height: 1.25;
+  }
+  .lst-md-navrow .lst-md-sub {
+    display: block; font-size: .72rem;
+    color: var(--kleur-gedempt);
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lst-md-navrow .lst-md-stat {
+    margin-left: auto; font-size: .72rem; font-weight: 700; flex: none;
+  }
+  .lst-md-navrow .lst-md-stat.ok    { color: var(--status-gelukt); }
+  .lst-md-navrow .lst-md-stat.fout  { color: var(--status-fout); }
+
+  .lst-md-detail-kop {
+    display: flex; align-items: center; gap: .5rem;
+    flex-wrap: wrap; margin-bottom: .2rem;
+  }
+  .lst-md-detail-kop h4 { margin: 0; font-size: 1rem; font-weight: 700; }
+  .lst-md-detail-kop .lst-md-qid {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .74rem;
+    color: var(--kleur-paars);
+    background: var(--kleur-wit);
+    border-radius: 0; padding: .05rem .35rem;
+  }
+  .lst-md-detail-kop .lst-md-sandbox-badge {
+    font-size: .66rem; font-weight: 700;
+    letter-spacing: .04em; text-transform: uppercase;
+    color: var(--kleur-paars);
+    background: var(--kleur-wit);
+    border-radius: 0; padding: .1rem .5rem;
+  }
+  .lst-md-detail-richting {
+    font-size: .82rem; color: var(--kleur-gedempt);
+    margin: 0 0 .9rem;
+  }
+
+  .lst-md-sectie {
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    margin-bottom: .7rem;
+    overflow: hidden;
+  }
+  .lst-md-sectie-kop {
+    display: flex; align-items: center; gap: .5rem;
+    background: var(--kleur-vlak-zacht);
+    padding: .45rem .7rem;
+    font-size: .72rem; font-weight: 700;
+    letter-spacing: .03em; text-transform: uppercase;
+    color: var(--kleur-gedempt);
+  }
+  .lst-md-sectie-kop .lst-md-kopi {
+    margin-left: auto;
+    font-size: .7rem; font-weight: 600;
+    color: var(--kleur-paars);
+    cursor: pointer;
+    text-transform: none; letter-spacing: 0;
+    background: transparent; border: 0;
+    font: inherit;
+    padding: 0;
+  }
+  .lst-md-sectie-body { padding: .6rem .7rem; }
+  .lst-md-kv {
+    display: grid; grid-template-columns: 240px 1fr;
+    gap: .2rem .7rem;
+    font-size: .8rem; margin-bottom: .15rem;
+  }
+  .lst-md-kv .k { color: var(--kleur-gedempt); }
+  .lst-md-kv .v {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    color: var(--kleur-inkt);
+    word-break: break-all;
+  }
+  .lst-md-pre {
+    margin: 0;
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .78rem; line-height: 1.45;
+    white-space: pre-wrap; word-break: break-word;
+    color: var(--kleur-inkt);
+  }
+  .lst-md-subkop {
+    font-size: .68rem; font-weight: 700;
+    letter-spacing: .03em; text-transform: uppercase;
+    color: var(--kleur-gedempt);
+    margin: .6rem 0 .25rem;
+  }
+  .lst-md-toon-token {
+    margin-top: .55rem;
+    font: inherit; font-size: .78rem; font-weight: 600;
+    color: var(--kleur-paars);
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-paars);
+    border-radius: 0;
+    padding: .32rem .65rem;
+    cursor: pointer;
+  }
+  .lst-md-token-code {
+    margin-top: .5rem;
+    background: var(--kleur-inkt); color: var(--kleur-lijn);
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    padding: .6rem .7rem;
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .74rem; line-height: 1.55;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  .lst-md-badge {
+    display: inline-flex; align-items: center; gap: .3rem;
+    font-size: .74rem; font-weight: 700;
+    padding: .12rem .45rem; border-radius: 0;
+  }
+  .lst-md-badge.ok   { background: var(--kleur-wit);   color: var(--status-gelukt); }
+  .lst-md-badge.fout { background: var(--kleur-wit);   color: var(--status-fout); }
+  .lst-md-samvat {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: .18rem .7rem;
+    font-size: .8rem;
+    margin-top: .1rem;
+  }
+  .lst-md-samvat .k { color: var(--kleur-gedempt); }
+  .lst-md-samvat .v {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    color: var(--kleur-inkt);
+    word-break: break-all;
+  }
+
+  .lst-md-detailpane { display: none; }
+  .lst-md-detailpane.actief { display: block; }
+
+  .lst-md-foutblok {
+    border: 1px solid var(--status-fout);
+    background: var(--kleur-wit);
+    padding: .7rem .8rem;
+    margin-bottom: .7rem;
+  }
+
+  /* ── "Toon alle informatie"-uitklap (Test-tab) ────────────────── */
+  /* Eén <details> per stap, sectie-voor-sectie op gelijke hoogte:
+     `.lst-cmp-paar` is een 1fr|1fr grid, waardoor beide cellen van één
+     sectierij automatisch dezelfde offsetHeight krijgen (AC-5).
+     Onderscheid links/rechts uitsluitend via achtergrondtint en cel-label
+     (AC-4: GEEN border-left accent-rail op de cellen). */
+  details.lst-toon-alles {
+    margin-top: .55rem;
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--kleur-wit);
+  }
+  details.lst-toon-alles > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: .5rem .7rem;
+    font-size: .82rem;
+    font-weight: 600;
+    display: flex; align-items: center; gap: .45rem;
+    color: var(--kleur-gedempt);
+    background: var(--kleur-vlak-zacht);
+  }
+  details.lst-toon-alles > summary::-webkit-details-marker { display: none; }
+  details.lst-toon-alles > summary::before {
+    content: '\25B8';                       /* ▸ */
+    font-size: .7rem;
+    color: var(--kleur-gedempt);
+    transition: transform .15s;
+  }
+  details.lst-toon-alles[open] > summary::before { transform: rotate(90deg); }
+  .lst-toon-alles-body {
+    display: flex; flex-direction: column; gap: .65rem;
+    padding: .7rem;
+  }
+  .lst-cmp {
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .lst-cmp-kop {
+    background: var(--kleur-vlak-zacht);
+    padding: .42rem .7rem;
+    font-size: .68rem; font-weight: 700;
+    letter-spacing: .03em; text-transform: uppercase;
+    color: var(--kleur-gedempt);
+  }
+  .lst-cmp-paar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;         /* twee cellen zelfde grid-rij → gelijke hoogte */
+  }
+  .lst-cmp-cel {
+    padding: .55rem .7rem;
+    min-width: 0;                            /* voorkom overflow bij lange strings */
+  }
+  .lst-cmp-cel.ref { background: var(--kleur-wit); }
+  .lst-cmp-cel.jij { background: var(--kleur-wit); }
+  .lst-cmp-cel.jij.bad { background: var(--kleur-wit); outline: 1px solid var(--status-fout); outline-offset: -1px; color: var(--status-fout); }
+  .lst-cmp-cel-label {
+    font-size: .6rem; font-weight: 700;
+    letter-spacing: .05em; text-transform: uppercase;
+    margin-bottom: .3rem;
+    display: flex; align-items: center; gap: .3rem;
+  }
+  .lst-cmp-cel-dot { width: .42rem; height: .42rem; border-radius: 0; }
+  .lst-cmp-cel.ref .lst-cmp-cel-label { color: var(--kleur-paars); }
+  .lst-cmp-cel.ref .lst-cmp-cel-dot   { background: var(--kleur-paars); }
+  .lst-cmp-cel.jij .lst-cmp-cel-label { color: var(--status-gelukt); }
+  .lst-cmp-cel.jij .lst-cmp-cel-dot   { background: var(--status-gelukt); }
+  .lst-cmp-cel.jij.bad .lst-cmp-cel-label { color: var(--status-fout); }
+  .lst-cmp-cel.jij.bad .lst-cmp-cel-dot   { background: var(--status-fout); }
+  /* Rauwe-token-uitklap (native <details>, geen JS-binding). */
+  details.lst-cmp-ruw > summary {
+    list-style: none;
+    cursor: pointer;
+    margin-top: .45rem;
+    font-size: .72rem; font-weight: 600;
+    color: var(--kleur-paars);
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-paars);
+    border-radius: 0;
+    padding: .26rem .55rem;
+    display: inline-block;
+  }
+  details.lst-cmp-ruw > summary::-webkit-details-marker { display: none; }
+
+  /* ── Invulinstructies-blok (per bronhouder-situatie) ─────────── */
+  .lst-invul-instructies {
+    border: 1px solid var(--kleur-lijn-sterk);
+    background: var(--kleur-vlak-zacht);
+    padding: .6rem .75rem;
+    font-size: .8rem;
+    line-height: 1.4;
+  }
+  .lst-invul-titel {
+    font-weight: 700;
+    color: var(--kleur-inkt-2);
+    font-size: .82rem;
+    margin-bottom: .3rem;
+  }
+  .lst-invul-info {
+    color: var(--kleur-gedempt);
+    font-size: .74rem;
+    margin-bottom: .5rem;
+  }
+  .lst-invul-klasse {
+    margin-top: .55rem;
+    padding-top: .5rem;
+    border-top: 1px dashed var(--kleur-lijn);
+  }
+  .lst-invul-klasse:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+  .lst-invul-klasse-kop {
+    font-weight: 700;
+    color: var(--kleur-paars);
+    font-size: .8rem;
+    margin-bottom: .25rem;
+  }
+  .lst-invul-klasse-regel {
+    font-size: .72rem;
+    color: var(--kleur-gedempt);
+    margin-bottom: .35rem;
+  }
+  .lst-invul-tab {
+    width: 100%; border-collapse: collapse; font-size: .74rem;
+    margin-top: .25rem;
+  }
+  .lst-invul-tab th, .lst-invul-tab td {
+    text-align: left; padding: .18rem .4rem;
+    border-bottom: 1px solid var(--kleur-vlak-zacht);
+    vertical-align: top;
+  }
+  .lst-invul-tab th {
+    font-weight: 700; color: var(--kleur-gedempt);
+    font-size: .68rem; text-transform: uppercase; letter-spacing: .04em;
+  }
+  .lst-invul-tab td code {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .72rem;
+    color: var(--kleur-inkt-2);
+  }
+  .lst-invul-mult-verplicht {
+    color: var(--status-fout); font-weight: 700;
+  }
+  .lst-invul-mult-optioneel {
+    color: var(--kleur-gedempt);
+  }
+  .lst-invul-sleutels {
+    margin-top: .55rem;
+    padding-top: .5rem;
+    border-top: 1px dashed var(--kleur-lijn);
+  }
+  .lst-invul-sleutels-kop {
+    font-weight: 700;
+    color: var(--kleur-paars);
+    font-size: .78rem;
+    margin-bottom: .25rem;
+  }
+  .lst-invul-sleutels ul {
+    margin: 0; padding-left: 1rem; font-size: .74rem;
+  }
+  .lst-invul-sleutels code {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    color: var(--kleur-inkt-2);
+  }
+
+  /* ── Regeltoetsings-render in stap 3 (Gegevensregels-sub-sectie) ── */
+  .lst-regels-blok {
+    margin-top: .5rem;
+    padding-top: .5rem;
+    border-top: 1px dashed var(--kleur-lijn);
+    font-size: .78rem;
+  }
+  .lst-regels-titel {
+    font-weight: 700; color: var(--kleur-inkt-2);
+    font-size: .78rem; margin-bottom: .25rem;
+  }
+  .lst-regels-lijst {
+    list-style: none; margin: 0; padding: 0;
+  }
+  .lst-regels-lijst li {
+    padding: .18rem 0;
+    display: flex; flex-direction: column;
+    gap: .1rem;
+  }
+  .lst-regel-code {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-weight: 700; color: var(--kleur-paars);
+    font-size: .72rem;
+  }
+  .lst-regel-uitkomst-conform      { color: var(--status-gelukt); font-weight: 600; }
+  .lst-regel-uitkomst-overtreden   { color: var(--status-fout); font-weight: 700; }
+  .lst-regel-uitkomst-nietToetsbaar { color: var(--kleur-gedempt); font-weight: 600; }
+  .lst-regel-uitleg {
+    color: var(--kleur-inkt);
+    font-size: .74rem;
+    padding-left: .3rem;
+  }
+  .lst-regels-samvat-ok {
+    display: inline-flex; align-items: center; gap: .3rem;
+    padding: .18rem .5rem; border-radius: 0;
+    background: var(--kleur-wit); color: var(--status-gelukt);
+    font-weight: 600; font-size: .74rem;
+  }
+  .lst-regels-onbeschikbaar {
+    color: var(--kleur-gedempt);
+    font-style: italic;
+    font-size: .74rem;
+  }
+
+  /* Ruimte-behoud: op de referentie-tab draait de kaart nu zelf de
+     scroll-zones (nav + detail), niet de kaart-body. Zet card-body op
+     flexbox en geef de master-detail volledige hoogte. */
+  #lst-tab-ref .card-body[data-scroll-zone-inner] {
+    display: flex; flex-direction: column;
+    padding: .8rem 1rem;
+    overflow: hidden;
+    min-height: 0;
+  }
+  #lst-tab-ref .lst-ref-resultaat {
+    display: flex; flex-direction: column;
+    flex: 1; min-height: 0;
+    gap: .5rem;
+  }
+
+  /* ── "Registreer record"-vak (ketentest-reis-stijl) ──────────────── */
+  /* ITEM-0206 AC-1 — flex: 0 1 auto + min-height: 0 zodat het vak mag
+     krimpen wanneer de beschikbare hoogte in .lst-vergelijker kleiner is
+     dan de natural height van registreer-vak + console-kop. Voorheen
+     `flex: 0 0 auto` perste de console-kop tot ~2px en verborg de
+     start/stop-knop. De .lst-registreer-body behoudt max-height: 32rem
+     + overflow-y: auto en zorgt zo voor eigen scroll binnen het vak. */
+  .lst-registreer-vak {
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--kleur-wit);
+    margin-bottom: .9rem;
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+  .lst-registreer-sum {
+    list-style: none;
+    cursor: pointer;
+    padding: .7rem .9rem;
+    display: flex; align-items: center; gap: .55rem;
+    background: var(--kleur-vlak-zacht);
+  }
+  .lst-registreer-vak[open] > .lst-registreer-sum {
+    border-bottom: 1px solid var(--kleur-lijn);
+  }
+  .lst-registreer-sum::-webkit-details-marker { display: none; }
+  .lst-registreer-sum::before {
+    content: '\25B8';                        /* ▸ */
+    font-size: .75rem;
+    color: var(--kleur-gedempt);
+    transition: transform .15s;
+    flex: none;
+  }
+  .lst-registreer-vak[open] > .lst-registreer-sum::before {
+    transform: rotate(90deg);
+  }
+  .lst-registreer-sumtitel {
+    font-weight: 700; font-size: 1rem;
+    color: var(--kleur-inkt-2);
+  }
+  .lst-registreer-sumhint {
+    font-weight: 400; color: var(--kleur-gedempt); font-size: .8rem;
+  }
+  .lst-registreer-body {
+    padding: 1rem 1.1rem 1.15rem;
+    max-height: 32rem;
+    overflow-y: auto;
+  }
+
+  /* ── Luister-console (bronhouder-flows) ──────────────────────────── */
+  /* ITEM-0206 AC-2 — min-height gelijk aan de gemeten console-kop-hoogte
+     (60px in de browser: padding 2*0.8rem = 25.6px + icon 2rem = 32px +
+     border-bottom 1px, plus kleine wrap-marge; iets ruimer 64px = 4rem)
+     borgt dat de kop nooit door overflow:hidden op het console-element
+     wordt weggecomprimeerd, ook als het registreer-vak meer ruimte
+     inneemt dan beschikbaar. flex: 1 laat de console de resterende
+     ruimte pakken; min-height overschrijft de flex-krimp op de
+     kop-hoogte. Playwright-test test_item0206_layout_console_kop_zichtbaar
+     valideert de positieve runtime-assertie (offsetHeight-vergelijking). */
+  .lst-console {
+    background: var(--kleur-wit);
+    border: 1px solid var(--kleur-lijn);
+    border-radius: 0;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    flex: 1;
+    min-height: 4rem;
+    margin-bottom: .6rem;
+  }
+  .lst-console-kop {
+    display: flex; align-items: center; gap: .7rem;
+    padding: .8rem 1.05rem;
+    border-bottom: 1px solid var(--kleur-lijn);
+    flex: 0 0 auto;
+  }
+  .lst-state-ic {
+    width: 2rem; height: 2rem; border-radius: 0;
+    display: grid; place-items: center;
+    flex: none; font-size: 1rem;
+    background: var(--kleur-lijn);
+    color: var(--kleur-inkt-2);
+    position: relative;
+  }
+  .lst-console-kop-tekst { display: flex; flex-direction: column; min-width: 0; }
+  .lst-console-titel {
+    font-weight: 700; font-size: 1rem; line-height: 1.25;
+    color: var(--kleur-inkt-2);
+  }
+  .lst-console-sub {
+    font-size: .78rem; color: var(--kleur-gedempt);
+  }
+  .lst-console-spacer { flex: 1; }
+  .lst-console-body {
+    padding: 1rem 1.05rem 1.15rem;
+    flex: 1; min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* Toestand-klassen: kopkleur + icoon-achtergrond + titeltekst. */
+  .lst-console.lst-console-idle .lst-console-kop {
+    background: var(--kleur-vlak-zacht);
+  }
+  .lst-console.lst-console-idle .lst-state-ic {
+    background: var(--kleur-lijn); color: var(--kleur-inkt-2);
+  }
+  .lst-console.lst-console-listen .lst-console-kop {
+    background: var(--kleur-wit);
+  }
+  .lst-console.lst-console-listen .lst-state-ic {
+    background: var(--kleur-paars); color: var(--kleur-wit);
+  }
+  .lst-console.lst-console-listen .lst-console-titel {
+    color: var(--kleur-paars);
+  }
+  .lst-console.lst-console-ok .lst-console-kop {
+    background: var(--kleur-wit);
+  }
+  .lst-console.lst-console-ok .lst-state-ic {
+    background: var(--status-gelukt); color: var(--kleur-wit);
+  }
+  .lst-console.lst-console-ok .lst-console-titel {
+    color: var(--status-gelukt);
+  }
+  .lst-console.lst-console-mis .lst-console-kop {
+    background: var(--kleur-wit);
+  }
+  .lst-console.lst-console-mis .lst-state-ic {
+    background: var(--status-fout); color: var(--kleur-wit);
+  }
+  .lst-console.lst-console-mis .lst-console-titel {
+    color: var(--status-fout);
+  }
+  .lst-console.lst-console-verlopen .lst-console-kop {
+    background: var(--kleur-wit);
+  }
+  .lst-console.lst-console-verlopen .lst-state-ic {
+    background: var(--status-waarschuwing); color: var(--kleur-wit);
+  }
+  .lst-console.lst-console-verlopen .lst-console-titel {
+    color: var(--status-waarschuwing);
+  }
+
+  /* Pulserende indicator — alleen zichtbaar in listen-toestand. */
+  .lst-pulse::after {
+    content: '';
+    position: absolute; inset: -4px;
+    border-radius: 0;
+    border: 2px solid var(--kleur-paars);
+    opacity: .55;
+    animation: lst-pulse 1.6s ease-out infinite;
+  }
+  @keyframes lst-pulse {
+    0%   { transform: scale(.85); opacity: .7; }
+    100% { transform: scale(1.6); opacity: 0;   }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lst-pulse::after { animation: none; }
+  }
+
+  /* Console-body listen-toestand: endpoint-instructie. */
+  .lst-console-endpoint {
+    display: inline-block;
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .76rem;
+    background: var(--kleur-inkt); color: var(--kleur-lijn);
+    border-radius: 0;
+    padding: .32rem .55rem;
+    word-break: break-all;
+  }
+  .lst-console-waitline {
+    display: flex; align-items: center; gap: .5rem;
+    margin-top: .9rem;
+    font-size: .84rem; color: var(--kleur-gedempt);
+  }
+  .lst-console-sendline {
+    font-size: .88rem; color: var(--kleur-gedempt);
+    margin: 0 0 .5rem;
+  }
+  .lst-console-sendline b { color: var(--kleur-inkt); }
+
+  /* ── Voorbeeldrun: lineaire stap-rendering + klasse-tabellen ────
+     Vervangt de master-detail-layout voor de referentie-tab. Per stap een
+     kop (bol + naam + hint) gevolgd door klasse-tabellen (voor raad) of
+     regel-lijst (voor toets). Klasse-tabellen tonen ALLE velden per klasse
+     conform spec, met codelijst-decodering in grijze tekst en verplicht-
+     markering (*). Mockup: docs/opvang-modus/losse-situatie-herontwerp-
+     casus-model.mockup.html — "Voorbeeldrun"-tab. */
+  .lst-vb-stapkop {
+    display: flex; align-items: center; gap: .55rem;
+    flex-wrap: wrap; margin: 1.1rem 0 .45rem;
+  }
+  .lst-vb-stapkop:first-of-type { margin-top: .2rem; }
+  .lst-vb-stap-naam { font-weight: 700; font-size: .95rem; color: var(--kleur-inkt-2); }
+  .lst-vb-stap-hint {
+    font-size: .78rem; color: var(--kleur-gedempt);
+  }
+  .lst-vb-klasse-kop {
+    font-size: .72rem; font-weight: 700;
+    letter-spacing: .03em; text-transform: uppercase;
+    color: var(--kleur-inkt);
+    margin: .8rem 0 .3rem;
+  }
+  .lst-vb-klasse-kop .n {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .68rem;
+    color: var(--kleur-gedempt);
+    font-weight: 600;
+    text-transform: none; letter-spacing: 0;
+    margin-left: .35rem;
+  }
+  .lst-vb-veld-tabel {
+    width: 100%; border-collapse: collapse;
+    font-size: .82rem;
+    margin-bottom: .3rem;
+  }
+  .lst-vb-veld-tabel td {
+    padding: .18rem .5rem;
+    border-bottom: 1px solid var(--kleur-vlak-zacht);
+    vertical-align: top;
+  }
+  .lst-vb-veld-tabel td.veld {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .78rem;
+    color: var(--kleur-gedempt);
+    width: 260px;
+  }
+  .lst-vb-veld-tabel td.waarde {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .78rem;
+    color: var(--kleur-inkt-2);
+    word-break: break-word;
+  }
+  .lst-vb-veld-tabel td.waarde.leeg {
+    color: var(--kleur-gedempt);
+  }
+  .lst-vb-decode {
+    color: var(--kleur-gedempt);
+    font-family: inherit;
+    font-size: .78rem;
+    margin-left: .35rem;
+  }
+  .lst-vb-req {
+    color: var(--status-fout);
+    font-weight: 700;
+    margin-left: .15rem;
+  }
+  .lst-vb-leeg-info {
+    font-size: .8rem;
+    color: var(--kleur-gedempt);
+    font-style: italic;
+    padding: .5rem 0;
+  }
+  .lst-vb-regel-tabel {
+    width: 100%; border-collapse: collapse;
+    font-size: .82rem; margin-bottom: .3rem;
+  }
+  .lst-vb-regel-tabel td {
+    padding: .18rem .5rem;
+    border-bottom: 1px solid var(--kleur-vlak-zacht);
+    vertical-align: top;
+  }
+  .lst-vb-regel-tabel td.regel {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .78rem;
+    color: var(--kleur-inkt-2);
+    width: 360px;
+  }
+  .lst-vb-regel-tabel td.uitkomst {
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: .78rem;
+  }
+  .lst-vb-regel-tabel td.uitkomst.ok   { color: var(--status-gelukt); }
+  .lst-vb-regel-tabel td.uitkomst.fout { color: var(--status-fout); }
+
+  /* ── ITEM-0206 E4 · Vergelijker-tabel (Voorbeeldrun vs Jouw software) ─
+     Uitbreiding van .lst-vb-veld-tabel met een 3-koloms layout: veldnaam +
+     ref-waarde + jij-waarde. Bad-marker op de jij-cel wanneer die afwijkt
+     van de ref-waarde. Kolomkop-rij (Voorbeeldrun / Jouw software) staat
+     in het thead-slot van dezelfde tabel. */
+  .lst-vb-veld-tabel.lst-vb-vergelijker-tabel td.veld { width: 200px; }
+  .lst-vb-veld-tabel.lst-vb-vergelijker-tabel td.waarde { width: auto; }
+  .lst-vb-vergelijker-koprij td {
+    font-family: inherit;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: var(--kleur-inkt);
+    padding: .35rem .5rem;
+    background: var(--kleur-vlak-zacht);
+    border-bottom: 1px solid var(--kleur-lijn);
+  }
+  .lst-vb-vergelijker-kop-ref .lst-col-dot,
+  .lst-vb-vergelijker-kop-jij .lst-col-dot {
+    display: inline-block;
+    width: .55rem; height: .55rem;
+    border-radius: 0;
+    margin-right: .3rem;
+    vertical-align: middle;
+  }
+  .lst-vb-vergelijker-kop-ref .lst-col-dot { background: var(--kleur-paars); }
+  .lst-vb-vergelijker-kop-jij .lst-col-dot { background: var(--status-gelukt); }
+  .lst-vb-veld-tabel td.waarde.bad {
+    background: var(--kleur-wit);
+    color: var(--status-fout);
+  }
+  /* Volledige-veldenlijst-vergelijker (stap 2) neemt volle breedte i.p.v.
+     de twee-koloms .lst-cols; de klasse-tabellen zijn zelf al 3-koloms. */
+  .lst-cols.lst-cols-full {
+    display: block;
+    padding: .6rem .8rem;
+  }
+  .lst-q.lst-q-http-samvat {
+    margin: .25rem 0 .5rem;
+    color: var(--kleur-gedempt);
+  }
+  .lst-vb-hint {
+    font-size: .74rem;
+    color: var(--kleur-gedempt);
+    margin-top: .5rem;
+  }
+</style>

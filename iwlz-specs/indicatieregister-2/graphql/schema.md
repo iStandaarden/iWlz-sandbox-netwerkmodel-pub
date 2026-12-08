@@ -1,0 +1,375 @@
+---
+type: graphql-schema
+model: indicatieregister-2
+titel: GraphQL-schema indicatieregister-2
+versie: 1.7.0
+datum: "2025-11-27"
+aantal-types: 23
+query-fields:
+  - wlzIndicatie
+bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/gql-specificatie/Indicatieregister.graphql
+bron-opgehaald: "2026-10-23"
+tags:
+  - iwlz
+  - indicatieregister-2
+  - graphql
+productset-status: actief
+---
+
+# GraphQL-schema — indicatieregister-2
+
+> Graphql Schemadefinitie voor het Indicatieregister
+> Versie 1.7.0
+> datum 2025-11-27
+> Gebaseerd op Indicatieregister 2
+
+Bron: [gql-specificatie/Indicatieregister.graphql](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/gql-specificatie/Indicatieregister.graphql) — origineel `.graphql` letterlijk gekopieerd naar `indicatieregister-2/graphql/Indicatieregister.graphql`.
+
+## Overzicht
+
+- Aantal types: **23** (3 scalar, 15 type, 5 input)
+- Query-velden: **1** — `wlzIndicatie`
+
+## Types
+
+| Kind | Naam |
+|------|------|
+| scalar | `UUID` |
+| scalar | `Date` |
+| scalar | `DateTime` |
+| type | `Query` |
+| type | `WlzIndicatie` |
+| type | `GeindiceerdZorgzwaartepakket` |
+| type | `Grondslag` |
+| type | `Beperking` |
+| type | `BeperkingScore` |
+| type | `Stoornis` |
+| type | `StoornisScore` |
+| type | `Client` |
+| type | `ContactPersoon` |
+| type | `ContactGegevens` |
+| type | `Adres` |
+| type | `Email` |
+| type | `Telefoon` |
+| type | `Wzd` |
+| input | `WlzIndicatieFilterInput` |
+| input | `StringOperationFilterInput` |
+| input | `UuidOperationFilterInput` |
+| input | `IntOperationFilterInput` |
+| input | `DateOperationFilterInput` |
+
+## Volledig schema
+
+```graphql
+"""
+Graphql Schemadefinitie voor het Indicatieregister
+Versie 1.7.0
+datum 2025-11-27
+Gebaseerd op Indicatieregister 2
+"""
+schema {
+  query: Query
+}
+
+directive @specifiedBy(
+"""
+The URL that specifies the behavior of this scalar.
+"""
+    url: String!
+  ) on SCALAR
+
+"""
+The `UUID` scalar represents an version 4 UUID specification
+"""
+scalar UUID @specifiedBy(url: "https://tools.ietf.org/html/rfc4122")
+
+"""
+The `Date` scalar represents an ISO-8601 compliant date type. YYYY-MM-DD
+"""
+scalar Date
+  @specifiedBy(url: "https://scalars.graphql.org/andimarek/local-date")
+
+"""
+The `DateTime` scalar represents an ISO-8601 compliant date time type.
+"""
+scalar DateTime
+  @specifiedBy(url: "https://scalars.graphql.org/andimarek/date-time")
+
+"""
+QUERY definities
+"""
+type Query {
+  # Haal Wlzindicatie met een WlzIndicatieID 
+  wlzIndicatie(where: WlzIndicatieFilterInput): [WlzIndicatie!]!
+  
+  # Ophalen van de WlzIndicatieID die voldoen aan de filter criteria
+  # WlzIndicatieID(where: WlzIndicatieFilterInput): WlzIndicatie
+}
+
+"""
+Object types
+"""
+type WlzIndicatie {
+  wlzindicatieID: UUID!
+  bsn: String!
+  besluitnummer: Int!
+  soortWlzindicatie: String! #COD169!
+  afgiftedatum: Date!
+  ingangsdatum: Date!
+  einddatum: Date
+  meerzorg: String #COD260
+  initieelVerantwoordelijkZorgkantoor: String! 
+  vervaldatum: Date
+  grondslag: [Grondslag!]
+  geindiceerdZorgzwaartepakket: [GeindiceerdZorgzwaartepakket!]
+  beperking: [Beperking!]
+  stoornis: [Stoornis!]
+  stoornisScore: [StoornisScore!]
+  wzd: Wzd
+  client: Client!
+  commentaar: String
+}
+
+type GeindiceerdZorgzwaartepakket {
+  id: UUID
+    @deprecated(
+      reason: "vervangen door functioneel technisch ID gebruik geindiceerdZorgzwaartepakketID"
+    )
+  geindiceerdZorgzwaartepakketID: UUID!
+  zzpCode: String! #COD163!
+  ingangsdatum: Date!
+  einddatum: Date
+  voorkeurClient: String #COD999
+  instellingVoorkeur: String
+  financiering: String! #COD998
+  commentaar: String
+}
+
+type Grondslag {
+  id: UUID
+    @deprecated(
+      reason: "vervangen door functioneel technisch ID gebruik grondslagID"
+    )
+  grondslagID: UUID!
+  grondslag: String! #COD736
+  volgorde: Int!
+}
+
+type Beperking {
+  id: UUID
+    @deprecated(
+      reason: "vervangen door functioneel technisch ID gebruik beperkingID"
+    )
+  beperkingID: UUID!
+  categorie: String! #COD539!
+  duur: String #COD749
+  commentaar: String
+  beperkingScores: [BeperkingScore]
+    @deprecated(reason: "vervangen beperkingScore")
+  beperkingScore: [BeperkingScore!]
+}
+
+type BeperkingScore {
+  id: UUID
+    @deprecated(
+      reason: "vervangen door functioneel technisch ID gebruik beperkingScoreID"
+    )
+  beperkingScoreID: UUID!
+  beperkingVraag: String! #COD825!
+  beperkingScore: String! #COD828!
+  commentaar: String
+}
+
+type Stoornis {
+  id: UUID
+    @deprecated(
+      reason: "vervangen door functioneel technisch ID gebruik stoornisID"
+    )
+  stoornisID: UUID!
+  grondslag: String! #COD736!
+  diagnoseCodelijst: String! #COD392!
+  diagnoseSubCodelijst: String #COD770
+  ziektebeeldStoornis: String! #COD923COD924COD925! #vulling uit een van COD923, COD924 en COD925; zie iWlz codelijsten
+  prognose: String #COD737
+  commentaar: String
+}
+
+type StoornisScore {
+  id: UUID
+    @deprecated(
+      reason: "vervangen door functioneel technisch ID gebruik stoornisScoreID"
+    )
+  stoornisScoreID: UUID!
+  stoornisVraag: String! #COD824!
+  stoornisScore: String! #COD827!
+  commentaar: String
+}
+
+type Client {
+  id: UUID
+    @deprecated(
+      reason: "vervangen door functioneel technisch ID gebruik clientID"
+    )
+  clientID: UUID!
+  bsn: String!
+  geheimeClient: String! #COD260
+  geboorteDatum: Date!
+  geboortedatumGebruik: String #COD170
+  geslacht: String! #COD046!
+  burgerlijkeStaat: String #COD366
+  geslachtsnaam: String!
+  voorvoegselGeslachtsnaam: String
+  partnernaam: String
+  voorvoegselPartnernaam: String
+  voornamen: String
+  roepnaam: String
+  voorletters: String
+  naamGebruik: String! #COD700!
+  leefeenheid: String #COD478
+  agbcodeHuisarts: String
+  communicatieVorm: String #COD747
+  taal: String
+  commentaar: String
+  contactPersoon: [ContactPersoon]
+  contactGegevens: [ContactGegevens!]!
+}
+
+type ContactPersoon {
+  id: UUID
+    @deprecated(
+      reason: "vervangen door functioneel technisch ID gebruik contactPersoonID"
+    )
+  contactPersoonID: UUID!
+  relatieNummer: String!
+  volgorde: Int
+  soortRelatie: String! #COD472!
+  rol: String #COD1003: Rol
+  relatie: String #COD1002: Relatie
+  organisatieNaam: String
+    @deprecated(
+      reason: "RFC24001 Organisatienaam verwijderen uit Indicatieregister"
+    )
+  voornamen: String
+  roepnaam: String
+  voorletters: String
+  geslachtsnaam: String
+  voorvoegselGeslachtsnaam: String
+  partnernaam: String
+  voorvoegselPartnernaam: String
+  naamGebruik: String #COD700
+  geslacht: String #COD046
+  geboorteDatum: Date
+  geboortedatumGebruik: String #COD170
+  ingangsdatum: Date!
+  einddatum: Date
+  clientID: UUID!
+  contactGegevens: [ContactGegevens!]!
+}
+
+type ContactGegevens {
+  id: UUID
+    @deprecated(
+      reason: "vervangen door functioneel technisch ID gebruik contactGegevensID"
+    )
+  contactGegevensID: UUID!
+  clientID: UUID
+  contactPersoonID: UUID
+  adres: Adres
+  telefoon: Telefoon
+  email: Email
+}
+
+type Adres {
+  id: UUID
+    @deprecated(
+      reason: "vervangen door functioneel technisch ID gebruik adresID"
+    )
+  adresID: UUID!
+  adresSoort: String! #COD757
+  straatnaam: String
+  huisnummer: Int
+  huisletter: String
+  huisnummerToevoeging: String
+  postcode: String
+  plaatsnaam: String
+  landCode: String #COD032
+  aanduidingWoonadres: String #NUM061
+  ingangsdatum: Date!
+  einddatum: Date
+}
+
+type Email {
+  emailID: UUID!
+  emailadres: String!
+  ingangsdatum: Date!
+  einddatum: Date
+}
+
+type Telefoon {
+  telefoonID: UUID!
+  telefoonnummer: String!
+  landnummer: String
+  ingangsdatum: Date!
+  einddatum: Date
+}
+
+type Wzd {
+  wzdID: UUID!
+  wzdVerklaring: String! #COD127
+  ingangsdatum: Date
+  einddatum: Date
+}
+
+"""
+Specific Input Types
+"""
+input WlzIndicatieFilterInput {
+  wlzindicatieID: UuidOperationFilterInput
+  initieelVerantwoordelijkZorgkantoor: StringOperationFilterInput
+  bsn: StringOperationFilterInput
+  besluitnummer: IntOperationFilterInput
+  afgiftedatum: DateOperationFilterInput
+  ingangsdatum: DateOperationFilterInput
+}
+
+"""
+Generic Input Types
+"""
+input StringOperationFilterInput {
+  # and: [StringOperationFilterInput!]
+  # or: [StringOperationFilterInput!]
+  eq: String
+  # neq: String
+  # contains: String
+  # ncontains: String
+  # in: [String]
+  # nin: [String]
+  # startsWith: String
+  # nstartsWith: String
+  # endsWith: String
+  # nendsWith: String
+}
+
+input UuidOperationFilterInput {
+  eq: UUID
+  # neq: UUID
+  # in: [UUID]
+  # nin: [UUID]
+  # gt: UUID
+  # ngt: UUID
+  # gte: UUID
+  # ngte: UUID
+  # lt: UUID
+  # nlt: UUID
+  # lte: UUID
+  # nlte: UUID
+}
+
+input IntOperationFilterInput {
+  eq: Int
+}
+
+input DateOperationFilterInput {
+  eq: Date
+}
+```

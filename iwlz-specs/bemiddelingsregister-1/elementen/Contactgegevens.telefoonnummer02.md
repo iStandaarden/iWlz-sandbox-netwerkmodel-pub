@@ -1,0 +1,39 @@
+---
+type: element
+model: bemiddelingsregister-1
+klasse: "[[Contactgegevens]]"
+attribuut: telefoonnummer02
+datatype: "[[LDT_Telefoonnummer]]"
+multipliciteit: "[0..1]"
+sleutel: false
+bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactgegevens-telefoonnummer02/
+bron-opgehaald: "2026-10-23"
+tags:
+  - iwlz
+  - bemiddelingsregister-1
+  - element
+productset-status: actief
+---
+
+# Contactgegevens.telefoonnummer02
+
+Telefoonnummer waarop de client of relatie van de cliënt te bereiken is.
+
+## Eigenschappen
+
+- **Klasse:** [[Contactgegevens]]
+- **Datatype:** [[LDT_Telefoonnummer]]
+- **Multipliciteit:** [0..1]
+
+## Regels op element en datatype
+
+| Regel | Titel |
+|-------|-------|
+| [[BRG0047]] | BRG0047: Telefoonnummer02 alleen vullen als telefoonnummer01 gevuld is. |
+| [[RS018]] | RS018: Maximale lengte 15 posities |
+| [[RS046]] | RS046: Aaneengesloten vullen met cijfers. |
+
+## Bron
+
+- Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactgegevens-telefoonnummer02/>
+- Opgehaald: 2026-10-23

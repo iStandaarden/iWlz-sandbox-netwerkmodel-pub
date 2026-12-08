@@ -1,0 +1,117 @@
+{
+  "id": "BR-ZA-01",
+  "title": "ZA raadpleegt eigen bemiddeling",
+  "category": "BR Basisquery (QBR-0001-ZA)",
+  "description": "Een zorgaanbieder raadpleegt zijn eigen bemiddelingspecificatie in het Bemiddelingsregister. De ZA heeft een toewijzing voor deze cliënt (100% verblijf) en haalt de details op via QBR-0001-ZA.",
+  "why": "Na het ophalen van de indicatie (IR-ZA-01) wil de ZA de details van zijn toewijzing bekijken: welk ZZP, welke leveringsvorm, welk percentage, en wie het verantwoordelijk zorgkantoor is. Dit is de basis-raadpleging op het Bemiddelingsregister.",
+  "casus": "Casus 01A, Mevr. De Vries: eenvoudig scenario met 1 toewijzing verblijf 100% bij ZA1 (AGB 12345678)",
+  "spec_references": [
+    {
+      "type": "query-template",
+      "label": "QBR-0001-ZA",
+      "path": "iwlz-specs/bemiddelingsregister-1/graphql/queries/zorgaanbieder/QBR-0001-ZA.md"
+    },
+    {
+      "type": "autorisatieregel",
+      "label": "BRA autorisatie ZA",
+      "path": "iwlz-specs/bemiddelingsregister-1/regels/autorisatieregel/"
+    },
+    {
+      "type": "schema",
+      "label": "BR GraphQL schema",
+      "path": "iwlz-specs/bemiddelingsregister-1/graphql/schema.md"
+    }
+  ],
+  "preconditions": [
+    "Data Seeder is gedraaid (testdata Client 1 aanwezig)",
+    "Er bestaat een bemiddeling met toewijzing voor AGB 12345678 in het Bemiddelingsregister",
+    "ZA (AGB 12345678) is de instelling in de bemiddelingspecificatie"
+  ],
+  "role": "Zorgaanbieder",
+  "actor_id": "12345678",
+  "doel_organisatie_id": "5515",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer de QBR-0001-ZA query uit tegen het Bemiddelingsregister PEP-endpoint",
+      "endpoint": "/pep/bemiddelingsregister/graphql",
+      "query": "query Bemiddelingspecificatie($bemiddelingspecificatieID: UUID!, $instelling: String!) {\n  bemiddelingspecificatie(\n    where: {\n      bemiddelingspecificatieID: { eq: $bemiddelingspecificatieID }\n      instelling: { eq: $instelling }\n    }\n  ) {\n    bemiddelingspecificatieID\n    leveringsvorm\n    zzpCode\n    toewijzingIngangsdatum\n    toewijzingEinddatum\n    instelling\n    uitvoerendZorgkantoor\n    vaststellingMoment\n    percentage\n    opname\n    soortToewijzing\n    bemiddeling {\n      bemiddelingID\n      wlzIndicatieID\n      verantwoordelijkZorgkantoor\n      verantwoordelijkheidIngangsdatum\n      verantwoordelijkheidEinddatum\n      client {\n        bsn\n        clientID\n        leefeenheid\n      }\n    }\n  }\n}",
+      "variables": {
+        "bemiddelingspecificatieID": "{{testdata.br.find(bsn=999990019&agbCode=12345678).bemiddelingspecificatieID}}",
+        "instelling": "12345678"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "De response bevat de bemiddelingspecificatie met de toewijzingsdetails en de bovenliggende bemiddeling met client-gegevens.",
+    "assertions": [
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddelingspecificatieID",
+        "operator": "is_uuid",
+        "description": "bemiddelingspecificatieID is een geldig UUID"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].instelling",
+        "operator": "equals",
+        "value": "12345678",
+        "description": "Instelling is de eigen AGB-code (ZA1)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].leveringsvorm",
+        "operator": "equals",
+        "value": "4",
+        "description": "Leveringsvorm is Verblijf (code 4, conform Casus 01A)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].percentage",
+        "operator": "equals",
+        "value": 10000,
+        "description": "Percentage is 100% (10000 = 100.00%)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].soortToewijzing",
+        "operator": "equals",
+        "value": "1",
+        "description": "Soort toewijzing is Regulier (1)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling",
+        "operator": "not_null",
+        "description": "Bovenliggende bemiddeling is aanwezig"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.verantwoordelijkZorgkantoor",
+        "operator": "equals",
+        "value": "5515",
+        "description": "Verantwoordelijk zorgkantoor is ZK Amsterdam (5515)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie[0].bemiddeling.client.bsn",
+        "operator": "equals",
+        "value": "999990019",
+        "description": "BSN van de cliënt is 999990019 (Mevr. De Vries)"
+      },
+      {
+        "path": "data.bemiddelingspecificatie",
+        "operator": "array_length",
+        "value": 1,
+        "description": "Exact één bemiddelingspecificatie in response"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "Lege response (data.bemiddelingspecificatie = [])",
+      "cause": "De combinatie bemiddelingspecificatieID + instelling komt niet overeen, of de autorisatie is niet correct.",
+      "fix": "Controleer of je de juiste bemiddelingspecificatieID gebruikt (uit de Data Seeder) en of je AGB-code overeenkomt met de instelling in de toewijzing."
+    },
+    {
+      "symptom": "bemiddeling of client is null",
+      "cause": "De nested objecten worden niet meegeleverd. Dit kan een autorisatie-issue zijn.",
+      "fix": "Controleer of de OPA-policy toestaat dat de ZA de bemiddeling en client-gegevens mag ophalen bij QBR-0001-ZA."
+    }
+  ],
+  "next_scenario": "BR-ZA-02"
+}

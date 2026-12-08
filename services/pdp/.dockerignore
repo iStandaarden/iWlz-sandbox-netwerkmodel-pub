@@ -1,0 +1,7 @@
+# Niet meenemen in het image: lokale dependencies en tests.
+node_modules
+npm-debug.log
+**/*.test.js
+**/*.test.cjs
+test/
+tests/

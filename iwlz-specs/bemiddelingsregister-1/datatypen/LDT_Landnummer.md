@@ -1,0 +1,38 @@
+---
+type: datatype
+model: bemiddelingsregister-1
+naam: LDT_Landnummer
+primitive: String
+codelijst: null
+bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_landnummer/
+bron-opgehaald: "2026-10-23"
+tags:
+  - iwlz
+  - bemiddelingsregister-1
+  - datatype
+productset-status: actief
+---
+
+# LDT_Landnummer
+
+Het telefoonnummer van een land, vanuit Nederland benaderd.
+
+## Eigenschappen
+
+- **Primitive:** String
+
+## Regels
+
+| Regel | Titel |
+|-------|-------|
+| [[RS011]] | RS011: Maximale lengte 4 posities |
+
+## Wordt gebruikt in
+
+- [[Contactgegevens.landnummer01]] — Landnummer van het land dat hoort bij telefoonnummer 01.
+- [[Contactgegevens.landnummer02]] — Landnummer van het land dat hoort bij telefoonnummer 02.
+
+## Bron
+
+- Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_landnummer/>
+- Opgehaald: 2026-10-23

@@ -1,0 +1,109 @@
+---
+code: silvester_AW33_v2
+type: graphql-query
+model: bemiddelingsregister-1
+actor: Silvester
+operatie: query
+operatie-naam: Bemiddeling
+bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/gql-query/silvester/silvester_AW33_v2.graphql
+bron-opgehaald: "2026-07-23"
+tags:
+  - iwlz
+  - bemiddelingsregister-1
+  - graphql-query
+  - silvester
+productset-status: actief
+---
+
+# silvester_AW33_v2
+
+## Beschrijving
+
+QBR-silvester_AW33.graphql
+Query voor Silvester om de AW33 aan te kunnen maken
+Verplichte input:
+- bemiddelingID = UUID
+- selectiedatum = date
+- vorigeSelectiemoment = datetime
+Selecteer van een Bemiddeling op basis van BemiddelingID
+1. De Bemiddeling
+2. De Bemiddelingspecificaties waarvan OF
+a. Het vaststellingsmoment > het laatste selectiemoment
+b. (einddatum = leeg OF einddatum >= selectiedatum) EN vaststellingsmoment <= vorigeSelectiemoment
+3. De regiehouder waarvan EN
+a. ingangsdatum <= selectiedatum
+b. einddatum = leeg OF einddatum > selectiedatum
+4. Client bij de Bemiddeling
+5. ClientContactgegevens waarvan: einddatum = leeg OF einddatum >= selectiedatum
+6. Contactpersoon waarvan: einddatum = leeg OF einddatum >= selectiedatum
+7. ContactpersoonContactgegevens waarvan: einddatum = leeg OF einddatum >= selectiedatum
+
+## Eigenschappen
+
+- **Actor:** Silvester
+- **Operatie:** `query Bemiddeling`
+
+## Query
+
+```graphql
+# QBR-silvester_AW33.graphql
+# Query voor Silvester om de AW33 aan te kunnen maken
+# Verplichte input:
+#   - bemiddelingID = UUID
+#   - selectiedatum = date
+#   - vorigeSelectiemoment = datetime
+# Selecteer van een Bemiddeling op basis van BemiddelingID
+# 1. De Bemiddeling
+# 2. De Bemiddelingspecificaties waarvan OF
+#    a. Het vaststellingsmoment > het laatste selectiemoment
+#    b. (einddatum = leeg OF einddatum >= selectiedatum) EN vaststellingsmoment <= vorigeSelectiemoment
+# 3. De regiehouder waarvan EN
+#    a. ingangsdatum <= selectiedatum
+#    b. einddatum = leeg OF einddatum > selectiedatum
+# 4. Client bij de Bemiddeling
+# 5. ClientContactgegevens waarvan: einddatum = leeg OF einddatum >= selectiedatum
+# 6. Contactpersoon waarvan: einddatum = leeg OF einddatum >= selectiedatum
+# 7. ContactpersoonContactgegevens waarvan: einddatum = leeg OF einddatum >= selectiedatum
+
+query Bemiddeling(
+  $bemiddelingID: UUID!
+  $vorigeSelectiemoment: DateTime!
+  $selectiedatum: Date!
+) {
+  bemiddeling(where: { bemiddelingID: { eq: $bemiddelingID } }) {
+    bemiddelingID
+    wlzIndicatieID
+    verantwoordelijkZorgkantoor
+    bemiddelingspecificatie(
+      where: {
+        or: [
+          { vaststellingMoment: { gt: $vorigeSelectiemoment } }
+          {
+            and: [
+              { vaststellingMoment: { lte: $vorigeSelectiemoment } }
+              {
+                or: [
+                  { toewijzingEinddatum: { eq: null } }
+                  { toewijzingEinddatum: { lte: $selectiedatum } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ) {
+      bemiddelingspecificatieID
+      toewijzingIngangsdatum
+      toewijzingEinddatum
+      instelling
+      uitvoerendZorgkantoor
+      vaststellingMoment
+    }
+  }
+}
+```
+
+## Bron
+
+- Canoniek: [gql-query/silvester/silvester_AW33_v2.graphql](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/gql-query/silvester/silvester_AW33_v2.graphql)
+- Opgehaald: 2026-07-23

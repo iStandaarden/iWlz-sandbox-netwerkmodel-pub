@@ -1,0 +1,33 @@
+# Omgevingsvariabelen — nooit committen
+.env
+
+# Certificaten — worden lokaal gegenereerd met certs/generate-certs.sh
+certs/*.pem
+certs/*.key
+certs/*.crt
+certs/*.p12
+certs/*.srl
+certs/*.csr
+certs/ca/
+certs/clients/
+certs/server/
+
+# Dependencies en logs
+node_modules/
+**/node_modules/
+*.log
+
+# Gegevens die de draaiende sandbox zelf schrijft
+services/developer-portaal/data/
+services/adresboek/data/iwlz_services.json
+
+# Obsidian: persoonlijke instellingen en eigen notities naast de specificaties
+iwlz-specs/.obsidian/
+iwlz-specs/_notities/
+
+# OS en editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

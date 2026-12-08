@@ -1,0 +1,61 @@
+{
+  "id": "AUTH-ZA-03",
+  "title": "ZA bevraagt BR met IR-token, verwacht 400",
+  "category": "Autorisatie & Foutafhandeling",
+  "description": "Een zorgaanbieder stuurt een token dat is uitgegeven voor het Indicatieregister (scope ir, audience ir) naar het Bemiddelingsregister-endpoint. De PDP herkent de scope-mismatch en geeft 400 Bad Request: error_code [09] Invalid Scope.",
+  "why": "Dit test de scope-validatie in de PDP. Elk register heeft zijn eigen scope en audience in het OAuth2-token. Een token voor register A mag niet gebruikt worden voor register B. Softwareleveranciers moeten per register een apart token aanvragen.",
+  "casus": "Geen specifieke casus: generiek autorisatie-testscenario",
+  "spec_references": [
+    {
+      "type": "rfc",
+      "label": "RFC0014: OAuth2 token flow (scope per register)",
+      "path": "iwlz-specs/rfcs/RFC0014.md"
+    }
+  ],
+  "preconditions": [
+    "PEP-endpoint is bereikbaar",
+    "ZA heeft een token voor het Indicatieregister (niet Bemiddelingsregister)"
+  ],
+  "role": "Zorgaanbieder",
+  "actor_id": "12345678",
+  "doel_organisatie_id": "5515",
+  "token_override": "wrong_register",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer een BR-query uit met een token dat is uitgegeven voor het IR",
+      "endpoint": "/pep/bemiddelingsregister/graphql",
+      "query": "query Bemiddelingspecificatie($bemiddelingspecificatieID: UUID!, $instelling: String!) {\n  bemiddelingspecificatie(\n    where: {\n      bemiddelingspecificatieID: { eq: $bemiddelingspecificatieID }\n      instelling: { eq: $instelling }\n    }\n  ) {\n    bemiddelingspecificatieID\n    instelling\n  }\n}",
+      "variables": {
+        "bemiddelingspecificatieID": "00000000-0000-4000-a000-000000000001",
+        "instelling": "12345678"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 400,
+    "description": "De PDP herkent dat het token een IR-scope heeft en wijst het BR-verzoek af met HTTP 400: error_code [09] Invalid Scope.",
+    "assertions": [
+      {
+        "path": "status",
+        "operator": "http_status",
+        "value": 400,
+        "description": "HTTP status is 400 (Invalid Scope, token-scope dekt register niet)"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "HTTP 200 met data",
+      "cause": "De PDP valideert de scope/audience niet correct en laat het verzoek door.",
+      "fix": "Controleer de PDP-configuratie: scope en audience moeten matchen met het gevraagde register."
+    },
+    {
+      "symptom": "HTTP 401 in plaats van 400",
+      "cause": "De PEP herkent het token niet als geldig. 401 = geen credentials, 400 = ongeldige scope.",
+      "fix": "Controleer of het token correct wordt meegestuurd in de Authorization header."
+    }
+  ],
+  "next_scenario": null
+}

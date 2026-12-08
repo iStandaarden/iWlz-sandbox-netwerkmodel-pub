@@ -1,0 +1,27 @@
+{
+  "name": "leveringsregister",
+  "version": "1.0.0",
+  "description": "iWlz Leveringsregister — Fase 1 register-kern",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test \"src/**/*.test.js\" \"migrations/**/*.test.js\""
+  },
+  "dependencies": {
+    "@graphql-yoga/plugin-csrf-prevention": "^4.1.1",
+    "@graphql-yoga/plugin-disable-introspection": "^3.1.1",
+    "@opentelemetry/api": "^1.9.0",
+    "axios": "^1.7.0",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "graphql": "^16.9.0",
+    "graphql-tag": "^2.12.6",
+    "graphql-yoga": "^6.1.1",
+    "pg": "^8.12.0",
+    "winston": "^3.13.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

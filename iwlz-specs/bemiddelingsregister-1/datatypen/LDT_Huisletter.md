@@ -1,0 +1,37 @@
+---
+type: datatype
+model: bemiddelingsregister-1
+naam: LDT_Huisletter
+primitive: String
+codelijst: null
+bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_huisletter/
+bron-opgehaald: "2026-10-23"
+tags:
+  - iwlz
+  - bemiddelingsregister-1
+  - datatype
+productset-status: actief
+---
+
+# LDT_Huisletter
+
+Een alfabetisch teken achter het huisnummer zoals dit door het gemeentebestuur is toegekend.
+
+## Eigenschappen
+
+- **Primitive:** String
+
+## Regels
+
+| Regel | Titel |
+|-------|-------|
+| [[RS008]] | RS008: Maximale lengte 1 positie |
+
+## Wordt gebruikt in
+
+- [[Contactgegevens.huisletter]] — Alfabetisch teken achter het huisnummer.
+
+## Bron
+
+- Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_huisletter/>
+- Opgehaald: 2026-10-23

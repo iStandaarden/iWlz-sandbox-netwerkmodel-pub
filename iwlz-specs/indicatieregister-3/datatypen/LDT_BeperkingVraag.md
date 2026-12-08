@@ -1,0 +1,43 @@
+---
+type: datatype
+model: indicatieregister-3
+naam: LDT_BeperkingVraag
+primitive: String
+codelijst: "COD825 : Vraag beperking"
+bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-3/datatypen/ldt_beperkingvraag/
+bron-opgehaald: "2026-10-23"
+tags:
+  - iwlz
+  - indicatieregister-3
+  - datatype
+productset-status: toekomst
+actieve-tegenhanger: "[[indicatieregister-2/README]]"
+---
+
+> [!warning] Toekomstige versie
+> Dit artefact hoort bij **Indicatieregister 3** — nog niet in productie. Actieve versie: **[[indicatieregister-2/README|Indicatieregister 2]]**.
+> Upstream-status laatst gecontroleerd: 2026-10-23.
+
+# LDT_BeperkingVraag
+
+Gecodeerde aanduiding van de vraag over beperking.
+
+## Eigenschappen
+
+- **Primitive:** String
+- **Codelijst:** COD825 : Vraag beperking
+
+## Regels
+
+| Regel | Titel |
+|-------|-------|
+| [[RS011]] | RS011: Maximale lengte 4 posities |
+
+## Wordt gebruikt in
+
+- [[Beperking score.beperkingVraag]] — Gecodeerde aanduiding van de vraag over beperking.
+
+## Bron
+
+- Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-3/datatypen/ldt_beperkingvraag/>
+- Opgehaald: 2026-10-23

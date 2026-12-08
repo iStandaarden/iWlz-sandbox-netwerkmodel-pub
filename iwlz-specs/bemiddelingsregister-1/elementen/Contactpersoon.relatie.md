@@ -1,0 +1,37 @@
+---
+type: element
+model: bemiddelingsregister-1
+klasse: "[[Contactpersoon]]"
+attribuut: relatie
+datatype: "[[LDT_Relatie]]"
+multipliciteit: "[0..1]"
+sleutel: false
+bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactpersoon-relatie/
+bron-opgehaald: "2026-10-23"
+tags:
+  - iwlz
+  - bemiddelingsregister-1
+  - element
+productset-status: actief
+---
+
+# Contactpersoon.relatie
+
+Aanduiding van de familiaire relatie die een contactpersoon heeft ten opzichte van de cliënt.
+
+## Eigenschappen
+
+- **Klasse:** [[Contactpersoon]]
+- **Datatype:** [[LDT_Relatie]]
+- **Multipliciteit:** [0..1]
+
+## Regels op element en datatype
+
+| Regel | Titel |
+|-------|-------|
+| [[GGR0014]] | GGR0014: Vullen met een waarde uit de gekoppelde codelijst. |
+
+## Bron
+
+- Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactpersoon-relatie/>
+- Opgehaald: 2026-10-23

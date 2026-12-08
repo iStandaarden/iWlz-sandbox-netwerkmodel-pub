@@ -1,0 +1,38 @@
+---
+type: datatype
+model: bemiddelingsregister-1
+naam: LDT_DatumTijd
+primitive: DateTime
+codelijst: null
+bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_datumtijd/
+bron-opgehaald: "2026-10-23"
+tags:
+  - iwlz
+  - bemiddelingsregister-1
+  - datatype
+productset-status: actief
+---
+
+# LDT_DatumTijd
+
+Datum en tijd.
+
+## Eigenschappen
+
+- **Primitive:** DateTime
+
+## Regels
+
+| Regel | Titel |
+|-------|-------|
+| [[RS050]] | RS050: Datum vullen volgens UTC-tijdsaanduiding met ISO 8601:2019-notatie. |
+
+## Wordt gebruikt in
+
+- [[Bemiddelingspecificatie.vaststellingMoment]] — Datum en tijdstip waarop het zorgkantoor de toewijzing heeft vastgesteld.
+- [[Overdracht.vaststellingMoment]] — Datum en tijdstip waarop het zorgkantoor de dossieroverdracht heeft vastgesteld.
+
+## Bron
+
+- Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_datumtijd/>
+- Opgehaald: 2026-10-23

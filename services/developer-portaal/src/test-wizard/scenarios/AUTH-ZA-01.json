@@ -1,0 +1,55 @@
+{
+  "id": "AUTH-ZA-01",
+  "title": "Geen token, verwacht 401",
+  "category": "Autorisatie & Foutafhandeling",
+  "description": "Een verzoek wordt zonder Authorization-header naar het PEP-endpoint gestuurd. De PEP herkent dat er geen token is en geeft 401 Unauthorized.",
+  "why": "Dit test de meest basale beveiligingslaag: elk verzoek MOET een geldig OAuth2-token bevatten. Softwareleveranciers moeten ervoor zorgen dat hun client altijd een token meestuurt.",
+  "casus": "Geen specifieke casus: generiek autorisatie-testscenario",
+  "spec_references": [
+    {
+      "type": "rfc",
+      "label": "RFC0014: OAuth2 token flow",
+      "path": "iwlz-specs/rfcs/RFC0014.md"
+    }
+  ],
+  "preconditions": [
+    "PEP-endpoint is bereikbaar"
+  ],
+  "role": "Zorgaanbieder",
+  "actor_id": "12345678",
+  "doel_organisatie_id": "5515",
+  "token_override": "none",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer een BR-query uit zonder Authorization-header",
+      "endpoint": "/pep/bemiddelingsregister/graphql",
+      "query": "query Bemiddelingspecificatie($bemiddelingspecificatieID: UUID!, $instelling: String!) {\n  bemiddelingspecificatie(\n    where: {\n      bemiddelingspecificatieID: { eq: $bemiddelingspecificatieID }\n      instelling: { eq: $instelling }\n    }\n  ) {\n    bemiddelingspecificatieID\n    instelling\n  }\n}",
+      "variables": {
+        "bemiddelingspecificatieID": "00000000-0000-4000-a000-000000000001",
+        "instelling": "12345678"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 401,
+    "description": "De PEP geeft 401 Unauthorized omdat er geen token is meegestuurd.",
+    "assertions": [
+      {
+        "path": "status",
+        "operator": "http_status",
+        "value": 401,
+        "description": "HTTP status is 401 (Unauthorized, geen token)"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "HTTP 200 met data",
+      "cause": "De PEP valideert het token niet en laat het verzoek door.",
+      "fix": "Controleer of de PEP correct is geconfigureerd en tokens valideert."
+    }
+  ],
+  "next_scenario": "AUTH-ZA-02"
+}

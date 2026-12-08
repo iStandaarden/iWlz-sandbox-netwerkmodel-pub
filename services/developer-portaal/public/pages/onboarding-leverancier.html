@@ -1,0 +1,765 @@
+<!-- ITEM-0185 , Software aansluiten, herontwerp op twee adresseringsrichtingen.
+     Eén natuurlijke pagina-scroll (de vaste-pane-wrapper en de geneste
+     55vh-tabelscroll zijn vervangen door normale document-flow). Compacte
+     schakelbalk (LR + PEP horizontaal, uitleg in title-attribuut van
+     "?"-affordance). Blok 1 = uitgaand (registreer jouw software-adressen,
+     knop bovenaan). Blok 2 = inkomend (adressen van de sandbox, download-
+     knop bovenaan, koppelinstructies als accordions). AGB-selectie zit als
+     chip-multiselect in Blok 1; status-lijst onderaan zonder checkbox-
+     kolom. Behoud van alle bestaande functionaliteit uit sectie 1 van
+     ITEM-0185; alle vulKoppelUrls-id's ongewijzigd. -->
+<div>
+
+<!-- Kop-sectie: leadtekst met "bronhouder" + "Leveringsregister" (ITEM-0154
+     AC-A1 en tooltip-bron via data-onboarding-bronhouder-uitleg). -->
+<div class="onb-kop" data-lean-only>
+  <div class="page-breadcrumb">Aan de slag › Stap 1 · Aansluiten › Software aansluiten</div>
+  <h1>Software aansluiten</h1>
+  <p class="onb-lead" data-onboarding-bronhouder-uitleg>
+    Aansluiten heeft twee kanten: de sandbox moet <strong>jou</strong> kunnen
+    bereiken (blok 1), en jouw software moet <strong>de sandbox</strong> kunnen
+    bereiken (blok 2). Als zorgaanbieder ben je
+    <strong>bronhouder van het Leveringsregister</strong>.
+  </p>
+  <details class="inklap">
+    <summary>Meer over de aansluiting</summary>
+    <p>
+      Kies één of meer test-AGB's. De koppelinstructies en het test-adresboek
+      komen uit dezelfde bron: wat je hier registreert, verschijnt direct in
+      het adresboek dat je downloadt.
+    </p>
+  </details>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════════════
+     Compacte aansluit-schakelbalk (LR + PEP) , één horizontale regel
+     ─────────────────────────────────────────────────────────────────
+     Beide schakelaars leven persistent in de mode-store en gelden voor
+     alle vervolgpagina's. Deze pagina is de ENIGE plek waar je ze
+     verzet. Uitleg per schakelaar staat in het title-attribuut van de
+     "?"-affordance (compacter dan de vorige inklap-uitleg).
+     ═════════════════════════════════════════════════════════════════ -->
+<div class="card onb-switchbar" id="onb-aansluit-instellingen-card">
+  <div class="onb-switchbar-inner">
+    <div class="onb-sw">
+      <span class="onb-sw-lbl">Leveringsregister-fase</span>
+      <div id="onb-lr-switch" role="group" aria-label="LR aan of uit" class="onb-seg">
+        <button type="button" class="onb-lr-seg" data-lr="uit" aria-pressed="true">LR uit</button>
+        <button type="button" class="onb-lr-seg" data-lr="aan" aria-pressed="false">LR aan</button>
+      </div>
+      <span class="onb-qmark" tabindex="0"
+            title="Heb je nog geen Leveringsregister aangesloten? Zet LR uit; dan hoef je nog geen LR-raadplegingen te doen of notificaties te sturen, en worden de LR-stappen overgeslagen. Zet LR aan zodra je je LR wél hebt aangesloten , dan doet de oefening de LR-raadplegingen en verwacht ze jouw LR-notificaties.">?</span>
+    </div>
+    <div class="onb-sw-sep"></div>
+    <div class="onb-sw">
+      <span class="onb-sw-lbl">Verbinding</span>
+      <div id="onb-pep-switch" role="group" aria-label="PEP aan of uit" class="onb-seg">
+        <button type="button" class="onb-pep-seg" data-pep="aan" aria-pressed="true">Via PEP</button>
+        <button type="button" class="onb-pep-seg" data-pep="uit" aria-pressed="false">Direct (geen PEP)</button>
+      </div>
+      <span class="onb-qmark" tabindex="0"
+            title="Kun je nog geen token aanvragen? Zet de PEP-route uit, dan test je in de sandbox alvast rechtstreeks zonder token, als oefenhulp. In het echte netwerk loopt alles via de PEP met token (RFC0014-flow: authorization → PEP → resource); deze schakelaar is er alleen om de sandbox-oefening te versoepelen.">?</span>
+    </div>
+  </div>
+  <!-- Neutrale her-download-melding na geslaagde PEP-switch-omzetting
+       (ITEM-0159). Blijft verborgen tot _bindPepSwitch een geslaagde POST
+       heeft afgehandeld; role="note" , geen role="alert". -->
+  <div id="onb-pep-adresboek-melding" role="note"
+       style="display:none;font-size:.78rem;margin-top:.5rem;padding:.45rem .6rem;border:1px solid var(--kleur-lijn);border-radius:0;background:var(--kleur-vlak-zacht);line-height:1.4"></div>
+  <div id="onb-aansluit-status" class="text-muted"
+       style="font-size:.66rem;min-height:.9em;margin-top:.3rem"></div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════════════
+     BLOK 1 , UITGAAND: registreer jouw software-adressen
+     ─────────────────────────────────────────────────────────────────
+     De registreer-knop staat BOVENAAN in de blok-kop (vóór de endpoint-
+     velden in DOM-volgorde). AGB-selectie is een chip-multiselect met
+     eigen filter (Alle/leeg/ingevuld) onafhankelijk van de status-lijst.
+     ═════════════════════════════════════════════════════════════════ -->
+<div class="card onb-blok" id="onb-blok-registreer" style="margin-top:1rem">
+  <div class="card-header onb-blok-kop">
+    <span class="onb-step">1</span>
+    <h3>Registreer jouw software-adressen</h3>
+    <span class="onb-dir">, zodat de sandbox jóu kan bereiken (uitgaand)</span>
+    <div class="onb-blok-kop-actie">
+      <span id="onb-registreer-reden" class="text-muted"
+            style="font-size:.75rem"></span>
+      <button type="button" class="btn btn-primary" id="onb-registreer" disabled>
+        Registreer
+      </button>
+    </div>
+  </div>
+  <div class="card-body">
+    <p class="text-muted onb-blok-lead" data-onboarding-bronhouder-uitleg
+       style="font-size:.82rem;margin:0 0 .75rem">
+      De sandbox stuurt notificaties naar je (<code>zendNotificatie</code>) en
+      raadpleegt jouw Leveringsregister als <strong>bronhouder</strong>. Wij
+      schrijven per geselecteerde AGB een record
+      <code>{AGB}_NOTIFICATIE_TST</code> (systeemrollen
+      <code>NOTIFICATIE_BEMIDDELING</code> en <code>NOTIFICATIE_LEVERING</code>)
+      en optioneel een record <code>{AGB}_REGISTER_TST</code>
+      (systeemrolcode <code>REGISTER</code>) in het adresboek.
+    </p>
+
+    <div id="onb-fout" class="alert alert-error" style="display:none;margin-bottom:.75rem">
+      <span class="alert-icon">✗</span>
+      <div id="onb-fout-tekst"></div>
+    </div>
+
+    <div id="onb-samenvatting" class="alert alert-info"
+         style="font-size:.82rem;margin-bottom:.75rem">
+      <span class="alert-icon">ℹ</span>
+      <div id="onb-samenvatting-tekst">Selecteer eerst één of meer AGB's.</div>
+    </div>
+
+    <!-- AGB-chip-multiselect ─────────────────────────────────────── -->
+    <div class="field">
+      <label class="onb-veldlabel">Voor welke AGB's? <span class="text-muted" style="font-weight:normal">, kies één of meer</span></label>
+      <div id="onb-chip-container" class="onb-chip-container"
+           aria-label="Geselecteerde AGB's">
+        <span class="text-muted onb-chip-leeg">Nog geen AGB gekozen.</span>
+        <button type="button" class="onb-pick-btn" id="onb-picker-toggle"
+                aria-expanded="false" aria-controls="onb-picker">+ Kies AGB's ▾</button>
+      </div>
+      <div id="onb-picker" class="onb-picker" style="display:none">
+        <div class="onb-picker-top">
+          <span class="text-muted">Filter:</span>
+          <label class="onb-picker-filter-lbl">
+            <input type="radio" name="onb-picker-filter" value="alle" id="onb-picker-filter-alle" checked>
+            <span>Alle</span>
+          </label>
+          <label class="onb-picker-filter-lbl">
+            <input type="radio" name="onb-picker-filter" value="leeg" id="onb-picker-filter-leeg">
+            <span>Nog niet ingevuld</span>
+          </label>
+          <label class="onb-picker-filter-lbl">
+            <input type="radio" name="onb-picker-filter" value="ingevuld" id="onb-picker-filter-ingevuld">
+            <span>Ingevuld</span>
+          </label>
+          <label class="onb-picker-alle-lbl" style="margin-left:.6rem">
+            <input type="checkbox" id="onb-selecteer-alle"
+                   title="Alles selecteren (respecteert het actieve filter)">
+            <span>Alles</span>
+          </label>
+          <span id="onb-picker-telling" class="text-muted onb-picker-tel"></span>
+        </div>
+        <div id="onb-picker-list" class="onb-picker-list"></div>
+      </div>
+    </div>
+
+    <!-- Endpoint-velden ─────────────────────────────────────────── -->
+    <div class="onb-grid2" style="margin-top:.75rem">
+      <div class="field" style="margin:0">
+        <label class="onb-veldlabel" for="onb-endpoint">Notificatie-endpoint (jouw software) <span class="text-muted" style="font-weight:normal">, verplicht</span></label>
+        <input id="onb-endpoint" type="url" class="input"
+               placeholder="https://mijn-leverancier.example.nl/notificaties"
+               autocomplete="off" spellcheck="false" />
+        <div class="text-muted onb-herkomst-zin" data-onb-herkomst="notificatie"
+             data-bronhouder-tooltip="sandbox-naar-jouw-register"
+             style="font-size:.72rem;margin-top:.2rem">
+          Hier bezorgt de sandbox notificaties (<code>zendNotificatie</code>);
+          jouw software moet HTTP&nbsp;200 antwoorden.
+        </div>
+      </div>
+      <div class="field" style="margin:0">
+        <label class="onb-veldlabel" for="onb-lr-endpoint">Leveringsregister-endpoint (jouw software) <span class="text-muted" style="font-weight:normal">, voor het bronhouder-spoor</span></label>
+        <input id="onb-lr-endpoint" type="url" class="input"
+               placeholder="https://mijn-leverancier.example.nl/lr/graphql"
+               autocomplete="off" spellcheck="false" />
+        <div class="text-muted onb-herkomst-zin" data-onb-herkomst="lr"
+             data-bronhouder-tooltip="sandbox-naar-jouw-register"
+             style="font-size:.72rem;margin-top:.2rem">
+          Hier raadpleegt de sandbox jóuw leveringsregister
+          (LR-raadpleeg-endpoint), bijvoorbeeld na een registratie in een reis.
+        </div>
+      </div>
+    </div>
+    <div class="text-muted" style="font-size:.72rem;margin-top:.4rem">
+      Draait je software lokaal? Gebruik dan <code>http://host.docker.internal:&lt;poort&gt;/…</code>:
+      de sandbox bereikt je vanuit de container, waar <code>localhost</code> de container zelf is.
+    </div>
+
+    <!-- Opt-in overschrijven ────────────────────────────────────── -->
+    <div style="margin-top:.75rem;padding:.5rem;border:1px solid var(--kleur-lijn);border-radius:0">
+      <label style="display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;cursor:pointer">
+        <input type="checkbox" id="onb-overschrijven" style="margin-top:.2rem">
+        <div>
+          <div style="font-weight:600">Bestaande endpoints ook overschrijven</div>
+          <div class="text-muted" style="font-size:.72rem">
+            Standaard slaan we AGB's over die al een notificatie-endpoint hebben. Vink
+            dit aan om die AGB's óók te overschrijven; hieronder verschijnt
+            dan een per-rij preview <em>oud → nieuw</em>.
+          </div>
+        </div>
+      </label>
+      <div id="onb-overschrijf-preview"
+           style="display:none;margin-top:.5rem;font-size:.75rem;padding:.5rem;background:var(--kleur-vlak-zacht);border-radius:0;border:1px dashed var(--kleur-lijn)"></div>
+    </div>
+
+    <!-- Localhost-melding (ITEM-0157 AC-11) ────────────────────── -->
+    <div id="onb-localhost-melding" role="note"
+         data-onb-localhost-melding
+         style="display:none;margin-top:.5rem;font-size:.78rem;
+                padding:.5rem .65rem;background:var(--kleur-vlak-zacht);
+                border:1px solid var(--kleur-lijn);border-radius:0;
+                color:var(--kleur-inkt-2)"></div>
+
+    <!-- Registratie-status onderaan (voortgang + uitkomst-kaarten) ─ -->
+    <div id="onb-registreer-status" class="text-muted"
+         style="font-size:.72rem;margin-top:.5rem;min-height:1.2em"></div>
+  </div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════════════
+     BLOK 2 , INKOMEND: adressen van de sandbox
+     ─────────────────────────────────────────────────────────────────
+     De download-knop van het test-adresboek staat prominent in de blok-
+     kop. Onder de kop een sterke melding dat alle adressen in het test-
+     adresboek zitten en dat downloaden automatisch werkt. Koppelinstructies
+     als accordions; alle onb-url-*-id's blijven ongewijzigd zodat
+     vulKoppelUrls() ze na init vult.
+     ═════════════════════════════════════════════════════════════════ -->
+<div class="card onb-blok" id="onb-blok-sandbox" style="margin-top:1rem">
+  <div class="card-header onb-blok-kop">
+    <span class="onb-step">2</span>
+    <h3>Adressen van de sandbox</h3>
+    <span class="onb-dir">, zodat jouw software de sandbox kan bereiken (inkomend)</span>
+    <div class="onb-blok-kop-actie">
+      <a class="btn btn-primary" href="/api/test-adresboek"
+         download="iwlz_services.json">Download test-adresboek</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="alert alert-success" style="font-size:.82rem;margin-bottom:.75rem;line-height:1.45">
+      <span class="alert-icon" style="display:inline-block;width:16px;height:16px;background:currentColor;mask:url('/img/lucide/circle-check.svg') center/contain no-repeat;-webkit-mask:url('/img/lucide/circle-check.svg') center/contain no-repeat" aria-hidden="true"></span>
+      <div>
+        Alle adressen hieronder zitten in het <strong>test-adresboek</strong>.
+        Download het en jouw software krijgt ze <strong>automatisch</strong>
+        , handmatig overtypen hoeft niet. De tabellen hieronder zijn alleen
+        ter referentie, of om losse waarden te kopiëren.
+      </div>
+    </div>
+    <p class="text-muted" style="font-size:.8rem;margin:0 0 .75rem">
+      URLs zijn de sandbox <strong>zoals jij die bereikt</strong> (het adres
+      waarop je deze pagina opende + de standaard host-poorten
+      3010/4002/4004; pas aan bij geremapte poorten via
+      <code>DEV_HOST_PORT</code>/<code>PEP_HOST_PORT</code>/<code>AUTH_HOST_PORT</code>).
+      De <code>audience</code> is het adres van het echte register (Indicatieregister
+      4001, Bemiddelingsregister 3003, Leveringsregister 3006), niet de PEP-URL;
+      de PEP vertaalt <code>localhost</code> zelf. <em>Direct (zonder PEP)</em>
+      gaat naar de voorbeelddata van het portaal.
+    </p>
+
+    <details class="onb-acc" open>
+      <summary>Token aanvragen <span class="text-muted" style="font-weight:400;font-size:.72rem">, één keer, geldig voor alle drie registers via scope+audience</span></summary>
+      <div class="onb-acc-body">
+        <table class="table table-tight" style="font-size:.82rem">
+          <tbody>
+            <tr><td>Token-endpoint</td>
+                <td><code id="onb-url-token">http://localhost:4002/token</code></td></tr>
+            <tr><td>grant_type</td>
+                <td><code>client_credentials</code></td></tr>
+            <tr><td>sub</td>
+                <td><code>agbcode:&lt;AGB&gt;</code> (de gekozen AGB)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="onb-acc">
+      <summary>Bemiddelingsregister (BR)</summary>
+      <div class="onb-acc-body">
+        <table class="table table-tight" style="font-size:.82rem">
+          <tbody>
+            <tr><td>scope</td>
+                <td><code>registers/wlzbemiddelingsregister/bemiddelingen/bemiddeling:read</code></td></tr>
+            <tr><td>audience</td>
+                <td><code id="onb-url-audience">http://localhost:3003/graphql</code></td></tr>
+            <tr><td>PEP-URL (met PEP)</td>
+                <td><code id="onb-url-pep">http://localhost:4004/br-opvang/graphql</code></td></tr>
+            <tr><td>Direct (zonder PEP)</td>
+                <td><code id="onb-url-mock">http://localhost:3010/mock/br/graphql</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="onb-acc">
+      <summary>Indicatieregister (IR)</summary>
+      <div class="onb-acc-body">
+        <table class="table table-tight" style="font-size:.82rem">
+          <tbody>
+            <tr><td>scope</td>
+                <td><code id="onb-url-ir-scope">registers/wlzindicatieregister/indicaties/indicatie:read</code></td></tr>
+            <tr><td>audience</td>
+                <td><code id="onb-url-ir-audience">http://localhost:4001/graphql</code></td></tr>
+            <tr><td>PEP-URL (met PEP)</td>
+                <td><code id="onb-url-ir-pep">http://localhost:4004/ir-opvang/graphql</code></td></tr>
+            <tr><td>Direct (zonder PEP)</td>
+                <td><code id="onb-url-ir-mock">http://localhost:3010/mock/ir/graphql</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="onb-acc">
+      <summary>Leveringsregister (LR)</summary>
+      <div class="onb-acc-body">
+        <table class="table table-tight" style="font-size:.82rem">
+          <tbody>
+            <tr><td>scope</td>
+                <td><code id="onb-url-lr-scope">registers/wlzleveringsregister/leveringen/levering:read</code></td></tr>
+            <tr><td>audience</td>
+                <td><code id="onb-url-lr-audience">http://localhost:3006/graphql</code></td></tr>
+            <tr><td>PEP-URL (met PEP)</td>
+                <td><code id="onb-url-lr-pep">http://localhost:4004/lr-opvang/graphql</code></td></tr>
+            <tr><td>Direct (zonder PEP)</td>
+                <td><code id="onb-url-lr-mock">http://localhost:3010/mock/lr/graphql</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="onb-acc">
+      <summary>Verplichte headers <span class="text-muted" style="font-weight:400;font-size:.72rem">, alleen met-PEP</span></summary>
+      <div class="onb-acc-body">
+        <table class="table table-tight" style="font-size:.82rem">
+          <tbody>
+            <tr><td>Authorization</td>
+                <td><code>Bearer &lt;token&gt;</code></td></tr>
+            <tr><td>Content-Type</td>
+                <td><code>application/json</code></td></tr>
+            <tr><td>X-B3-TraceId</td>
+                <td>32 hex-tekens lowercase, niet-nul</td></tr>
+            <tr><td>X-B3-SpanId</td>
+                <td>16 hex-tekens lowercase, niet-nul</td></tr>
+            <tr><td>X-B3-Sampled</td>
+                <td><code>1</code></td></tr>
+          </tbody>
+        </table>
+        <p class="text-muted" style="font-size:.72rem;margin:.4rem 0 0">
+          De ZONDER-PEP-variant (rechtstreeks naar <code>/mock/{register}/graphql</code>)
+          heeft géén token en géén Authorization-header nodig; alleen
+          <code>Content-Type: application/json</code>.
+        </p>
+      </div>
+    </details>
+
+    <details class="onb-acc">
+      <summary>Opvang-run starten (via UI of API)</summary>
+      <div class="onb-acc-body">
+        <p style="font-size:.82rem;margin:.25rem 0">
+          Ga na registratie naar <strong>Stap 3 · Losse situatie testen</strong>,
+          of stuur direct:
+        </p>
+        <pre id="onb-url-opvangrun" class="cfl-detail-mono" style="font-size:.72rem;padding:.5rem;background:var(--kleur-vlak-zacht);border-radius:0;overflow:auto">POST http://localhost:3010/api/opvang/run
+Content-Type: application/json
+
+{ "agb": "&lt;AGB&gt;", "flowId": "FLOW-ZA-01" }</pre>
+      </div>
+    </details>
+
+    <!-- Inhoud van het test-adresboek (voorheen de losse pagina
+         Test-adresboek). Gevuld door init_test_adresboek uit
+         /js/test-adresboek.js, uit dezelfde /api/test-adresboek-response
+         als de download-knop. -->
+    <details class="onb-acc" id="onb-adresboek-aanbieders">
+      <summary>Inhoud test-adresboek: aanbieders <span class="text-muted" style="font-weight:400;font-size:.72rem">, 18 test-AGB's en waar hun notificaties heen gaan</span></summary>
+      <div class="onb-acc-body">
+    <p class="text-muted" style="font-size:.82rem;margin:0 0 .75rem">
+      18 test-aanbieders (AGB 09090001 – 09090018). Klik op een casus-code
+      om die casus in Casuïstiek &amp; testdata te openen. Aanbieders die
+      niet in een casus voorkomen zijn <em>vrije test-AGB's</em> voor losse
+      situaties en vrij oefenen. Aanbieders waarvoor jij in blok 1 een endpoint hebt geregistreerd, dragen een
+      <span class="badge" style="display:inline-block;padding:0 .35em;border:1px solid var(--kleur-lijn-sterk);border-radius:var(--radius-ui);font-size:.7em">jouw AGB</span>-badge.
+    </p>
+    <div id="ta-aanbieders-status" class="text-muted"
+         style="font-size:.72rem;min-height:1em;margin-bottom:.5rem"></div>
+    <div style="overflow-x:auto">
+      <table class="table table-tight" id="ta-aanbieders-tabel"
+             style="font-size:.82rem;width:100%">
+        <thead>
+          <tr>
+            <th style="text-align:left">Aanbieder</th>
+            <th style="text-align:left;width:6.5rem">AGB</th>
+            <th style="text-align:left">Speelt in</th>
+            <th style="text-align:left">Notificaties gaan naar</th>
+          </tr>
+        </thead>
+        <tbody id="ta-aanbieders-tbody"></tbody>
+      </table>
+    </div>
+      </div>
+    </details>
+
+    <details class="onb-acc" id="onb-adresboek-registers">
+      <summary>Inhoud test-adresboek: register-endpoints</summary>
+      <div class="onb-acc-body">
+    <p class="text-muted" style="font-size:.82rem;margin:0 0 .5rem">
+      Elke bronhouder heeft één spec-conforme <code>gegevensdienstId</code>
+      volgens iwlz-specs/adresboek/README.md §1 OrganisatieID:
+      <code>CIZ_REGISTER_TST</code> voor het Indicatieregister,
+      <code>{UZOVI}_REGISTER_TST</code> voor het Bemiddelingsregister,
+      <code>{AGB}_REGISTER_TST</code> voor het Leveringsregister per aanbieder
+      (staan in de aanbieders-tabel hierboven).
+    </p>
+    <table class="table table-tight" id="ta-registers-tabel"
+           style="font-size:.82rem;width:100%">
+      <thead>
+        <tr>
+          <th style="text-align:left">Register</th>
+          <th style="text-align:left"><code style="font-size:.85em">gegevensdienstId</code></th>
+          <th style="text-align:left">Endpoint-URL</th>
+        </tr>
+      </thead>
+      <tbody id="ta-registers-tbody"></tbody>
+    </table>
+        <div class="text-muted" style="font-size:.72rem;margin-top:.5rem">
+          Of haal het bestand op met:
+          <code style="font-family:var(--font-mono, monospace);font-size:.72rem" id="ta-curl">curl http://localhost:3010/api/test-adresboek -o iwlz_services.json</code>
+        </div>
+      </div>
+    </details>
+
+    <details class="onb-acc" id="onb-adresboek-gebruik">
+      <summary>Het adresboek in je software gebruiken</summary>
+      <div class="onb-acc-body">
+        <h4 style="font-size:.85rem;margin:.9rem 0 .35rem">Hoe gebruik je dit?</h4>
+        <ol style="font-size:.82rem;padding-left:1.1rem;line-height:1.55">
+          <li>Klik op <em>Download test-adresboek</em> bovenaan dit blok en bewaar <code>iwlz_services.json</code>
+              in je lokale werkmap.</li>
+          <li>Neem het bestand over in jouw eigen adresboek-implementatie
+              (bijvoorbeeld: leg het naast je code als lokale kopie, of importeer
+              de records één-op-één in jouw adresboek-service).</li>
+          <li>Laat jouw software normaal een adresboek-lookup doen op
+              <code>gegevensdienstId</code>. Zo toetsen we meteen dat je de
+              lookup correct implementeert.</li>
+          <li>Voor het bronhouder-spoor verzend je een
+              <code>zendNotificatie</code>-mutation naar de ontvanger-URL die
+              jouw software uit dit adresboek haalt (op basis van AGB 09090001
+              als ontvanger).</li>
+        </ol>
+        <h4 style="font-size:.85rem;margin:.9rem 0 .35rem">Wat zit erin?</h4>
+        <ul style="font-size:.82rem;padding-left:1.1rem;line-height:1.5">
+          <li><strong>BR / IR / LR direct</strong> , mock-endpoints (geen PEP).
+              Bedoeld voor snelle interactie tijdens de bouw. Geen token nodig.</li>
+          <li><strong>BR / IR / LR via PEP</strong> , mock-endpoints achter de
+              volledige RFC0052-versie-B autorisatie-keten (token + PDP + veld-
+              niveau-autorisatie). Bedoeld om je autorisatie-integratie te
+              toetsen.</li>
+          <li><strong>Notificatie-ontvanger sandbox , direct</strong>
+              (<code>NOTIFICATIE_LEVERING</code>, sandbox-AGB 09090001):
+              stuur je notificatie hier zonder token voor pure ontvangst-
+              validatie.</li>
+          <li><strong>Notificatie-ontvanger sandbox , via PEP</strong>: idem
+              met PEP <code>/notificatie</code> als authorization-endpoint,
+              zodat je jouw token+scope+audience volledig getest krijgt.</li>
+          <li><strong>Token-endpoint</strong> , auth-server voor het aanvragen
+              van tokens (RFC0014).</li>
+        </ul>
+        <div class="alert alert-info" style="margin-top:.6rem;font-size:.82rem">
+          <span class="alert-icon">ℹ</span>
+          <div>
+            Interne Docker-adressen (bijvoorbeeld <code>bemiddelingsregister:3003</code>)
+            komen bewust NIET in het bestand voor. Jouw software zou die niet
+            kunnen resolven.
+          </div>
+        </div>
+        <h4 style="font-size:.85rem;margin:.9rem 0 .35rem">Direct vs via PEP</h4>
+        <table style="width:100%;font-size:.82rem;border-collapse:collapse">
+          <thead>
+            <tr style="border-bottom:1px solid var(--kleur-lijn)">
+              <th style="text-align:left;padding:.35rem .25rem"></th>
+              <th style="text-align:left;padding:.35rem .25rem">Direct</th>
+              <th style="text-align:left;padding:.35rem .25rem">Via PEP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--kleur-lijn)">
+              <td style="padding:.35rem .25rem"><strong>Autorisatie</strong></td>
+              <td style="padding:.35rem .25rem">Geen , puur ontvangst/validatie</td>
+              <td style="padding:.35rem .25rem">Volledige RFC0052-B keten</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--kleur-lijn)">
+              <td style="padding:.35rem .25rem"><strong>Token</strong></td>
+              <td style="padding:.35rem .25rem">Niet nodig</td>
+              <td style="padding:.35rem .25rem">Ja (aud = ontvanger-URL)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--kleur-lijn)">
+              <td style="padding:.35rem .25rem"><strong>authorizationEndpointuri</strong></td>
+              <td style="padding:.35rem .25rem">Ontvanger-URL zelf</td>
+              <td style="padding:.35rem .25rem">PEP <code>/notificatie</code></td>
+            </tr>
+            <tr>
+              <td style="padding:.35rem .25rem"><strong>Bedoeld voor</strong></td>
+              <td style="padding:.35rem .25rem">Snelle iteratie tijdens bouw</td>
+              <td style="padding:.35rem .25rem">Integratie-toets</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="alert alert-info" style="margin-top:.75rem;font-size:.82rem">
+          <span class="alert-icon">ℹ</span>
+          <div>
+            Dit is een <strong>test-omgeving</strong>. De hier vermelde URLs
+            zijn nooit productie-adressen , gebruik ze uitsluitend voor
+            conformiteit-testen.
+          </div>
+        </div>
+        <h4 style="font-size:.85rem;margin:.9rem 0 .35rem">Live endpoint (extra optie)</h4>
+        <p style="font-size:.85rem;margin:0 0 .75rem">
+        De download (knop bovenaan dit blok) blijft de aanbevolen route: je krijgt een
+        lokale kopie van het adresboek die je in jouw eigen implementatie
+        opneemt. Wil je liever bij elke lookup dynamisch ophalen, dan biedt
+        dezelfde URL een live endpoint aan.
+    </p>
+    <p style="font-size:.85rem;margin:0 0 .75rem">
+        <code>GET /api/test-adresboek</code> geeft <strong>altijd de actuele
+        stand</strong> van het adresboek terug. Het antwoord wordt bij elke
+        aanroep opnieuw samengesteld, dus je krijgt vanzelf de laatste
+        wijzigingen mee.
+    </p>
+    <div style="font-size:.75rem;margin:.25rem 0 1rem">
+        Curl-voorbeeld:
+        <code style="font-family:var(--font-mono, monospace);font-size:.75rem"
+            id="ta-curl-live">curl http://localhost:3010/api/test-adresboek</code>
+    </div>
+    <h4 style="font-size:.85rem;margin:.9rem 0 .35rem">Wanneer opnieuw ophalen?</h4>
+    <ul style="font-size:.82rem;padding-left:1.1rem;line-height:1.5;margin:0 0 .75rem">
+        <li>Nadat je in het developer-portaal een nieuwe eigen AGB hebt
+          aangemeld. De nieuwe partij verschijnt dan in het adresboek en
+          je software moet die kunnen resolven.</li>
+        <li>Nadat je in de ketentest-reis een routeringsschakelaar hebt
+          omgezet. Jouw software verstuurt notificaties via jouw eigen
+          adresboek; als de routering wijzigt, moet het adresboek mee.</li>
+    </ul>
+    <h4 style="font-size:.85rem;margin:.9rem 0 .35rem">Hoe integreer je dit?</h4>
+    <p style="font-size:.82rem;margin:0 0 .5rem">
+        Kies wat het best past bij jouw eigen implementatie:
+    </p>
+    <ul style="font-size:.82rem;padding-left:1.1rem;line-height:1.5;margin:0">
+        <li><strong>Lokale kopie</strong> , download het bestand (knop bovenaan dit blok)
+          en verwerk het in jouw adresboek-implementatie. Bij een
+          wijziging download je opnieuw en werk je de kopie bij.</li>
+        <li><strong>Live ophalen</strong> , laat jouw software bij elke
+          adresboek-lookup de URL aanroepen en het antwoord gebruiken.
+          Je hoeft niets te synchroniseren; je krijgt altijd de laatste
+          stand.</li>
+    </ul>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════════════
+     STATUS-LIJST , puur overzicht (geen selectie)
+     ─────────────────────────────────────────────────────────────────
+     Filter-radio's zijn onafhankelijk van de picker in Blok 1
+     (ACTIEF_FILTER voor de lijst; PICKER_FILTER voor de picker).
+     Geen checkbox-kolom in de thead; Bewerken laadt de AGB in Blok 1.
+     ═════════════════════════════════════════════════════════════════ -->
+<div class="card onb-blok" id="onb-statuslijst-card" style="margin-top:1rem">
+  <div class="card-header onb-blok-kop">
+    <h3>Overzicht van je koppelingen</h3>
+    <span class="onb-dir">, statusoverzicht</span>
+  </div>
+  <div class="card-body" style="padding-top:.5rem">
+    <div id="onb-lijst-filterbalk" class="onb-lijst-filterbalk"
+         style="display:flex;gap:.5rem;align-items:center;padding:.35rem 0 .5rem;font-size:.8rem;flex-wrap:wrap">
+      <span class="text-muted">Filter:</span>
+      <label style="display:inline-flex;align-items:center;gap:.25rem;cursor:pointer">
+        <input type="radio" name="onb-lijst-filter" value="alle" id="onb-lijst-filter-alle" checked>
+        <span>Alle</span>
+      </label>
+      <label style="display:inline-flex;align-items:center;gap:.25rem;cursor:pointer">
+        <input type="radio" name="onb-lijst-filter" value="leeg" id="onb-lijst-filter-leeg">
+        <span>Nog niet ingevuld</span>
+      </label>
+      <label style="display:inline-flex;align-items:center;gap:.25rem;cursor:pointer">
+        <input type="radio" name="onb-lijst-filter" value="ingevuld" id="onb-lijst-filter-ingevuld">
+        <span>Ingevuld</span>
+      </label>
+      <span id="onb-lijst-filter-telling" class="text-muted"
+            style="margin-left:auto;font-size:.72rem"></span>
+    </div>
+
+    <div id="onb-overzicht-status" class="text-muted"
+         style="font-size:.72rem;min-height:1em;padding:.25rem 0"></div>
+    <div style="overflow-x:auto">
+      <table class="table table-tight" id="onb-overzicht-tabel"
+             style="font-size:.82rem;width:100%">
+        <thead>
+          <tr>
+            <th style="text-align:left;width:1.6rem" aria-label="Openklap"></th>
+            <th style="text-align:left">AGB-code</th>
+            <th style="text-align:left">Naam</th>
+            <th style="text-align:left">Notificatie / LR</th>
+            <th style="text-align:left">Resultaat</th>
+            <th style="text-align:left">Bewerken</th>
+          </tr>
+        </thead>
+        <tbody id="onb-overzicht-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ═════ ITEM-0185 , herontwerp CSS ═════ */
+
+  /* Kop */
+  .onb-kop { margin-bottom: .75rem }
+  .onb-kop .onb-lead { color: var(--kleur-gedempt); font-size: .88rem; margin: .25rem 0 .35rem; max-width: 72ch; line-height: 1.5 }
+  .onb-kop details.inklap { margin-top: .2rem }
+  .onb-kop details.inklap > summary {
+    cursor: pointer; color: var(--kleur-donkergroen);
+    font-size: .74rem; font-weight: 600; list-style: none;
+  }
+  .onb-kop details.inklap > summary::-webkit-details-marker { display: none }
+  .onb-kop details.inklap > summary::before { content: '▸ '; font-size: .7rem }
+  .onb-kop details.inklap[open] > summary::before { content: '▾ ' }
+  .onb-kop details.inklap p {
+    font-size: .8rem; color: var(--kleur-gedempt);
+    margin: .35rem 0 0; max-width: 74ch;
+  }
+
+  /* Compacte schakelbalk */
+  .onb-switchbar { padding: .55rem .8rem; margin-bottom: 0 }
+  .onb-switchbar-inner {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: .6rem 1.25rem;
+  }
+  .onb-sw { display: flex; align-items: center; gap: .45rem }
+  .onb-sw-lbl { font-size: .72rem; font-weight: 600; color: var(--kleur-inkt) }
+  .onb-sw-sep {
+    width: 1px; align-self: stretch;
+    background: var(--kleur-lijn);
+  }
+  .onb-seg {
+    display: inline-flex; gap: .3rem; padding: .12rem;
+    border: 1px solid var(--kleur-lijn); border-radius: 0;
+  }
+  .onb-seg button {
+    padding: .2rem .6rem; border: 0; border-radius: 0;
+    background: transparent; font-size: .78rem; cursor: pointer;
+  }
+  .onb-qmark {
+    width: 17px; height: 17px; border-radius: 0;
+    border: 1px solid var(--kleur-lijn-sterk); color: var(--kleur-donkergroen);
+    font-size: .66rem; font-weight: 700; display: inline-flex;
+    align-items: center; justify-content: center; cursor: help;
+    background: var(--kleur-vlak-zacht);
+  }
+
+  /* Blok-koppen (Blok 1 en Blok 2) */
+  .onb-blok-kop {
+    display: flex; align-items: center; gap: .55rem; flex-wrap: wrap;
+    padding: .55rem .85rem;
+  }
+  .onb-blok-kop h3 { font-size: .95rem; margin: 0 }
+  .onb-blok-kop .onb-dir {
+    font-size: .74rem; color: var(--kleur-gedempt);
+    font-weight: 500;
+  }
+  .onb-blok-kop .onb-blok-kop-actie {
+    margin-left: auto; display: flex; align-items: center; gap: .6rem;
+    flex-wrap: wrap;
+  }
+  .onb-step {
+    width: 22px; height: 22px; border-radius: 0;
+    background: var(--kleur-donkergroen); color: var(--kleur-wit);
+    font-size: .72rem; font-weight: 700; display: inline-flex;
+    align-items: center; justify-content: center; flex: 0 0 auto;
+  }
+  .onb-veldlabel { display: block; font-size: .78rem; font-weight: 600; margin-bottom: .25rem }
+  .onb-grid2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: .75rem;
+  }
+  @media (max-width: 640px) { .onb-grid2 { grid-template-columns: 1fr } }
+
+  /* AGB chip-multiselect */
+  .onb-chip-container {
+    border: 1px solid var(--kleur-lijn); border-radius: 0;
+    padding: .35rem .45rem; background: var(--kleur-wit);
+    display: flex; flex-wrap: wrap; gap: .35rem; align-items: center;
+    min-height: 2.1rem;
+  }
+  .onb-chip-leeg { font-size: .78rem }
+  .onb-chip {
+    display: inline-flex; align-items: center; gap: .3rem;
+    background: var(--kleur-vlak-zacht);
+    border: 1px solid var(--kleur-lijn-sterk);
+    color: var(--kleur-donkergroen);
+    border-radius: 0; padding: .1rem .35rem .1rem .5rem;
+    font-size: .74rem; font-weight: 600;
+  }
+  .onb-chip b { font-family: monospace; font-weight: 600; font-size: .72rem }
+  .onb-chip-x {
+    cursor: pointer; width: 15px; height: 15px; border-radius: 0;
+    background: var(--kleur-wit); color: var(--kleur-donkergroen);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: .7rem; border: 1px solid var(--kleur-lijn-sterk);
+  }
+  .onb-pick-btn {
+    border: 1px dashed var(--kleur-lijn-sterk);
+    background: var(--kleur-vlak-zacht);
+    color: var(--kleur-donkergroen);
+    border-radius: 0; padding: .15rem .65rem;
+    font-size: .74rem; font-weight: 600; cursor: pointer;
+  }
+  .onb-picker {
+    margin-top: .4rem; border: 1px solid var(--kleur-lijn);
+    border-radius: 0; background: var(--kleur-wit);
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .onb-picker-top {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .4rem .6rem; border-bottom: 1px solid var(--kleur-lijn);
+    font-size: .75rem; background: var(--kleur-vlak-zacht);
+    flex-wrap: wrap;
+  }
+  .onb-picker-filter-lbl,
+  .onb-picker-alle-lbl {
+    display: inline-flex; align-items: center; gap: .25rem; cursor: pointer;
+  }
+  .onb-picker-tel { margin-left: auto; font-size: .7rem }
+  .onb-picker-list { max-height: 220px; overflow: auto; padding: .25rem 0 }
+  .onb-picker-row {
+    display: flex; align-items: center; gap: .55rem;
+    padding: .25rem .65rem; font-size: .8rem;
+  }
+  .onb-picker-row:hover { background: var(--kleur-vlak-zacht) }
+  .onb-picker-row .onb-picker-st { margin-left: auto; font-size: .72rem }
+
+  /* Accordions in Blok 2 */
+  .onb-acc {
+    border: 1px solid var(--kleur-lijn); border-radius: 0;
+    overflow: hidden; margin-top: .5rem;
+  }
+  .onb-acc:first-of-type { margin-top: 0 }
+  .onb-acc > summary {
+    cursor: pointer; list-style: none;
+    padding: .55rem .75rem; font-size: .84rem; font-weight: 600;
+    background: var(--kleur-vlak-zacht);
+    display: flex; align-items: center; gap: .55rem;
+  }
+  .onb-acc > summary::-webkit-details-marker { display: none }
+  .onb-acc > summary::before {
+    content: '▸'; color: var(--kleur-donkergroen); font-size: .72rem;
+  }
+  .onb-acc[open] > summary::before { content: '▾' }
+  .onb-acc .onb-acc-body { padding: .6rem .75rem }
+
+  /* Lijst-filterbalk (statuslijst onderaan) */
+  .onb-lijst-filterbalk { border-bottom: 1px solid var(--kleur-lijn) }
+</style>
+
+<!-- ── Voetstap: enige route-"Volgende" (ITEM-0150 AC-22) ─────────── -->
+<nav class="lean-voetstap" data-lean-voetstap style="margin-top:1rem">
+  <button type="button" class="lean-voetstap-terug"
+          onclick="navigeer('aan-de-slag')">‹ Aan de slag</button>
+  <button type="button" class="lean-voetstap-volgende"
+          data-volgende-page="voorbeelddata"
+          onclick="navigeer('voorbeelddata')">Casuïstiek &amp; testdata →</button>
+</nav>
+</div>

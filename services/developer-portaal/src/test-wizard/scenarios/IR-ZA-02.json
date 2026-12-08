@@ -1,0 +1,105 @@
+{
+  "id": "IR-ZA-02",
+  "title": "ZA raadpleegt uitgebreide indicatie met arrays",
+  "category": "Raadplegen Indicatieregister",
+  "description": "Een zorgaanbieder raadpleegt een complexe WlzIndicatie met meerdere grondslagen, meerdere ZZP's, beperkingen met scores, en stoornissen. Dit test of de implementatie correct omgaat met arrays en diep geneste objecten.",
+  "why": "Client 5 (Mevr. Pieters) heeft het meest uitgebreide profiel: 3 grondslagen, 2 ZZP's, beperkingen met beperkingScores, en stoornissen. Softwareleveranciers moeten al deze geneste arrays correct verwerken. Dit is een stresstest voor de query-implementatie.",
+  "casus": "Client 5, Mevr. Pieters: 3 grondslagen (05, 01, 04), 2 ZZP's (6VG, 5VV), beperkingen met scores, stoornissen.",
+  "spec_references": [
+    {
+      "type": "query-template",
+      "label": "QIR-0002-ZA",
+      "path": "iwlz-specs/indicatieregister-2/graphql/queries/zorgaanbieder/QIR-0002-ZA.md"
+    },
+    {
+      "type": "autorisatieregel",
+      "label": "IRA autorisatie ZA",
+      "path": "iwlz-specs/indicatieregister-2/regels/autorisatieregel/"
+    }
+  ],
+  "preconditions": [
+    "Data Seeder is gedraaid (testdata Client 5 aanwezig)",
+    "Client 5 heeft meerdere grondslagen, ZZP's, beperkingen en stoornissen",
+    "ZA (AGB 12345678) heeft een toewijzing voor deze client"
+  ],
+  "role": "Zorgaanbieder",
+  "actor_id": "12345678",
+  "doel_organisatie_id": "CIZ",
+  "steps": [
+    {
+      "step": 1,
+      "action": "graphql_query",
+      "description": "Voer de QIR-0002-ZA query uit voor de complexe client met alle geneste entiteiten",
+      "endpoint": "/pep/indicatieregister/graphql",
+      "query": "query WlzIndicatie($wlzIndicatieID: UUID!) {\n  wlzIndicatie(where: { wlzindicatieID: { eq: $wlzIndicatieID } }) {\n    wlzindicatieID\n    bsn\n    besluitnummer\n    soortWlzindicatie\n    afgiftedatum\n    ingangsdatum\n    einddatum\n    meerzorg\n    grondslag {\n      grondslagID\n      grondslag\n      volgorde\n    }\n    geindiceerdZorgzwaartepakket {\n      geindiceerdZorgzwaartepakketID\n      zzpCode\n      ingangsdatum\n      einddatum\n      voorkeurClient\n      instellingVoorkeur\n      financiering\n    }\n    beperking {\n      beperkingID\n      categorie\n      duur\n      beperkingScore {\n        beperkingScoreID\n        beperkingVraag\n        beperkingScore\n      }\n    }\n    stoornis {\n      stoornisID\n      grondslag\n      diagnoseCodelijst\n      diagnoseSubCodelijst\n      ziektebeeldStoornis\n      prognose\n    }\n    stoornisScore {\n      stoornisScoreID\n      stoornisVraag\n      stoornisScore\n    }\n    client {\n      clientID\n      bsn\n      geboorteDatum\n      geslacht\n      geslachtsnaam\n      voornamen\n      roepnaam\n      leefeenheid\n    }\n  }\n}",
+      "variables": {
+        "wlzIndicatieID": "{{testdata.ir.find(bsn=999990056).wlzIndicatieID}}"
+      }
+    }
+  ],
+  "expected_result": {
+    "http_status": 200,
+    "description": "De response bevat de volledige indicatie met meerdere grondslagen, ZZP's, beperkingen en stoornissen.",
+    "assertions": [
+      {
+        "path": "data.wlzIndicatie[0].bsn",
+        "operator": "equals",
+        "value": "999990056",
+        "description": "BSN is Client 5 (Mevr. Pieters)"
+      },
+      {
+        "path": "data.wlzIndicatie[0].grondslag",
+        "operator": "not_empty_array",
+        "description": "Minstens één grondslag aanwezig (verwacht: 3)"
+      },
+      {
+        "path": "data.wlzIndicatie[0].geindiceerdZorgzwaartepakket",
+        "operator": "not_empty_array",
+        "description": "Minstens één ZZP aanwezig (verwacht: 2)"
+      },
+      {
+        "path": "data.wlzIndicatie[0].beperking",
+        "operator": "not_empty_array",
+        "description": "Minstens één beperking aanwezig"
+      },
+      {
+        "path": "data.wlzIndicatie[0].beperking[0].beperkingScore",
+        "operator": "not_empty_array",
+        "description": "BeperkingScores zijn aanwezig binnen beperking"
+      },
+      {
+        "path": "data.wlzIndicatie[0].stoornis",
+        "operator": "not_empty_array",
+        "description": "Minstens één stoornis aanwezig"
+      },
+      {
+        "path": "data.wlzIndicatie[0].stoornisScore",
+        "operator": "not_empty_array",
+        "description": "StoornisScores zijn aanwezig"
+      },
+      {
+        "path": "data.wlzIndicatie[0].client",
+        "operator": "not_null",
+        "description": "Client-gegevens zijn aanwezig"
+      }
+    ]
+  },
+  "common_failures": [
+    {
+      "symptom": "Lege grondslag/ZZP arrays",
+      "cause": "De indicatie is niet volledig geseeded, of de resolver haalt de geneste arrays niet op.",
+      "fix": "Controleer of de Data Seeder Client 5 met alle grondslagen en ZZP's heeft aangemaakt."
+    },
+    {
+      "symptom": "beperking of stoornis is null",
+      "cause": "De query bevat niet de juiste veldnamen, of het schema mist deze types.",
+      "fix": "Vergelijk de query met het IR schema en de QIR-0002-ZA template."
+    },
+    {
+      "symptom": "beperkingScore ontbreekt",
+      "cause": "beperkingScore is een genest object BINNEN beperking, niet op WlzIndicatie-niveau.",
+      "fix": "Controleer dat beperkingScore genest is onder beperking { beperkingScore { ... } }."
+    }
+  ],
+  "next_scenario": "BR-ZA-01"
+}
