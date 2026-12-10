@@ -2,7 +2,8 @@
 // Gebruikt door server.js (API endpoint) en test-wizard runner
 'use strict';
 
-const axios = require('axios');
+const fetchClient = require('./fetch-client');
+const { generateSpanId } = require('./tracing');
 
 function detecteerIdType(organisatieId) {
   if (!organisatieId) return null;
@@ -106,12 +107,13 @@ function naarEchteAudience(audience, doelType) {
 // Genereer een token intern (zonder HTTP request/response)
 // Retourneert { access_token, _meta: { gegevensdienstId, tokenEndpoint, audience, scope, sub } }
 // X-B3-headers voor één downstream-call binnen een bestaande trace (RFC0022a):
-// zelfde trace-ID, eigen span-ID. Zonder (geldig) trace-ID: geen headers.
+// zelfde trace-ID, eigen span-ID uit de OpenTelemetry SDK (§3.1.1).
+// Zonder (geldig) trace-ID: geen headers.
 function b3Headers(traceId) {
   if (!/^[0-9a-f]{32}$/.test(String(traceId || '')) || /^0+$/.test(traceId)) return {};
   return {
     'x-b3-traceid': traceId,
-    'x-b3-spanid':  require('crypto').randomBytes(8).toString('hex'),
+    'x-b3-spanid':  generateSpanId(),
     'x-b3-sampled': '1',
   };
 }
@@ -131,7 +133,7 @@ async function generateTokenInternal({ doelOrganisatieId, functionaliteit, afzen
   const gegevensdienstId = `${doelOrganisatieId.toUpperCase()}_${functionaliteit.toUpperCase()}_TST`;
   let service;
   try {
-    const abResp = await axios.get(`${adresboekUrl}/services/${encodeURIComponent(gegevensdienstId)}`, { headers: b3Headers(traceId) });
+    const abResp = await fetchClient.get(`${adresboekUrl}/services/${encodeURIComponent(gegevensdienstId)}`, { headers: b3Headers(traceId) });
     service = abResp.data;
   } catch (err) {
     throw new Error(`Adresboek-lookup mislukt voor '${gegevensdienstId}': ${err.response?.data?.error || err.message}`);
@@ -159,7 +161,7 @@ async function generateTokenInternal({ doelOrganisatieId, functionaliteit, afzen
   };
 
   try {
-    const tokenResp = await axios.post(tokenEndpointuri, tokenBody, {
+    const tokenResp = await fetchClient.post(tokenEndpointuri, tokenBody, {
       headers: {
         'Content-Type': 'application/json',
         'x-client-id':  'developer-portaal',

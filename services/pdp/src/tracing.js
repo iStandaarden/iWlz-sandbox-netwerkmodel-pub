@@ -2,39 +2,38 @@
 /**
  * tracing.js — RFC0022a Tracelogging via OpenTelemetry SDK
  *
- * Regels (RFC0022a §Fase 1):
+ * Regels (RFC0022a §3.1 / Afsprakenstelsel Logging §3):
  *   - X-B3-TraceId:  32 hex-tekens lowercase, niet alleen nullen
  *   - X-B3-SpanId:   16 hex-tekens lowercase, niet alleen nullen
+ *   - TraceId en SpanId worden gegenereerd met de OpenTelemetry SDK (§3.1.1)
  *   - TraceId wordt doorgegeven aan alle downstream services
- *   - Per verwerkingsstap een nieuwe SpanId genereren
+ *   - Per ontvangen request en per downstream-stap een nieuwe SpanId
  *   - Bij ontbrekende of ongeldige TraceId: nieuwe genereren, niet afwijzen
  *
- * Fallback: als @opentelemetry/api geen actieve span heeft (bv. geen
- * tracer provider geconfigureerd), genereren we cryptografisch willekeurige
- * hex-waarden conform de specificatie.
+ * Per request start een span van de SDK. Een geldige inkomende X-B3-TraceId
+ * wordt de remote parent, zodat de keten één trace blijft (ook in de live
+ * inspector, die op traceId groepeert). Geen exporter (Fase 1), geen globale
+ * registratie en geen auto-instrumentatie: de B3-headers blijven leidend.
  */
 
-const { trace, context } = require('@opentelemetry/api');
-const crypto = require('crypto');
+const { trace, ROOT_CONTEXT, TraceFlags } = require('@opentelemetry/api');
+const { TracerProvider, RandomIdGenerator } = require('@opentelemetry/sdk-trace');
+
+const idGenerator = new RandomIdGenerator();
+const tracer = new TracerProvider({ idGenerator }).getTracer('pdp');
 
 /**
- * Genereert een geldig TraceId (32 hex, niet-nul).
+ * Genereert een geldig TraceId (32 hex, niet-nul) via de OpenTelemetry SDK.
  */
 function generateTraceId() {
-  let id;
-  do { id = crypto.randomBytes(16).toString('hex'); }
-  while (/^0+$/.test(id));
-  return id;
+  return idGenerator.generateTraceId();
 }
 
 /**
- * Genereert een geldig SpanId (16 hex, niet-nul).
+ * Genereert een geldig SpanId (16 hex, niet-nul) via de OpenTelemetry SDK.
  */
 function generateSpanId() {
-  let id;
-  do { id = crypto.randomBytes(8).toString('hex'); }
-  while (/^0+$/.test(id));
-  return id;
+  return idGenerator.generateSpanId();
 }
 
 /**
@@ -51,55 +50,37 @@ function isValidId(id, expectedLength) {
 }
 
 /**
- * Leest TraceId en SpanId uit de actieve OpenTelemetry span.
- * Als er geen actieve span is, valt het terug op crypto.randomBytes.
+ * Start een SDK-span voor een ontvangen request. Met een geldige inkomende
+ * TraceId wordt die de remote parent (§3.1.5); de span krijgt een nieuwe
+ * SpanId. Zonder geldige TraceId start de SDK een nieuwe trace (§3.1.6).
  */
-function getOrCreateTraceContext(incomingTraceId = null) {
-  // Probeer actieve OTel span
-  const activeSpan = trace.getActiveSpan();
-  if (activeSpan) {
-    const ctx = activeSpan.spanContext();
-    return {
-      traceId: ctx.traceId,
-      spanId:  ctx.spanId,
-      source:  'otel',
-    };
-  }
-
-  // Conform RFC0022a §3.1.1: OpenTelemetry SDK verplicht — geen crypto fallback
-  // Inkomende TraceId overnemen indien geldig (§3.1.5), anders fout gooien
+function startRequestSpan(naam, incomingTraceId, incomingSpanId) {
+  let ctx = ROOT_CONTEXT;
   if (isValidId(incomingTraceId, 32)) {
-    return {
-      traceId: incomingTraceId.toLowerCase(),
-      spanId:  generateSpanId(),
-      source:  'incoming',
-    };
+    ctx = trace.setSpanContext(ROOT_CONTEXT, {
+      traceId:    incomingTraceId.toLowerCase(),
+      // Een remote parent moet een geldige SpanId hebben; ontbreekt die,
+      // dan een tijdelijke — anders zou de SDK een nieuwe trace starten.
+      spanId:     isValidId(incomingSpanId, 16) ? incomingSpanId.toLowerCase() : generateSpanId(),
+      traceFlags: TraceFlags.SAMPLED,
+      isRemote:   true,
+    });
   }
-
-  throw new Error(
-    'RFC0022a §3.1.1: geen actieve OpenTelemetry span en geen geldige inkomende TraceId. ' +
-    'Configureer een OpenTelemetry TracerProvider of geef een geldige X-B3-TraceId mee.'
-  );
+  return tracer.startSpan(naam, {}, ctx);
 }
 
 /**
- * Middleware: extraheer of genereer X-B3-TraceId en X-B3-SpanId.
- * Voegt req.trace toe en stelt response-headers in.
+ * Middleware: neem X-B3-TraceId over of start een nieuwe trace, met een
+ * nieuwe SpanId uit de SDK. Voegt req.trace toe en zet response-headers.
  */
 function tracingMiddleware(req, res, next) {
-  // §3.1.5: bij ontbrekende of ongeldige inkomende TraceId → nieuwe genereren
-  // De middleware is het entry point van een nieuwe keten (§3.1.6)
-  const incoming = req.headers['x-b3-traceid'] || null;
-  let traceId, spanId;
-  try {
-    const ctx = getOrCreateTraceContext(incoming);
-    traceId = ctx.traceId;
-    spanId  = ctx.spanId;
-  } catch (_) {
-    // Geen geldige inkomende TraceId en geen OTel span → nieuwe trace starten
-    traceId = generateTraceId();
-    spanId  = generateSpanId();
-  }
+  const span = startRequestSpan(
+    `${req.method} ${req.path}`,
+    req.headers['x-b3-traceid'] || null,
+    req.headers['x-b3-spanid'] || null,
+  );
+  const { traceId, spanId } = span.spanContext();
+  res.once?.('close', () => span.end());
 
   req.trace = { traceId, spanId };
 

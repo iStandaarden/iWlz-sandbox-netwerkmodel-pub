@@ -1,9 +1,9 @@
 // schema.js — GraphQL type definitions Leveringsregister
 // RFC0052 versie-B met @authz-directives — bron: docs/rfc0052/versie-B-per-regel/Leveringsregister.graphql
 // Conform iStandaarden Leveringsregister 1
-const { gql } = require('graphql-tag');
+const { parse } = require('graphql');
 
-const typeDefs = gql`
+const typeDefs = parse(`
 # name: Graphql Schemadefinitie voor het Leveringsregister
 # version: leveringsregister 1
 # description: Graphql Schemadefinitie voor het Leveringsregister
@@ -363,6 +363,6 @@ input IntOperationFilterInput {
   gt: Int
   gte: Int
 }
-`;
+`);
 
 module.exports = typeDefs;

@@ -26,6 +26,7 @@
 'use strict';
 
 const registerWereld = require('../register-wereld');
+const { generateTraceId, generateSpanId } = require('../tracing');
 
 // GraphQL-reserved keywords die geen veldnaam zijn.
 const NIET_VELD = new Set([
@@ -103,20 +104,12 @@ function jsonpad(root, pad) {
 }
 
 // Genereer X-B3 tracing-headers (RFC0022a). traceId is 32 hex (16 bytes),
-// spanId is 16 hex (8 bytes). Lowercase, geen enkel-nullen-string.
-function nieuweTracingHeaders(prefix = 'ftez') {
-  const hex = (n) => {
-    let s = '';
-    for (let i = 0; i < n; i++) {
-      s += Math.floor(Math.random() * 16).toString(16);
-    }
-    // veiligheid: als hij per ongeluk alle nullen is, forceer eerste teken
-    if (/^0+$/.test(s)) s = '1' + s.slice(1);
-    return s;
-  };
+// spanId is 16 hex (8 bytes), lowercase, niet alleen nullen — gegenereerd
+// met de OpenTelemetry SDK (§3.1.1).
+function nieuweTracingHeaders() {
   return {
-    'x-b3-traceid': (prefix + hex(32)).slice(-32),
-    'x-b3-spanid':  hex(16),
+    'x-b3-traceid': generateTraceId(),
+    'x-b3-spanid':  generateSpanId(),
     'x-b3-sampled': '1',
   };
 }
@@ -161,7 +154,7 @@ function kiesVariant(raadpleging, ctx) {
   return raadpleging.varianten[0];
 }
 
-// Voer één raadpleging uit + valideer. `httpClient` is een axios-achtige
+// Voer één raadpleging uit + valideer. `httpClient` is een fetchClient-achtige
 // interface met een async `post(url, body, config)`. `ctx` levert
 // pepMockBaseUrl, token, tokenAgb, en (voor bulk-chain) chainedVars.
 //

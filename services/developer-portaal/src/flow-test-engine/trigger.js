@@ -190,7 +190,7 @@ function bouwTriggerPayloadVoorAtoom(atoomEntry, fixtureData, timestamp) {
 // { httpStatus, ackBody, request, response } voor rapportage-doeleinden.
 // Gooit Error bij netwerk-/adresboek-/token-fouten.
 async function triggerEchtEnd2End({ flow, payload, ctx }) {
-  const axios = ctx.httpClient || require('axios');
+  const fetchClient = ctx.httpClient || require('../fetch-client');
   const virtueleZaAgb = payload.ontvangerID;
 
   // Bepaal systeemrolcode uit event-type. Voor FLOW-ZA-01/03 zit die
@@ -215,7 +215,7 @@ async function triggerEchtEnd2End({ flow, payload, ctx }) {
 
   const gegevensdienstId = `${virtueleZaAgb}_NOTIFICATIE_TST`;
   const adresboekUrl = `${ctx.adresboekUrl}/services/${encodeURIComponent(gegevensdienstId)}/endpoint/${systeemrolcode}`;
-  const abResp = await axios.get(adresboekUrl, { timeout: 5000 });
+  const abResp = await fetchClient.get(adresboekUrl, { timeout: 5000 });
   const abEntry = abResp.data;
   const notificatieEndpoint = abEntry.resourceEndpointuri;
   const authorizationEndpoint = abEntry.authorizationEndpointuri;
@@ -225,7 +225,7 @@ async function triggerEchtEnd2End({ flow, payload, ctx }) {
   // we een tweede lookup op /services/:id. Bij fout: fallback op leeg.
   let adresRecordExtra = null;
   try {
-    const volledigResp = await axios.get(`${ctx.adresboekUrl}/services/${encodeURIComponent(gegevensdienstId)}`, { timeout: 5000 });
+    const volledigResp = await fetchClient.get(`${ctx.adresboekUrl}/services/${encodeURIComponent(gegevensdienstId)}`, { timeout: 5000 });
     const rec = volledigResp.data || {};
     adresRecordExtra = {
       weergavenaam: rec.weergavenaam || null,
@@ -242,7 +242,7 @@ async function triggerEchtEnd2End({ flow, payload, ctx }) {
     audience: notificatieEndpoint,
     access_token: { sub: `uzovi:${payload.afzenderID}` },
   };
-  const tokenResp = await axios.post(tokenEndpoint, tokenBody, {
+  const tokenResp = await fetchClient.post(tokenEndpoint, tokenBody, {
     headers: { 'Content-Type': 'application/json', 'x-client-id': 'flow-test-engine' },
     timeout: 5000,
   });
@@ -290,7 +290,7 @@ async function triggerEchtEnd2End({ flow, payload, ctx }) {
     'Authorization': `Bearer ${accessToken}`,
     ...tracingHeaders,
   };
-  const pepResp = await axios.post(authorizationEndpoint, { query: mutation, variables }, {
+  const pepResp = await fetchClient.post(authorizationEndpoint, { query: mutation, variables }, {
     headers: requestHeaders,
     validateStatus: () => true,
     timeout: 10000,
@@ -325,9 +325,9 @@ async function triggerEchtEnd2End({ flow, payload, ctx }) {
 
 // Gefaked-modus trigger: direct POST naar het interne ontvanger-endpoint.
 async function triggerGefaked({ flow, payload, ctx }) {
-  const axios = ctx.httpClient || require('axios');
+  const fetchClient = ctx.httpClient || require('../fetch-client');
   const url = `${ctx.devPortalUrl}/api/flowtest/ontvang-notificatie`;
-  const resp = await axios.post(url, payload, {
+  const resp = await fetchClient.post(url, payload, {
     headers: { 'Content-Type': 'application/json' },
     validateStatus: () => true,
     timeout: 5000,
@@ -361,7 +361,7 @@ async function triggerGefaked({ flow, payload, ctx }) {
 // De aanroeper (server.js) discrimineert via ctx.notificatieModus.
 // ────────────────────────────────────────────────────────────────
 async function triggerDirectNaarLeverancier({ flow, payload, ctx }) {
-  const axios = ctx.httpClient || require('axios');
+  const fetchClient = ctx.httpClient || require('../fetch-client');
   const virtueleZaAgb = payload.ontvangerID;
 
   // Adresboek-lookup: identiek aan triggerEchtEnd2End (systeemrolcode-
@@ -385,7 +385,7 @@ async function triggerDirectNaarLeverancier({ flow, payload, ctx }) {
 
   const gegevensdienstId = `${virtueleZaAgb}_NOTIFICATIE_TST`;
   const adresboekUrl = `${ctx.adresboekUrl}/services/${encodeURIComponent(gegevensdienstId)}/endpoint/${systeemrolcode}`;
-  const abResp = await axios.get(adresboekUrl, { timeout: 5000 });
+  const abResp = await fetchClient.get(adresboekUrl, { timeout: 5000 });
   const notificatieEndpoint = abResp.data?.resourceEndpointuri;
   if (!notificatieEndpoint) {
     throw new Error(`Adresboek-lookup leverde geen resourceEndpointuri voor ${gegevensdienstId}`);
@@ -426,7 +426,7 @@ async function triggerDirectNaarLeverancier({ flow, payload, ctx }) {
   };
 
   // DIRECTE POST naar leverancier-endpoint — geen Authorization-header.
-  const resp = await axios.post(notificatieEndpoint, { query: mutation, variables }, {
+  const resp = await fetchClient.post(notificatieEndpoint, { query: mutation, variables }, {
     headers: {
       'Content-Type': 'application/json',
       // Bewust GEEN Authorization-header — dat is het onderscheid met

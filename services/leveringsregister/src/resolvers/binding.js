@@ -45,11 +45,21 @@ function eqFilters(where, kolommen) {
 
 const voldoet = (row, filters) => filters.every(([kolom, waarde]) => row && String(row[kolom]) === String(waarde));
 
+// Waarde die nooit gelijk is aan een echte bemiddelingspecificatieID.
+const ONBEPAALD = Symbol('bemiddelingspecificatieID onbepaald');
+
 /**
  * Alle bemiddelingspecificatieID's uit levering(where: { bemiddelingspecificatieID: { eq } })
  * in de selectie van het root-veld, op elke diepte (QLR-0010-ZK: onder leveringperiode).
+ *
+ * graphql 17: info.variableValues is { sources, coerced }; de waarden staan in
+ * .coerced (in graphql 16 was het de map zelf). Fail-closed: staat er een
+ * bemiddelingspecificatieID in de query die niet te bepalen is, dan geeft dit
+ * ONBEPAALD terug, zodat bindAanSpec niets doorlaat in plaats van de binding
+ * stil over te slaan.
  */
 function specIdsUitSelectie(info) {
+  const variabelen = info?.variableValues?.coerced ?? info?.variableValues ?? {};
   const ids = new Set();
   const fragmenten = new Set();
   const loop = (selectionSet) => {
@@ -62,9 +72,11 @@ function specIdsUitSelectie(info) {
       }
       if (sel.kind === 'Field' && sel.name.value === 'levering') {
         const arg = (sel.arguments || []).find((a) => a.name.value === 'where');
-        const where = arg && valueFromASTUntyped(arg.value, info.variableValues);
-        const id = where?.bemiddelingspecificatieID?.eq;
-        if (id) ids.add(String(id));
+        const where = arg && valueFromASTUntyped(arg.value, variabelen);
+        if (where && 'bemiddelingspecificatieID' in where) {
+          const id = where.bemiddelingspecificatieID?.eq;
+          ids.add(id === undefined || id === null || id === '' ? ONBEPAALD : String(id));
+        }
       }
       loop(sel.selectionSet);
     }
@@ -88,4 +100,4 @@ async function bindAanSpec(rows, info, leveringVan) {
   return uit;
 }
 
-module.exports = { eqFilters, voldoet, specIdsUitSelectie, bindAanSpec, filterFout };
+module.exports = { eqFilters, voldoet, specIdsUitSelectie, bindAanSpec, filterFout, ONBEPAALD };

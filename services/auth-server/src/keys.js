@@ -6,8 +6,8 @@
  * In productie: laad private key uit secret/vault.
  *
  * Exporteert:
- *   privateKey  — PEM, voor jwt.sign()
- *   publicKey   — PEM, voor jwt.verify()
+ *   privateKey  — PEM, voor het ondertekenen (token.js)
+ *   publicKey   — PEM, voor de verificatie in /introspect
  *   jwk         — JWK object voor JWKS endpoint
  *   kid         — Key ID: RFC 7638-thumbprint van de publieke sleutel
  */

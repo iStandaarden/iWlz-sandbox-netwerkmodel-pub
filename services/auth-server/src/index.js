@@ -13,11 +13,14 @@
  */
 
 const express = require('express');
-const jwt     = require('jsonwebtoken');
+const crypto  = require('crypto');
+const { jwtVerify, decodeJwt, decodeProtectedHeader } = require('jose');
 const winston = require('winston');
 
 const { issueToken, NESTED_SECRET } = require('./token');
 const { jwk, publicKey } = require('./keys');
+const VERIFY_KEY        = crypto.createPublicKey(publicKey);
+const NESTED_VERIFY_KEY = new TextEncoder().encode(NESTED_SECRET);
 const { emitInspector }  = require('./inspector');
 const { tracingMiddleware } = require('./tracing');
 const { extractSourceComponent } = require('./source-component');
@@ -27,6 +30,8 @@ const PORT = process.env.PORT || 4002;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+// Express 5 laat req.body undefined zonder (JSON-)body; {} houdt het Express 4-gedrag vast.
+app.use((req, _res, next) => { req.body ??= {}; next(); });
 
 // RFC0022a §3.1.2 — X-B3-TraceId en X-B3-SpanId extraheren of genereren
 app.use(tracingMiddleware);
@@ -189,7 +194,7 @@ function withSourceComponent(data, req) {
 //   audience=...
 //   access_token={ sub: "uzovi:5509" }   (JSON body field)
 //
-app.post('/token', (req, res) => {
+app.post('/token', async (req, res) => {
   const trace    = traceFromReq(req);
   const clientId = authenticateClient(req);
   if (!clientId) {
@@ -273,7 +278,7 @@ app.post('/token', (req, res) => {
     });
   }
 
-  const tokenObj = issueToken({ clientId, subjectSub, scopes, audience, ttl: requestedTtl });
+  const tokenObj = await issueToken({ clientId, subjectSub, scopes, audience, ttl: requestedTtl });
 
   logger.info('Token uitgegeven', { clientId, sub: subjectSub, scopes: scopes.length });
 
@@ -303,22 +308,26 @@ app.get('/.well-known/jwks.json', (_req, res) => {
 // ─── POST /introspect ─────────────────────────────────────────────────────────
 // Token inspector voor developer portal
 // Decodeert zowel het hoofd-JWT als het nested JWT
-app.post('/introspect', (req, res) => {
+app.post('/introspect', async (req, res) => {
   const token = req.body.token;
   if (!token) return res.status(400).json({ error: 'token verplicht' });
 
   try {
     // Decodeer zonder verificatie voor display-doeleinden
-    const decoded = jwt.decode(token, { complete: true });
-    if (!decoded) return res.status(400).json({ error: 'Ongeldig JWT formaat' });
+    let decoded;
+    try {
+      decoded = { header: decodeProtectedHeader(token), payload: decodeJwt(token) };
+    } catch {
+      return res.status(400).json({ error: 'Ongeldig JWT formaat' });
+    }
 
     let nestedDecoded = null;
     const nestedJwt = decoded.payload?._claim_sources?.localhost?.jwt;
     if (nestedJwt) {
       try {
-        nestedDecoded = jwt.verify(nestedJwt, NESTED_SECRET, { algorithms: ['HS256'] });
+        nestedDecoded = (await jwtVerify(nestedJwt, NESTED_VERIFY_KEY, { algorithms: ['HS256'] })).payload;
       } catch {
-        nestedDecoded = jwt.decode(nestedJwt);
+        try { nestedDecoded = decodeJwt(nestedJwt); } catch { nestedDecoded = null; }
       }
     }
 
@@ -326,7 +335,7 @@ app.post('/introspect', (req, res) => {
     let verified = false;
     let verifyError = null;
     try {
-      jwt.verify(token, publicKey, { algorithms: ['RS256'] });
+      await jwtVerify(token, VERIFY_KEY, { algorithms: ['RS256'] });
       verified = true;
     } catch (e) {
       verifyError = e.message;
@@ -351,7 +360,8 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', service: 'auth-server', issuer: 'auth.nid' });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, (err) => {
+  if (err) throw err; // Express 5: listen-fout (bv. poort bezet) komt hier i.p.v. als exceptie
   logger.info(`nID auth-server gestart op poort ${PORT}`);
   logger.info('JWKS beschikbaar op /.well-known/jwks.json');
 });

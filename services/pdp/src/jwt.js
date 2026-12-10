@@ -15,20 +15,20 @@
  *   3. Directe claims uzovi / agb_code
  */
 
-const jwt        = require('jsonwebtoken');
-const jwksClient = require('jwks-rsa');
+const { createRemoteJWKSet, jwtVerify, decodeJwt } = require('jose');
 const logger     = require('./logger');
 
 const NID_AUTH_URL = process.env.NID_AUTH_URL   || 'http://auth-server:4002';
-const NESTED_SECRET  = process.env.NESTED_JWT_SECRET || 'nid_nested_secret_dev';
 
 // ─── JWKS clients ─────────────────────────────────────────────────────────────
 
+// Een nieuwe instantie heeft een lege cache. jose haalt de JWKS zelf al
+// opnieuw op bij een onbekende kid (hooguit eens per 30 s); maakNidVerifier
+// hieronder doet dat ook na een ongeldige handtekening.
 function maakNidJwksClient() {
   try {
-    return jwksClient({
-      jwksUri: `${NID_AUTH_URL}/.well-known/jwks.json`,
-      cache: true, cacheMaxAge: 600_000,
+    return createRemoteJWKSet(new URL(`${NID_AUTH_URL}/.well-known/jwks.json`), {
+      cacheMaxAge: 600_000,
     });
   } catch {
     logger.warn('nID JWKS client init mislukt');
@@ -42,8 +42,9 @@ function maakNidJwksClient() {
 // eens per `minIntervalMs`, zodat vervalste tokens de auth-server niet
 // laten overspoelen. Andere fouten (verlopen, verkeerd algoritme) leiden
 // niet tot verversen.
+const SLEUTELFOUTEN = new Set(['ERR_JWKS_NO_MATCHING_KEY', 'ERR_JWS_SIGNATURE_VERIFICATION_FAILED']);
 function isSleutelFout(err) {
-  return !!err && (err.name === 'SigningKeyNotFoundError' || err.message === 'invalid signature');
+  return !!err && SLEUTELFOUTEN.has(err.code);
 }
 
 function maakNidVerifier({ maakClient, verifieer, nu = () => Date.now(), minIntervalMs = 30_000, log = logger } = {}) {
@@ -64,7 +65,7 @@ function maakNidVerifier({ maakClient, verifieer, nu = () => Date.now(), minInte
 
 const verifieerNid = maakNidVerifier({
   maakClient: maakNidJwksClient,
-  verifieer: (client, token, kid) => verifyWithJwks(client, token, kid),
+  verifieer: (jwks, token) => verifyWithJwks(jwks, token),
 });
 
 // ─── UZOVI-namen (weergave) ─────────────────────────────────────────────────
@@ -129,8 +130,12 @@ async function parseToken(authHeader) {
     return null;
   }
 
-  const preview = jwt.decode(token);
-  if (!preview) return null;
+  let preview;
+  try {
+    preview = decodeJwt(token);
+  } catch {
+    return null;
+  }
 
   // 2. nID JWT (iss: auth.nid of kid: nid-key-<thumbprint>)
   if (preview.iss === 'auth.nid' || (typeof header.kid === 'string' && header.kid.startsWith('nid-key-'))) {
@@ -165,19 +170,17 @@ function extractNidClaims(payload) {
 
   // Stap 1: inner JWT uit _claim_sources.localhost.jwt
   // Bevat { uzovi } of { agb } of { kvk } voor partijidentificatie (RFC0014 §3)
+  // Alleen decoderen: het nested JWT staat in de payload van het outer JWT,
+  // dus de RS256-handtekening van de auth-server dekt het al. (Voorheen werd
+  // eerst een HS256-verificatie geprobeerd, maar bij een fout werd het nested
+  // JWT toch gedecodeerd; het resultaat was dus altijd hetzelfde.)
   const nestedJwt = payload?._claim_sources?.localhost?.jwt;
   if (nestedJwt) {
-    try {
-      const nested = jwt.verify(nestedJwt, NESTED_SECRET, { algorithms: ['HS256'] });
-      uzovi   = nested.uzovi || null;
-      agbCode = nested.agb   || null;
-      kvk     = nested.kvk   || null;  // CIZ identificatie (KVK 62253778)
-    } catch {
-      const nested = jwt.decode(nestedJwt);
-      uzovi   = nested?.uzovi || null;
-      agbCode = nested?.agb   || null;
-      kvk     = nested?.kvk   || null;
-    }
+    let nested = null;
+    try { nested = decodeJwt(nestedJwt); } catch { /* ongeldig formaat: negeren */ }
+    uzovi   = nested?.uzovi || null;
+    agbCode = nested?.agb   || null;
+    kvk     = nested?.kvk   || null;  // CIZ identificatie (KVK 62253778)
   }
 
   // Stap 2: sub claim als fallback (bijv. "uzovi:5509", "agbcode:12345678", "kvk:62253778")
@@ -260,17 +263,11 @@ function extractNidClaims(payload) {
 
 // ─── JWKS hulpfunctie ────────────────────────────────────────────────────────
 
-function verifyWithJwks(client, token, kid) {
-  return new Promise((resolve, reject) => {
-    if (!client) return reject(new Error('JWKS client niet beschikbaar'));
-    client.getSigningKey(kid, (err, key) => {
-      if (err) return reject(err);
-      jwt.verify(token, key.getPublicKey(), { algorithms: ['RS256'] }, (err2, decoded) => {
-        if (err2) return reject(err2);
-        resolve(decoded);
-      });
-    });
-  });
+// jose kiest de sleutel zelf op basis van de kid in de header.
+async function verifyWithJwks(jwks, token) {
+  if (!jwks) throw new Error('JWKS client niet beschikbaar');
+  const { payload } = await jwtVerify(token, jwks, { algorithms: ['RS256'] });
+  return payload;
 }
 
 // ─── Scope-validatie hulpfunctie ─────────────────────────────────────────────

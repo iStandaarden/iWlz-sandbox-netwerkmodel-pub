@@ -21,7 +21,7 @@
  * unhandled rejections te voorkomen.
  */
 
-const axios = require('axios');
+const fetchClient = require('./fetch-client');
 
 /**
  * Extraheer de AGB-code uit een JWT `sub`-claim volgens iWlz-conventie.
@@ -40,7 +40,7 @@ function extractAgbUitSub(sub) {
  * Bouw de capture-entry uit de request- en proxy-context. Puur (geen HTTP).
  *
  * `entry.response.data` bevat de INNER GraphQL data-node (`resp.data.data`),
- * NIET de volledige axios/GraphQL-envelope. Reden: de opvang-runner en de
+ * NIET de volledige HTTP-/GraphQL-envelope. Reden: de opvang-runner en de
  * simulatie (`raadpleger.js` regel 357) passen `jsonpad` toe op de inner data
  * (`resp.data?.data`). Het chain-pad in de flow-definitie (bijv.
  * `bemiddelingspecificatie[0].bemiddeling.wlzIndicatieID` in FLOW-ZA-01) is
@@ -101,21 +101,21 @@ function bouwCaptureEntry({ agb, register, req, proxyResult, capturedAt }) {
 }
 
 /**
- * Verstuur de capture-entry fire-and-forget. Retourneert de axios-Promise
+ * Verstuur de capture-entry fire-and-forget. Retourneert de fetchClient-Promise
  * (voor test-injectie), maar de call-site MOET niet `await` gebruiken —
  * fire-and-forget-semantiek.
  *
  * @param {string} url          — capture-hook URL
  * @param {object} entry        — resultaat van `bouwCaptureEntry`
  * @param {object} [opts]
- * @param {object} [opts.http]  — axios-achtige instance (default: axios)
+ * @param {object} [opts.http]  — fetchClient-achtige instance (default: fetchClient)
  * @param {object} [opts.headers] — extra headers (bv. downstreamTraceHeaders)
  * @param {number} [opts.timeoutMs] — default 2000
  * @param {object} [opts.logger]  — logger.warn(msg, ctx) bij fout
  * @returns {Promise}
  */
 function verstuurCaptureEntry(url, entry, opts = {}) {
-  const http = opts.http || axios;
+  const http = opts.http || fetchClient;
   const headers = {
     'Content-Type': 'application/json',
     ...(opts.headers || {}),

@@ -58,6 +58,8 @@ const app  = express();
 const PORT = parseInt(process.env.PORT || '4003');
 
 app.use(express.json());
+// Express 5 laat req.body undefined zonder (JSON-)body; {} houdt het Express 4-gedrag vast.
+app.use((req, _res, next) => { req.body ??= {}; next(); });
 app.use(tracingMiddleware);
 
 // ─── Hulpfunctie: fout-response ───────────────────────────────────────────────
@@ -503,7 +505,7 @@ app.post('/access/v1/evaluation', async (req, res) => {
   const trace = req.trace;
   const { subject, resource, action, context: authzContext } = req.body || {};
   // ITEM-0058 Fase D — herkomst-tag uit X-Source-Component. Wordt doorgegeven aan
-  // evaluateVersieB() voor de OPA-axios-headers en opgenomen in inspector-events.
+  // evaluateVersieB() voor de OPA-request-headers en opgenomen in inspector-events.
   const sourceComponent = extractSourceComponent(req);
 
   emitInspector({
@@ -730,7 +732,8 @@ app.use((req, res) => {
 });
 
 // ─── Start ────────────────────────────────────────────────────────────────────
-app.listen(PORT, '0.0.0.0', () => {
+app.listen(PORT, '0.0.0.0', (err) => {
+  if (err) throw err; // Express 5: listen-fout (bv. poort bezet) komt hier i.p.v. als exceptie
   logger.info('PDP gestart', {
     port: PORT,
     decide:         `http://0.0.0.0:${PORT}/decide`,

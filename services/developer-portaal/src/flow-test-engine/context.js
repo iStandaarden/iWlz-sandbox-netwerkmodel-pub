@@ -12,7 +12,7 @@
 //                        notificatie-ontvanger draait: /api/flowtest/ontvang-notificatie)
 //   - fixtures:          ingebouwde voorbeelddata (ir/br/lr/registry)
 //   - stubs:             stub-functies (alleen in gefaked-modus)
-//   - httpClient:        axios-instance (injecteerbaar voor unit-tests)
+//   - httpClient:        fetchClient (injecteerbaar voor unit-tests)
 //
 // Ontwerpregel AC-4 & AC-8: in 'echt'-modus verloopt de notificatieketen
 // via adresboek → token → PEP `/notificatie`, en de raadplegingen via
@@ -77,7 +77,7 @@ function bouwContext({
     adresboekUrl:   adresboekUrl   || DEFAULT_ADRESBOEK_URL,
     devPortalUrl:   devPortalUrl   || DEFAULT_DEV_URL,
     fixtures:       fixtures || ladenFixtures(),
-    httpClient:     effectiefHttpClient,     // gefaked: auto-httpClient; echt: null → runner valt terug op axios
+    httpClient:     effectiefHttpClient,     // gefaked: auto-httpClient; echt: null → runner valt terug op fetchClient
     stubs:          null,
   };
 

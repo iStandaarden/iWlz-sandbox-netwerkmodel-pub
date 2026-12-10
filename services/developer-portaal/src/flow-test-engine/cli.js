@@ -95,7 +95,7 @@ Voorbeelden:
 }
 
 async function runViaHttp(opts) {
-  const axios = require('axios');
+  const fetchClient = require('../fetch-client');
   const basis = opts.httpUrl
     || process.env.DEV_PORTAL_URL
     || 'http://localhost:3010';
@@ -105,7 +105,7 @@ async function runViaHttp(opts) {
     lrAan:  opts.lrAan,
     flowId: opts.filter.flowId || undefined,
   };
-  const resp = await axios.post(url, body, {
+  const resp = await fetchClient.post(url, body, {
     headers: { 'Content-Type': 'application/json' },
     validateStatus: () => true,
     timeout: 60000,

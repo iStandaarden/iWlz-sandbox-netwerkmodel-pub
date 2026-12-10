@@ -12,7 +12,7 @@
 //
 // pgbPercentage NIET opvragen — verboden voor ZA per autorisatiematrix.
 'use strict';
-const axios  = require('axios');
+const fetchClient  = require('../fetch-client');
 const logger = require('../logger');
 const { getTokenVoorAgb, SCOPE_BR } = require('../auth/nid');
 const { downstreamTraceHeaders, generateTraceId, generateSpanId } = require('../tracing');
@@ -32,7 +32,7 @@ async function getBrEndpoints(bronhouderUzovi, traceId = null) {
   emitInspector({ traceId, component: 'za', fase: 'request', type: 'raadpleging', stap: 'adresboek_request',
     data: { gegevensdienstId, systeemrolcode: 'REGISTER' } });
 
-  const resp = await axios.get(
+  const resp = await fetchClient.get(
     `${ADRESBOEK_URL}/services/${encodeURIComponent(gegevensdienstId)}/endpoint/REGISTER`,
     {
       timeout: 5000,
@@ -108,7 +108,7 @@ async function gql(query, variables, token, pepUrl, traceId = null) {
   emitInspector({ traceId, component: 'za', fase: 'request', type: 'raadpleging', stap: 'query_request',
     data: { pepUrl, query, variables, headers } });
   try {
-    const r = await axios.post(pepUrl, { query, variables }, { headers, timeout: 10000 });
+    const r = await fetchClient.post(pepUrl, { query, variables }, { headers, timeout: 10000 });
     if (r.data.errors) throw new Error(r.data.errors.map(e => e.message).join('; '));
     emitInspector({ traceId, component: 'za', fase: 'response', type: 'raadpleging', stap: 'query_response',
       data: {

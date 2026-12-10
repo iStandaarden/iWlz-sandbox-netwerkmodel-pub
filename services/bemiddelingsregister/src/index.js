@@ -1,7 +1,6 @@
 // index.js — Express + GraphQL Yoga opstartpunt Bemiddelingsregister
 const express     = require('express');
 const cors        = require('cors');
-const bodyParser  = require('body-parser');
 
 const typeDefs         = require('./schema');
 const internalTypeDefs = require('./internal-schema');
@@ -180,7 +179,9 @@ async function start() {
   const app = express();
 
   app.use(cors());
-  app.use(bodyParser.json());
+  app.use(express.json());
+  // Express 5 laat req.body undefined zonder (JSON-)body; {} houdt het Express 4-gedrag vast.
+  app.use((req, _res, next) => { req.body ??= {}; next(); });
 
   // RFC0022a §3.1.2 — X-B3-TraceId en X-B3-SpanId extraheren of genereren
   app.use(tracingMiddleware);
@@ -302,7 +303,8 @@ async function start() {
   // ============================================================
   // Server starten
   // ============================================================
-  app.listen(PORT, '0.0.0.0', () => {
+  app.listen(PORT, '0.0.0.0', (err) => {
+    if (err) throw err; // Express 5: listen-fout (bv. poort bezet) komt hier i.p.v. als exceptie
     logger.info('Bemiddelingsregister gestart', {
       port:      PORT,
       graphql:   `http://0.0.0.0:${PORT}/graphql`,

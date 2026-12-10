@@ -23,7 +23,7 @@
  *   dekt en of de afnemer het register mag bevragen blijft aan de PEP/PDP (validateScopes).
  */
 
-const axios  = require('axios');
+const fetchClient  = require('../fetch-client');
 const logger = require('../logger');
 
 const NID_URL        = process.env.NID_AUTH_URL          || 'http://auth-server:4002';
@@ -67,7 +67,7 @@ async function getTokenVoorAgb(agbCode, tokenEndpointuri, resourceEndpointuri, s
   // nID auth-server via tokenEndpointuri uit adresboek
   // RFC0022a §3.1.2: X-B3-TraceId en X-B3-SpanId verplicht doorgeven
   try {
-    const r = await axios.post(
+    const r = await fetchClient.post(
       tokenEndpointuri,
       {
         grant_type:   'client_credentials',
@@ -106,7 +106,7 @@ async function getToken(traceContext = {}) {
   if (cached && Date.now() < cached.expiry - 60_000) return cached.token;
 
   try {
-    const r = await axios.post(
+    const r = await fetchClient.post(
       `${NID_URL}/token`,
       { grant_type: 'client_credentials', scope: ZA_SCOPES },
       {

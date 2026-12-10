@@ -21,7 +21,7 @@
 
 'use strict';
 
-const axios     = require('axios');
+const fetchClient     = require('../fetch-client');
 const registry  = require('./registry');
 const ontvanger = require('./notificatie-ontvanger');
 const raadpleger = require('./raadpleger');
@@ -131,7 +131,7 @@ async function verkrijgToken(register, virtueleZaAgb, ctx) {
     });
     return t.access_token;
   }
-  const http = ctx.httpClient || axios;
+  const http = ctx.httpClient || fetchClient;
   const resp = await http.post(`${ctx.authServerUrl}/token`, {
     grant_type: 'client_credentials',
     scope:      registerScope(register),
@@ -464,7 +464,7 @@ async function voerFlowUit(flow, ctx) {
       const stapCtx = {
         pepMockBaseUrl: ctx.pepMockBaseUrl,
         token:          tokenPerRegister[r.register],
-        httpClient:     ctx.httpClient || axios,
+        httpClient:     ctx.httpClient || fetchClient,
         lrAan:          ctx.lrAan,
         mode:           ctx.mode,
         tokenMeta,

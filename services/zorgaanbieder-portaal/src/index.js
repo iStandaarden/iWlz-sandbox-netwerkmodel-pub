@@ -8,6 +8,8 @@ const app  = express();
 const PORT = parseInt(process.env.PORT || '3002');
 
 app.use(express.json());
+// Express 5 laat req.body undefined zonder (JSON-)body; {} houdt het Express 4-gedrag vast.
+app.use((req, _res, next) => { req.body ??= {}; next(); });
 
 // RFC0022a §3.1.2 — X-B3-TraceId en X-B3-SpanId extraheren of genereren
 app.use(tracingMiddleware);
@@ -24,11 +26,12 @@ app.get('/health', (req, res) =>
   res.json({ status: 'ok', service: 'zorgaanbieder-portaal', timestamp: new Date().toISOString() })
 );
 
-app.get('*', (req, res) =>
+app.get('/{*splat}', (req, res) =>
   res.sendFile(path.join(__dirname, '../public/index.html'))
 );
 
-app.listen(PORT, '0.0.0.0', () => {
+app.listen(PORT, '0.0.0.0', (err) => {
+  if (err) throw err; // Express 5: listen-fout (bv. poort bezet) komt hier i.p.v. als exceptie
   logger.info('Zorgaanbieder Portaal gestart', {
     port: PORT,
     ui:   `http://0.0.0.0:${PORT}`,

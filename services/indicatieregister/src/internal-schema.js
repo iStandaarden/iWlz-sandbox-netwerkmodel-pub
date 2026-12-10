@@ -4,9 +4,9 @@
 // Mutations en sandbox-extensies (developer-portaal testgevallen, health) blijven
 // hier behouden zodat de service runtime ongewijzigd functioneert.
 
-const { gql } = require('graphql-tag');
+const { parse } = require('graphql');
 
-const internalTypeDefs = gql`
+const internalTypeDefs = parse(`
   extend type Query {
     health: String!
     testgevallen: [IrTestgeval!]!
@@ -159,6 +159,6 @@ const internalTypeDefs = gql`
     geslachtsnaam:   String
     voornamen:       String
   }
-`;
+`);
 
 module.exports = internalTypeDefs;

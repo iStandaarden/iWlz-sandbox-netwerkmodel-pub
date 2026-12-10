@@ -77,8 +77,8 @@ router.get('/instellingen', async (req, res) => {
     // Optioneel: verrijk met naam via Tabelbeheer
     if (process.env.TABELBEHEER_URL && data.length > 0) {
       try {
-        const axios = require('axios');
-        const r = await axios.get(
+        const fetchClient = require('../fetch-client');
+        const r = await fetchClient.get(
           `${process.env.TABELBEHEER_URL}/public/api/zorgaanbieders`,
           { timeout: 3000, headers: { Accept: 'application/json' } }
         );
@@ -1225,9 +1225,9 @@ router.get('/developer/token', async (req, res) => {
 // POST /api/developer/decode — decodeer een JWT
 router.post('/developer/decode', async (req, res) => {
   try {
-    const axios = require('axios');
+    const fetchClient = require('../fetch-client');
     const NID_URL = process.env.NID_AUTH_URL || 'http://auth-server:4002';
-    const r = await axios.post(`${NID_URL}/introspect`, { token: req.body.token },
+    const r = await fetchClient.post(`${NID_URL}/introspect`, { token: req.body.token },
       { headers: { 'Content-Type': 'application/json' }, timeout: 5000 });
     res.json({ success: true, data: r.data });
   } catch (err) {

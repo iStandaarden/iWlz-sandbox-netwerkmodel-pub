@@ -58,7 +58,7 @@
  */
 
 const express = require('express');
-const axios   = require('axios');
+const fetchClient   = require('./fetch-client');
 const logger  = require('./logger');
 const { tracingMiddleware, downstreamTraceHeaders } = require('./tracing');
 const { extractOperatie }        = require('./gql');
@@ -111,6 +111,8 @@ const IS_DEV                  = process.env.NODE_ENV !== 'production';
 
 // Raw body nodig voor exacte GraphQL doorsturen
 app.use(express.json({ limit: '2mb' }));
+// Express 5 laat req.body undefined zonder (JSON-)body; {} houdt het Express 4-gedrag vast.
+app.use((req, _res, next) => { req.body ??= {}; next(); });
 app.use(tracingMiddleware);
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -206,7 +208,7 @@ const _adresboekCache = new Map();  // adresboekUrl → { at:number, set:Set<str
 // omgezet in een lege Set, waarna _resourceSet die 5 min cachete →
 // 5-min-blackout AUDIENCE_NOT_FOUND op alle IR/LR-routes.
 async function _bouwResourceSet(adresboekUrl) {
-  const resp = await axios.get(`${adresboekUrl}/services`, { timeout: 2000 });
+  const resp = await fetchClient.get(`${adresboekUrl}/services`, { timeout: 2000 });
   const services = resp.data?.electronicServices || [];
   const set = new Set();
   for (const svc of services) {
@@ -427,7 +429,7 @@ function scopeDektRegister(scopes, register) {
  */
 async function callPdp({ jwt, register, operatie, context, trace }) {
   try {
-    const response = await axios.post(
+    const response = await fetchClient.post(
       `${PDP_URL}/decide`,
       { jwt, register, operatie, context: context || {} },
       {
@@ -704,7 +706,7 @@ function registerHandler(register, opties = {}) {
       //    geneste OPA-leg de PIP-context kunnen herkennen.
       let pdpResponse;
       try {
-        const resp = await axios.post(
+        const resp = await fetchClient.post(
           `${PDP_URL}/access/v1/evaluation`,
           versieBMessage,
           {
@@ -1100,7 +1102,7 @@ app.post('/notificatie', mtlsCheck, async (req, res) => {
     // 5. POST naar PDP /access/v1/evaluation
     let pdpResponse;
     try {
-      const resp = await axios.post(
+      const resp = await fetchClient.post(
         `${PDP_URL}/access/v1/evaluation`,
         versieBMessage,
         {
@@ -1235,7 +1237,8 @@ app.use((req, res) => {
 // (normaliseertAudience, bepaalWereldEnTarget, ...) getest kunnen worden
 // zonder poortconflict.
 if (require.main === module) {
-  app.listen(PORT, '0.0.0.0', () => {
+  app.listen(PORT, '0.0.0.0', (err) => {
+    if (err) throw err; // Express 5: listen-fout (bv. poort bezet) komt hier i.p.v. als exceptie
     logger.info('PEP gestart', {
       port:       PORT,
       ir:         `http://0.0.0.0:${PORT}/ir/graphql`,

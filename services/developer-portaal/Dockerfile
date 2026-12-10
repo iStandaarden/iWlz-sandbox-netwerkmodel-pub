@@ -1,7 +1,14 @@
 FROM node:24-alpine
 WORKDIR /app
-COPY package.json .
-RUN npm install --production
+COPY package*.json ./
+# Alleen runtime-dependencies, exact volgens package-lock.json. Daarna de
+# package-managers uit de image: de container start met `node`, tests
+# draaien in CI (test.yml), en de npm uit het basisimage brengt een
+# kwetsbare tar mee (Trivy HIGH).
+RUN npm ci --omit=dev --no-audit --no-fund \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+           /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+           /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-* /root/.npm
 COPY src/ ./src/
 COPY public/ ./public/
 COPY mock-schemas/ ./mock-schemas/

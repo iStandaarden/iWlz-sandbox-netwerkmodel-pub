@@ -20,7 +20,7 @@
  *   - Overige fouten                   → [15] 500 Internal Server Error
  */
 
-const axios  = require('axios');
+const fetchClient  = require('./fetch-client');
 const logger = require('./logger');
 const { downstreamTraceHeaders } = require('./tracing');
 
@@ -52,7 +52,7 @@ async function proxyRequest({ targetUrl, body, claimsHeader, trace, sourceCompon
   const start = Date.now();
 
   try {
-    const response = await axios.post(targetUrl, body, {
+    const response = await fetchClient.post(targetUrl, body, {
       headers: downstreamHeaders,
       timeout,
       validateStatus: () => true,

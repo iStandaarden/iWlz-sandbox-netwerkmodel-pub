@@ -24,7 +24,7 @@
  *   - Systeemrolcode: NOTIFICATIE_LEVERING (nieuw, conform adresboek conventie)
  */
 
-const axios  = require('axios');
+const fetchClient  = require('../fetch-client');
 const logger = require('../logger');
 const db     = require('../db/queries');
 const { generateTraceId, generateSpanId, downstreamTraceHeaders } = require('../tracing');
@@ -81,7 +81,7 @@ async function getNotificatieService(ontvangerCode, traceId) {
         request_headers: downstreamTraceHeaders(traceId),
       },
     });
-    const r = await axios.get(
+    const r = await fetchClient.get(
       `${ADRESBOEK_URL}/services/${encodeURIComponent(gegevensdienstId)}/endpoint/NOTIFICATIE_LEVERING`,
       {
         timeout: 3000,
@@ -154,7 +154,7 @@ async function getToken(tokenEndpointuri, afzenderAgb, scope, audience, traceId,
         },
       },
     });
-    const r = await axios.post(
+    const r = await fetchClient.post(
       tokenEndpointuri,
       params,
       {
@@ -277,7 +277,7 @@ async function verstuurNotificatie({
         request_body:    requestBody,
       },
     });
-    const r = await axios.post(
+    const r = await fetchClient.post(
       svc.authorizationEndpointuri,
       requestBody,
       {

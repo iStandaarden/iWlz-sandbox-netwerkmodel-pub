@@ -1,9 +1,9 @@
 // schema.js — GraphQL type definitions Indicatieregister
 // RFC0052 versie-B met @authz-directives — bron: docs/rfc0052/versie-B-per-regel/Indicatieregister.graphql
 // Conform iStandaarden Indicatieregister 2, versie 1.7.0 (2025-11-27)
-const { gql } = require('graphql-tag');
+const { parse } = require('graphql');
 
-const typeDefs = gql`
+const typeDefs = parse(`
 """
 Graphql Schemadefinitie voor het Indicatieregister
 Versie 1.7.0
@@ -349,6 +349,6 @@ input IntOperationFilterInput {
 input DateOperationFilterInput {
   eq: Date
 }
-`;
+`);
 
 module.exports = typeDefs;

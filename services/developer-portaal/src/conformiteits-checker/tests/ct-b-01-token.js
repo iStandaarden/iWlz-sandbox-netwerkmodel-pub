@@ -29,7 +29,7 @@
 
 'use strict';
 
-const axios = require('axios');
+const fetchClient = require('../../fetch-client');
 const { registerTest } = require('../registry');
 
 const KERN_CLAIMS = ['iss', 'sub', 'aud', 'exp', 'iat', 'client_id', 'scopes'];
@@ -47,7 +47,7 @@ async function haalTokenViaSandbox(ctx) {
   // In echt-modus: gebruik de developer-portaal token-helper — dat is de
   // spec-conforme keten (adresboek → auth-server) die de rest van de sandbox
   // ook gebruikt. Zie server.js /api/token/genereer en token-helper.js.
-  const resp = await axios.post(`${ctx.devPortalUrl}/api/token/genereer`, {
+  const resp = await fetchClient.post(`${ctx.devPortalUrl}/api/token/genereer`, {
     doelOrganisatieId:    'CIZ',
     functionaliteit:      'REGISTER',
     afzenderOrganisatieId: '73737300', // AGB — ZA-perspectief, dwingt agb-claim

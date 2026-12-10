@@ -35,7 +35,7 @@
 
 'use strict';
 
-const axios = require('axios');
+const fetchClient = require('../fetch-client');
 
 const registry     = require('./registry');
 const opvangBuf    = require('./opvang-ontvanger');

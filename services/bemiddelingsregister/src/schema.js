@@ -1,9 +1,9 @@
 // schema.js — GraphQL type definitions Bemiddelingsregister
 // RFC0052 versie-B met @authz-directives — bron: docs/rfc0052/versie-B-per-regel/Bemiddelingregister.graphql
 // Conform iStandaarden Bemiddelingregister 1, versie 1.1.1 (2025-04-04)
-const { gql } = require('graphql-tag');
+const { parse } = require('graphql');
 
-const typeDefs = gql`
+const typeDefs = parse(`
 """
 Graphql Schemadefinitie voor het Bemiddelingregister
 Versie 1.1.1
@@ -670,6 +670,6 @@ enum SortEnumType {
   ASC
   DESC
 }
-`;
+`);
 
 module.exports = typeDefs;

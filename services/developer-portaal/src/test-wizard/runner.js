@@ -1,8 +1,8 @@
 // runner.js — Voert één testscenario uit via PEP en valideert het resultaat
 'use strict';
 
-const axios = require('axios');
-const crypto = require('crypto');
+const fetchClient = require('../fetch-client');
+const { generateTraceId } = require('../tracing');
 const { b3Headers } = require('../token-helper');
 const { validate, resolveJsonPath } = require('./validator');
 
@@ -107,7 +107,7 @@ async function runScenario(scenario, context, overrides = {}) {
 
     // Eén trace per scenario (RFC0022a X-B3): adresboek-lookup, tokenaanvraag
     // en PEP-calls verschijnen in de Live Inspector als één flow.
-    const traceId = crypto.randomBytes(16).toString('hex');
+    const traceId = generateTraceId();   // via OpenTelemetry SDK (RFC0022a §3.1.1)
 
     // 2. Token genereren (tenzij token_override is ingesteld)
     let token = null;
@@ -161,7 +161,7 @@ async function runScenario(scenario, context, overrides = {}) {
 
       let response;
       try {
-        response = await axios.post(
+        response = await fetchClient.post(
           url,
           { query: activeQuery, variables: resolvedVariables },
           { headers, validateStatus: () => true, timeout: 10000 }

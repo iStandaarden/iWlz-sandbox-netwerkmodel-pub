@@ -2332,14 +2332,15 @@ async function init_lean_gql_playground() {
         }
         // Eén trace-ID voor token + query: de Live Inspector toont dan de hele
         // raadpleging (adresboek → token → PEP) als één flow (RFC0022a X-B3).
-        const traceHeaders = {
-          'x-b3-traceid': Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''),
-        };
+        // De server start de trace met de OpenTelemetry SDK en geeft hem terug
+        // in X-B3-TraceId; die sturen we mee met de query.
         const tr = await fetch('/api/token/genereer', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', ...traceHeaders },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(tokenRequestBody(recept)),
         });
+        const traceId = tr.headers.get('X-B3-TraceId');
+        const traceHeaders = traceId ? { 'x-b3-traceid': traceId } : {};
         const tj = await tr.json();
         if (!tr.ok || tj.error) {
           toonFout(`Token ophalen mislukt: ${tj.error || tj.detail || 'HTTP ' + tr.status}`);

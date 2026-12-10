@@ -23,12 +23,17 @@
  *     Gesigned met NESTED_SECRET (HS256, intern gebruik)
  */
 
-const jwt     = require('jsonwebtoken');
+const crypto  = require('crypto');
+const { SignJWT } = require('jose');
 const { privateKey, kid } = require('./keys');
 
 const ISSUER        = 'auth.nid';
 const TOKEN_TTL     = parseInt(process.env.TOKEN_TTL_SECONDS || '3600'); // seconden — dev: kort voor inspector visibility
 const NESTED_SECRET = process.env.NESTED_JWT_SECRET || 'nid_nested_secret_dev';
+
+// jose tekent met een KeyObject (RS256) of met bytes (HS256).
+const SIGN_KEY        = crypto.createPrivateKey(privateKey);
+const NESTED_SIGN_KEY = new TextEncoder().encode(NESTED_SECRET);
 
 // Bekende clients (portalen die tokens mogen aanvragen)
 const KNOWN_CLIENTS = {
@@ -42,9 +47,9 @@ const KNOWN_CLIENTS = {
  * @param {string} options.subjectSub     — "uzovi:5509" of "agbcode:12345678"
  * @param {string[]} options.scopes       — gevraagde scopes
  * @param {string} options.audience       — aud claim (register URL)
- * @returns {{ access_token, token_type, expires_in }}
+ * @returns {Promise<{ access_token, token_type, expires_in }>}
  */
-function issueToken({ clientId, subjectSub, scopes, audience, ttl }) {
+async function issueToken({ clientId, subjectSub, scopes, audience, ttl }) {
   // ttl: optioneel — developer portaal kan een langere TTL meegeven (max 3600 sec conform RFC0014 §4.1)
   // Alle andere callers (ZK/ZA portaal, CIZ) gebruiken TOKEN_TTL (standaard)
   const effectiveTtl = (ttl && Number.isInteger(ttl) && ttl > 0)
@@ -73,13 +78,14 @@ function issueToken({ clientId, subjectSub, scopes, audience, ttl }) {
     ...(agb   ? { agb   } : {}),
     ...(kvk   ? { kvk   } : {}),
   };
-  const nestedJwt = jwt.sign(nestedPayload, NESTED_SECRET, {
-    algorithm: 'HS256',
-    expiresIn: effectiveTtl,
-  });
-
   const client   = KNOWN_CLIENTS[clientId] || { actor_sub: clientId };
   const now      = Math.floor(Date.now() / 1000);
+
+  const nestedJwt = await new SignJWT(nestedPayload)
+    .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
+    .setIssuedAt(now)
+    .setExpirationTime(now + effectiveTtl)
+    .sign(NESTED_SIGN_KEY);
 
   const payload = {
     iss:        ISSUER,
@@ -116,11 +122,10 @@ function issueToken({ clientId, subjectSub, scopes, audience, ttl }) {
     },
   };
 
-  const token = jwt.sign(payload, privateKey, {
-    algorithm: 'RS256',
-    keyid:     kid,
-    // exp staat al in payload — geen extra expiresIn nodig
-  });
+  // iat en exp staan al in de payload.
+  const token = await new SignJWT(payload)
+    .setProtectedHeader({ alg: 'RS256', typ: 'JWT', kid })
+    .sign(SIGN_KEY);
 
   return {
     access_token: token,

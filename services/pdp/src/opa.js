@@ -20,7 +20,7 @@
  *   - opa/policies/main.rego (entrypoint `data.iwlz.main.response`)
  */
 
-const axios  = require('axios');
+const fetchClient  = require('./fetch-client');
 const logger = require('./logger');
 const { emitInspector } = require('./inspector');
 const { generateTraceId } = require('./tracing');
@@ -40,10 +40,10 @@ const OPA_RESPONSE_PATH = '/v1/data/iwlz/main/response';
  * @param {object} trace             — { traceId, spanId }
  * @param {string} [sourceComponent] — optioneel; ITEM-0058 Fase D. Wanneer
  *                                      truthy wordt `X-Source-Component` toegevoegd
- *                                      aan de uitgaande OPA-axios-headers én
+ *                                      aan de uitgaande OPA-request-headers én
  *                                      opgenomen in de emitInspector-events
  *                                      `opa_aanroep`/`opa_resultaat`. De OPA-call
- *                                      bouwt de axios-headers handmatig (niet via
+ *                                      bouwt de fetchClient-headers handmatig (niet via
  *                                      downstreamTraceHeaders), dus de toevoeging
  *                                      gebeurt hier direct.
  * @returns {{ evaluations: Array<{decision:boolean, context?:object}>, opa_error?: string }}
@@ -57,14 +57,14 @@ async function evaluateVersieB({ authzen, trace = {}, sourceComponent }) {
 
   const evaluationsCount = Array.isArray(opaInput.evaluations) ? opaInput.evaluations.length : 0;
 
-  // OPA-axios-headers handmatig opbouwen; X-Source-Component alleen toevoegen
+  // OPA-request-headers handmatig opbouwen; X-Source-Component alleen toevoegen
   // wanneer de waarde truthy is (gewone portaal-flows blijven onaangetast).
-  const opaAxiosHeaders = {
+  const opaHeaders = {
     'X-B3-TraceId': trace.traceId || '',
     'X-B3-SpanId':  trace.spanId  || '',
   };
   if (sourceComponent) {
-    opaAxiosHeaders['X-Source-Component'] = sourceComponent;
+    opaHeaders['X-Source-Component'] = sourceComponent;
   }
 
   try {
@@ -77,19 +77,19 @@ async function evaluateVersieB({ authzen, trace = {}, sourceComponent }) {
         pip_trace_id: pipTraceId,
         headers: {
           'Content-Type': 'application/json',
-          ...opaAxiosHeaders,
+          ...opaHeaders,
         },
         opa_input: opaInput,
         ...(sourceComponent ? { sourceComponent } : {}),
       },
     });
 
-    const response = await axios.post(
+    const response = await fetchClient.post(
       `${OPA_URL}${OPA_RESPONSE_PATH}`,
       { input: opaInput },
       {
         timeout: OPA_TIMEOUT,
-        headers: opaAxiosHeaders,
+        headers: opaHeaders,
       }
     );
 

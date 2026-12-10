@@ -21,7 +21,7 @@
  *   - RFC0003 (adresboek lookup)
  */
 
-const axios  = require('axios');
+const fetchClient  = require('../fetch-client');
 const logger = require('../logger');
 const { generateTraceId, generateSpanId, downstreamTraceHeaders } = require('../tracing');
 const { emitInspector } = require('../inspector');
@@ -62,7 +62,7 @@ async function getBrEndpoints(uzovi, traceId) {
   emitInspector({ traceId, component: 'ir', fase: 'request', type: 'br_raadpleging_ciz',
     stap: 'adresboek_request', data: { gegevensdienstId, systeemrolcode: 'REGISTER' } });
 
-  const resp = await axios.get(
+  const resp = await fetchClient.get(
     `${ADRESBOEK_URL}/services/${encodeURIComponent(gegevensdienstId)}/endpoint/REGISTER`,
     { timeout: 5000, headers: traceId ? { ...downstreamTraceHeaders(traceId) } : {} },
   );
@@ -88,7 +88,7 @@ async function getCizBrToken(tokenEndpointuri, resourceEndpointuri, traceId) {
   emitInspector({ traceId, component: 'ir', fase: 'request', type: 'br_raadpleging_ciz',
     stap: 'token_request', data: { tokenEndpointuri, audience: resourceEndpointuri, scope: SCOPE_BR_READ } });
 
-  const r = await axios.post(
+  const r = await fetchClient.post(
     tokenEndpointuri,
     {
       grant_type:   'client_credentials',
@@ -128,7 +128,7 @@ async function queryBr(query, variables, token, pepUrl, traceId) {
   emitInspector({ traceId, component: 'ir', fase: 'request', type: 'br_raadpleging_ciz',
     stap: 'query_request', data: { pepUrl, query, variables } });
 
-  const r = await axios.post(pepUrl, { query, variables }, { headers, timeout: 15000 });
+  const r = await fetchClient.post(pepUrl, { query, variables }, { headers, timeout: 15000 });
   if (r.data.errors) throw new Error(r.data.errors.map(e => e.message).join('; '));
 
   emitInspector({ traceId, component: 'ir', fase: 'response', type: 'br_raadpleging_ciz',

@@ -14,7 +14,7 @@
  * Bron: afsprakenstelsel §2.2.1
  */
 
-const axios  = require('axios');
+const fetchClient  = require('../fetch-client');
 const logger = require('../logger');
 const db     = require('../db/queries');
 const { generateTraceId, generateSpanId, downstreamTraceHeaders } = require('../tracing');
@@ -71,7 +71,7 @@ async function getNotificatieService(uzovi, traceId) {
       },
     });
 
-    const r = await axios.get(
+    const r = await fetchClient.get(
       `${ADRESBOEK_URL}/services/${encodeURIComponent(gegevensdienstId)}/endpoint/NOTIFICATIE_INDICATIE`,
       {
         timeout: 3000,
@@ -155,7 +155,7 @@ async function getToken(tokenEndpointuri, scope, audience, traceId, spanId) {
   });
 
   try {
-    const r = await axios.post(tokenEndpointuri, params, {
+    const r = await fetchClient.post(tokenEndpointuri, params, {
       headers: requestHeaders,
       timeout: 5000,
     });
@@ -266,7 +266,7 @@ async function verstuurNotificatie({ uzovi, eventType, wlzIndicatieId }) {
   });
 
   try {
-    const r = await axios.post(svc.authorizationEndpointuri, requestBody, {
+    const r = await fetchClient.post(svc.authorizationEndpointuri, requestBody, {
       headers: requestHeaders,
       timeout: 8000,
     });

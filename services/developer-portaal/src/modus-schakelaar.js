@@ -40,7 +40,7 @@
 
 'use strict';
 
-const axios = require('axios');
+const fetchClient = require('./fetch-client');
 const modusStore = require('./modus-store');
 
 // ── Adresboek-record-vormen (spec-conforme skeletten) ──────────────
@@ -181,7 +181,7 @@ const MOCK_ADRESBOEK_URL = process.env.MOCK_ADRESBOEK_URL
   || 'http://developer-portaal:3010/mock/adresboek';
 
 async function _mockAdresboekResources(http) {
-  const client = http || axios;
+  const client = http || fetchClient;
   try {
     const resp = await client.get(`${MOCK_ADRESBOEK_URL}/services`, { timeout: 3000 });
     const services = resp.data?.electronicServices || [];
@@ -238,10 +238,10 @@ const _TOEGESTANE_OVERLAP_URLS = new Set([
 //   3. Bij HTTP 404 (record bestaat nog niet): POST /services met
 //      dezelfde body om het te creëren.
 //
-// axios throwt bij non-2xx: gebruik `validateStatus` zodat we het 404-
+// fetchClient throwt (net als fetchClient) bij non-2xx: gebruik `validateStatus` zodat we het 404-
 // pad zelf kunnen afhandelen zonder try/catch-nesting.
 async function schrijfAdresboekRecord({ adresboekUrl, record, http }) {
-  const client = http || axios;
+  const client = http || fetchClient;
   const id = record.gegevensdienstId;
 
   // Uniciteitstoets: sandbox-writes mogen geen mock-resource-URL raken.
@@ -392,7 +392,7 @@ const SANDBOX_ONTVANG_ENDPOINT =
  * @param {string} opts.leveranciersAgb  AGB waarvoor mode-store het extern-
  *        endpoint bewaart. Nodig voor speelIkOok-overrides.
  * @param {Array<{identificator:string, speelIkOok:boolean}>} [opts.partijOverrides]
- * @param {object} [opts.http]    axios-compatible client (unit-tests injecteren mock)
+ * @param {object} [opts.http]    fetchClient-achtige client (unit-tests injecteren mock)
  * @param {object} [opts.logger]
  */
 async function schakelPartijenVoorReis(partijen, opts) {
@@ -554,7 +554,7 @@ function _bepaalLeverancierEndpoints(identificator, leveranciersAgb, storeLookup
  * @param {object} opts
  * @param {string} [opts.leveranciersAgb] context voor tak-(b)-lookup
  * @param {string} opts.adresboekUrl      sandbox-adresboek-URL
- * @param {object} [opts.http]            axios-compatible client (unit-tests)
+ * @param {object} [opts.http]            fetchClient-achtige client (unit-tests)
  * @param {object} [opts.logger]
  */
 async function schrijfAanbiederSwitchNaarSandboxAdresboek(identificator, speelIkOok, opts) {

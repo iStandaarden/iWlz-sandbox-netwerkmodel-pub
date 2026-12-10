@@ -4,7 +4,7 @@
 const express = require('express');
 const path    = require('path');
 const fs      = require('fs');
-const axios   = require('axios');
+const fetchClient   = require('../fetch-client');
 
 const { runScenario }   = require('./runner');
 const { createReporter } = require('./reporter');
@@ -58,7 +58,7 @@ module.exports = function createTestWizardRoutes(config) {
 
     const [brResp, irResp, regiehouderResp,
            lrResp, lrLpResp, lrUpResp, lrAfResp, lrVzResp, lrVaResp] = await Promise.all([
-      axios.post(`${BR_URL}/internal/graphql`, {
+      fetchClient.post(`${BR_URL}/internal/graphql`, {
         query: `{ testgevallen {
           uzovi agbCode bemiddelingspecificatieID
           toewijzingIngangsdatum toewijzingEinddatum
@@ -66,54 +66,54 @@ module.exports = function createTestWizardRoutes(config) {
           wlzIndicatieID bsn
         } }`,
       }, { headers: brHeaders }),
-      axios.post(`${IR_URL}/internal/graphql`, {
+      fetchClient.post(`${IR_URL}/internal/graphql`, {
         query: `{ testgevallen {
           wlzIndicatieID ingangsdatum einddatum
           besluitnummer afgiftedatum uzovi bsn
         } }`,
       }, { headers: irHeaders }),
-      axios.post(`${BR_URL}/internal/graphql`, {
+      fetchClient.post(`${BR_URL}/internal/graphql`, {
         query: `{ regiehouderTestgevallen {
           regiehouderID agbCode uzovi wlzIndicatieID
           ingangsdatum einddatum regierol
         } }`,
       }, { headers: brHeaders }),
       // LR testgevallen
-      axios.post(`${LR_URL}/internal/graphql`, {
+      fetchClient.post(`${LR_URL}/internal/graphql`, {
         query: `{ testgevallen {
           leveringID bemiddelingspecificatieID agbCode
           verantwoordelijkZorgkantoor uitvoerendZorgkantoor bsn
         } }`,
       }, { headers: lrHeaders }),
-      axios.post(`${LR_URL}/internal/graphql`, {
+      fetchClient.post(`${LR_URL}/internal/graphql`, {
         query: `{ leveringperiodeTestgevallen {
           leveringperiodeID leveringID bemiddelingspecificatieID
           ingangsdatum einddatum agbCode
           verantwoordelijkZorgkantoor uitvoerendZorgkantoor bsn
         } }`,
       }, { headers: lrHeaders }),
-      axios.post(`${LR_URL}/internal/graphql`, {
+      fetchClient.post(`${LR_URL}/internal/graphql`, {
         query: `{ uitstelperiodeTestgevallen {
           uitstelperiodeID leveringID bemiddelingspecificatieID
           ingangsdatum reden leveringsstatus agbCode
           verantwoordelijkZorgkantoor uitvoerendZorgkantoor bsn
         } }`,
       }, { headers: lrHeaders }),
-      axios.post(`${LR_URL}/internal/graphql`, {
+      fetchClient.post(`${LR_URL}/internal/graphql`, {
         query: `{ afstelTestgevallen {
           afstelID leveringID bemiddelingspecificatieID
           afsteldatum reden agbCode
           verantwoordelijkZorgkantoor uitvoerendZorgkantoor bsn
         } }`,
       }, { headers: lrHeaders }),
-      axios.post(`${LR_URL}/internal/graphql`, {
+      fetchClient.post(`${LR_URL}/internal/graphql`, {
         query: `{ verzoekTestgevallen {
           verzoekID leveringID bemiddelingspecificatieID
           verzoekdatum product leveringsvorm agbCode
           verantwoordelijkZorgkantoor bsn
         } }`,
       }, { headers: lrHeaders }),
-      axios.post(`${LR_URL}/internal/graphql`, {
+      fetchClient.post(`${LR_URL}/internal/graphql`, {
         query: `{ verzoekAanbiederTestgevallen {
           verzoekAanbiederID verzoekID aanbieder
           leveringID bemiddelingspecificatieID

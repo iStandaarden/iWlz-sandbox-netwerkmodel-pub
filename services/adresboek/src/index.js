@@ -145,6 +145,8 @@ function resolveService(gegevensdienstId) {
 
 app.use(cors());
 app.use(express.json());
+// Express 5 laat req.body undefined zonder (JSON-)body; {} houdt het Express 4-gedrag vast.
+app.use((req, _res, next) => { req.body ??= {}; next(); });
 
 // RFC0022a §3.1.2 — X-B3-TraceId en X-B3-SpanId extraheren of genereren
 app.use(tracingMiddleware);
@@ -487,7 +489,8 @@ app.delete('/services/:gegevensdienstId', (req, res) => {
 // ============================================================
 // Server starten
 // ============================================================
-app.listen(PORT, '0.0.0.0', () => {
+app.listen(PORT, '0.0.0.0', (err) => {
+  if (err) throw err; // Express 5: listen-fout (bv. poort bezet) komt hier i.p.v. als exceptie
   const services = loadServices();
   console.log(`\n✅ iWlz Adresboek gestart (conform RFC0003)`);
   console.log(`   Port  : ${PORT}`);

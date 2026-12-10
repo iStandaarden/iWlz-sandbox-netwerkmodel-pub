@@ -9,7 +9,7 @@
 // unit-tests slaagden alleen omdat zij een `stubHttp`-mock injecteerden;
 // de HTTP-endpoint- en CLI-executiepaden misten die injectie.
 //
-// Deze module levert een axios-shape httpClient die:
+// Deze module levert een fetchClient-achtige httpClient die:
 //   (a) POST /<register>-mock/graphql   → mock-graphql-schema-executie
 //       tegen de ingebouwde fixtures. Zelfde bron (services/developer-
 //       portaal/src/fixtures/) als de PEP-mock-routes gebruiken; de
@@ -22,7 +22,7 @@
 //       een GraphQL-vormige ack terug. Voorkomt HTTP-loopback op
 //       developer-portaal-zelf en werkt óók in test-processen zonder
 //       draaiende Express-server.
-//   (c) elke andere URL → doorgeschoven naar echte axios (defensief).
+//   (c) elke andere URL → doorgeschoven naar echte fetchClient (defensief).
 //
 // De context-builder (`context.js`) wire't deze module automatisch in
 // wanneer `mode === 'gefaked'` en de caller GEEN httpClient meegeeft
@@ -31,7 +31,7 @@
 
 'use strict';
 
-const axios = require('axios');
+const fetchClient = require('../fetch-client');
 const { graphql } = require('graphql');
 
 // URL-herkenning: PEP-mock-routes `/br-mock/graphql`, `/ir-mock/graphql`,
@@ -43,7 +43,7 @@ const REGISTER_URL_RX = /\/(br|ir|lr)(?:-mock)?\/graphql\/?(?:\?.*)?$/;
 const NOTIFICATIE_URL_RX = /\/api\/flowtest\/ontvang-notificatie\/?(?:\?.*)?$/;
 
 function bouwGefakedHttpClient({ realHttpClient, mockGraphql, ontvanger, onIntercept } = {}) {
-  const echtHttp = realHttpClient || axios;
+  const echtHttp = realHttpClient || fetchClient;
   // Lazy require — voorkomt cycle bij module-load van context.js.
   const mockMod  = mockGraphql   || require('../mock-graphql');
   const ontvMod  = ontvanger     || require('./notificatie-ontvanger');

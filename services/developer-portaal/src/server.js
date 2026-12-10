@@ -1,7 +1,7 @@
 // iWlz Developer Portaal — Express BFF
 const express = require('express');
 const path    = require('path');
-const axios   = require('axios');
+const fetchClient   = require('./fetch-client');
 
 // shared/codelijsten-loader bevindt zich op /app/shared in de container
 // (volume-mount in docker-compose.yml). Vanuit src/server.js: ../shared.
@@ -21,6 +21,8 @@ const IR_INTERNAL_SECRET = process.env.IR_INTERNAL_SECRET || 'ir_internal_secret
 const LR_INTERNAL_SECRET = process.env.LR_INTERNAL_SECRET || 'lr_internal_secret_dev';
 
 app.use(express.json());
+// Express 5 laat req.body undefined zonder (JSON-)body; {} houdt het Express 4-gedrag vast.
+app.use((req, _res, next) => { req.body ??= {}; next(); });
 app.use(express.static(path.join(__dirname, '../public')));
 
 // ── Health ──────────────────────────────────────────────────────────────────
@@ -94,9 +96,11 @@ const {
   generateTokenInternal,
   b3Headers,
 } = require('./token-helper');
+const { generateTraceId, isValidId } = require('./tracing');
 
-// X-B3 doorgeven (RFC0022a): de GraphQL Playground stuurt per raadpleging één
-// trace-ID mee bij /api/token/genereer en /api/gql/uitvoer. Zo verschijnen
+// X-B3 doorgeven (RFC0022a): /api/token/genereer start per raadpleging een
+// trace (of neemt een inkomende over) en geeft die terug in X-B3-TraceId; de
+// GraphQL Playground stuurt hem mee bij /api/gql/uitvoer. Zo verschijnen
 // adresboek-lookup, tokenaanvraag en PEP-call als één flow in de Live Inspector.
 // Elke downstream-call krijgt een eigen span-ID (b3Headers in token-helper).
 // Geen of ongeldig trace-ID: niets meesturen, de ontvanger start dan zelf een trace.
@@ -105,6 +109,13 @@ function b3Door(req) {
 }
 
 app.post('/api/token/genereer', async (req, res) => {
+  // Eén trace voor adresboek-lookup en tokenaanvraag: een geldige inkomende
+  // X-B3-TraceId, anders een nieuwe uit de OpenTelemetry SDK (RFC0022a §3.1.1).
+  // De playground leest hem uit de response-header en stuurt hem mee naar
+  // /api/gql/uitvoer, zodat de hele raadpleging één flow is.
+  const inkomendeTrace = String(req.get('x-b3-traceid') || '').toLowerCase();
+  const traceId = isValidId(inkomendeTrace, 32) ? inkomendeTrace : generateTraceId();
+  res.set('X-B3-TraceId', traceId);
   const { doelOrganisatieId, functionaliteit, afzenderOrganisatieId, expires_in, useMock, useEcht } = req.body || {};
 
   if (!doelOrganisatieId || !functionaliteit || !afzenderOrganisatieId) {
@@ -140,9 +151,9 @@ app.post('/api/token/genereer', async (req, res) => {
   const gegevensdienstId = `${doelOrganisatieId.toUpperCase()}_${functionaliteit.toUpperCase()}_TST`;
   let service;
   try {
-    const abResp = await axios.get(
+    const abResp = await fetchClient.get(
       `${ADRESBOEK_URL}/services/${encodeURIComponent(gegevensdienstId)}`,
-      { headers: b3Door(req) }
+      { headers: b3Headers(traceId) }
     );
     service = abResp.data;
   } catch (err) {
@@ -205,11 +216,11 @@ app.post('/api/token/genereer', async (req, res) => {
   };
 
   try {
-    const tokenResp = await axios.post(tokenEndpointuri, tokenBody, {
+    const tokenResp = await fetchClient.post(tokenEndpointuri, tokenBody, {
       headers: {
         'Content-Type': 'application/json',
         'x-client-id':  'developer-portaal',
-        ...b3Door(req),
+        ...b3Headers(traceId),
       }
     });
 
@@ -248,7 +259,7 @@ app.post('/api/gql/uitvoer', async (req, res) => {
     return res.status(400).json({ error: 'token, register en query zijn verplicht' });
   const endpoint = bepaalPepEndpoint(PEP_URL, register, useMock);
   try {
-    const r = await axios.post(endpoint, { query, variables }, {
+    const r = await fetchClient.post(endpoint, { query, variables }, {
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...b3Door(req) }
     });
     res.json(r.data);
@@ -1467,13 +1478,14 @@ try {
 // Onbekende /api/*-paden krijgen HTTP 404 in plaats van de SPA-fallback,
 // zodat verwijderde endpoints (zoals de oude rego-editor-routes uit
 // ITEM-0063) niet stilzwijgend index.html teruggeven.
-app.get('*', (req, res) => {
+app.get('/{*splat}', (req, res) => {
   if (req.path.startsWith('/api/')) {
     return res.status(404).json({ error: `Onbekende API-route: ${req.path}` });
   }
   return res.sendFile(path.join(__dirname, '../public/index.html'));
 });
 
-app.listen(PORT, '0.0.0.0', () => {
+app.listen(PORT, '0.0.0.0', (err) => {
+  if (err) throw err; // Express 5: listen-fout (bv. poort bezet) komt hier i.p.v. als exceptie
   console.log(`[developer-portaal] Gestart op http://0.0.0.0:${PORT}`);
 });

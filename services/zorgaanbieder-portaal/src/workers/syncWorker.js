@@ -23,7 +23,7 @@
 //   - notificatieWorker.js (worker pattern: poll, batch, mark)
 'use strict';
 
-const axios  = require('axios');
+const fetchClient  = require('../fetch-client');
 const logger = require('../logger');
 const { generateTraceId } = require('../tracing');
 // emitInspector bewust NIET gebruikt: sync is intern verkeer (binnen één partij),
@@ -65,7 +65,7 @@ async function lrMutation(query, variables, agbCode, traceId) {
     'X-B3-TraceId':      traceId,
   };
 
-  const r = await axios.post(LR_INTERNAL_URL, { query, variables }, { headers, timeout: 10000 });
+  const r = await fetchClient.post(LR_INTERNAL_URL, { query, variables }, { headers, timeout: 10000 });
 
   if (r.data.errors?.length) {
     const msg = r.data.errors.map(e => e.message).join('; ');

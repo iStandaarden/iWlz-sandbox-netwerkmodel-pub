@@ -19,7 +19,7 @@
 
 'use strict';
 
-const axios = require('axios');
+const fetchClient = require('../fetch-client');
 
 class LeverancierConfigOntbreektError extends Error {
   constructor(missing) {
@@ -46,7 +46,7 @@ function heeftVolledigeLeverancierConfig(config) {
 }
 
 function createOutboundClient(leverancierConfig, { httpClient } = {}) {
-  const client = httpClient || axios;
+  const client = httpClient || fetchClient;
 
   async function verkrijgToken({ scope, audience }) {
     valideerLeverancierConfig(leverancierConfig);

@@ -11,9 +11,9 @@
 // ITEM-0046 (PEP @authz-traversal) en de regressietest in
 // schema.spec-conformantie.test.js. Yoga (intern) ontvangt beide SDL-strings.
 
-const { gql } = require('graphql-tag');
+const { parse } = require('graphql');
 
-const internalTypeDefs = gql`
+const internalTypeDefs = parse(`
   extend type Query {
     bemiddelingenByZorgkantoor: [Bemiddeling!]!
     bemiddelingByWlzIndicatieId(wlzIndicatieID: UUID!): Bemiddeling
@@ -262,6 +262,6 @@ const internalTypeDefs = gql`
     overdrachtDatum:           Date!
     wlzIndicatieID:            UUID!
   }
-`;
+`);
 
 module.exports = internalTypeDefs;

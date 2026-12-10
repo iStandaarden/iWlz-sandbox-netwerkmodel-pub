@@ -213,7 +213,7 @@ function operatienaamNaarVeld(operatienaam) {
 // Vraag adresboek-record `{AGB}_REGISTER_TST` op en return de eerste
 // `REGISTER`-systeemrol `resourceEndpointuri` samen met de token-URL.
 // httpFn is injecteerbaar voor unit-tests (`{ get(url) → { data } }`);
-// default = axios.
+// default = fetchClient.
 //
 // ITEM-0166 Fase B (AC B4/B5) — retourneert nu ook `tokenEndpointuri` uit
 // dezelfde adresboek-entry. De bronhouder-runner heeft die nodig om een
@@ -222,7 +222,7 @@ function operatienaamNaarVeld(operatienaam) {
 // PEP-URL (authorizationEndpointuri) zijn — dat was pre-ITEM-0166.
 async function haalLeverancierLrEndpoint(agb, ctx) {
   const adresboekUrl = ctx.adresboekUrl;
-  const httpFn = ctx.http || require('axios');
+  const httpFn = ctx.http || require('./fetch-client');
   const gegevensdienstId = `${agb}_REGISTER_TST`;
   const url = `${adresboekUrl}/services/${encodeURIComponent(gegevensdienstId)}`;
   const resp = await httpFn.get(url, { timeout: 5000 });
@@ -286,7 +286,7 @@ function _afleidTokenSubject(ontvangerIDType, ontvangerID) {
 // van de notificatie-payload (de raadplegende partij), NIET uit de afzender-
 // AGB van de bronhouder. Zie `_afleidTokenSubject` voor de mapping.
 async function _verkrijgLeverancierLrToken(tokenEndpointuri, audience, ontvangerIDType, ontvangerID, ctx) {
-  const httpFn = ctx.http || require('axios');
+  const httpFn = ctx.http || require('./fetch-client');
   const subject = _afleidTokenSubject(ontvangerIDType, ontvangerID);
   const resp = await httpFn.post(tokenEndpointuri, {
     grant_type: 'client_credentials',
@@ -314,7 +314,7 @@ async function _verkrijgLeverancierLrToken(tokenEndpointuri, audience, ontvanger
 // De HTTP-target-URL wordt bepaald door de caller via `targetUrl`; de
 // bearerToken parameter (optioneel) triggert de Authorization-header.
 async function roepLeverancierLrAan(targetUrl, queryTemplate, variables, ctx, bearerToken) {
-  const httpFn = ctx.http || require('axios');
+  const httpFn = ctx.http || require('./fetch-client');
   const headers = { 'Content-Type': 'application/json' };
   if (bearerToken) headers['Authorization'] = `Bearer ${bearerToken}`;
   try {

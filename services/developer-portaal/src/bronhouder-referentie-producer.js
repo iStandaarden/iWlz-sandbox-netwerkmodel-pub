@@ -735,7 +735,7 @@ function bouwGesimuleerdAdresboekRecord() {
   };
 }
 
-// axios-alike ctx.http-mock met call-counter voor de test-assert
+// fetchClient-achtige ctx.http-mock met call-counter voor de test-assert
 // "informerend → 0 posts" (AC-5).
 //
 // ITEM-0156 — `lrResponsePerOperatienaam` is een map { operatienaam →

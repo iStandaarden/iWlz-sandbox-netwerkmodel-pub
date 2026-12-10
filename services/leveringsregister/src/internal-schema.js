@@ -5,9 +5,9 @@
 // portaal, health) en alle mutations (ZA-bronhouder schrijfoperaties, intern endpoint).
 // Die staan los van het officiële koppelvlak en worden hier toegevoegd.
 
-const { gql } = require('graphql-tag');
+const { parse } = require('graphql');
 
-const internalTypeDefs = gql`
+const internalTypeDefs = parse(`
   extend type Query {
     health: String
     testgevallen: [LrTestgeval!]
@@ -191,6 +191,6 @@ const internalTypeDefs = gql`
     verzoekVerwijderen(verzoekID: UUID!): Boolean!
     verzoekAanbiederVerwijderen(verzoekAanbiederID: UUID!): Boolean!
   }
-`;
+`);
 
 module.exports = internalTypeDefs;

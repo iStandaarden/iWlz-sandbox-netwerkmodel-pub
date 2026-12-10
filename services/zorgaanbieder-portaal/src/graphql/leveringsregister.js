@@ -5,7 +5,7 @@
 //
 // CROSS-PARTIJ: alle calls gaan via PEP + token. Nooit lokale DB van andere partij.
 'use strict';
-const axios  = require('axios');
+const fetchClient  = require('../fetch-client');
 const logger = require('../logger');
 const { getTokenVoorAgb, SCOPE_LR } = require('../auth/nid');
 const { downstreamTraceHeaders, generateTraceId, generateSpanId } = require('../tracing');
@@ -29,7 +29,7 @@ async function getLrEndpoints(bronhouderAgb, traceId = null) {
   emitInspector({ traceId, component: 'za', fase: 'request', type: 'raadpleging', stap: 'adresboek_request',
     data: { gegevensdienstId, systeemrolcode: 'REGISTER', register: 'LR' } });
 
-  const resp = await axios.get(
+  const resp = await fetchClient.get(
     `${ADRESBOEK_URL}/services/${encodeURIComponent(gegevensdienstId)}/endpoint/REGISTER`,
     { timeout: 5000, headers: downstreamTraceHeaders(traceId) },
   );
@@ -78,7 +78,7 @@ async function gql(query, variables, token, pepUrl, traceId = null) {
   emitInspector({ traceId, component: 'za', fase: 'request', type: 'raadpleging', stap: 'query_request',
     data: { pepUrl, query, variables, headers, register: 'LR' } });
   try {
-    const r = await axios.post(pepUrl, { query, variables }, { headers, timeout: 10000 });
+    const r = await fetchClient.post(pepUrl, { query, variables }, { headers, timeout: 10000 });
     if (r.data.errors) throw new Error(r.data.errors.map(e => e.message).join('; '));
     emitInspector({ traceId, component: 'za', fase: 'response', type: 'raadpleging', stap: 'query_response',
       data: { pepUrl, register: 'LR', response_data: r.data.data,

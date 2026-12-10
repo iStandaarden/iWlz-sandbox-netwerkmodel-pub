@@ -426,7 +426,7 @@ async function _handleBulkRegistreer(req, res) {
   return res.status(200).json({ resultaten });
 }
 
-// POST → 409 → PUT helper. Gebruikt fetch (Node 18+) i.p.v. axios om de
+// POST → 409 → PUT helper. Gebruikt fetch rechtstreeks i.p.v. fetchClient om de
 // module dependency-vrij te houden voor unit-tests; de adresboek-URL wordt
 // door de test via env-var naar een in-proces mock geleid.
 async function _schrijfAdresboekRecord(adresboekBase, record) {
