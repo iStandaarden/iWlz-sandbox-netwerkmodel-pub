@@ -77,7 +77,7 @@ docker compose logs <service-naam> | tail -20
 
 ## Toegang
 
-Open in de browser:
+Open in de browser (2 tabbladen of vensters):
 
 | Portaal | URL |
 |---|---|
