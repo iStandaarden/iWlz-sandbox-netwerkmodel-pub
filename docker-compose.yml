@@ -76,7 +76,7 @@ services:
   # ============================================================
 
   opa:
-    image: openpolicyagent/opa:1.23.0
+    image: openpolicyagent/opa:1.23.2
     command:
       - run
       - --server

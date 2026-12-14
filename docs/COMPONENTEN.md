@@ -25,7 +25,7 @@ Peildatum: 14 december 2026, release v0.3.2. Gemeten in de draaiende containers;
 | leveringsregister | Leveringsregister (LR), GraphQL | `node:24-alpine` |
 | zorgaanbieder-portaal | Portaal van een zorgaanbieder: verwerkt notificaties, registreert leveringen | `node:24-alpine` |
 | developer-portaal | Aan de slag, Bronhouder spelen, testen, Live Inspector | `node:24-alpine` |
-| opa | Open Policy Agent: voert de autorisatieregels uit (`opa/policies/`) | `openpolicyagent/opa:1.23.0` |
+| opa | Open Policy Agent: voert de autorisatieregels uit (`opa/policies/`) | `openpolicyagent/opa:1.23.2` |
 | db-indicatieregister, db-bemiddelingsregister, db-leveringsregister, db-zorgaanbieder | Database per register en voor het zorgaanbieder-portaal | `postgres:16-alpine` |
 | nginx-mtls | mTLS-proxy, alleen met `docker compose --profile mtls up -d` | `nginx:1.31-alpine` |
 
@@ -59,7 +59,7 @@ HTTP-verzoeken tussen services gaan via de ingebouwde `fetch` van Node, met een 
 
 | Image | In gebruik | Nieuwste | Opmerking |
 |---|---|---|---|
-| `openpolicyagent/opa` | 1.23.0 | 1.23.2 | Twee patch-versies achter |
+| `openpolicyagent/opa` | 1.23.2 | 1.23.2 | |
 | `postgres:16-alpine` | 16.16 | 16.16 binnen versie 16 | Nieuwste major is 19; 16 krijgt nog onderhoud |
 | `nginx:1.31-alpine` | 1.31 | 1.31 | Alleen met het profiel `mtls`; niet gemeten in een draaiende container |
 
