@@ -752,18 +752,40 @@ function filterLeverancierAgbs(agbs) {
   return agbs.filter((a) => a && a.heeftExternAdres && isLev(a.externNotificatieEndpoint));
 }
 
+// ── Waarden vergelijken ──────────────────────────────────────────────
+// Gelijk als de tekst gelijk is, of als het twee ISO 8601 datum-tijden
+// mét tijdzone zijn die hetzelfde moment aanduiden
+// (2026-05-07T09:00:00.000+02:00 = 2026-05-07T07:00:00.000Z). Zelfde regel
+// als _diepGelijk in flow-test-engine/opvang-runner.js.
+const DATUMTIJD_MET_ZONE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/;
+function waardenGelijk(a, b) {
+  const sa = String(a);
+  const sb = String(b);
+  if (sa === sb) return true;
+  if (!DATUMTIJD_MET_ZONE.test(sa) || !DATUMTIJD_MET_ZONE.test(sb)) return false;
+  const ta = Date.parse(sa);
+  const tb = Date.parse(sb);
+  return !Number.isNaN(ta) && ta === tb;
+}
+
 // ── Aansluitings-check (AC-2/AC-3) ───────────────────────────────────
-// Een AGB is "aangesloten" wanneer in de mode-store zowel een externe
-// notificatie- als een externe LR-raadpleeg-URL zijn geregistreerd.
-// De adresboek-spec kent hiervoor twee systeemrollen
-// (`NOTIFICATIE_LEVERING` + `REGISTER`); in de mode-store vertaalt zich
-// dat naar `externNotificatieEndpoint` én `externRegisterEndpoint`.
+// Twee niveaus, naar wat de situatie van de leverancier vraagt:
+// - isAgbAangesloten: een externe notificatie-URL in de mode-store. Genoeg
+//   voor afnemer-situaties (de sandbox notificeert, de leverancier
+//   raadpleegt); /api/opvang/run heeft niet meer nodig. Hierop gaat het
+//   tabblad "Test met mijn software" open.
+// - isAgbBronhouderAangesloten: daarnaast een externe LR-raadpleeg-URL.
+//   Nodig voor bronhouder-situaties, waarin de sandbox het LR van de
+//   leverancier raadpleegt (systeemrol `REGISTER`, `externRegisterEndpoint`).
+function heeftUrl(v) {
+  return typeof v === 'string' && v.trim() !== '';
+}
 function isAgbAangesloten(a) {
   if (!a || typeof a !== 'object') return false;
-  const notif = a.externNotificatieEndpoint;
-  const reg   = a.externRegisterEndpoint;
-  return typeof notif === 'string' && notif.trim() !== ''
-      && typeof reg   === 'string' && reg.trim()   !== '';
+  return heeftUrl(a.externNotificatieEndpoint);
+}
+function isAgbBronhouderAangesloten(a) {
+  return isAgbAangesloten(a) && heeftUrl(a.externRegisterEndpoint);
 }
 function heeftAangeslotenAgb(agbs) {
   if (!Array.isArray(agbs)) return false;
@@ -1240,7 +1262,9 @@ function _isCasusAgbAangesloten() {
   if (!state.gekozenAgb) return false;
   const agbs = Array.isArray(state.agbs) ? state.agbs : [];
   const a = agbs.find((x) => x && x.agb === state.gekozenAgb);
-  return isAgbAangesloten(a);
+  // Alleen gebruikt voor bronhouder-situaties: daar is ook het
+  // LR-raadpleeg-adres nodig.
+  return isAgbBronhouderAangesloten(a);
 }
 
 // ITEM-0206 AC-7 — rendert de casus-AGB-instructie in .lst-vergelijker, boven
@@ -2406,7 +2430,7 @@ function _renderKlasseVergelijkerBlok(klasse, refRecord, eigRecord) {
     // of jij-waarde ontbreekt terwijl ref-waarde bestaat.
     const beideLeeg = refCel.leeg && eigCel.leeg;
     const jijAfwijkend = !beideLeeg
-      && (eigCel.leeg || String(ref[v.naam]) !== String(eig[v.naam]));
+      && (eigCel.leeg || !waardenGelijk(ref[v.naam], eig[v.naam]));
     const eigCelHtml = jijAfwijkend
       ? eigCel.html.replace('<td class="waarde', '<td class="waarde bad')
                    .replace('<td class="waarde leeg', '<td class="waarde leeg bad')
@@ -3306,7 +3330,7 @@ function vergelijkStap(refStap, eigenStap) {
   for (const rv of refVelden) {
     const ev = eigMap.get(rv.k);
     if (ev == null) verschillen.push({ veld: rv.k, verwacht: rv.v, kreeg: null, reden: 'ontbreekt' });
-    else if (String(ev) !== String(rv.v)) verschillen.push({ veld: rv.k, verwacht: rv.v, kreeg: ev, reden: 'wijkt-af' });
+    else if (!waardenGelijk(ev, rv.v)) verschillen.push({ veld: rv.k, verwacht: rv.v, kreeg: ev, reden: 'wijkt-af' });
   }
   return { gelijk: verschillen.length === 0, verschillen, refVelden, eigVelden };
 }
@@ -3348,7 +3372,7 @@ function vergelijkAfnemerStap(refStap, eigenStap) {
       const ev = eigMap.has(rv.k) ? eigMap.get(rv.k) : null;
       if (ev == null || ev === '(niet aanwezig)') {
         verschillen.push({ veld: rv.k, verwacht: rv.v, kreeg: null, reden: 'ontbreekt' });
-      } else if (String(ev) !== String(rv.v)) {
+      } else if (!waardenGelijk(ev, rv.v)) {
         verschillen.push({ veld: rv.k, verwacht: rv.v, kreeg: ev, reden: 'wijkt-af' });
       }
     }
@@ -3653,7 +3677,7 @@ function renderBronhouderStap2(refStap, eigStap, flow) {
         const eLeeg = e == null || e === '';
         if (rLeeg && eLeeg) continue;
         if (rLeeg !== eLeeg) { afwijkingen += 1; continue; }
-        if (String(r) !== String(e)) afwijkingen += 1;
+        if (!waardenGelijk(r, e)) afwijkingen += 1;
       }
     }
     const jijMisKlasse = afwijkingen > 0 ? ' lst-mis' : '';
@@ -3908,7 +3932,7 @@ function renderStapVergelijking(refStap, eigStap, verdict, nr, flow) {
     ).join('');
     const eigKv = verdict.refVelden.map(v => {
       const ev = eigMap.has(v.k) ? eigMap.get(v.k) : null;
-      const gelijk = ev != null && ev !== '(niet aanwezig)' && String(ev) === String(v.v);
+      const gelijk = ev != null && ev !== '(niet aanwezig)' && waardenGelijk(ev, v.v);
       const cls = gelijk ? 'lst-kv' : 'lst-kv bad';
       const toon = (ev == null) ? '(niet aanwezig)' : String(ev);
       return `<span class="${cls}"><b>${esc(v.k)}</b> = ${esc(toon)}</span>`;
@@ -3961,7 +3985,7 @@ function renderStapVergelijking(refStap, eigStap, verdict, nr, flow) {
   const refKv = verdict.refVelden.map(v => `<span class="lst-kv"><b>${esc(v.k)}</b> = ${esc(v.v)}</span>`).join('');
   const eigKv = verdict.refVelden.map(v => {
     const ev = (eigStap && eigStap.response && eigStap.response.responseData) ? veldWaarde(eigStap.response.responseData, v.k) : null;
-    const gelijk = ev != null && String(ev) === String(v.v);
+    const gelijk = ev != null && waardenGelijk(ev, v.v);
     const cls = gelijk ? 'lst-kv' : 'lst-kv bad';
     const toon = ev == null ? '(niet aanwezig)' : String(ev);
     return `<span class="${cls}"><b>${esc(v.k)}</b> = ${esc(toon)}</span>`;
@@ -5092,7 +5116,9 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     _internal: {
       filterLeverancierAgbs,
+      waardenGelijk,
       isAgbAangesloten,
+      isAgbBronhouderAangesloten,
       heeftAangeslotenAgb,
       // ITEM-0203 — casus↔situatie-kiezer helpers.
       SITUATIE_FIXTURE,

@@ -79,10 +79,24 @@ const mockGraphqlMod = require('../mock-graphql');
  * arrays. Bewust minimalistisch: variabelen zijn ondiepe scalars, of in
  * uitzonderingen een array van objecten (bijv. subjectList).
  */
+// ISO 8601 datum-tijd mét expliciete tijdzone (Z of ±hh:mm). Alleen dan is
+// het moment eenduidig en mogen twee schrijfwijzen als gelijk gelden:
+// 2026-05-07T09:00:00.000+02:00 en 2026-05-07T07:00:00.000Z zijn hetzelfde
+// moment. Zonder tijdzone blijft het een gewone tekstvergelijking.
+const DATUMTIJD_MET_ZONE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/;
+function _zelfdeMoment(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  if (!DATUMTIJD_MET_ZONE.test(a) || !DATUMTIJD_MET_ZONE.test(b)) return false;
+  const ta = Date.parse(a);
+  const tb = Date.parse(b);
+  return !Number.isNaN(ta) && ta === tb;
+}
+
 function _diepGelijk(a, b) {
   if (a === b) return true;
   if (a == null && b == null) return true;
   if (a == null || b == null) return false;
+  if (_zelfdeMoment(a, b)) return true;
   if (typeof a !== 'object' && typeof b !== 'object') return false;
   try { return JSON.stringify(a) === JSON.stringify(b); }
   catch (_) { return false; }

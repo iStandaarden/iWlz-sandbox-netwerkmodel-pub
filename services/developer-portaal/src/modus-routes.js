@@ -274,6 +274,38 @@ function _handleExternRegistreer(req, res) {
   return res.status(200).json({ ok: true, agb: parsed.agb });
 }
 
+// Verwijder de registratie van een AGB als eigen software en zet het
+// adresboek terug op de sandbox: notificaties naar de eigen ontvanger, en
+// had de AGB een eigen LR-adres, dan {AGB}_REGISTER_TST weer naar het LR
+// van de sandbox. Body: { agb }.
+async function _handleExternVerwijder(req, res) {
+  const agb = req.body && req.body.agb;
+  if (!agb || typeof agb !== 'string') {
+    return res.status(400).json({ error: '`agb` (string) verplicht' });
+  }
+  const doelen = modusStore.getExternDoelen(agb);
+  if (!doelen) {
+    return res.status(404).json({ error: `AGB ${agb} is niet geregistreerd als eigen software` });
+  }
+  modusStore.verwijderExtern(agb);
+  console.log(`[modus-store] AGB ${agb} registratie verwijderd`);
+  const modusSchakelaar = require('./modus-schakelaar');
+  const adresboekUrl = _adresboekUrl();
+  try {
+    await modusSchakelaar.schakelNaarReferentie(agb, { adresboekUrl });
+    if (doelen.externRegisterEndpoint) {
+      await modusSchakelaar.schakelRegisterNaarSandbox(agb, { adresboekUrl });
+    }
+  } catch (err) {
+    console.warn(`[modus-store] adresboek terugzetten voor ${agb} faalde: ${err.message}`);
+    return res.status(502).json({
+      ok: false, agb,
+      error: `Registratie verwijderd, maar het adresboek terugzetten mislukte: ${err.message}`,
+    });
+  }
+  return res.status(200).json({ ok: true, agb });
+}
+
 function _bouwOverzicht() {
   return AANBIEDERS.map((a) => {
     const doelen = modusStore.getExternDoelen(a.agb);
@@ -596,6 +628,7 @@ async function _handleZetLrSwitch(req, res) {
 
 function mount(app) {
   app.post('/api/modus/extern-registreer', _handleExternRegistreer);
+  app.post('/api/modus/extern-verwijder',  _handleExternVerwijder);
   app.post('/api/modus/bulk-registreer',   _handleBulkRegistreer);
   app.post('/api/modus/partij-switch',     _handlePartijSwitch);
   app.get('/api/modus/overzicht', _handleOverzicht);

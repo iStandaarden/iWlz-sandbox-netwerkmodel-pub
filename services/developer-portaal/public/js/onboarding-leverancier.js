@@ -534,6 +534,19 @@
       knop.textContent = 'Bewerken';
       knop.addEventListener('click', () => bewerkAgb(a.agb));
       tdBew.appendChild(knop);
+      // Registratie verwijderen: de AGB is daarna weer een sandbox-partij.
+      if (a.heeftExternAdres) {
+        const weg = document.createElement('button');
+        weg.type = 'button';
+        weg.className = 'btn btn-secondary';
+        weg.style.padding = '.15rem .5rem';
+        weg.style.fontSize = '.72rem';
+        weg.style.marginLeft = '.35rem';
+        weg.textContent = 'Verwijderen';
+        weg.title = 'Registratie verwijderen; notificaties gaan weer naar de sandbox';
+        weg.addEventListener('click', () => verwijderAgb(a.agb));
+        tdBew.appendChild(weg);
+      }
 
       tr.appendChild(tdChev);
       tr.appendChild(tdAgb);
@@ -633,6 +646,33 @@
   }
 
   // ── Bewerken = N=1-variant, laadt AGB in Blok 1 ────────────────
+  async function verwijderAgb(agb) {
+    if (typeof window !== 'undefined' && typeof window.confirm === 'function'
+        && !window.confirm(`Registratie van AGB ${agb} verwijderen? Notificaties voor deze AGB gaan daarna weer naar de sandbox.`)) {
+      return;
+    }
+    const status = $('onb-overzicht-status');
+    try {
+      const resp = await fetch('/api/modus/extern-verwijder', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ agb }),
+      });
+      const j = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        if (status) status.textContent = `Verwijderen mislukt: ${j.error || `HTTP ${resp.status}`}`;
+        return;
+      }
+      await vulOverzicht({ behoudResultaten: true });
+      if (status) status.textContent = `Registratie van AGB ${agb} verwijderd; notificaties gaan weer naar de sandbox.`;
+      if (typeof window !== 'undefined' && window.LeanVinkje && typeof window.LeanVinkje.actualiseer === 'function') {
+        window.LeanVinkje.actualiseer();
+      }
+    } catch (err) {
+      if (status) status.textContent = `Netwerk-fout: ${err.message}`;
+    }
+  }
+
   function bewerkAgb(agb) {
     SELECTIE = new Set([agb]);
     // Chips + picker-rijen updaten. De picker klapt NIET automatisch

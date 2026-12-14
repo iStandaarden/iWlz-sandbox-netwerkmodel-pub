@@ -257,6 +257,23 @@ function registreerExtern(agb, doelen) {
 }
 
 /**
+ * Verwijder de registratie van een AGB als eigen software. Daarna geldt de
+ * AGB weer als sandbox-partij: Bronhouder spelen en de opvang schakelen hem
+ * niet meer naar een extern adres.
+ * @param {string} agb
+ * @returns {boolean} true als er een registratie was
+ */
+function verwijderExtern(agb) {
+  if (!agb || typeof agb !== 'string') {
+    throw new Error('verwijderExtern: agb (string) verplicht');
+  }
+  _hydrateOnce();
+  const was = _store.delete(agb);
+  if (was) _persisteer();
+  return was;
+}
+
+/**
  * @param {string} agb
  * @returns {{externNotificatieEndpoint: string, externRegisterEndpoint: string|null}|null}
  */
@@ -435,6 +452,7 @@ module.exports = {
   REFERENTIE_NOTIFICATIE_ENDPOINT,
   REFERENTIE_REGISTER_ENDPOINT,
   registreerExtern,
+  verwijderExtern,
   getExternDoelen,
   heeftExternAdres,
   alleGeregistreerdeAgbs,

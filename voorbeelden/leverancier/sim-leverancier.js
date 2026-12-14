@@ -6,6 +6,7 @@
 // - Leest het gedownloade test-adresboek voor PEP-URL en audience
 // - Vraagt per register een token aan en raadpleegt via de PEP:
 //   QBR-0001-ZA → QBR-0003-ZA/QBR-0002-ZA → QIR-0002-ZA
+//   en bij een notificatie over een regiehouder: QBR-0009-ZAr
 // Gebruik: node voorbeelden/leverancier/sim-leverancier.js <AGB> <adresboek.json>
 // Zie README.md in deze map.
 const http = require('http');
@@ -16,6 +17,8 @@ const path = require('path');
 // De query-teksten volgen de iStandaarden-templates; we lenen ze van de
 // voorbeeldflow FLOW-ZA-01 van het developer-portaal.
 const Q = require(path.join(__dirname, '../../services/developer-portaal/src/flow-test-engine/flows/flow-za-01.js'));
+// QBR-0009-ZAr (regiehouder) komt uit de voorbeeldflow FLOW-ZA-04.
+const { QBR_0009_ZAr } = require(path.join(__dirname, '../../services/developer-portaal/src/flow-test-engine/flows/flow-za-04.js'));
 
 const AGB = process.argv[2] || '09090001';
 const PORT = Number(process.env.PORT || 9876);
@@ -81,6 +84,19 @@ async function overlappend(br, bsId, eigen, soort) {
 async function verwerk(payload) {
   const recordID = payload?.subjectList?.[0]?.recordID || '';
   log('notificatie', payload.eventType, recordID);
+  // Notificatie over een regiehouder (recordID Regiehouder/{UUID}):
+  // QBR-0009-ZAr met het regiehouderID en het eigen AGB.
+  const rh = recordID.match(/^Regiehouder\/(.+)$/i);
+  if (rh) {
+    if (payload.afzenderIDType !== 'UZOVI' || !/^\d{4}$/.test(payload.afzenderID || '')) {
+      log('  afzender is geen zorgkantoor (UZOVI); niets te doen'); return;
+    }
+    const brRh = record(`${payload.afzenderID}_REGISTER_TST`);
+    const d = await vraag('br', brRh, QBR_0009_ZAr, { regiehouderID: rh[1], instelling: AGB });
+    const r = d.regiehouder?.[0];
+    log('  QBR-0009-ZAr:', r ? `gevonden, regierol ${r.regierol}` : 'LEEG');
+    return;
+  }
   const m = recordID.match(/Bemiddelingspecificatie\/(.+)$/i) || recordID.match(/^([0-9a-f-]{36})$/i);
   if (!m) { log('  geen bemiddelingspecificatie in recordID; niets te doen'); return; }
   const bsId = m[1];

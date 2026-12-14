@@ -361,6 +361,26 @@ async function schakelRegisterNaarExtern(agb, opts) {
   );
 }
 
+/**
+ * Zet {AGB}_REGISTER_TST terug op het Leveringsregister van de sandbox, na
+ * het verwijderen van een registratie met eigen LR-adres.
+ * @param {string} agb
+ * @param {{adresboekUrl: string, http?: object, logger?: object}} opts
+ */
+async function schakelRegisterNaarSandbox(agb, opts) {
+  const endpoint = sandboxLrUrl();
+  const record = bouwRegisterRecord(agb, endpoint);
+  await schrijfAdresboekRecord({
+    adresboekUrl: opts.adresboekUrl,
+    record,
+    http: opts.http,
+  });
+  (opts.logger || console).log(
+    `[modus-schakelaar] AGB ${agb}: modus=sandbox (register), adresboek bijgewerkt ` +
+    `(${record.gegevensdienstId} → ${endpoint})`,
+  );
+}
+
 // ── Per-partij schakelaar bij reis-start (ITEM-0117) ────────────────
 //
 // SANDBOX-ontvangst-endpoint = de bronhouder-ontvanger van het developer-
@@ -620,6 +640,7 @@ module.exports = {
   schakelNaarReferentie,
   schakelNaarExtern,
   schakelRegisterNaarExtern,
+  schakelRegisterNaarSandbox,
   schakelPartijenVoorReis,
   // ITEM-0157 Fase B — localhost↔leverancier-host-vertaallaag (pure helper).
   vertaalNaarDockerHost,

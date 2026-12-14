@@ -164,14 +164,15 @@ function init_bronhouder_spelen() {
     const specRijen = specs.map((s) => `<tr>
         <td>${bsEsc(aanbiederNaam(s.instelling))}</td><td>${bsEsc(s.leveringsvorm)}</td><td>${bsEsc(s.zzpCode)}</td>
         <td>${bsEsc(s.toewijzingIngangsdatum)}</td><td>${bsEsc(s.toewijzingEinddatum || '')}</td>
-        <td>${bsEsc(s.percentage)}</td><td>${bsEsc(s.redenIntrekking || '')}</td></tr>`).join('');
+        <td>${bsEsc(s.percentage)}</td><td>${bsEsc(s.redenIntrekking || '')}</td>
+        <td><code style="font-size:.75rem">${bsEsc(s.bemiddelingspecificatieID)}</code></td></tr>`).join('');
     const rhRijen = rhs.map((r) => `<li>${bsEsc(aanbiederNaam(r.instelling))}: regierol ${bsEsc(r.regierol)},
         vanaf ${bsEsc(r.ingangsdatum)}${r.einddatum ? ` tot ${bsEsc(r.einddatum)}` : ''}</li>`).join('');
     standEl.innerHTML = indHtml + overigeHtml +
       `<p style="margin:.5rem 0 .25rem"><strong>Toewijzingen</strong> (Bemiddelingsregister)</p>` +
       (specs.length
         ? `<table class="table" style="font-size:.82rem"><thead><tr><th>Zorgaanbieder</th><th>Leveringsvorm</th>
-            <th>Zorgprofiel</th><th>Ingang</th><th>Einde</th><th>Percentage</th><th>Reden intrekking</th></tr></thead>
+            <th>Zorgprofiel</th><th>Ingang</th><th>Einde</th><th>Percentage</th><th>Reden intrekking</th><th>bemiddelingspecificatieID</th></tr></thead>
             <tbody>${specRijen}</tbody></table>`
         : (stand.bemiddeling ? '<p class="text-muted">Geen toewijzingen.</p>'
           : '<p class="text-muted">Voor deze indicatie is nog geen bemiddeling. Kies <em>Bemiddeling aanmaken voor deze indicatie</em>.</p>')) +
@@ -249,7 +250,9 @@ function init_bronhouder_spelen() {
       if (j.resultaat?.wlzindicatieID) gekozenIndicatie = j.resultaat.wlzindicatieID;
       const nieuw = j.resultaat?.wlzindicatieID
         ? ` Nieuwe indicatie: besluit ${bsEsc(j.resultaat.besluitnummer)}, <code>${bsEsc(j.resultaat.wlzindicatieID)}</code>.`
-        : '';
+        : j.resultaat?.bemiddelingspecificatieID && actieSel.value === 'zk/toewijzing'
+          ? ` Nieuwe toewijzing: bemiddelingspecificatieID <code>${bsEsc(j.resultaat.bemiddelingspecificatieID)}</code>.`
+          : '';
       const vervallen = j.resultaat?.vervallen;
       const vervalTekst = !vervallen ? ''
         : vervallen.length === 0 ? ' Er was geen eerder besluit om te laten vervallen.'

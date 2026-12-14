@@ -11,21 +11,23 @@ Wat het script doet:
    - QBR-0003-ZA, of QBR-0002-ZA als de toewijzing een einddatum heeft;
    - QIR-0002-ZA: de indicatie.
 
-   Bij een informatieve notificatie doet het alleen de tweede query (QBR-0003-ZA of QBR-0002-ZA).
+   Bij een informatieve notificatie doet het alleen de tweede query (QBR-0003-ZA of QBR-0002-ZA). Bij een notificatie over een regiehouder raadpleegt het QBR-0009-ZAr.
 
 ## Gebruiken
 
 Je hebt Node.js 18 of nieuwer nodig, en een draaiende sandbox met testdata (zie [docs/HANDLEIDING.md](../../docs/HANDLEIDING.md)).
 
-1. Open in het developer-portaal **Software aansluiten**. Registreer AGB `09090001` met als notificatie-adres `http://localhost:9876/notificatie`. Laat *Via PEP* aan.
-2. Download in blok 2 het test-adresboek en sla het op als `adresboek.json`.
-3. Start het script:
+1. Open in het developer-portaal **Software aansluiten**. Registreer AGB `09090001` met als notificatie-adres `http://localhost:9876/notificatie`. Laat *Via PEP* aan. `localhost` mag: in het adresboek dat de registers in Docker gebruiken, maakt de sandbox er `host.docker.internal` van. In het test-adresboek dat je downloadt, blijft `localhost` staan.
+2. Klik in blok 2 op **Download test-adresboek**. Je browser slaat het op als `iwlz_services.json`, meestal in je map Downloads.
+3. Start het script vanuit de map van je clone, met het AGB en het pad naar het adresboek:
 
    ```bash
-   node voorbeelden/leverancier/sim-leverancier.js 09090001 adresboek.json
+   node voorbeelden/leverancier/sim-leverancier.js 09090001 ~/Downloads/iwlz_services.json
    ```
 
-4. Start in het developer-portaal een losse situatie (bijvoorbeeld FLOW-ZA-01 bij casus 01A) of een ketentest-reis. Het script logt elke notificatie en elke query met de HTTP-status.
+   Laat je het pad weg, dan zoekt het script `adresboek.json` in de map waar je het start.
+
+4. Open in het developer-portaal **Losse situatie testen**. Kies casus `01A`, situatie *Nieuwe toewijzing*, het tabblad **Test met mijn software** en klik op **Test opnieuw**. Een ketentest-reis kan ook. Het script logt elke notificatie en elke query met de HTTP-status.
 
 Gebruik het AGB van de zorgaanbieder uit de casus. Een ander poortnummer kan met `PORT=9877 node ...`; pas dan ook het notificatie-adres aan.
 
@@ -33,4 +35,4 @@ Gebruik het AGB van de zorgaanbieder uit de casus. Een ander poortnummer kan met
 
 - Het heeft geen eigen Leveringsregister en verstuurt geen notificaties. De stappen van een ketentest-reis waarin de zorgaanbieder bronhouder is, wachten daarom tot je ze afbreekt.
 - Bij een informatieve notificatie haalt een echte leverancier de gegevens voor QBR-0003-ZA uit de eigen administratie. Het script heeft die niet en vraagt ze eerst op via de gewone PEP-route `/br/graphql`, buiten de opvang om.
-- De query-teksten komen uit de voorbeeldflow van het developer-portaal (`services/developer-portaal/src/flow-test-engine/flows/flow-za-01.js`). Ze volgen de templates in `iwlz-specs/`.
+- De query-teksten komen uit de voorbeeldflows van het developer-portaal (`services/developer-portaal/src/flow-test-engine/flows/flow-za-01.js` en `flow-za-04.js`). Ze volgen de templates in `iwlz-specs/`.

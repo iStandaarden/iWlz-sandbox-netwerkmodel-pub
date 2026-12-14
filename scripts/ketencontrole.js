@@ -121,8 +121,30 @@ async function token(doel, afzender) {
   return t.body.access_token || t.body.token || t.body.nidToken;
 }
 
+// Is `agb` op Software aansluiten geregistreerd als eigen software, dan
+// zet elke actie van Bronhouder spelen zijn notificaties in het adresboek
+// naar die software, en komen ze nooit bij de ontvanger van de sandbox.
+// Liever vooraf één duidelijke melding dan een onbegrijpelijke fout halverwege.
+async function registratieAlsEigenSoftware(agb) {
+  let antwoord;
+  try {
+    antwoord = await json(`${DEV}/api/modus/overzicht`);
+  } catch (_) {
+    return null; // portaal niet bereikbaar: de controles zelf melden het wel
+  }
+  const a = ((antwoord.body && antwoord.body.agbs) || []).find((x) => x && x.agb === agb);
+  return a && a.externNotificatieEndpoint ? a.externNotificatieEndpoint : null;
+}
+
 async function main() {
   console.log(`Ketencontrole tegen ${DEV} (PEP ${PEP}, zorgaanbieder-portaal ${ZAP})`);
+
+  const eigen = await registratieAlsEigenSoftware(ZA);
+  if (!controle(!eigen, `AGB ${ZA} is niet geregistreerd als eigen software`,
+    `AGB ${ZA} staat op Software aansluiten geregistreerd met notificatie-adres ${eigen}. ` +
+    `Notificaties voor ${ZA} gaan dan naar die software en niet naar de sandbox. ` +
+    `Verwijder de registratie (Software aansluiten, Overzicht van je koppelingen, Verwijderen) ` +
+    `en start de ketencontrole opnieuw.`)) return;
 
   stap('1. Testdata laden');
   const laden = await post(`${DEV}/api/testdata/laden`);

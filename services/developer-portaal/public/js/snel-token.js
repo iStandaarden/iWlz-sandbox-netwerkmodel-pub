@@ -66,6 +66,12 @@ const RECEPTEN = {
   ],
 };
 
+// Geldigheid van een token van deze pagina: een uur, het maximum dat de
+// auth-server toestaat (RFC0014 §4.1). De standaard-TTL van de sandbox is
+// enkele seconden; daarmee is een gekopieerd token al verlopen voordat de
+// gebruiker het in curl of eigen software heeft geplakt.
+const SNEL_TOKEN_TTL = 3600;
+
 // Bouwt de request-body voor /api/token/genereer op basis van actor + actie.
 // Retourneert null als de combinatie niet bestaat.
 function bouwSnelTokenRequest(actor, actieValue) {
@@ -79,6 +85,7 @@ function bouwSnelTokenRequest(actor, actieValue) {
     doelOrganisatieId:     gekozen.doel,
     functionaliteit:       gekozen.func,
     afzenderOrganisatieId: afzender,
+    expires_in:            SNEL_TOKEN_TTL,
   };
 }
 
