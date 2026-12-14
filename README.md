@@ -30,6 +30,7 @@ Stoppen: `docker compose down` (data blijft bewaard) of `docker compose down -v`
 | [docs/INSTALL.md](docs/INSTALL.md) | Installatie per besturingssysteem, poorten, optionele mTLS |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Oplossingen voor veelvoorkomende problemen |
 | [docs/OBSIDIAN.md](docs/OBSIDIAN.md) | De specificaties in `iwlz-specs/` lezen met Obsidian: instellen, zoeken, eigen notities |
+| [docs/COMPONENTEN.md](docs/COMPONENTEN.md) | Services, libraries en hun versies, met hoe je ze zelf meet |
 | [seed/README.md](seed/README.md) | De fictieve cliënten en casussen in de testdata |
 
 ## Adressen
