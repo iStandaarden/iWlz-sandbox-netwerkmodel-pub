@@ -6,12 +6,18 @@ Je kunt ze lezen in elke editor of doorzoeken met `grep`. Met [Obsidian](https:/
 
 ## Instellen (eenmalig, 5 minuten)
 
-1. Installeer Obsidian via [obsidian.md](https://obsidian.md). Een account is niet nodig.
+1. Installeer Obsidian via [obsidian.md](https://obsidian.md). Een account is niet nodig. Obsidian is er voor macOS, Windows (installatieprogramma) en Linux (AppImage, `.deb`, Flatpak of Snap).
 2. Kies in Obsidian **Open folder as vault** (bij een eerdere vault: het vault-icoon linksonder, dan **Manage vaults**).
 3. Kies de map `iwlz-specs` in je clone van deze repo, **niet de hoofdmap**. Anders laadt Obsidian ook alle code en wordt het traag.
 4. Aanrader: zet onder **Settings → Editor → Default view for new tabs** de weergave op **Reading view**. Dan pas je niet per ongeluk een specificatie aan.
 
 Obsidian bewaart je instellingen in `iwlz-specs/.obsidian/`. Die map staat in `.gitignore` en komt dus niet in git; ieder heeft zijn eigen instellingen.
+
+## Liever geen Obsidian?
+
+Gebruik je al [Visual Studio Code](https://code.visualstudio.com), dan is de extensie [Foam](https://marketplace.visualstudio.com/items?itemName=foam.foam-vscode) een goed alternatief, op macOS, Windows en Linux. Open de map `iwlz-specs` (niet de hoofdmap) met **File → Open Folder**. Foam maakt de `[[…]]`-links aanklikbaar en toont backlinks en een grafiek van de links. Voor de diagrammen in de preview heb je daarnaast de extensie [Markdown Preview Mermaid Support](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-mermaid) nodig. De sneltoetsen in de tabel hieronder gelden alleen voor Obsidian.
+
+Editors zonder ondersteuning voor `[[…]]`-links, zoals Typora of MarkText, kunnen de bestanden wel tonen, maar dan zijn de verwijzingen geen links. Dat geldt ook voor de weergave op GitHub.
 
 ## Werken met de vault
 

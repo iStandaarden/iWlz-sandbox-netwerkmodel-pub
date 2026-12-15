@@ -1,0 +1,76 @@
+# Publiceert de documentatiesite op GitHub Pages met mike (versies in een
+# keuzelijst, net als het Afsprakenstelsel iWlz).
+# - Bij een releasetag (v*): die versie komt op /<tag>/ en krijgt de alias
+#   'current'; de root-URL wijst naar 'current'.
+# - Handmatig (Actions → publiceer docs → Run workflow): publiceert de
+#   nieuwste tag opnieuw, bijvoorbeeld na een wijziging in de stijl.
+# Pages moet ingesteld zijn op "Deploy from a branch", branch gh-pages, map /.
+name: publiceer docs
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publiceer-docs
+  cancel-in-progress: false
+
+env:
+  NO_MKDOCS_2_WARNING: 1
+
+jobs:
+  publiceer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # mike werkt de branch gh-pages bij; tags zijn nodig voor de versie
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - run: pip install -r requirements-docs.txt
+
+      - name: Versie bepalen
+        id: versie
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            echo "value=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=$(git describe --tags --abbrev=0)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sitebron samenstellen
+        run: scripts/bouw-site-bron.sh
+
+      - name: Git-gebruiker voor mike
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Publiceren met mike (/<versie>/, alias current → root)
+        run: |
+          mike deploy --push --update-aliases \
+            --title "${{ steps.versie.outputs.value }} (current)" \
+            "${{ steps.versie.outputs.value }}" current
+          mike set-default --push current
+
+      - name: "(current) weghalen bij eerdere versies"
+        env:
+          CURRENT: ${{ steps.versie.outputs.value }}
+        run: |
+          mike list --json \
+            | jq -r --arg cur "$CURRENT" '
+                .[]
+                | select(.version != $cur and (.title | endswith(" (current)")))
+                | [.version, (.title | sub(" \\(current\\)$"; ""))]
+                | @tsv' \
+            | while IFS=$'\t' read -r version title; do
+                echo "Titel $version -> $title"
+                mike retitle --push "$version" "$title"
+              done

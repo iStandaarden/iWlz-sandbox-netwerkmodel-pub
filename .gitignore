@@ -31,3 +31,8 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Documentatiesite (MkDocs): samengestelde bron, build en venv
+.site-bron/
+site/
+.venv-docs/

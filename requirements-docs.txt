@@ -1,0 +1,8 @@
+# Vaste versies voor de documentatiesite (MkDocs Material), gelijk aan het
+# Afsprakenstelsel iWlz. MkDocs 2.x werkt niet met Material; blijft op 1.x.
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+mike==2.2.0
+pymdown-extensions==13.1.2
+markdown==3.11.4
+markdown-callouts==0.4.0
