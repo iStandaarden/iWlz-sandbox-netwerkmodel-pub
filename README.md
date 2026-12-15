@@ -52,4 +52,4 @@ Alle poorten zijn aan te passen via `.env`; zie [docs/INSTALL.md](docs/INSTALL.m
 
 ## Bijdragen
 
-De sandbox wordt onderhouden in [iStandaarden/iWlz-sandbox-netwerkmodel](https://github.com/iStandaarden/iWlz-sandbox-netwerkmodel). Daar staan ook de werkafspraken, de architectuurregels en de tests voor wie aan de sandbox zelf wil bijdragen. De officiële specificaties staan in [iwlz-specs/](iwlz-specs/) en zijn eigendom van iStandaarden.
+De sandbox wordt onderhouden door iStandaarden. Vragen, fouten en voorstellen kun je melden via de [issues](https://github.com/iStandaarden/iWlz-sandbox-netwerkmodel-pub/issues). De officiële specificaties staan in [iwlz-specs/](iwlz-specs/) en zijn eigendom van iStandaarden.
