@@ -1,9 +1,14 @@
 [
   {
-    "version": "v0.3.5",
-    "title": "v0.3.5 (current)",
+    "version": "v0.3.6",
+    "title": "v0.3.6 (current)",
     "aliases": [
       "current"
     ]
+  },
+  {
+    "version": "v0.3.5",
+    "title": "v0.3.5 (current)",
+    "aliases": []
   }
 ]
