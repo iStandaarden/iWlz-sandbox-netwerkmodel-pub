@@ -1,0 +1,38 @@
+{
+  "peildatum": "2026-10-23",
+  "registers": [
+    {
+      "naam": "Indicatieregister 2",
+      "versie": "1.6.2",
+      "datum": "2026-06-24",
+      "status": "in productie",
+      "productset": "indicatieregister-2",
+      "koppelvlak": "indicatieregister/indicatieregister-2",
+      "repo": "iWlz-indicatie",
+      "tag": "v.Indicatieregister-2-2026.09.01.121812"
+    },
+    {
+      "naam": "Bemiddelingsregister 1",
+      "versie": "1.6.3",
+      "datum": "2026-09-07",
+      "status": "in productie",
+      "productset": "bemiddelingsregister-1",
+      "koppelvlak": "bemiddelingsregister/bemiddelingsregister-1",
+      "repo": "iWlz-bemiddeling",
+      "tag": "v.Bemiddelingsregister-1-2026.07.23.105536"
+    },
+    {
+      "naam": "Leveringsregister 1",
+      "versie": "1.0.0-rc4",
+      "datum": "2026-06-24",
+      "status": "in ontwikkeling",
+      "productset": "leveringsregister-1",
+      "koppelvlak": "leveringsregister/leveringsregister-1",
+      "repo": "iWlz-levering",
+      "tag": "v.Leveringsregister-1-2026.09.01.133625"
+    }
+  ],
+  "koppelvlakspecificatie": { "versie": "v1.0.1", "datum": "2026-10-20" },
+  "afsprakenstelsel": { "versie": "v1.0.5", "datum": "2026-10-09" },
+  "nietVerwerkt": ["Indicatieregister 3", "Bemiddelingsregister 1.1"]
+}

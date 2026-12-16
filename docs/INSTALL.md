@@ -1,11 +1,12 @@
 # Installatie
 
-Lokale installatie van de iWlz Netwerkmodel sandbox. De omgeving draait volledig in Docker Compose; geen externe afhankelijkheden buiten Docker en Git.
+Lokale installatie van de iWlz Netwerkmodel sandbox. De omgeving draait volledig in Docker Compose; je hebt alleen Docker en Git nodig.
 
 ## Vereisten
 
 - **Docker Desktop** of **Docker Engine + Compose v2** (≥ 24.0)
 - **Git** (voor het klonen van de repository)
+- Optioneel: **Node.js 18 of nieuwer**, alleen voor de [voorbeeld-leverancier](../voorbeelden/leverancier/README.md) en de [ketencontrole](#werkt-alles-optioneel)
 - **4 GB RAM** vrij voor Docker (de stack gebruikt ruim 0,6 GB)
 - **Vrije poorten**: 3002, 3003, 3006, 3010, 4000–4004, 8181, 5432, 5433, 5436, 5437
 
@@ -86,9 +87,9 @@ Open in de browser (2 tabbladen of vensters):
 
 Hoe je de sandbox daarna gebruikt, staat in de [handleiding](HANDLEIDING.md).
 
-## Testdata laden (optioneel)
+## Testdata laden
 
-De databases starten leeg. Laad de testdata (6 basiscliënten plus de 18 cliënten van de casuïstiek) op een van deze twee manieren:
+De databases starten leeg; zonder testdata geven de registers geen resultaten en start de ketentest-reis niet. Laad de testdata (7 basiscliënten plus de 18 cliënten van de casuïstiek) op een van deze twee manieren:
 
 - in de browser: http://localhost:3010 → *Aan de slag* → **Testdata laden** (en **Testdata leegmaken**);
 - in de terminal:
@@ -98,19 +99,17 @@ scripts/seed-testdata.sh            # laden (opnieuw laden zet alles terug in de
 scripts/seed-testdata.sh --reset    # alleen de testcliënten verwijderen
 ```
 
-Controleren of de hele keten werkt (een herindicatie van CIZ via zorgkantoor naar zorgaanbieder, en een zorgaanbieder die in het zorgaanbieder-portaal elke soort leveringsgegevens vastlegt, met de notificaties en het raadplegen via de PEP):
-
-```bash
-node scripts/ketencontrole.js       # zet daarna de testdata terug in de beginstand
-```
-
-Controleren of elke toegangsregel (BRA, IRA, LRA) een niet-betrokken partij buiten de deur houdt, ook als die zijn eigen code in de query invult of het ID van andermans record gebruikt:
-
-```bash
-node scripts/autorisatiecontrole.js # alleen lezen; --filter BRA0001 voor één regel, -v voor de antwoorden
-```
-
 Zie `seed/README.md` voor de cliënten en hun scenario's.
+
+## Werkt alles? (optioneel)
+
+Of de testdata is geladen, zie je aan de tellingen op *Aan de slag*. Wil je weten of de hele keten werkt, met notificaties, tokens en de PEP, draai dan de ketencontrole. Je hebt er Node.js voor nodig.
+
+```bash
+node scripts/ketencontrole.js
+```
+
+Let op: de testdata gaat hierna terug naar de beginstand. Wijzigingen die je zelf in de testcliënten hebt gemaakt, ben je dan kwijt.
 
 ## mTLS testen (optioneel)
 
@@ -138,7 +137,7 @@ Zonder geldig clientcertificaat antwoordt de proxy met foutcode `[11]` (HTTP 403
 docker compose down
 ```
 
-Met verwijdering van databases (volledige reset):
+Met verwijdering van de databases:
 
 ```bash
 docker compose down -v

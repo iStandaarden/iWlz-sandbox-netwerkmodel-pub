@@ -66,7 +66,7 @@ Opnieuw laden zet altijd alles terug in de beginstand. Dat heb je aan het eind v
 
     Bij elke stap zie je wat er wordt doorgegeven. Bij de PDP zie je per opgevraagd veld welke autorisatieregels (bijvoorbeeld IRA0002) zijn beoordeeld en met welke uitkomst.
 
-    (N.b. niet zichtbaar zijn de lookups vanuit OPA voor adres, auth en PEP)
+    Heeft OPA voor een regel extra gegevens uit een ander register nodig, dan staan die stappen ook in de trace, met een paarse *PIP*-badge.
 
 ### Zelf raadplegen, als twee verschillende zorgkantoren
 
@@ -95,7 +95,7 @@ Hier doe je zelf wat jouw software straks doet: een token ophalen en daarmee een
 
     **Waarom?** Een zorgkantoor mag een indicatie alleen zien als het erbij betrokken is: als initieel verantwoordelijk zorgkantoor (IRA0001), als uitvoerend zorgkantoor van een toewijzing (IRA0002) of na een overdracht (IRA0004). Voor IRA0002 kijkt de PDP in het Bemiddelingsregister of er een toewijzing is met dit zorgkantoor als uitvoerend zorgkantoor (een PIP-check). Voor 5508 is die er, voor 5515 niet. In de Live Inspector staat die extra raadpleging van het Bemiddelingsregister in de trace, met een paarse *PIP*-badge.
 
-De autorisatieregels staan in `opa/policies/rules/` (één bestand per regel) en zijn ontleend aan `iwlz-specs/<register>/regels/autorisatieregel/`.
+De autorisatieregels staan in `opa/policies/rules/` (één bestand per regel) en zijn ontleend aan de autorisatieregels in het informatiemodel van iStandaarden: [Indicatieregister](https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/regels/autorisatieregel/) (IRA), [Bemiddelingsregister](https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/regels/autorisatieregel/) (BRA) en [Leveringsregister](https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/regels/autorisatieregel/) (LRA).
 
 ## Deel 5 · De keten in beweging: van toewijzing tot levering (15 minuten)
 
@@ -177,34 +177,6 @@ Tot nu toe speelde de sandbox alle partijen zelf. In dit deel sluit je software 
 
 Een **Ketentest-reis** kan ook, maar de voorbeeld-leverancier heeft geen eigen Leveringsregister en verstuurt geen notificaties. Stappen waarin de zorgaanbieder bronhouder is, blijven daarom wachten tot je ze afbreekt.
 
-**Klaar met testen?** Verwijder dan je registratie: open *Software aansluiten* en klik in *Overzicht van je koppelingen* bij AGB 09090001 op **Verwijderen**. Zolang de registratie bestaat, gaan notificaties voor 09090001 naar jouw software, ook als je de keten via *Bronhouder spelen* in beweging zet. Draait je software dan niet, dan komen die notificaties nergens aan, en de ketencontrole uit deel 7 faalt erop.
+**Klaar met testen?** Verwijder dan je registratie: open *Software aansluiten* en klik in *Overzicht van je koppelingen* bij AGB 09090001 op **Verwijderen**. Zolang de registratie bestaat, gaan notificaties voor 09090001 naar jouw software, ook als je de keten via *Bronhouder spelen* in beweging zet. Draait je software dan niet, dan komen die notificaties nergens aan.
 
 **Met je eigen software** doe je hetzelfde: registreer in stap 1 het adres waarop jouw software notificaties ontvangt, geef je software het gedownloade adresboek, en laat haar per register een token aanvragen en via de PEP raadplegen. Hoe de tokenaanvraag en de `audience` precies werken, staat in [HANDLEIDING.md, stap 1](HANDLEIDING.md#stap-1--software-aansluiten). Het script van de voorbeeld-leverancier is kort genoeg om als spiekbrief te gebruiken.
-
-## Deel 7 · Voor wie de sandbox beheert of demonstreert: controleren dat alles werkt
-
-Drie scripts controleren de sandbox tegen een draaiende stack met testdata. Ze draaien ook in de wekelijkse automatische controle van de sandbox.
-
-```bash
-scripts/seed-testdata.sh                                   # testdata laden (beginstand)
-node services/developer-portaal/src/test-wizard/cli.js     # 18 scenario's: spec-queries per rol
-node scripts/ketencontrole.js                              # de hele keten, zoals deel 5; zet de testdata daarna terug
-node scripts/autorisatiecontrole.js                        # per autorisatieregel: betrokken partij krijgt gegevens, een andere niet
-```
-
-| Script | Wat het laat zien |
-|---|---|
-| test-wizard | De query-templates uit de specificatie werken per rol |
-| ketencontrole | Herindicatie door CIZ, toewijzing door het zorgkantoor, notificaties, raadplegen via de PEP, alle soorten leveringsgegevens via het zorgaanbieder-portaal |
-| autorisatiecontrole | Per regel (BRA, IRA, LRA): de betrokken partij krijgt gegevens; een niet-betrokken partij krijgt niets, ook niet met haar eigen code in de query of met andermans ID. Alleen lezen. Met `--filter BRA0001` voor één regel, `-v` voor de antwoorden |
-
-Alle drie eindigen met een duidelijke regel (*alles geslaagd* of het aantal fouten) en exit-code 1 bij een fout.
-
-> [!IMPORTANT]
-> Heb je in deel 6 AGB 09090001 als eigen software geregistreerd? Dan stopt de ketencontrole meteen met een melding. Zolang die registratie bestaat, gaan notificaties voor 09090001 naar jouw software en niet naar de sandbox, en kan de ketencontrole ze niet zien. Verwijder de registratie (zie het eind van deel 6) en start de ketencontrole opnieuw.
-
-## Wat de sandbox wel en niet is
-
-- De koppelvlakken volgen de iStandaarden-specificaties: GraphQL-queries, notificaties, tokens en autorisatieregels. De specificaties staan lokaal in `iwlz-specs/`.
-- Waar de specificatie iets niet vastlegt of niet te controleren is, maakt de sandbox een keuze en staat die bij de regel beschreven. Voorbeeld: een zorgkantoor dat na een dossieroverdracht verantwoordelijk wordt, krijgt met de gegevens uit de ZK31 alleen de `wlzIndicatieID` (QIR-0005-ZKn); zie `opa/policies/rules/ira0001.rego`.
-- Er zijn geen echte certificaten, geen echt adresboek en geen echte cliënten.

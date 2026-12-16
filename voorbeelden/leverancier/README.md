@@ -17,7 +17,7 @@ Wat het script doet:
 
 Je hebt Node.js 18 of nieuwer nodig, en een draaiende sandbox met testdata (zie [docs/HANDLEIDING.md](../../docs/HANDLEIDING.md)).
 
-Het script is zelfstandig: het gebruikt geen npm-pakketten en geen andere bestanden uit de sandbox. Je kunt alleen [`sim-leverancier.js`](sim-leverancier.js) downloaden en het in een willekeurige map zetten.
+Het script is zelfstandig: het gebruikt geen npm-pakketten en geen andere bestanden uit de sandbox. Je kunt alleen [`sim-leverancier.js`](sim-leverancier.js) downloaden en het in een willekeurige map zetten, of [de code bekijken op GitHub](https://github.com/iStandaarden/iWlz-sandbox-netwerkmodel-pub/blob/main/voorbeelden/leverancier/sim-leverancier.js).
 
 1. Open in het developer-portaal **Software aansluiten**. Registreer AGB `09090001` met als notificatie-adres `http://localhost:9876/notificatie`. Laat *Via PEP* aan. `localhost` mag: in het adresboek dat de registers in Docker gebruiken, maakt de sandbox er `host.docker.internal` van. In het test-adresboek dat je downloadt, blijft `localhost` staan.
 2. Klik in blok 2 op **Download test-adresboek**. Je browser slaat het op als `iwlz_services.json`, meestal in je map Downloads.
@@ -43,4 +43,4 @@ Gebruik het AGB van de zorgaanbieder uit de casus. Een ander poortnummer kan met
 
 - Het heeft geen eigen Leveringsregister en verstuurt geen notificaties. De stappen van een ketentest-reis waarin de zorgaanbieder bronhouder is, wachten daarom tot je ze afbreekt.
 - Bij een informatieve notificatie haalt een echte leverancier de gegevens voor QBR-0003-ZA uit de eigen administratie. Het script heeft die niet en vraagt ze eerst op via de gewone PEP-route `/br/graphql`, buiten de opvang om.
-- De query-teksten staan letterlijk onderaan het script. Ze zijn gelijk aan die van de voorbeeldflows van het developer-portaal (`services/developer-portaal/src/flow-test-engine/flows/flow-za-01.js` en `flow-za-04.js`) en volgen de templates in `iwlz-specs/`.
+- De query-teksten staan letterlijk onderaan het script en volgen de query-templates van iStandaarden voor zorgaanbieders: [Bemiddelingsregister](https://github.com/iStandaarden/iWlz-bemiddeling/tree/Bemiddelingsregister-1/gql-query/zorgaanbieder) (QBR) en [Indicatieregister](https://github.com/iStandaarden/iWlz-indicatie/tree/Indicatieregister-2/gql-query/zorgaanbieder) (QIR).

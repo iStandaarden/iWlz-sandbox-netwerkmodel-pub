@@ -3,8 +3,10 @@
 # - README.md wordt index.md; docs/, seed/README.md en voorbeelden/leverancier/
 #   houden hun plek, zodat de relatieve links in de markdown blijven werken.
 # - Links naar iwlz-specs/ (niet op de site) worden GitHub-links.
+# - Links naar ../README.md worden links naar ../index.md.
 # - De huisstijl uit site-stijl/ gaat mee.
-# - Het voorbeeldscript krijgt een eigen pagina en staat er ook als download.
+# - Het voorbeeldscript staat er als download.
+# - Kaders (> [!IMPORTANT] e.d.) krijgen een Nederlandse titel.
 # Gebruik: scripts/bouw-site-bron.sh && mkdocs serve   (of: mkdocs build)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -29,17 +31,28 @@ for f in "$BRON/index.md" "$BRON"/docs/*.md; do
   sed -i.bak -E "s#\]\((\.\./)?iwlz-specs/?\)#](${GITHUB}/iwlz-specs)#g" "$f" && rm "$f.bak"
 done
 
-# Pagina met de broncode van het voorbeeldscript.
-{
-  echo '# Het script'
-  echo
-  echo 'Dit is `sim-leverancier.js`. Het is zelfstandig: alleen Node.js 18 of nieuwer is nodig.'
-  echo 'Kopieer de code met de knop rechtsboven, of [download het bestand](sim-leverancier.js).'
-  echo 'Hoe je het gebruikt, staat bij [Voorbeeld-leverancier](README.md).'
-  echo
-  echo '```js'
-  cat voorbeelden/leverancier/sim-leverancier.js
-  echo '```'
-} > "$BRON/voorbeelden/leverancier/script.md"
+# README.md is op de site de startpagina.
+for f in "$BRON"/docs/*.md; do
+  sed -i.bak -E 's#\]\(\.\./README\.md#](../index.md#g' "$f" && rm "$f.bak"
+done
+
+# Kaders in GitHub-notatie krijgen op de site een Nederlandse titel. De extensie
+# github-callouts kan dat niet, dus hier omgezet naar een admonition van MkDocs.
+find "$BRON" -name '*.md' | while IFS= read -r f; do
+  awk '
+    BEGIN {
+      titel["NOTE"] = "Opmerking"; titel["TIP"] = "Tip"; titel["IMPORTANT"] = "Belangrijk"
+      titel["WARNING"] = "Waarschuwing"; titel["CAUTION"] = "Let op"
+    }
+    /^> *\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\] *$/ {
+      soort = $0; gsub(/[^A-Z]/, "", soort)
+      klasse = (soort == "CAUTION") ? "danger" : tolower(soort)
+      print "!!! " klasse " \"" titel[soort] "\""; print ""
+      kader = 1; next
+    }
+    kader && /^>/ { sub(/^> ?/, ""); print ($0 == "") ? "" : "    " $0; next }
+    { kader = 0; print }
+  ' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+done
 
 echo "Sitebron klaar in $BRON/"

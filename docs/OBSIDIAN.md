@@ -1,8 +1,10 @@
 # De specificaties lezen met Obsidian
 
-In de map [`iwlz-specs/`](../iwlz-specs/) staan de officiële iWlz-specificaties van iStandaarden als markdown: ongeveer 1.600 bestanden, één per bedrijfsregel, autorisatieregel, klasse, element, codelijst, GraphQL-query, RFC en pagina uit het afsprakenstelsel. De bestanden verwijzen naar elkaar met links als `[[BRB0017]]`.
+In de map [`iwlz-specs/`](../iwlz-specs/) staat een kopie van de iWlz-specificaties van iStandaarden als markdown: ongeveer 1.600 bestanden, één per bedrijfsregel, autorisatieregel, klasse, element, codelijst, GraphQL-query, RFC en pagina uit het afsprakenstelsel. De bestanden verwijzen naar elkaar met links als `[[BRB0017]]`.
 
 Je kunt ze lezen in elke editor of doorzoeken met `grep`. Met [Obsidian](https://obsidian.md), een gratis app voor markdown-mappen, worden die links aanklikbaar en zie je bij elke regel welke andere bestanden ernaar verwijzen. Obsidian is optioneel: de sandbox en de tests werken ook zonder.
+
+De kopie is bedoeld om snel te zoeken, ook zonder internet. Leidend zijn de officiële bronnen van iStandaarden; welke dat zijn en welke versies de sandbox volgt, staat onder [Gebaseerd op](../README.md#gebaseerd-op).
 
 ## Instellen (eenmalig, 5 minuten)
 
@@ -34,7 +36,7 @@ Elk bestand begint met eigenschappen: code, type, productset, gerelateerde regel
 
 ## Waar je op moet letten
 
-- **Productsets.** De actieve versies zijn Bemiddelingsregister 1, Indicatieregister 2 en Leveringsregister 1. **Indicatieregister 3 is toekomstig**: die bestanden hebben bovenaan een gele waarschuwing.
+- **Productsets.** De sandbox volgt Indicatieregister 2, Bemiddelingsregister 1 en Leveringsregister 1. **Indicatieregister 3 is toekomstig**: die bestanden hebben bovenaan een gele waarschuwing.
 - **Dezelfde naam, meerdere bestanden.** Ongeveer 380 namen komen in meer dan één productset voor, bijvoorbeeld `Adres.huisnummer` of `COD001`. `Cmd+O` toont het pad bij elke treffer; kies de juiste productset. Een link in de tekst kan naar het bestand in een andere productset springen: controleer de eigenschap `model` bovenaan.
 - **Niets aanpassen.** De specificaties zijn eigendom van iStandaarden. Wijzigingen worden bij de volgende update overschreven. Zie je een fout, meld die dan bij iStandaarden.
 
@@ -44,4 +46,4 @@ Wil je aantekeningen naast de specificaties bijhouden? Zet ze in de map **`iwlz-
 
 ## De specificaties bijwerken
 
-De vault in deze repo is een momentopname van een vaste datum; die staat bij elk bestand als `bron-opgehaald`. Haal nieuwe versies op met `git pull`; Obsidian ziet de wijzigingen direct.
+De vault in deze repo is een momentopname. Bij elk bestand staat als `bron-opgehaald` wanneer het is opgehaald; dat verschilt per bestand. Haal nieuwe versies op met `git pull`; Obsidian ziet de wijzigingen direct.

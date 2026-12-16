@@ -1,6 +1,6 @@
 # Handleiding iWlz-sandbox
 
-Deze sandbox bootst het iWlz-netwerkmodel na op je eigen computer: de drie registers (Indicatieregister, Bemiddelingsregister, Leveringsregister), de gedeelde voorzieningen (adresboek, autorisatieserver, PEP/PDP) een zorgaanbieder-portaal en het developer-portaal, waarin je ook zelf het CIZ of een zorgkantoor speelt. Alles is fictief: geen echte cliënten, geen verbinding met het echte netwerk.
+Deze sandbox bootst het iWlz-netwerkmodel na op je eigen computer: de drie registers (Indicatieregister, Bemiddelingsregister, Leveringsregister), de gedeelde voorzieningen (adresboek, autorisatieserver, PEP/PDP), een zorgaanbieder-portaal en het developer-portaal, waarin je ook zelf het CIZ of een zorgkantoor speelt. Alles is fictief: geen echte cliënten, geen verbinding met het echte netwerk.
 
 Nieuw hier? De [walkthrough](WALKTHROUGH.md) neemt je in een uur door de sandbox aan de hand van één casus.
 
@@ -34,7 +34,7 @@ Stoppen:
 ```bash
 docker compose stop     # pauzeren; snel weer starten met: docker compose start
 docker compose down     # containers weg, data blijft bewaard
-docker compose down -v  # alles weg, inclusief alle data
+docker compose down -v  # containers en databases weg
 ```
 
 ## 2. Testdata laden
@@ -43,7 +43,7 @@ Een nieuwe sandbox start met lege registers. Laad eerst de testdata:
 
 1. Open het developer-portaal op *Aan de slag*.
 2. Klik in het blok **Testdata in de registers** op **Testdata laden**.
-3. De tellingen per register worden bijgewerkt (bijvoorbeeld *Indicatieregister: 23 cliënten, 23 indicaties*).
+3. De tellingen per register worden bijgewerkt (bijvoorbeeld *Indicatieregister: 24 cliënten, 24 indicaties*).
 
 Je krijgt twee sets fictieve cliënten:
 
@@ -79,7 +79,7 @@ Twee schakelaars bovenaan maken het oefenen makkelijker:
 ### Stap 2 · Verkennen
 
 - **Casuïstiek & testdata**: alle casussen met hun verhaal, de betrokken partijen en de gegevens in elk register.
-- **GraphQL Playground**: kies een casus en een vraag; de sandbox vult de query volgens de iStandaarden-specificatie en de variabelen in. Klik op **Uitvoeren**. Met *Via PEP* loopt de query door de echte keten (token, PEP, autorisatieregels) naar het echte register; de sandbox regelt het token zelf. Laad daarvoor eerst de testdata (hoofdstuk 2); anders krijg je 0 resultaten. Met *Direct* gaat de query zonder token en PEP naar de voorbeelddata van het developer-portaal zelf. Onder **Toon request** staan het adres, de headers en een `curl`-commando om de query zelf na te doen.
+- **GraphQL Playground**: kies een casus en een vraag; de sandbox vult de query volgens de [iStandaarden-specificatie](../README.md#gebaseerd-op) en de variabelen in. Klik op **Uitvoeren**. Met *Via PEP* loopt de query door de echte keten (token, PEP, autorisatieregels) naar het echte register; de sandbox regelt het token zelf. Laad daarvoor eerst de testdata (hoofdstuk 2); anders krijg je 0 resultaten. Met *Direct* gaat de query zonder token en PEP naar de voorbeelddata van het developer-portaal zelf. Onder **Toon request** staan het adres, de headers en een `curl`-commando om de query zelf na te doen.
 
 ### Stap 3 · Zelf testen
 
@@ -111,7 +111,7 @@ Een wijziging bij een bronhouder leidt tot notificaties naar de andere partijen.
 
 ## 6. Goed om te weten
 
-- **Wat de sandbox wel en niet nabootst.** De koppelvlakken (GraphQL-queries, notificaties, tokens, autorisatieregels) volgen de iStandaarden-specificaties. Certificaten (mTLS) zijn optioneel ([INSTALL.md](INSTALL.md#mtls-testen-optioneel)); echte PKIoverheid-certificaten en het echte adresboek zijn er niet.
+- **Wat de sandbox wel en niet nabootst.** De koppelvlakken (GraphQL-queries, notificaties, tokens, autorisatieregels) volgen de iStandaarden-specificaties. Welke versies dat zijn, staat onder [Gebaseerd op](../README.md#gebaseerd-op). Certificaten (mTLS) zijn optioneel ([INSTALL.md](INSTALL.md#mtls-testen-optioneel)); echte PKIoverheid-certificaten en het echte adresboek zijn er niet.
 - **Casuïstiek in het portaal en in de registers.** De casuïstiek staat op twee plekken: in de echte registers (na *Testdata laden*) en als voorbeelddata in het developer-portaal zelf. De Playground (*Via PEP*), de voorbeeldruns van de ketentest-reis en de losse situaties, en je eigen queries met een token gebruiken de echte registers. *Direct* gebruikt de voorbeelddata van het portaal. Het test-adresboek dat je downloadt in stap 1 wijst met *Via PEP* naar de echte registers en met *Direct* naar de voorbeelddata. De antwoorden zijn op enkele punten anders: het echte register past alle filters uit de query toe (ook die op geneste gegevens, en het filter op een lege einddatum: een beëindigde toewijzing komt dan niet terug), geeft lijsten soms in een andere volgorde terug en kent per zorgaanbieder een eigen cliënt-ID in het Leveringsregister.
-- **Je voortgang** (aangesloten AGB's, gespeelde reizen) staat in deze installatie. `docker compose down -v` wist hem.
+- **Je voortgang** (aangesloten AGB's, gespeelde reizen) blijft bewaard, ook na `docker compose down -v`: dat wist alleen de databases. Je aangesloten AGB's staan in `services/developer-portaal/data/`; verwijder ze via *Software aansluiten* → *Overzicht van je koppelingen*. Zolang een AGB geregistreerd is, gaan de notificaties ervoor naar jouw software. Gespeelde reizen bewaart je browser.
 - **Problemen?** Zie [TROUBLESHOOTING.md](TROUBLESHOOTING.md). Een veelvoorkomende oorzaak is een poort die al bezet is; alle poorten zijn aan te passen via `.env` (zie [INSTALL.md](INSTALL.md)).

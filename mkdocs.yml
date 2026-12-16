@@ -87,9 +87,7 @@ nav:
       - Installatie: docs/INSTALL.md
       - Troubleshooting: docs/TROUBLESHOOTING.md
   - Testdata: seed/README.md
-  - Voorbeeld-leverancier:
-      - Gebruiken: voorbeelden/leverancier/README.md
-      - Het script: voorbeelden/leverancier/script.md
+  - Voorbeeld-leverancier: voorbeelden/leverancier/README.md
   - Achtergrond:
       - Specificaties lezen met Obsidian: docs/OBSIDIAN.md
       - Componenten en versies: docs/COMPONENTEN.md

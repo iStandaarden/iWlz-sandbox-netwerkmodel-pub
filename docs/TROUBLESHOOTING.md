@@ -12,7 +12,7 @@ Een poort is al in gebruik door iets anders. Vind de boosdoener:
 lsof -i :<poort>
 ```
 
-Stop het andere proces of pas de poort-mapping aan in `docker-compose.yml`. De default-poorten zijn: 3002 (ZA), 3003 (BR), 3006 (LR), 3010 (Dev), 4000–4004 (Adresboek/IR/Auth/PDP/PEP), 8181 (OPA) en voor de databases 5432, 5433, 5436 en 5437. Alle poorten zijn via `.env` aan te passen (zie INSTALL.md).
+Stop het andere proces of kies in `.env` een andere poort (zie [INSTALL.md](INSTALL.md)). De default-poorten zijn: 3002 (ZA), 3003 (BR), 3006 (LR), 3010 (Dev), 4000–4004 (Adresboek/IR/Auth/PDP/PEP), 8181 (OPA) en voor de databases 5432, 5433, 5436 en 5437.
 
 ### Container blijft *starting* hangen
 
@@ -45,8 +45,7 @@ platform: linux/amd64
 
 ### Token-aanvraag levert 401
 
-- Controleer `OWN_AGB` (env-var van het zorgaanbieder-portaal, via `ZA_AGB`): moet matchen met een adresboek-entry.
-- Auth-server is *niet* een echte VECOZO-instance; alleen geconfigureerde organisaties krijgen tokens.
+De client-id ontbreekt. Stuur hem mee in de header `x-client-id` of als `client_id` in de body. De autorisatieserver van de sandbox is geen echte VECOZO-omgeving: elke client-id en elk AGB krijgt een token. Een ongeldige scope of een ontbrekende `audience` geeft een 400.
 
 ### PEP geeft 401 *JWT ongeldig of ontbreekt* na het herbouwen van de auth-server
 
@@ -58,9 +57,10 @@ Zie je in de PEP-log toch herhaaldelijk `nID JWKS verificatie mislukt` met `inva
 docker compose restart pep pdp
 ```
 
-### PEP geeft 403 met *insufficient_scope*
+### PEP geeft 403
 
-- De OPA-policy weigert het verzoek. Check de policy:
+- *Request Does Not Match Scopes*: de scope in het token past niet bij het register of de notificatie die je aanroept.
+- *Policy: Access Denied*: de autorisatieregels weigeren het verzoek, bijvoorbeeld omdat de partij in het token niet betrokken is bij de cliënt. Bekijk het besluit:
   ```bash
   docker compose logs opa | tail -10
   docker compose logs pdp | tail -10
@@ -81,7 +81,7 @@ docker compose restart <portaal-naam>
 
 ### Scenario faalt op *token expired*
 
-Run het scenario opnieuw — tokens hebben standaard 5 minuten levensduur. Bij herhaald falen: check klok van de container (`docker compose exec <service> date`).
+Run het scenario opnieuw. Een token is standaard 5 seconden geldig, tenzij de aanvraag `expires_in` meestuurt (in seconden, hooguit 3600). Een token via *Token voor eigen queries* in het developer-portaal is een uur geldig. Bij herhaald falen: check klok van de container (`docker compose exec <service> date`).
 
 ## Database
 
@@ -119,7 +119,7 @@ docker compose restart <service>
 
 ### Hoog geheugengebruik
 
-Alle containers samen ~3–4 GB. Stop niet-gebruikte services:
+Alle containers samen gebruiken ruim 0,6 GB; houd 4 GB beschikbaar voor Docker. Stop niet-gebruikte services:
 
 ```bash
 docker compose stop <service>
@@ -127,4 +127,4 @@ docker compose stop <service>
 
 ## Hulp vragen
 
-- Issue openen: https://github.com/iStandaarden/iWlz-sandbox-netwerkmodel-pub/issues
+Stel een vraag, meld een bevinding of stel een verbetering voor: [maak een issue aan op GitHub](https://github.com/iStandaarden/iWlz-sandbox-netwerkmodel-pub/issues).
