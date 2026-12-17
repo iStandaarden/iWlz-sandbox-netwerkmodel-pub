@@ -11,7 +11,7 @@ Je kunt de sandbox op twee manieren gebruiken:
 
 ## 1. Opstarten
 
-Je hebt Docker Desktop (of Docker Engine met Compose v2) en Git nodig. Installatie per besturingssysteem staat in [INSTALL.md](INSTALL.md).
+Je hebt Docker Desktop (of Docker Engine met Compose v2) en Git nodig. Hoe je die per besturingssysteem installeert, staat in [Installatie](INSTALL.md).
 
 ```bash
 git clone https://github.com/iStandaarden/iWlz-sandbox-netwerkmodel-pub.git
@@ -50,7 +50,7 @@ Je krijgt twee sets fictieve cliënten:
 - **De casuïstiek**: 18 cliënten in 30 casussen, zoals directe opname, overbrugging met MPT, extra budget, afstel en deeltijdverblijf. Dit is de set waarmee je in het developer-portaal werkt.
 - **Zeven basiscliënten** (zoals Mevrouw De Vries) die ook in het zorgaanbieder-portaal staan.
 
-Opnieuw laden zet alles terug in de beginstand. **Testdata leegmaken** verwijdert alleen deze testcliënten. Zonder browser kan het ook met `scripts/seed-testdata.sh` (en `--reset` om leeg te maken). Meer over de cliënten: [seed/README.md](../seed/README.md).
+Opnieuw laden zet alles terug in de beginstand. **Testdata leegmaken** verwijdert alleen deze testcliënten. Zonder browser kan het ook met `scripts/seed-testdata.sh` (en `--reset` om leeg te maken). Meer over de cliënten: [Testdata](../seed/README.md).
 
 Let op: de testdata gaat rechtstreeks in de databases. Er worden bij het laden geen notificaties verstuurd.
 
@@ -67,7 +67,7 @@ Alleen nodig als je je eigen software wilt testen (stap 3). Aansluiten heeft twe
 
 Draait je software op dezelfde computer, gebruik dan gewoon `localhost`-adressen; de sandbox vertaalt die zelf.
 
-Een klein voorbeeld van software die dit doet (notificaties ontvangen, token aanvragen, raadplegen via de PEP) staat in [voorbeelden/leverancier](../voorbeelden/leverancier/README.md).
+Een klein voorbeeld van software die dit doet (notificaties ontvangen, token aanvragen, raadplegen via de PEP) staat in [Voorbeeld-leverancier](../voorbeelden/leverancier/README.md).
 
 Gebruik het AGB van de zorgaanbieder uit de casus die je speelt (bijvoorbeeld 09090001 voor casus 01A). De registers tonen de gegevens van een casus alleen aan dat AGB; met een ander AGB weigert de sandbox de test met een melding welk AGB je nodig hebt.
 
@@ -111,7 +111,7 @@ Een wijziging bij een bronhouder leidt tot notificaties naar de andere partijen.
 
 ## 6. Goed om te weten
 
-- **Wat de sandbox wel en niet nabootst.** De koppelvlakken (GraphQL-queries, notificaties, tokens, autorisatieregels) volgen de iStandaarden-specificaties. Welke versies dat zijn, staat onder [Gebaseerd op](../README.md#gebaseerd-op). Certificaten (mTLS) zijn optioneel ([INSTALL.md](INSTALL.md#mtls-testen-optioneel)); echte PKIoverheid-certificaten en het echte adresboek zijn er niet.
+- **Wat de sandbox wel en niet nabootst.** De koppelvlakken (GraphQL-queries, notificaties, tokens, autorisatieregels) volgen de iStandaarden-specificaties. Welke versies dat zijn, staat onder [Gebaseerd op](../README.md#gebaseerd-op). Certificaten (mTLS) zijn optioneel ([Installatie](INSTALL.md#mtls-testen-optioneel)); echte PKIoverheid-certificaten en het echte adresboek zijn er niet.
 - **Casuïstiek in het portaal en in de registers.** De casuïstiek staat op twee plekken: in de echte registers (na *Testdata laden*) en als voorbeelddata in het developer-portaal zelf. De Playground (*Via PEP*), de voorbeeldruns van de ketentest-reis en de losse situaties, en je eigen queries met een token gebruiken de echte registers. *Direct* gebruikt de voorbeelddata van het portaal. Het test-adresboek dat je downloadt in stap 1 wijst met *Via PEP* naar de echte registers en met *Direct* naar de voorbeelddata. De antwoorden zijn op enkele punten anders: het echte register past alle filters uit de query toe (ook die op geneste gegevens, en het filter op een lege einddatum: een beëindigde toewijzing komt dan niet terug), geeft lijsten soms in een andere volgorde terug en kent per zorgaanbieder een eigen cliënt-ID in het Leveringsregister.
 - **Je voortgang** (aangesloten AGB's, gespeelde reizen) blijft bewaard, ook na `docker compose down -v`: dat wist alleen de databases. Je aangesloten AGB's staan in `services/developer-portaal/data/`; verwijder ze via *Software aansluiten* → *Overzicht van je koppelingen*. Zolang een AGB geregistreerd is, gaan de notificaties ervoor naar jouw software. Gespeelde reizen bewaart je browser.
-- **Problemen?** Zie [TROUBLESHOOTING.md](TROUBLESHOOTING.md). Een veelvoorkomende oorzaak is een poort die al bezet is; alle poorten zijn aan te passen via `.env` (zie [INSTALL.md](INSTALL.md)).
+- **Problemen?** Zie [Troubleshooting](TROUBLESHOOTING.md). Een veelvoorkomende oorzaak is een poort die al bezet is; alle poorten zijn aan te passen via `.env` (zie [Installatie](INSTALL.md)).

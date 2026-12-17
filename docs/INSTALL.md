@@ -99,7 +99,7 @@ scripts/seed-testdata.sh            # laden (opnieuw laden zet alles terug in de
 scripts/seed-testdata.sh --reset    # alleen de testcliënten verwijderen
 ```
 
-Zie `seed/README.md` voor de cliënten en hun scenario's.
+Zie [Testdata](../seed/README.md) voor de cliënten en hun scenario's.
 
 ## Werkt alles? (optioneel)
 
@@ -153,4 +153,4 @@ docker compose up -d
 
 ## Veelvoorkomende problemen
 
-Zie `docs/TROUBLESHOOTING.md` voor concrete oplossingen.
+Zie [Troubleshooting](TROUBLESHOOTING.md) voor concrete oplossingen.

@@ -12,7 +12,7 @@ Een poort is al in gebruik door iets anders. Vind de boosdoener:
 lsof -i :<poort>
 ```
 
-Stop het andere proces of kies in `.env` een andere poort (zie [INSTALL.md](INSTALL.md)). De default-poorten zijn: 3002 (ZA), 3003 (BR), 3006 (LR), 3010 (Dev), 4000–4004 (Adresboek/IR/Auth/PDP/PEP), 8181 (OPA) en voor de databases 5432, 5433, 5436 en 5437.
+Stop het andere proces of kies in `.env` een andere poort (zie [Installatie](INSTALL.md)). De default-poorten zijn: 3002 (ZA), 3003 (BR), 3006 (LR), 3010 (Dev), 4000–4004 (Adresboek/IR/Auth/PDP/PEP), 8181 (OPA) en voor de databases 5432, 5433, 5436 en 5437.
 
 ### Container blijft *starting* hangen
 

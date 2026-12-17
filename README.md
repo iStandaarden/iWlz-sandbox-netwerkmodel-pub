@@ -65,14 +65,14 @@ Stoppen: `docker compose down` (data blijft bewaard) of `docker compose down -v`
 
 | Document | Inhoud |
 |---|---|
-| [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) | Walkthrough in een uur: één casus door de hele keten, van raadplegen en weigeren tot toewijzing en levering |
-| [docs/HANDLEIDING.md](docs/HANDLEIDING.md) | Gebruikershandleiding: opstarten, testdata, de drie stappen in het developer-portaal, hulpmiddelen |
-| [docs/INSTALL.md](docs/INSTALL.md) | Installatie per besturingssysteem, poorten, optionele mTLS |
-| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Oplossingen voor veelvoorkomende problemen |
-| [docs/OBSIDIAN.md](docs/OBSIDIAN.md) | De meegeleverde kopie van de specificaties lezen en doorzoeken met Obsidian |
-| [docs/COMPONENTEN.md](docs/COMPONENTEN.md) | Services, libraries en hun versies |
-| [seed/README.md](seed/README.md) | De fictieve cliënten en casussen in de testdata |
-| [voorbeelden/leverancier](voorbeelden/leverancier/README.md) | Voorbeeldscript van zorgaanbieder-software: notificaties ontvangen, token aanvragen, raadplegen via de PEP |
+| [Walkthrough](docs/WALKTHROUGH.md) | Walkthrough in een uur: één casus door de hele keten, van raadplegen en weigeren tot toewijzing en levering |
+| [Handleiding](docs/HANDLEIDING.md) | Gebruikershandleiding: opstarten, testdata, de drie stappen in het developer-portaal, hulpmiddelen |
+| [Installatie](docs/INSTALL.md) | Installatie per besturingssysteem, poorten, optionele mTLS |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Oplossingen voor veelvoorkomende problemen |
+| [Specificaties lezen met Obsidian](docs/OBSIDIAN.md) | De meegeleverde kopie van de specificaties lezen en doorzoeken met Obsidian |
+| [Componenten en versies](docs/COMPONENTEN.md) | Services, libraries en hun versies |
+| [Testdata](seed/README.md) | De fictieve cliënten en casussen in de testdata |
+| [Voorbeeld-leverancier](voorbeelden/leverancier/README.md) | Voorbeeldscript van zorgaanbieder-software: notificaties ontvangen, token aanvragen, raadplegen via de PEP |
 
 ## Adressen
 
@@ -82,7 +82,7 @@ Stoppen: `docker compose down` (data blijft bewaard) of `docker compose down -v`
 | Zorgaanbieder-portaal | http://localhost:3002 |
 | PEP (ingang van de registers: `/ir/graphql`, `/br/graphql`, `/lr/graphql`) | http://localhost:4004 |
 
-Alle poorten zijn aan te passen via `.env`; zie [docs/INSTALL.md](docs/INSTALL.md).
+Alle poorten zijn aan te passen via `.env`; zie [Installatie](docs/INSTALL.md).
 
 ## Vereisten
 

@@ -15,7 +15,7 @@ Wat het script doet:
 
 ## Gebruiken
 
-Je hebt Node.js 18 of nieuwer nodig, en een draaiende sandbox met testdata (zie [docs/HANDLEIDING.md](../../docs/HANDLEIDING.md)).
+Je hebt Node.js 18 of nieuwer nodig, en een draaiende sandbox met testdata (zie [Handleiding](../../docs/HANDLEIDING.md)).
 
 Het script is zelfstandig: het gebruikt geen npm-pakketten en geen andere bestanden uit de sandbox. Je kunt alleen [`sim-leverancier.js`](sim-leverancier.js) downloaden en het in een willekeurige map zetten, of [de code bekijken op GitHub](https://github.com/iStandaarden/iWlz-sandbox-netwerkmodel-pub/blob/main/voorbeelden/leverancier/sim-leverancier.js).
 
