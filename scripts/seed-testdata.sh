@@ -52,6 +52,13 @@ cd "$ROOT"
 # `vaststellingMoment: { eq: ... }`-filter nooit.
 SEED_MOMENT="$(date -u +%Y-%m-%dT%H:%M:%S).000Z"
 
+# Einddatum van de historische cliënt (basisset, cliënt 6): de laatste dag
+# van de vorige maand. Een vaste datum valt na verloop van tijd buiten de
+# inzagetermijn van de zorgaanbieder (BRA0002, BRA0004, BRA0005).
+# Eerst de macOS-variant van date, anders die van Linux.
+SEED_EINDDATUM="$(date -u -v1d -v-1d +%Y-%m-%d 2>/dev/null \
+  || date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m-%d)"
+
 for entry in $DATABASES; do
   IFS=: read -r naam service database gebruiker <<< "$entry"
 
@@ -71,7 +78,7 @@ for entry in $DATABASES; do
   fi
 
   if cat "${bestanden[@]}" | docker compose exec -T "$service" \
-       psql -q -X -v ON_ERROR_STOP=1 -v seed_moment="$SEED_MOMENT" --single-transaction -U "$gebruiker" -d "$database" >/dev/null; then
+       psql -q -X -v ON_ERROR_STOP=1 -v seed_moment="$SEED_MOMENT" -v seed_einddatum="$SEED_EINDDATUM" --single-transaction -U "$gebruiker" -d "$database" >/dev/null; then
     echo "✓ $naam ($MODE)"
   else
     echo "✗ $naam: fout bij laden, deze database is teruggerold." >&2

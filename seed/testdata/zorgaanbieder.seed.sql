@@ -811,17 +811,17 @@ INSERT INTO br_cache_client (client_id, bsn, leefeenheid, agb_code)
 
 -- ZA(12345678): br_cache_bemiddeling
 INSERT INTO br_cache_bemiddeling (bemiddeling_id, client_id, wlz_indicatie_id, verantwoordelijk_zorgkantoor, verantwoordelijkheid_ingangsdatum, verantwoordelijkheid_einddatum, agb_code)
-  VALUES ('a0000006-0021-4000-a000-000000000010', 'a0000006-0020-4000-a000-000000000010', 'a0000006-0002-4000-a000-000000000010', '5515', '2022-01-15', '2024-06-30', '12345678')
+  VALUES ('a0000006-0021-4000-a000-000000000010', 'a0000006-0020-4000-a000-000000000010', 'a0000006-0002-4000-a000-000000000010', '5515', '2022-01-15', :'seed_einddatum', '12345678')
   ON CONFLICT (bemiddeling_id, agb_code) DO NOTHING;
 
 -- ZA(12345678): br_cache_spec (primair)
 INSERT INTO br_cache_bemiddelingspecificatie (bemiddelingspecificatie_id, bemiddeling_id, leveringsvorm, zzp_code, instelling, uitvoerend_zorgkantoor, vaststelling_moment, toewijzing_ingangsdatum, soort_toewijzing, percentage, opname, toewijzing_einddatum, agb_code)
-  VALUES ('a0000006-0022-4000-a000-000000000010', 'a0000006-0021-4000-a000-000000000010', '4', '754', '12345678', '5515', :'seed_moment'::timestamptz, '2022-02-01', '1', 10000, '1', '2024-06-30', '12345678')
+  VALUES ('a0000006-0022-4000-a000-000000000010', 'a0000006-0021-4000-a000-000000000010', '4', '754', '12345678', '5515', :'seed_moment'::timestamptz, '2022-02-01', '1', 10000, '1', :'seed_einddatum', '12345678')
   ON CONFLICT (bemiddelingspecificatie_id, agb_code) DO NOTHING;
 
 -- ZA(12345678): br_cache_regiehouder
 INSERT INTO br_cache_regiehouder (regiehouder_id, bemiddeling_id, instelling, regierol, ingangsdatum, einddatum, agb_code)
-  VALUES ('a0000006-0025-4000-a000-000000000010', 'a0000006-0021-4000-a000-000000000010', '12345678', '2', '2022-02-01', '2024-06-30', '12345678')
+  VALUES ('a0000006-0025-4000-a000-000000000010', 'a0000006-0021-4000-a000-000000000010', '12345678', '2', '2022-02-01', :'seed_einddatum', '12345678')
   ON CONFLICT (regiehouder_id, agb_code) DO NOTHING;
 
 -- ZA(12345678): br_cache_contactgegevens (cliënt)
@@ -831,7 +831,7 @@ INSERT INTO br_cache_contactgegevens (contactgegevens_id, client_id, adressoort,
 
 -- ZA(12345678): indicatie_cache
 INSERT INTO indicatie_cache (wlz_indicatie_id, bsn, snapshot, agb_code)
-  VALUES ('a0000006-0002-4000-a000-000000000010', '999990068', '{"wlzindicatieID":"a0000006-0002-4000-a000-000000000010","bsn":"999990068","besluitnummer":406,"soortWlzindicatie":"1","afgiftedatum":"2022-01-15","ingangsdatum":"2022-02-01","einddatum":"2024-06-30","meerzorg":null,"initieelVerantwoordelijkZorgkantoor":"5515","vervaldatum":null,"commentaar":null,"client":{"clientID":"a0000006-0001-4000-a000-000000000010","bsn":"999990068","geheimeClient":"2","geboorteDatum":"1938-12-01","geboortedatumGebruik":null,"geslacht":"1","burgerlijkeStaat":null,"geslachtsnaam":"De Groot","voorvoegselGeslachtsnaam":null,"partnernaam":null,"voorvoegselPartnernaam":null,"voornamen":"Willem","roepnaam":"Wim","voorletters":null,"naamGebruik":"1","leefeenheid":"1","agbcodeHuisarts":null,"communicatieVorm":null,"taal":null,"commentaar":null,"contactPersoon":[],"contactGegevens":[{"contactGegevensID":"a0000006-0006-4000-a000-000000000010","adressoort":"01","straatnaam":"Postbus","huisnummer":383,"postcode":"8000 AJ","plaatsnaam":"Zwolle","landcode":"NL","ingangsdatum":"2022-02-01"}]},"grondslag":[{"grondslagID":"a0000006-0003-4000-a000-000000000010","grondslag":"02","volgorde":1}],"geindiceerdZorgzwaartepakket":[{"geindiceerdZorgzwaartepakketID":"a0000006-0004-4000-a000-000000000010","zzpCode":"754","ingangsdatum":"2022-02-01","einddatum":"2024-06-30","financiering":"1","voorkeurClient":null,"instellingVoorkeur":null,"commentaar":null}],"stoornis":[],"beperking":[],"stoornisScore":[],"beperkingScore":[],"wzd":null}', '12345678')
+  VALUES ('a0000006-0002-4000-a000-000000000010', '999990068', ('{"wlzindicatieID":"a0000006-0002-4000-a000-000000000010","bsn":"999990068","besluitnummer":406,"soortWlzindicatie":"1","afgiftedatum":"2022-01-15","ingangsdatum":"2022-02-01","einddatum":"' || :'seed_einddatum' || '","meerzorg":null,"initieelVerantwoordelijkZorgkantoor":"5515","vervaldatum":null,"commentaar":null,"client":{"clientID":"a0000006-0001-4000-a000-000000000010","bsn":"999990068","geheimeClient":"2","geboorteDatum":"1938-12-01","geboortedatumGebruik":null,"geslacht":"1","burgerlijkeStaat":null,"geslachtsnaam":"De Groot","voorvoegselGeslachtsnaam":null,"partnernaam":null,"voorvoegselPartnernaam":null,"voornamen":"Willem","roepnaam":"Wim","voorletters":null,"naamGebruik":"1","leefeenheid":"1","agbcodeHuisarts":null,"communicatieVorm":null,"taal":null,"commentaar":null,"contactPersoon":[],"contactGegevens":[{"contactGegevensID":"a0000006-0006-4000-a000-000000000010","adressoort":"01","straatnaam":"Postbus","huisnummer":383,"postcode":"8000 AJ","plaatsnaam":"Zwolle","landcode":"NL","ingangsdatum":"2022-02-01"}]},"grondslag":[{"grondslagID":"a0000006-0003-4000-a000-000000000010","grondslag":"02","volgorde":1}],"geindiceerdZorgzwaartepakket":[{"geindiceerdZorgzwaartepakketID":"a0000006-0004-4000-a000-000000000010","zzpCode":"754","ingangsdatum":"2022-02-01","einddatum":"' || :'seed_einddatum' || '","financiering":"1","voorkeurClient":null,"instellingVoorkeur":null,"commentaar":null}],"stoornis":[],"beperking":[],"stoornisScore":[],"beperkingScore":[],"wzd":null}')::jsonb, '12345678')
   ON CONFLICT (wlz_indicatie_id, agb_code) DO NOTHING;
 
 -- ZA(12345678): za_client LR "De heer De Groot"
@@ -846,10 +846,10 @@ INSERT INTO za_levering (za_levering_id, za_client_id, bemiddelingspecificatie_i
 
 -- ZA(12345678): za_leveringperiode (2022-02-15)
 INSERT INTO za_leveringperiode (za_leveringperiode_id, za_levering_id, ingangsdatum, vaststelling_moment, sleuteldatum, einddatum, beeindiging_reden, agb_code, sync_status, centrale_register_id)
-  VALUES ('a0000006-0052-4000-a000-000000000010', 'a0000006-0051-4000-a000-000000000010', '2022-02-15', :'seed_moment'::timestamptz, '2022-02-01', '2024-06-30', '19', '12345678', 'GESYNCHRONISEERD', 'a0000006-0042-4000-a000-000000000010')
+  VALUES ('a0000006-0052-4000-a000-000000000010', 'a0000006-0051-4000-a000-000000000010', '2022-02-15', :'seed_moment'::timestamptz, '2022-02-01', :'seed_einddatum', '19', '12345678', 'GESYNCHRONISEERD', 'a0000006-0042-4000-a000-000000000010')
   ON CONFLICT DO NOTHING;
 
--- Geen Afstel: de levering is gestart en per 2024-06-30 definitief beëindigd
+-- Geen Afstel: de levering is gestart en per de einddatum definitief beëindigd
 -- (reden 19, LRI0006). Een Afstel kan alleen als de levering niet (opnieuw)
 -- is gestart (LRI0008) en mag niet overlappen met een periode (LRG0002).
 

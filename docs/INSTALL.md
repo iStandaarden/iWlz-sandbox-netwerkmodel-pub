@@ -6,7 +6,7 @@ Lokale installatie van de iWlz Netwerkmodel sandbox. De omgeving draait volledig
 
 - **Docker Desktop** of **Docker Engine + Compose v2** (≥ 24.0)
 - **Git** (voor het klonen van de repository)
-- Optioneel: **Node.js 18 of nieuwer**, alleen voor de [voorbeeld-leverancier](../voorbeelden/leverancier/README.md) en de [ketencontrole](#werkt-alles-optioneel)
+- Optioneel: **[Node.js](#nodejs-installeren-optioneel) 18 of nieuwer**, alleen voor de [voorbeeld-leverancier](../voorbeelden/leverancier/README.md) en de [ketencontrole](#werkt-alles-optioneel)
 - **4 GB RAM** vrij voor Docker (de stack gebruikt ruim 0,6 GB)
 - **Vrije poorten**: 3002, 3003, 3006, 3010, 4000–4004, 8181, 5432, 5433, 5436, 5437
 
@@ -64,6 +64,37 @@ cd iWlz-sandbox-netwerkmodel-pub
 docker compose up -d
 ```
 
+## Node.js installeren (optioneel)
+
+De sandbox zelf draait zonder Node.js op je computer. Je hebt het alleen nodig voor de [voorbeeld-leverancier](../voorbeelden/leverancier/README.md) en de [ketencontrole](#werkt-alles-optioneel). Kijk eerst of je het al hebt:
+
+```bash
+node --version
+```
+
+Zie je `v18` of hoger, dan ben je klaar. Krijg je een lager nummer of `command not found`, installeer Node.js dan zo:
+
+**macOS**
+
+```bash
+brew install node
+```
+
+Gebruik je geen Homebrew, download dan het installatieprogramma (LTS-versie) van [nodejs.org](https://nodejs.org/en/download).
+
+**Linux (Ubuntu en Debian) en Windows (WSL2)**
+
+Voer dit op Windows uit in het Ubuntu-venster van WSL2, niet in PowerShell. Het pakket van Ubuntu of Debian zelf kan te oud zijn; daarom gebruik je hier de pakketbron van NodeSource:
+
+```bash
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+
+Voor andere Linux-distributies staan de opties op [nodejs.org](https://nodejs.org/en/download).
+
+Open daarna een nieuw terminalvenster en controleer het opnieuw met `node --version`. `npm install` is niet nodig: de scripts gebruiken geen extra pakketten.
+
 ## Eerste keer opstarten controleren
 
 ```bash
@@ -103,7 +134,7 @@ Zie [Testdata](../seed/README.md) voor de cliënten en hun scenario's.
 
 ## Werkt alles? (optioneel)
 
-Of de testdata is geladen, zie je aan de tellingen op *Aan de slag*. Wil je weten of de hele keten werkt, met notificaties, tokens en de PEP, draai dan de ketencontrole. Je hebt er Node.js voor nodig.
+Of de testdata is geladen, zie je aan de tellingen op *Aan de slag*. Wil je weten of de hele keten werkt, met notificaties, tokens en de PEP, draai dan de ketencontrole. Je hebt er [Node.js](#nodejs-installeren-optioneel) voor nodig.
 
 ```bash
 node scripts/ketencontrole.js

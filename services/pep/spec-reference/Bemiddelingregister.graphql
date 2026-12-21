@@ -48,10 +48,15 @@ type Query {
 type Client
   @authz(rules: ["BRA0001", "BRA0006", "BRA0010"])
 {
+  # Via de cliënt terug naar bemiddelingen zou ook andere bemiddelingen dan die
+  # van de opgevraagde toewijzing vrijgeven. Geen enkele query-template gebruikt
+  # deze relatie. BRA0000 bestaat niet, dus OPA weigert altijd (UNKNOWN_RULE).
+  # Niet leeg laten: een veld zonder regels slaat de PEP over.
   bemiddeling(
     where: BemiddelingFilterInput
     order: [BemiddelingSortInput]
   ): [Bemiddeling!]!
+    @authz(rules: ["BRA0000"])
   contactpersoon(
     where: ContactpersoonFilterInput
     order: [ContactpersoonSortInput!]
@@ -86,8 +91,11 @@ type Bemiddeling
     where: BemiddelingspecificatieFilterInput
     order: [BemiddelingspecificatieSortInput!]
   ): [Bemiddelingspecificatie!]
+    # Andere toewijzingen bij dezelfde bemiddeling: alleen BRA0002 (zorgaanbieder)
+    # en BRA0007 (zorgkantoor), met overlapfilter en toegangstermijn. BRA0001 en
+    # BRA0006 gaan over de eigen toewijzing en horen hier dus niet.
     # BRA0014 (QBR-0011-CIZ): de relatie, zodat het CIZ uitvoerendZorgkantoor bereikt.
-    @authz(rules: ["BRA0001", "BRA0002", "BRA0006", "BRA0007", "BRA0010", "BRA0014"])
+    @authz(rules: ["BRA0002", "BRA0007", "BRA0010", "BRA0014"])
   regiehouder(
     where: RegiehouderFilterInput
     order: [RegiehouderSortInput!]

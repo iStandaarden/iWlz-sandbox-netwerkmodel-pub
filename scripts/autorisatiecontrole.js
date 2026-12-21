@@ -206,6 +206,9 @@ async function specVars(s) {
 // Elk geval: { soort, register, query, afzender, doel, vars, verwacht } met
 // verwacht 'data' | '403' | 'geen'.
 
+// Betrokken partij die via haar eigen toewijzing andere toewijzingen opvraagt,
+// zonder het overlapfilter van BRA0002/BRA0007.
+const anderen = (veld) => `query($id: UUID!, $wie: String!) { bemiddelingspecificatie(where: { bemiddelingspecificatieID: { eq: $id } ${veld}: { eq: $wie } }) { bemiddelingspecificatieID bemiddeling { bemiddelingspecificatie { bemiddelingspecificatieID instelling } } } }`;
 const ZA_SPEC_KERN = 'query($id: UUID!) { bemiddelingspecificatie(where: { bemiddelingspecificatieID: { eq: $id } }) { bemiddelingspecificatieID } }';
 
 async function gevallen({ specOphalen } = {}) {
@@ -227,6 +230,9 @@ async function gevallen({ specOphalen } = {}) {
   }
   add(['BRA0001', 'BRA0002', 'BRA0004', 'BRA0005'], { soort: 'ontbreekt (instelling)', register: 'br', query: ZA_SPEC_KERN,
     afzender: open.instelling, doel: open.uitvoerend_zorgkantoor, vars: { id: open.bemiddelingspecificatie_id }, verwacht: '403' });
+
+  add(['BRA0002'], { soort: 'andere toewijzingen zonder overlapfilter', register: 'br', query: anderen('instelling'),
+    afzender: open.instelling, doel: open.uitvoerend_zorgkantoor, vars: { id: open.bemiddelingspecificatie_id, wie: open.instelling }, verwacht: '403' });
 
   // ── BR, regiehouder (BRA0012): instelling = agb uit het token
   const rh = kies('regiehouder met een niet-betrokken aanbieder', M.br.regiehouder,
@@ -255,6 +261,10 @@ async function gevallen({ specOphalen } = {}) {
   }
   add(['BRA0006', 'BRA0007', 'BRA0008', 'BRA0009'], { soort: 'ontbreekt (uitvoerendZorgkantoor)', register: 'br', query: ZA_SPEC_KERN,
     afzender: open.uitvoerend_zorgkantoor, doel: open.uitvoerend_zorgkantoor, vars: { id: open.bemiddelingspecificatie_id }, verwacht: '403' });
+
+  add(['BRA0007'], { soort: 'andere toewijzingen zonder overlapfilter', register: 'br', query: anderen('uitvoerendZorgkantoor'),
+    afzender: open.uitvoerend_zorgkantoor, doel: open.uitvoerend_zorgkantoor,
+    vars: { id: open.bemiddelingspecificatie_id, wie: open.uitvoerend_zorgkantoor }, verwacht: '403' });
 
   // ── BR, nieuw verantwoordelijk zorgkantoor (BRA0010/0013): verantwoordelijkZorgkantoor = uzovi
   const od = kies('overdracht', M.br.overdracht || [], () => true);

@@ -233,16 +233,16 @@ INSERT INTO client (client_id, bsn, leefeenheid, uzovi)
 
 -- BR: Bemiddeling
 INSERT INTO bemiddeling (bemiddeling_id, client_id, wlz_indicatie_id, verantwoordelijk_zorgkantoor, verantwoordelijkheid_ingangsdatum, verantwoordelijkheid_einddatum)
-  VALUES ('a0000006-0021-4000-a000-000000000010', 'a0000006-0020-4000-a000-000000000010', 'a0000006-0002-4000-a000-000000000010', '5515', '2022-01-15', '2024-06-30')
+  VALUES ('a0000006-0021-4000-a000-000000000010', 'a0000006-0020-4000-a000-000000000010', 'a0000006-0002-4000-a000-000000000010', '5515', '2022-01-15', :'seed_einddatum')
   ON CONFLICT DO NOTHING;
 
 -- BR: Bemiddelingspecificatie (Verblijf, 100%, 12345678)
 INSERT INTO bemiddelingspecificatie (bemiddelingspecificatie_id, bemiddeling_id, leveringsvorm, zzp_code, toewijzing_ingangsdatum, instelling, uitvoerend_zorgkantoor, vaststelling_moment, percentage, opname, soort_toewijzing, toewijzing_einddatum)
-  VALUES ('a0000006-0022-4000-a000-000000000010', 'a0000006-0021-4000-a000-000000000010', '4', '754', '2022-02-01', '12345678', '5515', :'seed_moment'::timestamptz, 10000, '1', '1', '2024-06-30');
+  VALUES ('a0000006-0022-4000-a000-000000000010', 'a0000006-0021-4000-a000-000000000010', '4', '754', '2022-02-01', '12345678', '5515', :'seed_moment'::timestamptz, 10000, '1', '1', :'seed_einddatum');
 
 -- BR: Regiehouder (12345678, DH)
 INSERT INTO regiehouder (regiehouder_id, bemiddeling_id, instelling, regierol, ingangsdatum, einddatum)
-  VALUES ('a0000006-0025-4000-a000-000000000010', 'a0000006-0021-4000-a000-000000000010', '12345678', '2', '2022-02-01', '2024-06-30');
+  VALUES ('a0000006-0025-4000-a000-000000000010', 'a0000006-0021-4000-a000-000000000010', '12345678', '2', '2022-02-01', :'seed_einddatum');
 
 -- BR: Contactgegevens cliënt (8000 AJ)
 INSERT INTO contactgegevens (contactgegevens_id, client_id, adressoort, straatnaam, huisnummer, postcode, plaatsnaam, land, telefoonnummer_01, ingangsdatum)

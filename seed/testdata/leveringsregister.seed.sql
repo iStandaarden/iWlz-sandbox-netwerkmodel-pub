@@ -183,10 +183,10 @@ INSERT INTO levering (levering_id, client_id, bemiddelingspecificatie_id, agb_co
 
 -- LR: Leveringperiode (2022-02-15)
 INSERT INTO leveringperiode (leveringperiode_id, levering_id, ingangsdatum, vaststelling_moment, sleuteldatum, einddatum, beeindiging_reden, agb_code)
-  VALUES ('a0000006-0042-4000-a000-000000000010', 'a0000006-0041-4000-a000-000000000010', '2022-02-15', :'seed_moment'::timestamptz, '2022-02-01', '2024-06-30', '19', '12345678')
+  VALUES ('a0000006-0042-4000-a000-000000000010', 'a0000006-0041-4000-a000-000000000010', '2022-02-15', :'seed_moment'::timestamptz, '2022-02-01', :'seed_einddatum', '19', '12345678')
   ON CONFLICT DO NOTHING;
 
--- Geen Afstel: de levering is gestart en per 2024-06-30 definitief beëindigd
+-- Geen Afstel: de levering is gestart en per de einddatum definitief beëindigd
 -- (reden 19, LRI0006). Een Afstel kan alleen als de levering niet (opnieuw)
 -- is gestart (LRI0008) en mag niet overlappen met een periode (LRG0002).
 

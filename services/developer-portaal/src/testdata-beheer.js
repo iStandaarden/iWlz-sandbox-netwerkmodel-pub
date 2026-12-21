@@ -60,9 +60,19 @@ function bestandenVoor(naam, modus, dir = TESTDATA_DIR) {
   return lijst;
 }
 
-// psql-variabele :'seed_moment' (zie seed-testdata.sh) als letterlijke waarde.
-function vulSeedMoment(sql, moment) {
-  return sql.replace(/:'seed_moment'/g, `'${moment}'`);
+// Einddatum van de historische cliënt (basisset, cliënt 6): de laatste dag
+// van de maand vóór het laadmoment. Een vaste datum valt na verloop van tijd
+// buiten de inzagetermijn van de zorgaanbieder (BRA0002, BRA0004, BRA0005).
+function seedEinddatum(moment) {
+  const d = new Date(moment);
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 0)).toISOString().slice(0, 10);
+}
+
+// psql-variabelen :'seed_moment' en :'seed_einddatum' (zie seed-testdata.sh)
+// als letterlijke waarde.
+function vulSeedVariabelen(sql, moment) {
+  return sql.replace(/:'seed_moment'/g, `'${moment}'`)
+    .replace(/:'seed_einddatum'/g, `'${seedEinddatum(moment)}'`);
 }
 
 function seedMomentNu(nu = new Date()) {
@@ -92,7 +102,7 @@ function maakBeheer({ Client = require('pg').Client, dir = TESTDATA_DIR, env = p
           await metClient(d, async c => {
             await c.query('BEGIN');
             try {
-              await c.query(vulSeedMoment(sql, moment));
+              await c.query(vulSeedVariabelen(sql, moment));
               await c.query('COMMIT');
             } catch (err) {
               await c.query('ROLLBACK').catch(() => {});
@@ -148,4 +158,4 @@ function maakBeheer({ Client = require('pg').Client, dir = TESTDATA_DIR, env = p
   return { laden: () => voerUit('laden'), leegmaken: () => voerUit('leegmaken'), status, casuistiekGeladen };
 }
 
-module.exports = { maakBeheer, _internal: { DATABASES, casusBsns, bestandenVoor, vulSeedMoment, seedMomentNu, verbindingVoor } };
+module.exports = { maakBeheer, _internal: { DATABASES, casusBsns, bestandenVoor, vulSeedVariabelen, seedEinddatum, seedMomentNu, verbindingVoor } };

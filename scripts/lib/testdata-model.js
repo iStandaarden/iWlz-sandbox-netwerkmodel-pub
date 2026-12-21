@@ -6,7 +6,8 @@
 // en geeft per register de rijen per tabel: { br: { bemiddeling: [...] }, ... }.
 // Waarden zijn strings (zonder aanhalingstekens) of null. Waarden die pas
 // bij het laden ontstaan (:'seed_moment') zijn hier onbekend: haal die op
-// uit het register zelf.
+// uit het register zelf. Uitzondering: :'seed_einddatum' wordt berekend zoals
+// bij het laden, omdat een onbekende einddatum op een lopend record lijkt.
 //
 // Gebruikt door scripts/autorisatiecontrole.js om testgevallen te kiezen
 // op eigenschappen (wie is betrokken) in plaats van op vaste ID's.
@@ -35,8 +36,15 @@ function splitsWaarden(s) {
   return uit;
 }
 
+// Laatste dag van de vorige maand (UTC), als seedEinddatum in testdata-beheer.js.
+// Is de testdata in een eerdere maand geladen, dan wijkt dit af van het register.
+function seedEinddatum(nu = new Date()) {
+  return new Date(Date.UTC(nu.getUTCFullYear(), nu.getUTCMonth(), 0)).toISOString().slice(0, 10);
+}
+
 function waarde(ruw) {
   if (/^null$/i.test(ruw)) return null;
+  if (ruw === ":'seed_einddatum'") return seedEinddatum();
   const m = ruw.match(/^'((?:[^']|'')*)'(?:::\w+)?$/);
   if (m) return m[1].replace(/''/g, "'");
   if (/^:'\w+'/.test(ruw)) return undefined;       // psql-variabele, bekend na laden

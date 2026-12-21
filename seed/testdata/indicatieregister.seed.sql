@@ -256,7 +256,7 @@ INSERT INTO client (client_id, bsn, geslacht, geslachtsnaam, voornamen, roepnaam
 
 -- IR: WlzIndicatie (besluit 406)
 INSERT INTO wlz_indicatie (wlz_indicatie_id, client_id, bsn, besluitnummer, soort_wlz_indicatie, afgiftedatum, ingangsdatum, einddatum, initieel_verantwoordelijk_zorgkantoor)
-  VALUES ('a0000006-0002-4000-a000-000000000010', 'a0000006-0001-4000-a000-000000000010', '999990068', 406, '1', '2022-01-15', '2022-02-01', '2024-06-30', '5515')
+  VALUES ('a0000006-0002-4000-a000-000000000010', 'a0000006-0001-4000-a000-000000000010', '999990068', 406, '1', '2022-01-15', '2022-02-01', :'seed_einddatum', '5515')
   ON CONFLICT (client_id, besluitnummer) DO NOTHING;
 
 -- IR: Grondslag 02 (Psychogeriatrisch)
@@ -266,7 +266,7 @@ INSERT INTO grondslag (grondslag_id, wlz_indicatie_id, grondslag, volgorde)
 
 -- IR: ZZP 754 (5VV)
 INSERT INTO geindiceerd_zorgzwaartepakket (geindiceerd_zzp_id, wlz_indicatie_id, zzp_code, ingangsdatum, financiering, einddatum)
-  VALUES ('a0000006-0004-4000-a000-000000000010', 'a0000006-0002-4000-a000-000000000010', '754', '2022-02-01', '1', '2024-06-30')
+  VALUES ('a0000006-0004-4000-a000-000000000010', 'a0000006-0002-4000-a000-000000000010', '754', '2022-02-01', '1', :'seed_einddatum')
   ON CONFLICT DO NOTHING;
 
 -- IR: Contactgegevens (client)
