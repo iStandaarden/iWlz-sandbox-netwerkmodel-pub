@@ -1,7 +1,7 @@
 ---
 type: erd
 model: bemiddelingsregister-1.1
-titel: Entiteit-relatiediagram bemiddelingsregister-1.1
+titel: Entiteit-relatiediagram Bemiddelingsregister 1.1
 aantal-klassen: 8
 aantal-relaties: 9
 bron-opgehaald: "2026-12-22"
@@ -17,7 +17,7 @@ actieve-tegenhanger: "[[bemiddelingsregister-1/README]]"
 > Dit artefact hoort bij **Bemiddelingsregister 1.1** — nog niet in productie. Actieve versie: **[[bemiddelingsregister-1/README|Bemiddelingsregister 1]]**.
 > Upstream-status laatst gecontroleerd: 2026-12-22.
 
-# bemiddelingsregister-1.1 — ERD
+# Bemiddelingsregister 1.1 — ERD
 
 ## Mermaid (afgeleid uit klasse-attributen)
 

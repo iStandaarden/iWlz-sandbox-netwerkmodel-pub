@@ -440,7 +440,7 @@ Auto-gegenereerd uit `_manifest.json`. Voor toelichting: [[README]].
 - [[UCBR-0011]]
 - [[UCBR-0011-toegangscontrole]]
 
-## bemiddelingsregister-1.1
+## Bemiddelingsregister 1.1 (toekomstig)
 
 ### Regels (188)
 

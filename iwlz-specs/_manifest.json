@@ -2512,7 +2512,7 @@
       "content-hash": "sha256:a485c20963b855389f2002c2e928e2f7ce5f5cbf152b9160a2e9205bb8d02989",
       "opgehaald": "2026-12-22T00:00:00.000Z"
     },
-    "gerenderd-hash": "sha256:066e021e769a533ae14d50f76cabe0178b1406d8b5e23819471aabff28fb4df6"
+    "gerenderd-hash": "sha256:b7290c6e391dcf84b98c92fce36233ce3ed38712bd5f82f7433776361e6702a5"
   },
   "iwlz-specs/bemiddelingsregister-1.1/graphql/notificaties/GEWIJZIGDE_BEMIDDELINGSPECIFICATIE_ZORGAANBIEDER.md": {
     "naam": "GEWIJZIGDE_BEMIDDELINGSPECIFICATIE_ZORGAANBIEDER",
@@ -17378,7 +17378,7 @@
       "content-hash": "sha256:695add7993076b2ee6514dc6c38d1803e8efdacf1292011c74d75297220b6806",
       "opgehaald": "2026-12-22T00:00:00.000Z"
     },
-    "gerenderd-hash": "sha256:91f70e1d287258342cd968f42459abbc7dfef180ca35f6a2539e5d53bd965b69"
+    "gerenderd-hash": "sha256:24b3726df348673361a5fc724cb55dbd39e5b8fa90a9d13fbad8d30741deb3b0"
   },
   "iwlz-specs/indicatieregister-3/graphql/notificaties/GEWIJZIGDE_INDICATIE_ZORGKANTOOR.md": {
     "naam": "GEWIJZIGDE_INDICATIE_ZORGKANTOOR",

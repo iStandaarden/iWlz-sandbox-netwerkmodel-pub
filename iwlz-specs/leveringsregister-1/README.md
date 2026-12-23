@@ -1,6 +1,6 @@
 # Leveringsregister 1
 
-Productset: `leveringsregister-1` — gegenereerd door `scripts/specs/refresh.js` uit `_raw/informatiemodel/leveringsregister-1/` (gecrawlt van informatiemodel.istandaarden.nl) en `_raw/github/...` (live git clone van iStandaarden repos). Zie [[../README|vault-overzicht]].
+Productset: `leveringsregister-1`. Opgehaald van informatiemodel.istandaarden.nl en de GitHub-repo's van iStandaarden, in de versies onder *Gebaseerd op* in de README van de sandbox. Zie [[../README|vault-overzicht]].
 
 ## Statistieken
 
