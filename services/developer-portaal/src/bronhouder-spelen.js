@@ -254,7 +254,7 @@ function maakBronhouder({ env = process.env, fetchImpl = fetch, schakelaar = sta
 
     async 'zk/toewijzing'(a, b) {
       eisBemiddeling(a);
-      eis(AGB_RX.test(b.instelling || ''), '`instelling` moet een AGB-code van 8 cijfers zijn');
+      eis(AGB_RX.test(b.instelling || ''), 'AGB zorgaanbieder moet een AGB-code van 8 cijfers zijn');
       eis(CODES.leveringsvorm.includes(b.leveringsvorm), '`leveringsvorm` moet een waarde uit COD578 zijn');
       eis(/^\d{3}$/.test(b.zzpCode || ''), '`zzpCode` moet een zorgprofiel van 3 cijfers zijn (COD163)');
       eis(CODES.soortToewijzing.includes(b.soortToewijzing), '`soortToewijzing` moet een waarde uit COD165 zijn');
@@ -321,7 +321,7 @@ function maakBronhouder({ env = process.env, fetchImpl = fetch, schakelaar = sta
 
     async 'zk/regiehouder'(a, b) {
       eisBemiddeling(a);
-      eis(AGB_RX.test(b.instelling || ''), '`instelling` moet een AGB-code van 8 cijfers zijn');
+      eis(AGB_RX.test(b.instelling || ''), 'AGB zorgaanbieder moet een AGB-code van 8 cijfers zijn');
       eis(CODES.regierol.includes(b.regierol), '`regierol` moet een waarde uit COD1004 zijn');
       eis(DATUM_RX.test(b.ingangsdatum || ''), '`ingangsdatum` moet een datum (JJJJ-MM-DD) zijn');
       await schakelBetrokkenen(a, b.instelling);

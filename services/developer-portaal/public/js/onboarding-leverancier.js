@@ -1075,6 +1075,8 @@
         const actueel = await _haalLrSwitchStand();
         _renderLrSwitchUi(actueel);
       }
+      // Met LR uit is een LR-adres niet nodig: het zijbalk-vinkje telt dan anders.
+      if (window.LeanVinkje) window.LeanVinkje.actualiseer();
       // ITEM-0159 AC-12 , LR-switch triggert BEWUST GEEN her-download-
       // melding: het downloadbare adresboek wijzigt niet door deze
       // schakelaar.

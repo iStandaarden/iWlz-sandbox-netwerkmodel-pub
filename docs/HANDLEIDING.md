@@ -83,7 +83,7 @@ Twee schakelaars bovenaan maken het oefenen makkelijker:
 
 ### Stap 3 · Zelf testen
 
-- **Ketentest-reis**: speel een hele casus af als één cliënt-reis, met de notificaties en raadplegingen die daarbij horen. Laad eerst de testdata (hoofdstuk 2); zonder testdata start de reis niet. Kies een reis en klik op **Start ketentest**. Jouw software speelt de zorgaanbieder uit de casus; de sandbox gebruikt het AGB van die zorgaanbieder om de notificaties af te leveren. Wil je dat jouw software ze ontvangt, registreer dat AGB dan eerst in stap 1. Zonder registratie loopt de reis ook, maar dan zonder jouw software. Afgeronde reizen staan onder *Eerdere reizen*.
+- **Ketentest-reis**: speel een hele casus af als één cliënt-reis, met de notificaties en raadplegingen die daarbij horen. Laad eerst de testdata (hoofdstuk 2); zonder testdata start de reis niet. Kies een reis en klik op **Start ketentest**. Jouw software speelt de zorgaanbieder uit de casus; de sandbox gebruikt het AGB van die zorgaanbieder om de notificaties af te leveren. Registreer dat AGB daarom eerst in stap 1. Zonder registratie start de reis niet. Afgeronde reizen staan onder *Eerdere reizen*.
 - **Bronhouder spelen**: speel zelf het zorgkantoor of het CIZ. Kies een casus en een wijziging: als zorgkantoor een toewijzing toevoegen, wijzigen, beëindigen of verwijderen, of een regiehouder vastleggen; als CIZ een nieuw indicatiebesluit vastleggen (bijvoorbeeld een herindicatie) of een indicatie laten vervallen. Bij een nieuw besluit kun je de eerdere besluiten meteen laten vervallen, per de dag vóór de ingangsdatum van het nieuwe besluit (IRI0009). Na een nieuw besluit kies je bij *Indicatie* op welk besluit je werkt; als zorgkantoor maak je dan eerst de bemiddeling aan en wijs je daarna toe. Zo speel je de hele keten: CIZ geeft een besluit, het zorgkantoor wijst toe, de zorgaanbieder krijgt de notificatie. Het register legt de wijziging vast en stuurt zelf de notificaties, net als in het echte netwerk. Heb je het AGB van de zorgaanbieder in stap 1 geregistreerd, dan ontvangt jouw software die notificaties en kun je daarna zelf raadplegen. Laad eerst de testdata (hoofdstuk 2).
 - **Losse situatie testen**: test één situatie uit een casus. Links staat de voorbeeldrun (hoe het hoort), rechts wat jouw software deed. De voorbeeldrun werkt ook zonder aangesloten software. Met *Via PEP* raadpleegt de voorbeeldrun de echte registers (laad dus eerst de testdata); met *Direct* de voorbeelddata van het portaal.
 
@@ -98,7 +98,7 @@ Twee schakelaars bovenaan maken het oefenen makkelijker:
 
   De PEP-paden zijn `/ir/graphql`, `/br/graphql` en `/lr/graphql`.
 
-- **Live Inspector**: volgt een verzoek door de keten (aanroeper, PEP, PDP, OPA, register) op een kaart. Zet **Live** aan, voer een query uit (bijvoorbeeld in de Playground) en kies daarna de trace. Met *Replay* speel je hem stap voor stap af.
+- **Live Inspector**: volgt een verzoek door de keten (aanroeper, PEP, PDP, OPA, register) op een kaart. Open hem in een apart venster of tabblad, want hij volgt alleen zolang de pagina openstaat. Zet **Live** aan, voer in het andere venster een query uit (bijvoorbeeld in de Playground) en kies daarna de trace. Met *Replay* speel je hem stap voor stap af.
 
 ## 5. De bronhouders
 

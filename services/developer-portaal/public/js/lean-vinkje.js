@@ -64,27 +64,47 @@ function isLeverancierEndpoint(url) {
 
 /**
  * Filter en tel AGB-overzicht-entries die een VOLLEDIGE leverancier-
- * aansluiting zijn. De pagina "Software aansluiten" eist bewust TWEE
- * adressen: een notificatie-endpoint (waar de sandbox de leverancier
+ * aansluiting zijn. Staat de schakelaar *Leveringsregister* uit, dan volstaat
+ * het notificatie-endpoint: de LR-stappen worden dan overgeslagen en een
+ * LR-adres is niet nodig. Staat hij aan, dan zijn er TWEE adressen nodig: een notificatie-endpoint (waar de sandbox de leverancier
  * notificeert) én een LR-raadpleegadres (de leverancier is bronhouder van
- * het Leveringsregister en beantwoordt raadpleegvragen). Een AGB telt dus
+ * het Leveringsregister en beantwoordt raadpleegvragen). Een AGB telt dan
  * pas als aangesloten wanneer BEIDE endpoints naar een echte leverancier
  * wijzen. Zo blijft de teller consistent met de "Notificatie ✓ · LR ✓"-
  * indicator in de onboarding-tabel: een rij met "LR —" telt niet mee.
  *
  * @param {Array<{externNotificatieEndpoint?:string|null, externRegisterEndpoint?:string|null}>} agbs
+ * @param {boolean} [lrAan=true] — stand van de schakelaar *Leveringsregister*
  * @returns {number}
  */
-function telLeverancierAgbs(agbs) {
+function telLeverancierAgbs(agbs, lrAan = true) {
   if (!Array.isArray(agbs)) return 0;
   let n = 0;
   for (const a of agbs) {
     if (!a) continue;
     if (!isLeverancierEndpoint(a.externNotificatieEndpoint)) continue;
-    if (!isLeverancierEndpoint(a.externRegisterEndpoint)) continue;
+    if (lrAan && !isLeverancierEndpoint(a.externRegisterEndpoint)) continue;
     n++;
   }
   return n;
+}
+
+/**
+ * Lees de stand van de schakelaar *Leveringsregister*. Bij een fout `true`:
+ * dan geldt de strenge telling en verschijnt er nooit onterecht een vinkje.
+ *
+ * @param {Function} [fetchFn]  — optioneel; test-injectie voor `fetch`
+ * @returns {Promise<boolean>}
+ */
+async function haalLrAan(fetchFn) {
+  try {
+    const r = await (fetchFn || fetch)('/api/modus/lr-switch', { headers: { Accept: 'application/json' } });
+    if (!r || !r.ok) return true;
+    const j = await r.json();
+    return !(j && j.lrAan === false);
+  } catch {
+    return true;
+  }
 }
 
 /**
@@ -109,7 +129,7 @@ async function actualiseerLeanVinkje(fetchFn) {
       return;
     }
     const j = await r.json();
-    const n = telLeverancierAgbs(j && j.agbs);
+    const n = telLeverancierAgbs(j && j.agbs, await haalLrAan(doFetch));
     vink.hidden = n === 0;
   } catch {
     vink.hidden = true;
@@ -121,6 +141,7 @@ if (typeof window !== 'undefined') {
   window.LeanVinkje = {
     isLeverancierEndpoint,
     telLeverancierAgbs,
+    haalLrAan,
     actualiseer: actualiseerLeanVinkje,
     SANDBOX_INTERNE_HOSTS,
   };
@@ -131,6 +152,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     isLeverancierEndpoint,
     telLeverancierAgbs,
+    haalLrAan,
     actualiseerLeanVinkje,
     SANDBOX_INTERNE_HOSTS,
   };

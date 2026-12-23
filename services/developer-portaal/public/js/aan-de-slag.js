@@ -34,9 +34,9 @@ const _LeanVinkje = (typeof module !== 'undefined' && module.exports)
   ? require('./lean-vinkje')
   : ((typeof window !== 'undefined' && window.LeanVinkje) ? window.LeanVinkje : null);
 
-function _telLeverancierAgbs(agbs) {
+function _telLeverancierAgbs(agbs, lrAan) {
   if (_LeanVinkje && typeof _LeanVinkje.telLeverancierAgbs === 'function') {
-    return _LeanVinkje.telLeverancierAgbs(agbs);
+    return _LeanVinkje.telLeverancierAgbs(agbs, lrAan);
   }
   // Fallback zonder module — telt niets. Dit pad zou niet voor mogen
   // komen; lean-vinkje.js hoort altijd geladen te zijn.
@@ -54,8 +54,8 @@ function _telLeverancierAgbs(agbs) {
 // vroegere ITEM-0086 ref-ZA-registraties valselijk "afgerond" tonen.
 // Zie ticket ITEM-0150 herwerk-ronde sectie 5 punt (b).
 
-function statusStation1(agbs) {
-  const aangesloten = _telLeverancierAgbs(agbs);
+function statusStation1(agbs, lrAan) {
+  const aangesloten = _telLeverancierAgbs(agbs, lrAan);
   if (aangesloten === 0) {
     return { tekst: 'Nog niet gestart', afgerond: false };
   }
@@ -334,7 +334,8 @@ async function init_aan_de_slag() {
     const r = await fetch('/api/modus/overzicht', { headers: { Accept: 'application/json' } });
     if (r.ok) {
       const j = await r.json();
-      toonStationStatus(scope, 1, statusStation1(j.agbs || []));
+      const lrAan = _LeanVinkje ? await _LeanVinkje.haalLrAan() : true;
+      toonStationStatus(scope, 1, statusStation1(j.agbs || [], lrAan));
     } else {
       toonStationStatus(scope, 1, statusStation1([]));
     }

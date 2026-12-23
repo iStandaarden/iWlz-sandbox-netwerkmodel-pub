@@ -333,18 +333,20 @@ function wieHandeltAfleiding(situatie) {
 
 /**
  * ITEM-0153 fase A AC-A11 — leid de tegel-status af (visuele klasse).
- * Vier retourwaarden:
+ * Retourwaarden:
  *   'slot'                 — positie === 'toekomst' → vergrendeld
  *   'wacht-op-leverancier' — actief + wacht-op-leverancier-snapshot
  *   'bezig'                — actief zonder wacht (sandbox verwerkt)
- *   'geslaagd'             — afgerond (pass/fail-nuance in het paneel)
+ *   'overgeslagen'         — afgerond, resultaat.status === 'overgeslagen'
+ *   'afgekeurd' | 'niet-ontvangen' | 'inhoud-overtreden' — afgerond en mislukt
+ *   'geslaagd'             — afgerond en geslaagd
  *
  * PURE functie zonder DOM.
  *
  * @param {'afgerond'|'actief'|'toekomst'} positie
  * @param {object|null} resultaat — resultaten[i] uit /api/reis/status
  * @param {boolean} wachtOpLeverancier — snapshot.status === 'wacht-op-leverancier'
- * @returns {'geslaagd'|'bezig'|'wacht-op-leverancier'|'slot'}
+ * @returns {'geslaagd'|'overgeslagen'|'afgekeurd'|'niet-ontvangen'|'inhoud-overtreden'|'bezig'|'wacht-op-leverancier'|'slot'}
  */
 function tegelStatusAfleiding(positie, resultaat, wachtOpLeverancier) {
   if (positie === 'toekomst') return 'slot';
@@ -352,9 +354,23 @@ function tegelStatusAfleiding(positie, resultaat, wachtOpLeverancier) {
     if (wachtOpLeverancier === true) return 'wacht-op-leverancier';
     return 'bezig';
   }
-  // 'afgerond' — pass/fail-nuance staat in het paneel, tegel toont "geslaagd"
-  // (voltooid) label. Bewuste keuze: AC-A11 specificeert exact 4 retourwaarden.
-  return 'geslaagd';
+  // Afgerond: de tegel toont de echte uitslag, met dezelfde indeling als het
+  // eindoordeel. Zonder bewaard resultaat blijft het "geslaagd" (voltooid).
+  const categorie = tijdlijnCategorie(positie, resultaat, false);
+  return categorie === 'afgerond' ? 'geslaagd' : categorie;
+}
+
+const MISLUKTE_TEGELS = new Set(['afgekeurd', 'niet-ontvangen', 'inhoud-overtreden']);
+
+/** Uitleg bij een overgeslagen reisstap: waarom is hij niet uitgevoerd? */
+function overgeslagenUitleg(resultaat) {
+  const reden = resultaat && typeof resultaat.reden === 'string' ? resultaat.reden : '';
+  if (reden === 'lr-uit') {
+    return 'Deze reisstap is overgeslagen, omdat je Leveringsregister uit staat. Zet het aan op de pagina Software aansluiten als je deze stap wilt testen.';
+  }
+  return reden
+    ? `Deze reisstap is overgeslagen. ${reden}`
+    : 'Deze reisstap is overgeslagen.';
 }
 
 /**
@@ -770,7 +786,7 @@ function bouwReisRecord(snap, catalogusEntry, nu) {
 
 /**
  * Vertaal een reis-status naar een leesbaar oordeel-label.
- *   - voltooid + alle resultaten pass                           → "geslaagd"
+ *   - voltooid + alle resultaten pass of overgeslagen           → "geslaagd"
  *   - voltooid + ≥1 INHOUD_OVERTREDEN op runnerRecord           → "inhoud overtreden"
  *   - voltooid + ≥1 niet-pass zonder INHOUD_OVERTREDEN          → "niet geslaagd"
  *   - gestopt                                                    → "gestopt"
@@ -791,13 +807,14 @@ function historieOordeel(record) {
   if (record.status === 'voltooid') {
     const resultaten = Array.isArray(record.resultaten) ? record.resultaten : [];
     if (resultaten.length === 0) return 'geslaagd';
-    const nietPass = resultaten.filter((r) => !(r && r.status === 'pass')).length;
-    if (nietPass === 0) return 'geslaagd';
+    // Overgeslagen stappen (bv. LR uit) zijn geen fout: niet meetellen, net als
+    // in het eindoordeel en in faalReisstap.
+    const niet = resultaten.filter((r) => !(r && (r.status === 'pass' || r.status === 'overgeslagen')));
+    if (niet.length === 0) return 'geslaagd';
     // AC 18 — discrimineer INHOUD_OVERTREDEN op eindoordeel van elk
     // runnerRecord; wanneer alle niet-pass-resultaten INHOUD_OVERTREDEN
     // hebben, tonen we het onderscheidende label.
-    const niet = resultaten.filter((r) => !(r && r.status === 'pass'));
-    const alleInhoud = niet.length > 0 && niet.every(
+    const alleInhoud = niet.every(
       (r) => r && r.runnerRecord && r.runnerRecord.eindoordeel === 'INHOUD_OVERTREDEN'
     );
     if (alleInhoud) return 'inhoud overtreden';
@@ -1041,8 +1058,10 @@ function _bewerkTegelsVoorArchief(html, gekozenIdx, snapshot) {
   let uit = html;
   // Voor de gekozen tegel: markeer als archief-open, zet status "✓/✗ · geopend".
   const resultaatGekozen = resultaten.find((r) => r && r.situatieIndex === gekozenIdx);
-  const isGeslaagdTegel = resultaatGekozen && resultaatGekozen.status === 'pass';
-  const statusTekst = isGeslaagdTegel ? '✓ geslaagd · geopend' : '✗ afgekeurd · geopend';
+  const categorie = tijdlijnCategorie('afgerond', resultaatGekozen || null, false);
+  const statusTekst = categorie === 'geslaagd' ? '✓ geslaagd · geopend'
+    : categorie === 'overgeslagen' ? 'overgeslagen · geopend'
+    : `✗ ${MISLUKTE_TEGELS.has(categorie) ? tijdlijnLabel(categorie) : 'afgekeurd'} · geopend`;
   // Vervang binnen de gekozen tegel (data-reisstap-index="{idx}") de
   // status-tekst en voeg de archief-open-klasse toe.
   const tegelRegex = new RegExp(
@@ -1073,6 +1092,14 @@ function _renderArchiefStapPaneel(record, situaties, gekozenIdx) {
   const naam = flowLabel(sit.flowId) || sit.flowId || '';
   const resultaten = Array.isArray(record.resultaten) ? record.resultaten : [];
   const resultaat = resultaten.find((r) => r && r.situatieIndex === gekozenIdx) || null;
+  if (resultaat && resultaat.status === 'overgeslagen') {
+    return `
+    <div class="kr-archief-stappaneel" data-reisstap="${gekozenIdx}">
+      <div class="kr-archief-stappaneel-kop">Reisstap ${gekozenIdx + 1} · ${escapeHtml(naam)}</div>
+      <div class="kr-slot-uitleg">${escapeHtml(overgeslagenUitleg(resultaat))}</div>
+    </div>
+  `;
+  }
   const rr = resultaat ? (resultaat.runnerRecord || {}) : {};
   const stappen = Array.isArray(rr.stappen) ? rr.stappen : [];
 
@@ -3599,10 +3626,10 @@ function renderSchermB() {
  *   - tegelnr (circelvormig, 1..N)
  *   - naam in casus-taal (flowLabel(flowId))
  *   - wie-handelt subregel (pijl-notatie via wieHandeltAfleiding)
- *   - tegel-status "✓ geslaagd" / "● bezig" / "na reisstap N"
+ *   - tegel-status "✓ geslaagd" / "✗ afgekeurd" / "overgeslagen" / "● bezig" / "na reisstap N"
  *
  * Klasses volgens AC-A4: .staptegel (neutraal), .staptegel.nu (actief),
- * .staptegel.klaar (afgerond), .staptegel.slot (vergrendeld). Bij een
+ * .staptegel.klaar (geslaagd), .staptegel.fout (mislukt), .staptegel.slot (vergrendeld). Bij een
  * expliciet gekozen index krijgt de tegel .gekozen.
  *
  * @param {object|null} catalogusEntry
@@ -3649,7 +3676,8 @@ function _renderStappenStripHtml(catalogusEntry, snapshot, wachtOpLeverancier, g
     const isGekozen = Number.isInteger(gekozenIndex) && gekozenIndex === i;
     const gedimd = !lrActief && isLrStap(sit);
     const klasseArr = ['staptegel'];
-    if (tegelStatus === 'geslaagd') klasseArr.push('klaar');
+    if (tegelStatus === 'geslaagd') klasseArr.push('klaar'); // overgeslagen blijft neutraal, niet groen
+    else if (MISLUKTE_TEGELS.has(tegelStatus)) klasseArr.push('fout');
     else if (tegelStatus === 'bezig' || tegelStatus === 'wacht-op-leverancier') klasseArr.push('nu');
     else if (tegelStatus === 'slot') klasseArr.push('slot');
     if (isGekozen) klasseArr.push('gekozen');
@@ -3658,6 +3686,8 @@ function _renderStappenStripHtml(catalogusEntry, snapshot, wachtOpLeverancier, g
     const wieHandelt = wieHandeltAfleiding(sit);
     let statusTekst;
     if (tegelStatus === 'geslaagd') statusTekst = '✓ geslaagd';
+    else if (tegelStatus === 'overgeslagen') statusTekst = 'overgeslagen';
+    else if (MISLUKTE_TEGELS.has(tegelStatus)) statusTekst = `✗ ${tijdlijnLabel(tegelStatus)}`;
     else if (tegelStatus === 'bezig' || tegelStatus === 'wacht-op-leverancier') statusTekst = '● bezig';
     // ITEM-0153 herwerk — cursor is 0-gebaseerd; het label toont het
     // 1-gebaseerde reisstap-nummer dat afgerond moet zijn voordat de
@@ -4020,10 +4050,13 @@ function _renderDeelstapDetail(situatie, runnerRecord, stapIndex) {
  * op basis van positie + staptype + wacht-toestand.
  * PURE functie zonder DOM.
  */
-function _stapPaneelContextLabel(positie, situatie, wachtOpLeverancier) {
+function _stapPaneelContextLabel(positie, situatie, wachtOpLeverancier, resultaat) {
   if (!situatie) return '';
+  if (positie === 'afgerond' && resultaat && resultaat.status === 'overgeslagen') return 'Overgeslagen';
   const staptype = situatie.staptype;
-  if (positie === 'afgerond') return 'Jij hebt geregistreerd';
+  if (positie === 'afgerond') {
+    return staptype === 'ontvangend' ? 'Sandbox heeft genotificeerd' : 'Jij hebt geregistreerd';
+  }
   if (positie === 'actief') {
     if (staptype === 'ontvangend') return 'Sandbox notificeert';
     if (wachtOpLeverancier === true) return 'Nu jij';
@@ -4179,7 +4212,7 @@ function renderStapPaneel(catalogusEntry, snapshot, wachtOpLeverancier) {
   const runnerRecord = resultaat ? resultaat.runnerRecord : null;
 
   // Paneel-kop: teller + context-label + naam
-  const contextLabel = _stapPaneelContextLabel(positie, sit, wachtOpLeverancier === true);
+  const contextLabel = _stapPaneelContextLabel(positie, sit, wachtOpLeverancier === true, resultaat);
   const paneelTeller = `Reisstap ${idx + 1} van ${totaal} · ${contextLabel}`;
   const naam = flowLabel(sit.flowId) || sit.flowId || '';
 
@@ -4195,7 +4228,9 @@ function renderStapPaneel(catalogusEntry, snapshot, wachtOpLeverancier) {
   // Inhoud opbouwen: verschillende weergaven per detailBlok-categorie
   let inhoud = '';
   const detailBlok = detailBlokVoorSituatie(positie, runnerRecord, sit.staptype);
-  if (detailBlok === 'C3-veldtabel') {
+  if (positie === 'afgerond' && resultaat && resultaat.status === 'overgeslagen') {
+    inhoud = `<div class="kr-slot-uitleg">${escapeHtml(overgeslagenUitleg(resultaat))}</div>`;
+  } else if (detailBlok === 'C3-veldtabel') {
     inhoud = renderVeldTabel({
       flowId: sit.flowId,
       informerend: false,
@@ -4844,6 +4879,8 @@ function _rapportHtml(snapshot, situaties) {
     if (kaartResultaten.length === 0) {
       // Niet bereikt (cursor te laag).
       kaartCat = 'niet-uitgevoerd';
+    } else if (kaartResultaten.every((r) => r.status === 'overgeslagen')) {
+      kaartCat = 'overgeslagen';
     } else if (kaartResultaten.every((r) => r.status === 'pass' || r.status === 'overgeslagen')) {
       kaartCat = 'geslaagd';
     } else {
@@ -4979,6 +5016,15 @@ function _rapportKaartSectie(reisstapNr, kaart, kaartResultaten, kaartCat, situa
         <div class="kr-r-stap-kop">Reisstap ${reisstapNr} · niet uitgevoerd</div>
         <h2>${escapeHtml(reisstapNaam)}</h2>
         <p class="kr-r-feit">Deze reisstap is niet uitgevoerd omdat een eerdere reisstap afgekeurd werd.</p>
+      </section>
+    `;
+  }
+  if (kaartCat === 'overgeslagen') {
+    return `
+      <section class="kr-r-stap niet-uitgevoerd" data-reisstap="${reisstapNr}">
+        <div class="kr-r-stap-kop">Reisstap ${reisstapNr} · overgeslagen</div>
+        <h2>${escapeHtml(reisstapNaam)}</h2>
+        <p class="kr-r-feit">${escapeHtml(overgeslagenUitleg(kaartResultaten[0]))}</p>
       </section>
     `;
   }
@@ -6406,6 +6452,7 @@ if (typeof module !== 'undefined' && module.exports) {
       // ITEM-0153 fase A/B — nieuwe reisstap-tegel + stap-paneel-helpers.
       wieHandeltAfleiding,
       tegelStatusAfleiding,
+      overgeslagenUitleg,
       statusregelFaseAfleiding,
       reisstapVergrendeld,
       _renderStappenStripHtml,
