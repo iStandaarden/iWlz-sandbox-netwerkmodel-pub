@@ -4,7 +4,7 @@ Deze walkthrough neemt je mee door de sandbox aan de hand van één casus. Je st
 
 Voor wie: iedereen die de sandbox voor het eerst gebruikt, en voor wie de sandbox aan anderen laat zien. Je hebt geen eigen software nodig. Reken op een uur; elk deel staat los, dus je kunt ook stoppen na deel 4.
 
-De [handleiding](HANDLEIDING.md) beschrijft elk onderdeel van de sandbox; deze walkthrough laat zien hoe ze samen werken.
+De [handleiding](HANDLEIDING.md) beschrijft elk onderdeel van de sandbox; deze walkthrough laat zien hoe ze samen werken. Wil je eerst een overzicht van de keten? Bekijk het [ketenmodel](KETENMODEL.md).
 
 ## De casus
 

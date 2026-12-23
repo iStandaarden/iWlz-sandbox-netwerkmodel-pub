@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iWlz-netwerkmodel sandbox: ketenmodel</title>
+<style>
+:root{--groen:#275937;--groen2:#39870c;--paars:#42145f;--blauw:#154273;--inkt:#0a0a0a;--gedempt:#5b6360;--zacht:#f5f7f4;--lijn:#c9ccc4;
+  --gebruikt:#01689b;--gebruiker:#a14f00}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--inkt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:var(--groen);color:#fff;padding:14px 20px 0}
+header h1{font-size:22px;margin:0 0 2px}
+header p{margin:0 0 10px;font-size:14px}header a{color:#fff;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+button{font:inherit;font-size:14px;cursor:pointer;border-radius:4px;padding:8px 12px;border:1px solid var(--lijn);background:#fff;color:var(--inkt)}
+button:hover{border-color:var(--groen2)}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #f5a624;outline-offset:1px}
+nav button{border:0;border-radius:4px 4px 0 0;background:transparent;color:#fff}
+nav button[aria-selected=true]{background:#fff;color:var(--groen);font-weight:700}
+.balk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--lijn);background:var(--zacht)}
+.balk button[aria-pressed=true]{background:var(--groen);color:#fff;border-color:var(--groen)}
+.balk .rek{flex:1}
+section>h2,.pad{padding-left:20px;padding-right:20px}
+h2{font-size:19px;margin:18px 0 2px}
+a{color:var(--blauw)}.toel{margin:0 0 10px;color:var(--gedempt);font-size:14px;max-width:85ch}
+#status{min-height:3em}
+.figuur{overflow-x:auto;padding:0 20px}
+.figuur svg{display:block;width:100%;min-width:1000px;max-width:1400px;height:auto}
+.keten{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:0 20px 20px}
+#rol{overflow:auto;height:min(82vh,900px);border:1px solid var(--lijn);position:relative}
+#rol svg{display:block}
+#kop{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--lijn);width:max-content}
+#detail{border:1px solid var(--lijn);padding:14px 16px;background:var(--zacht);align-self:start;max-height:min(82vh,900px);overflow:auto;font-size:15px;overflow-wrap:anywhere}
+#detail h3{margin:0 0 6px;font-size:17px}
+#detail dl{margin:10px 0 0}#detail dt{font-weight:700;font-size:13px;margin-top:8px}#detail dd{margin:0}
+@media(max-width:900px){.keten{grid-template-columns:minmax(0,1fr)}#detail{order:-1;max-height:none}#rol{height:70vh}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--lijn)}
+th{background:var(--zacht)}
+.tabel{overflow-x:auto;margin:0 20px 24px;max-width:1200px}.tabel table{min-width:640px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;fill:var(--inkt)}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:5;stroke-linejoin:round}
+.knoop{cursor:pointer}.knoop rect{stroke-width:2}
+.knoop.sel rect{fill:#dcefd2;stroke:var(--groen2);stroke-width:4}
+.knoop.gebruikt rect{fill:#dceef7;stroke:var(--gebruikt);stroke-width:4}
+.knoop.gebruiker rect{fill:#fdebd9;stroke:var(--gebruiker);stroke-width:4}
+.lijn path{fill:none;stroke:#6b746f;stroke-width:2;marker-end:url(#pijl)}
+.lijn.log path{stroke:var(--paars);stroke-dasharray:6 4}
+.lijn.hot path{stroke-width:4;stroke:var(--gebruikt)}
+.lijn text{font-size:13px}
+.dof{opacity:.16}
+.msg{cursor:pointer}.msg path{fill:none;stroke:#3d4642;stroke-width:1.6;marker-end:url(#pijl)}
+.msg.r path{stroke-dasharray:6 4}.msg.l path{stroke:var(--paars);stroke-dasharray:3 3}
+.msg .vlak{fill:transparent;stroke:none}.msg:hover .vlak{fill:#eef5ea}
+.msg.hot path{stroke:var(--gebruikt);stroke-width:3}.msg.hot text{font-weight:600}
+.msg.nu .vlak{fill:#fff0c9}.msg.nu text{font-weight:700}
+.leven{stroke:var(--lijn);stroke-dasharray:5 5}
+.act{cursor:pointer}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d4642" stroke="none"/></marker></defs></svg>
+<header>
+  <h1>iWlz-netwerkmodel sandbox: ketenmodel</h1>
+  <p>Voorbeeld: van indicatie tot levering, met Indicatieregister 2, Bemiddelingsregister 1 en Leveringsregister 1. Dit model beschrijft de sandbox en is bedoeld als uitleg; de officiële specificaties van iStandaarden zijn leidend. <a id="terug" href="../KETENMODEL/" hidden>Terug naar de documentatie</a></p>
+  <nav role="tablist">
+    <button role="tab" data-tab="keten">Keten interactief</button>
+    <button role="tab" data-tab="uml">UML-componenten</button>
+    <button role="tab" data-tab="archi">ArchiMate</button>
+    <button role="tab" data-tab="begrip">Begrippen en verschillen</button>
+  </nav>
+</header>
+
+<section id="keten">
+  <div class="balk" id="fasen"></div>
+  <h2>Functies en afhankelijkheden</h2>
+  <p class="toel pad" id="status" aria-live="polite"></p>
+  <div class="figuur"><svg id="functies" viewBox="0 0 1250 470" role="group" aria-label="Functies in het netwerkmodel en hun onderlinge afhankelijkheden"></svg></div>
+  <h2>Volgorde in de keten</h2>
+  <p class="toel pad">Klik op een stap, een functie of een partij voor uitleg. Pijltjestoetsen links en rechts lopen door de stappen, Escape wist de selectie. Het hoofdpad is het pad waarin elk verzoek wordt toegestaan.</p>
+  <div class="balk">
+    <button id="vorige">Vorige stap</button><button id="volgende">Volgende stap</button>
+    <span class="rek"></span><button id="passend" aria-pressed="false">Passend in venster</button>
+  </div>
+  <div class="keten">
+    <div id="rol" tabindex="0" aria-label="Sequentiediagram"><div id="kop"></div><div id="lijf"></div></div>
+    <aside id="detail" aria-live="polite"></aside>
+  </div>
+  <h2>Als een verzoek niet mag of niet lukt</h2>
+  <div class="tabel"><table><thead><tr><th>Waar</th><th>Wanneer</th><th>Antwoord</th></tr></thead><tbody id="fouten"></tbody></table></div>
+</section>
+
+<section id="uml" hidden>
+  <h2>Componenten en koppelvlakken</h2>
+  <p class="toel pad">Een pijl loopt van aanroeper naar aangeroepen component. De endpoints zijn die van de sandbox. De services sturen daarnaast gebeurtenissen naar de Live Inspector. Registreren via /internal/graphql, de synchronisatie naar het Leveringsregister en de sandbox-ontvanger doen dat niet.</p>
+  <div class="figuur"><svg id="umlsvg" viewBox="0 0 1400 830" role="img" aria-label="Componenten van de sandbox met hun endpoints en onderlinge aanroepen"></svg></div>
+</section>
+
+<section id="archi" hidden>
+  <h2>ArchiMate</h2>
+  <p class="toel pad">Assignment: component voert functie uit. Realization (gestreept): functie realiseert service. Serving: service ondersteunt proces of functie. Dit is een tekening, geen uitwisselbaar modelbestand.</p>
+  <div class="figuur"><svg id="archisvg" viewBox="0 0 1400 800" role="img" aria-label="ArchiMate-weergave met rollen, processen, services, functies en componenten"></svg></div>
+</section>
+
+<section id="begrip" hidden>
+  <h2>Generieke functies van VWS naast het iWlz-netwerkmodel</h2>
+  <p class="toel pad">De Generieke Netwerkmodel functies hebben hetzelfde doel als de generieke functies van VWS, maar zijn nu nog anders ingericht. Zodra de functies van VWS beschikbaar zijn, sluit het netwerkmodel daarop aan. Links de functies van VWS, rechts wat er in het netwerkmodel en de sandbox tegenover staat.</p>
+  <div class="tabel"><table><thead><tr><th>Generieke functies (VWS)</th><th>iWlz-netwerkmodel</th><th>Toelichting</th></tr></thead><tbody id="t1"></tbody></table></div>
+  <h2>De sandbox naast het echte netwerk</h2>
+  <div class="tabel"><table><thead><tr><th>Onderdeel</th><th>In het netwerk</th><th>In de sandbox</th></tr></thead><tbody id="t2"></tbody></table></div>
+  <h2>Bronnen</h2>
+  <p class="toel pad">Afsprakenstelsel iWlz v1.0.7 (<em>nID netwerkstelsel</em>, <em>Notificeren en Melden</em>, <em>Logging</em>, <em>Applicatiecomponenten</em>, <em>Rollen en deelnemers</em>, <em>Ontwerpkeuzes</em>, <em>Randvoorwaarden</em>), informatiemodel en koppelvlakspecificatie van Indicatieregister 2, Bemiddelingsregister 1 en Leveringsregister 1, en de code van de sandbox. Generieke functies: <a href="https://www.generiekefuncties.nl/">generiekefuncties.nl</a> van VWS en de <a href="https://build.fhir.org/ig/minvws/generiekefuncties-docs/en/">Implementation Guide</a>, geraadpleegd op 23 december 2026.</p>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ── Model ─────────────────────────────────────────────────────────────── */
+const FASEN=['CIZ: indicatie registreren en notificeren','Zorgkantoor: indicatie raadplegen','Zorgkantoor: toewijzing registreren en notificeren','Zorgaanbieder: toewijzing raadplegen','Zorgaanbieder: indicatie raadplegen (met PIP-check)','Zorgaanbieder: levering registreren en notificeren','Zorgkantoor: levering raadplegen'];
+
+// id: naam, ondertitel, regel 2, x, y, breedte, uitleg
+const FUNCTIES={
+ re:['Registreren','Bronhouder legt vast in eigen register','Binnen één partij: geen PEP',40,50,300,'De bronhouder legt gegevens vast in zijn eigen register: CIZ in het Indicatieregister, het zorgkantoor in het Bemiddelingsregister, de zorgaanbieder in het Leveringsregister. Dat is verkeer binnen één partij; hoe dat werkt, bepaalt de partij zelf.'],
+ no:['Notificeren','Bronhouder meldt een gebeurtenis','zendNotificatie via PEP',470,50,290,'Na een registratie stuurt de bronhouder een verplichte notificatie. Die bevat geen cliëntgegevens uit het register, maar wel het ID waarmee de ontvanger kan raadplegen. Zo weet een afnemer waar er iets te halen is.'],
+ ra:['Raadplegen','Afnemer vraagt gegevens op','GraphQL-query via PEP',900,50,290,'De afnemer haalt gegevens op bij de bron, met de query-templates uit de koppelvlakspecificatie. Elke raadpleging tussen partijen gaat via de PEP, met een access-token.'],
+ id:['Identificatie','Wie is de partij?','AGB, UZOVI, KvK',20,290,215,'Een zorgaanbieder heeft een AGB-code, een zorgkantoor een UZOVI-code en CIZ een KvK-nummer. Een softwareleverancier handelt als actor namens zo’n partij.'],
+ au:['Authenticatie','Is het echt die partij?','Certificaat en JWT',270,290,215,'De autorisatieserver controleert het authenticatiemiddel (in het netwerk een VECOZO-systeemcertificaat) en geeft een access-token (JWT). De PEP controleert dat token bij elk verzoek.'],
+ az:['Autorisatie','Mag deze partij dit?','Scope, PEP, PDP, regels',520,290,215,'In twee stappen: de autorisatieserver beoordeelt de scope, en de PEP laat elk verzoek door de PDP toetsen aan de autorisatieregels (BRA, IRA, LRA) of de regels voor notificaties.'],
+ ab:['Adresboek','Waar moet ik zijn?','Drie endpoints per dienst',770,290,215,'Geeft per dienst het token-endpoint, het PEP-endpoint en het endpoint van de resource-server. Dat laatste is de audience van het token.'],
+ lg:['Logging','Wat gebeurde er?','TraceId en SpanId',1020,290,195,'Elke verwerking krijgt een TraceId die met X-B3-headers door de keten meegaat, en per stap een SpanId. In de sandbox zie je dat terug in de Live Inspector.']};
+
+// van (gebruiker) → naar (gebruikte functie), label, pad, labelplek, soort
+const RELATIES=[
+ ['no','re','gebeurtenis','M470 96H342',406,84],
+ ['ra','no','ID uit de notificatie','M900 96H762',831,84],
+ ['au','id','namens wie','M270 336H237',253,280],
+ ['az','au','access-token','M520 336H487',503,280],
+ ['no','az','notificatieregel','M590 142V288',586,190,'','end'],
+ ['no','ab','adres ontvanger','M720 142C720 220 830 225 850 288',736,166,'','start'],
+ ['ra','az','autorisatieregel','M940 142C940 230 690 215 670 288',668,250,'','end'],
+ ['ra','ab','adres register','M1010 142C1010 215 910 215 900 288',1010,190,'','start'],
+ ['az','ra','PIP-check','M735 318C752 318 752 262 790 240C850 205 870 190 890 144',757,262,'','start'],
+ ['au','lg','','M377 382V425H1080V384',0,0,'log'],
+ ['az','lg','besluiten en stappen, gekoppeld met TraceId','M627 382V425H1080V384',700,446,'log'],
+ ['ab','lg','','M877 382V425H1080V384',0,0,'log'],
+ ['ra','lg','','M1150 142V288',0,0,'log'],
+ ['no','lg','verstuurd en ontvangen','M615 50V22H1230V336H1217',920,17,'log']];
+
+const GROEP={d:['Deelnemers','#e7eef7'],v:['Vindbaarheid','#f6efd8'],n:['nID','#e9f0e6'],r:['Registers (resource-servers)','#f3e8e4'],l:['Logging','#efe8f3']};
+const PARTIJEN={
+ CIZ:['CIZ','bronhouder IR','d','Centrum Indicatiestelling Zorg. Legt het indicatiebesluit vast en is bronhouder van het Indicatieregister. CIZ kan ook afnemer zijn; die route zit niet in dit voorbeeld.','Je speelt CIZ via Bronhouder spelen.'],
+ ZK:['Zorgkantoor','bronhouder BR, afnemer','d','Bronhouder van het Bemiddelingsregister en afnemer van het Indicatie- en Leveringsregister.','Je speelt het zorgkantoor via Bronhouder spelen. Notificaties voor zorgkantoren komen binnen bij de sandbox-ontvanger in het developer-portaal.'],
+ ZA:['Zorgaanbieder','bronhouder LR, afnemer','d','Bronhouder van het Leveringsregister en afnemer van het Indicatie- en Bemiddelingsregister.','Het zorgaanbieder-portaal, of je eigen software als die is aangesloten.'],
+ AB:['Adresboek','endpoints per dienst','v','Registreert per dienst van een deelnemer de technische adressen.','Eigen service, conform RFC0003. In het netwerk is er nu een tijdelijk adresboek op GitHub.'],
+ AS:['Autorisatieserver','access-token','n','Controleert authenticatiemiddel, scope en audience en geeft een access-token (JWT) uit.','Simulatie van nID (service auth-server). Accepteert elke client, zonder certificaat of secret te controleren.'],
+ PEP:['PEP','handhaaft','n','Policy Enforcement Point. Controleert het token, vraagt een besluit aan de PDP en stuurt een toegestaan verzoek door.','Eigen service. mTLS is optioneel, via het profiel mtls.'],
+ PDP:['PDP','beslist, met OPA','n','Policy Decision Point. Neemt het toegangsbesluit op basis van beleidsregels en zo nodig contextinformatie (PIP).','Service pdp met Open Policy Agent. De regels staan in opa/policies/rules, één bestand per regel.'],
+ IR:['Indicatieregister','bronhouder CIZ','r','Wlz-indicaties.','Versie 2, eigen database. Je speelt CIZ via Bronhouder spelen.'],
+ BR:['Bemiddelingsreg.','bronhouder zorgkantoor','r','Bemiddelingen, toewijzingen (bemiddelingspecificaties), regiehouders en overdrachten.','Versie 1, één register voor alle zorgkantoren.'],
+ LR:['Leveringsregister','bronhouder zorgaanb.','r','Leveringen, leveringperiodes, uitstel, afstel en verzoeken.','Versie 1 (in ontwikkeling), één register voor zorgaanbieders zonder eigen register.'],
+ LG:['Logging','TraceId, SpanId','l','Tracelogging per partij, gekoppeld met TraceId en SpanId.','De services sturen gebeurtenissen naar de Live Inspector in het developer-portaal.']};
+const PK=Object.keys(PARTIJEN);
+
+// fase, van, naar, tekst, functies, soort (r antwoord, l logging), uitleg, regel of query, plek in de sandbox
+const pep='services/pep/src/', brn='services/bemiddelingsregister/src/notifications/service.js', lrn='services/leveringsregister/src/notifications/service.js',
+ irn='services/indicatieregister/src/notifications/service.js', zaw='services/zorgaanbieder-portaal/src/workers/', zag='services/zorgaanbieder-portaal/src/graphql/', rul='opa/policies/rules/';
+const STAPPEN=[
+[1,'CIZ','IR','Registreer Wlz-indicatie','re','','CIZ legt het indicatiebesluit vast in zijn eigen register. Dit is verkeer binnen één partij en loopt dus niet via de PEP.','','Bronhouder spelen → /internal/graphql'],
+[1,'IR','IR','Bepaal notificatie en ontvanger','re no lg','','NIEUWE_INDICATIE_ZORGKANTOOR, voor het zorgkantoor van de regio waarin de cliënt volgens het BRP-adres woont. De sandbox gebruikt daarvoor het initieel verantwoordelijke zorgkantoor uit de indicatie. Het register maakt een nieuwe TraceId aan.','IRB0019',irn],
+[1,'IR','AB','Zoek adres van de ontvanger','no ab','','Dienst {UZOVI}_NOTIFICATIE_TST, systeemrol NOTIFICATIE_INDICATIE.','RFC0003',irn],
+[1,'AB','IR','Token-, PEP- en resource-endpoint','ab','r','Het resource-endpoint wordt de audience van het token.','','services/adresboek/src/index.js'],
+[1,'IR','AS','Vraag access-token aan','no id au az','','Namens CIZ (KvK-nummer 62253778). De scope noemt de ontvanger: organisaties/zorgkantoor/notificaties/notificatie:create.','RFC0014 §4.1',irn],
+[1,'AS','IR','Access-token (JWT)','au','r','De autorisatieserver controleert eerst client, scope en audience.','','services/auth-server/src/token.js'],
+[1,'IR','PEP','zendNotificatie + access-token','no az','','Afzender is CIZ (KVK), ontvanger het zorgkantoor (UZOVI). De subjectList bevat alleen het ID van de Wlz-indicatie.','Netwerkpunt.graphql',irn],
+[1,'PEP','PEP','Controleer token en audience','au','','De audience bepaalt waar de notificatie heen gaat.','',pep+'jwt.js'],
+[1,'PEP','PDP','Mag deze afzender dit melden?','az','','De PDP toetst de drie notificatieregels. Eén daarvan moet het toestaan; voor CIZ is dat NTFIR0001.','NTFIR0001',rul+'ntfir0001.rego'],
+[1,'PDP','PEP','Toegestaan','az','r','','','services/pdp/src/opa.js'],
+[1,'PEP','ZK','Lever notificatie af','no','','In de sandbox komt de notificatie aan bij de sandbox-ontvanger, tenzij een aangesloten leverancier haar ontvangt.','','/api/sandbox-partij/notificatie'],
+[1,'ZK','IR','Bevestiging (via PEP)','no','r','Het register legt vast dat de notificatie is aangekomen.','',irn],
+[1,'IR','LG','Stappen met TraceId','lg no','l','De trace begint bij het zoeken in het Adresboek. De registratie zelf en de ontvangst bij de sandbox-ontvanger staan niet in de Live Inspector.','RFC0022a','Live Inspector'],
+
+[2,'ZK','AB','Zoek adres Indicatieregister','ra ab','','Dienst CIZ_REGISTER_TST. In de sandbox doe je deze fase zelf, bijvoorbeeld in de GraphQL Playground of met een token en curl.','RFC0003','services/adresboek/src/index.js'],
+[2,'ZK','AS','Vraag access-token aan','ra id au az','','Namens het zorgkantoor (uzovi), scope registers/wlzindicatieregister/indicaties/indicatie:read, audience het Indicatieregister.','RFC0014 §4.1','Token voor eigen queries'],
+[2,'ZK','PEP','Query indicatie + access-token','ra az','','Met het wlzIndicatieID uit de notificatie en de eigen UZOVI-code als filter.','QIR-0001-ZKi','GraphQL Playground, Via PEP'],
+[2,'PEP','PDP','Mag dit, per gevraagd veld?','az','','De UZOVI-code in het filter moet gelijk zijn aan die in het token. Een PIP-check is niet nodig: het verantwoordelijke zorgkantoor staat in de indicatie zelf.','IRA0001',rul+'ira0001.rego'],
+[2,'PDP','PEP','Besluit per veld','az','r','','','services/pdp/src/opa.js'],
+[2,'PEP','IR','Query + claims-header','ra','','Het filter zorgt dat het register alleen een indicatie van dit zorgkantoor teruggeeft.','',pep+'proxy.js'],
+[2,'IR','PEP','Indicatie','ra','r','','','services/indicatieregister/src/resolvers/queries.js'],
+[2,'PEP','ZK','Indicatie','ra','r','','',pep+'index.js'],
+[2,'ZK','LG','Stappen met TraceId','lg ra','l','In de sandbox stuurt het zorgkantoor zelf geen gebeurtenissen. De trace begint bij het Adresboek. Geef bij elke aanroep dezelfde TraceId mee, anders valt de raadpleging uiteen in losse traces.','RFC0022a','Live Inspector'],
+
+[3,'ZK','BR','Registreer bemiddeling','re','','Het zorgkantoor legt eerst een Bemiddeling vast bij de Wlz-indicatie. De verantwoordelijkheid begint op de afgiftedatum van de indicatie. Voor een nieuwe bemiddeling bestaat geen notificatie.','BRG0019','Bronhouder spelen → /internal/graphql'],
+[3,'ZK','BR','Registreer toewijzing','re','','Het zorgkantoor legt een Bemiddelingspecificatie vast in zijn eigen register. Dit is verkeer binnen één partij en loopt dus niet via de PEP.','','Bronhouder spelen → /internal/graphql'],
+[3,'BR','BR','Bepaal notificatie en ontvanger','re no lg','','De registratie is de trigger. Het register stelt de notificatie NIEUWE_BEMIDDELINGSPECIFICATIE_ZORGAANBIEDER op en maakt een nieuwe TraceId aan.','BRB0015',brn],
+[3,'BR','AB','Zoek adres van de ontvanger','no ab','','Dienst {AGB}_NOTIFICATIE_TST, systeemrol NOTIFICATIE_BEMIDDELING.','RFC0003',brn],
+[3,'AB','BR','Token-, PEP- en resource-endpoint','ab','r','Het resource-endpoint wordt de audience van het token.','','services/adresboek/src/index.js'],
+[3,'BR','AS','Vraag access-token aan','no id au az','','Namens het zorgkantoor (uzovi). De scope noemt de ontvanger, niet de afzender: organisaties/zorgaanbieder/notificaties/notificatie:create.','RFC0014 §4.1',brn],
+[3,'AS','AS','Controleer client, scope en audience','id au az','','In het netwerk op basis van het VECOZO-systeemcertificaat. De sandbox controleert wel scope en audience, maar niet het authenticatiemiddel.','','services/auth-server/src/index.js'],
+[3,'AS','BR','Access-token (JWT)','au','r','Maximaal een uur geldig, met precies één audience. In de sandbox is een token standaard vijf seconden geldig.','',"services/auth-server/src/token.js"],
+[3,'BR','PEP','zendNotificatie + access-token','no az','','GraphQL-mutation met afzender (UZOVI), ontvanger (AGB), eventType en subjectList.','Netwerkpunt.graphql',brn],
+[3,'PEP','PEP','Controleer token en audience','au','','De handtekening wordt gecontroleerd met de publieke sleutels (JWKS) van de autorisatieserver. De audience bepaalt waar de notificatie heen gaat.','',pep+'jwt.js'],
+[3,'PEP','PDP','Mag deze afzender dit melden?','az','','AuthZEN-bericht. De PDP toetst rol, afzender, eventType en type ontvanger.','NTFBR0001',rul+'ntfbr0001.rego'],
+[3,'PDP','PEP','Toegestaan','az','r','Bij een weigering stopt het hier: de ontvanger krijgt niets en de afzender krijgt 403.','','services/pdp/src/opa.js'],
+[3,'PEP','ZA','Lever notificatie af','no','','Met een claims-header in plaats van het access-token.','',pep+'proxy.js'],
+[3,'ZA','PEP','Bevestiging met notificatieID','no','r','De zorgaanbieder slaat de notificatie op en bevestigt de ontvangst. Verwerken gebeurt daarna.','','services/zorgaanbieder-portaal/src/routes/notificaties.js'],
+[3,'PEP','BR','Bevestiging','no','r','Het register legt vast dat de notificatie is aangekomen.','',brn],
+[3,'BR','LG','Stappen met TraceId','lg no','l','Register, Adresboek, autorisatieserver, PEP, PDP en ontvanger loggen onder dezelfde TraceId.','RFC0022a','Live Inspector'],
+
+[4,'ZA','ZA','Verwerk notificatie','no ra lg','','De zorgaanbieder haalt het ID van de Bemiddelingspecificatie uit de subjectList en start een nieuwe TraceId.','',zaw+'notificatieWorker.js'],
+[4,'ZA','AB','Zoek adres van het register','ra ab','','Dienst {UZOVI}_REGISTER_TST: het Bemiddelingsregister van het zorgkantoor dat de notificatie stuurde.','RFC0003',zag+'bemiddelingsregister.js'],
+[4,'AB','ZA','Token-, PEP- en resource-endpoint','ab','r','Het portaal bewaart dit antwoord vijf minuten.','',zag+'bemiddelingsregister.js'],
+[4,'ZA','AS','Vraag access-token aan','ra id au az','','Namens de zorgaanbieder (agbcode), scope registers/wlzbemiddelingsregister/bemiddelingen/bemiddeling:read, audience het Bemiddelingsregister.','RFC0014 §4.1','services/zorgaanbieder-portaal/src/auth/nid.js'],
+[4,'AS','ZA','Access-token (JWT)','au','r','Eén token geldt voor één register. Voor het Indicatieregister is straks een ander token nodig.','','services/auth-server/src/token.js'],
+[4,'ZA','PEP','Query toewijzing + access-token','ra az','','Eerst de eigen toewijzing met bemiddeling en cliënt.','QBR-0001-ZA',zag+'bemiddelingsregister.js'],
+[4,'PEP','PEP','Controleer token, audience en scope','au az','','Past de scope niet bij het register, dan volgt 403.','RFC0014 §6',pep+'index.js'],
+[4,'PEP','PDP','Mag dit, per gevraagd veld?','az','','Eén evaluatie per veld, met alle autorisatieregels die voor dat veld kunnen gelden. Voor de eigen toewijzing is dat onder meer BRA0001.','BRA0001',pep+'authzen.js'],
+[4,'PDP','PEP','Besluit per veld','az','r','De PEP laat het verzoek alleen door als elk gevraagd veld door ten minste één regel is toegestaan.','',pep+'authzen.js'],
+[4,'PEP','BR','Query + claims-header','ra','','Het access-token gaat niet mee. Het register vertrouwt op de PEP en weigert verkeer zonder claims-header.','',pep+'proxy.js'],
+[4,'BR','PEP','Toewijzing, bemiddeling, cliënt','ra','r','','','services/bemiddelingsregister/src/resolvers/queries.js'],
+[4,'PEP','ZA','Toewijzing, bemiddeling, cliënt','ra','r','','',pep+'index.js'],
+[4,'ZA','PEP','Query volledig dossier (zelfde route)','ra az','','Het adres is nog bekend, maar het portaal vraagt wel een nieuw access-token aan. Overlappende toewijzingen, contactgegevens, contactpersonen en regiehouders. QBR-0002-ZA als de toewijzing een einddatum heeft, anders QBR-0003-ZA.','QBR-0002-ZA of QBR-0003-ZA; BRA0001, BRA0002, BRA0004, BRA0005',zaw+'notificatieWorker.js'],
+[4,'ZA','LG','Stappen met TraceId','lg ra','l','De trace loopt door in fase 5: beide fasen hebben dezelfde TraceId.','RFC0022a','Live Inspector'],
+
+[5,'ZA','AB','Zoek adres Indicatieregister','ra ab','','Dienst CIZ_REGISTER_TST. Dit volgt direct op fase 4, onder dezelfde TraceId.','RFC0003',zag+'indicatieregister.js'],
+[5,'ZA','AS','Vraag access-token aan','ra id au az','','Scope registers/wlzindicatieregister/indicaties/indicatie:read, audience het Indicatieregister.','RFC0014 §4.1','services/zorgaanbieder-portaal/src/auth/nid.js'],
+[5,'ZA','PEP','Query indicatie + access-token','ra az','','Het wlzIndicatieID komt uit de bemiddeling die in fase 4 is opgehaald.','QIR-0002-ZA',zag+'indicatieregister.js'],
+[5,'PEP','PDP','Mag dit, per gevraagd veld?','az','','Een zorgaanbieder mag een indicatie alleen zien als hij een toewijzing heeft bij die indicatie. Dat staat niet in het Indicatieregister maar in het Bemiddelingsregister.','IRA0003',rul+'ira0003.rego'],
+[5,'PDP','AB','PIP: zoek Bemiddelingsregisters','az ab','','De PDP heeft contextinformatie nodig en zoekt eerst waar die staat.','','opa/policies/helpers.rego'],
+[5,'PDP','AS','PIP: vraag eigen access-token aan','az au','','De PDP vraagt een token als PDP_SERVICE. Die rol is een uitbreiding van de sandbox.','','opa/policies/helpers.rego'],
+[5,'PDP','PEP','PIP: is er een toewijzing?','az ra','','Een gewone query op het Bemiddelingsregister: een bemiddeling bij deze indicatie met deze instelling. De PEP legt ook dit verzoek eerst voor aan de PDP.','OPA0001-BR',rul+'opa0001-br.rego'],
+[5,'PEP','BR','PIP-query + claims-header','ra','','','',pep+'proxy.js'],
+[5,'BR','PDP','Wel of geen treffer (via PEP)','az ra','r','Geen treffer betekent weigeren. Is het Bemiddelingsregister onbereikbaar, dan weigert de PDP ook.','','opa/policies/helpers.rego'],
+[5,'PDP','PEP','Besluit per veld','az','r','','IRA0003','services/pdp/src/opa.js'],
+[5,'PEP','IR','Query + claims-header','ra','','','',pep+'proxy.js'],
+[5,'IR','PEP','Indicatie','ra','r','','','services/indicatieregister/src/resolvers/queries.js'],
+[5,'PEP','ZA','Indicatie','ra','r','','',pep+'index.js'],
+[5,'ZA','LG','Stappen met TraceId, ook de PIP-check','lg ra','l','De PIP-stappen zijn in de Live Inspector paars gemarkeerd.','RFC0022a','Live Inspector'],
+
+[6,'ZA','ZA','Leg start van de zorg vast','re','','De zorgaanbieder registreert een Leveringperiode in zijn eigen systeem.','LRB0005','Zorgaanbieder-portaal, eigen database'],
+[6,'ZA','LR','Synchroniseer Leveringperiode','re','','De zorgaanbieder is bronhouder van het Leveringsregister. Dit is dus verkeer binnen één partij en loopt niet via de PEP.','LRB0002',zaw+'syncWorker.js → /internal/graphql'],
+[6,'LR','LR','Bepaal notificatie en ontvangers','re no lg','','NIEUWE_LEVERINGPERIODE_ZORGKANTOOR, naar het verantwoordelijke zorgkantoor en, als dat een ander is, ook naar het uitvoerende zorgkantoor.','LRB0017',lrn],
+[6,'LR','AB','Zoek adres van de ontvanger','no ab','','Dienst {UZOVI}_NOTIFICATIE_TST, systeemrol NOTIFICATIE_LEVERING. Die systeemrol is een uitbreiding van de sandbox en staat nog niet in de specificatie.','RFC0003',lrn],
+[6,'LR','AS','Vraag access-token aan','no id au az','','Namens de zorgaanbieder (agbcode), scope organisaties/zorgkantoor/notificaties/notificatie:create.','RFC0014 §4.1',lrn],
+[6,'LR','PEP','zendNotificatie + access-token','no az','','Afzender is de zorgaanbieder (AGB).','Netwerkpunt.graphql',lrn],
+[6,'PEP','PDP','Mag deze afzender dit melden?','az','','','NTFLR0001',rul+'ntflr0001.rego'],
+[6,'PDP','PEP','Toegestaan','az','r','','','services/pdp/src/opa.js'],
+[6,'PEP','ZK','Lever notificatie af','no','','In de sandbox komt de notificatie aan bij de sandbox-ontvanger, tenzij een aangesloten leverancier haar ontvangt.','','/api/sandbox-partij/notificatie'],
+[6,'ZK','LR','Bevestiging (via PEP)','no','r','','',lrn],
+[6,'LR','LG','Stappen met TraceId','lg no','l','De trace begint bij het zoeken in het Adresboek. De registratie, de synchronisatie en de ontvangst bij de sandbox-ontvanger staan niet in de Live Inspector.','RFC0022a','Live Inspector'],
+
+[7,'ZK','AB','Zoek adres Leveringsregister','ra ab','','Dienst {AGB}_REGISTER_TST: het Leveringsregister van deze zorgaanbieder. In de sandbox doe je deze fase zelf, bijvoorbeeld in de GraphQL Playground of met een token en curl.','RFC0003','Handleiding, walkthrough deel 5'],
+[7,'ZK','AS','Vraag access-token aan','ra id au az','','Namens het zorgkantoor (uzovi), scope registers/wlzleveringsregister/leveringen/levering:read.','RFC0014 §4.1','Token voor eigen queries'],
+[7,'ZK','PEP','Query levering + access-token','ra az','','LeveringperiodeID en bemiddelingspecificatieID komen allebei uit de notificatie.','QLR-0006-ZK','GraphQL Playground, Via PEP'],
+[7,'PEP','PDP','Mag dit, per gevraagd veld?','az','','LRA0001 geldt voor het uitvoerende zorgkantoor, LRA0002 voor het verantwoordelijke zorgkantoor.','LRA0001, LRA0002',rul+'lra0001.rego'],
+[7,'PDP','BR','PIP: is dit zorgkantoor betrokken? (via PEP)','az ra','','Zelfde route als in fase 5: Adresboek, access-token, PEP, Bemiddelingsregister.','OPA0001-BR','opa/policies/helpers.rego'],
+[7,'BR','PDP','Wel of geen treffer (via PEP)','az ra','r','','','opa/policies/helpers.rego'],
+[7,'PDP','PEP','Besluit per veld','az','r','','','services/pdp/src/opa.js'],
+[7,'PEP','LR','Query + claims-header','ra','','','',pep+'proxy.js'],
+[7,'LR','PEP','Levering met leveringperiodes','ra','r','','','services/leveringsregister/src/resolvers/queries.js'],
+[7,'PEP','ZK','Levering met leveringperiodes','ra','r','','',pep+'index.js'],
+[7,'ZK','LG','Stappen met TraceId','lg ra','l','Net als in fase 2 begint de trace bij het Adresboek. De PIP-stappen staan in dezelfde trace.','RFC0022a','Live Inspector']];
+
+const FOUTEN=[
+ ['Adresboek','Geen dienst voor de ontvanger van een notificatie','Het register verstuurt niets en zet de notificatie op FAILED'],
+ ['Autorisatieserver','Onbekende scope, scopes van meer registers in één aanvraag, of geen audience','400, geen token'],
+ ['PEP','Token ontbreekt, is ongeldig of verlopen; audience ontbreekt of is onbekend','401'],
+ ['PEP','Scope past niet bij het register','403, code [14]'],
+ ['PDP, via PEP','Een gevraagd veld is door geen enkele regel toegestaan, of de PIP-check geeft geen treffer','403, code [13], met de geweigerde velden'],
+ ['Register of ontvanger','Onbereikbaar of te traag','502 of 504 van de PEP'],
+ ['Register','Verzoek zonder claims-header, dus buiten de PEP om','401']];
+const T1=[
+ ['Identificatie en authenticatie','VECOZO-systeemcertificaat en access-token (JWT)','Een deelnemer is bekend met AGB-, UZOVI- of KvK-nummer. Het netwerk kent de partij, niet de medewerker: lokale login en rechten regelt de deelnemer zelf. De sandbox controleert het certificaat niet.'],
+ ['Autorisatie','Scope bij de autorisatieserver, daarna PEP en PDP','Autorisatieregels BRA, IRA en LRA. De sandbox toetst ze per gevraagd veld. Soms is contextinformatie uit een ander register nodig, zoals een toewijzing uit het Bemiddelingsregister (PIP-check).'],
+ ['Toestemming (Mitz)','Niet van toepassing','Volgens het Afsprakenstelsel zijn de huidige registers geen elektronisch uitwisselingssysteem in de zin van de Wabvpz. Uitdrukkelijke toestemming van de cliënt is daarom niet nodig, een grondslag wel. Voor het Leveringsregister wordt dit nog juridisch getoetst.'],
+ ['Lokalisatie (Nationale Verwijsindex, NVI)','Nog niet van toepassing','Deelnemers weten door het verloop van het Wlz-proces wie de gegevens heeft. De notificatie vertelt de afnemer dat er iets is, en bij welke bronhouder. Een lokalisatievoorziening is in het netwerkmodel voorzien, maar nog niet actief.'],
+ ['Adressering (Care Service Directory)','Adresboek','Nu nog een tijdelijk adresboek, met drie endpoints per dienst: token, PEP en resource-server.'],
+ ['Logging','Tracelogging','De functie van VWS legt vast wie welke gegevens heeft geraadpleegd. Tracelogging heeft een ander doel: een verzoek technisch volgen door de keten, met TraceId en SpanId.'],
+ ['Pseudonimisering (PRS), ondersteunt Lokalisatie','Niet aanwezig','Raadplegen gaat met technische ID’s uit de notificatie of een eerdere raadpleging. Het BSN staat in de registergegevens.']];
+const T2=[
+ ['Autorisatieserver, PEP en PDP','nID, ingericht door VECOZO','Eigen services met dezelfde rollen; besluiten met Open Policy Agent'],
+ ['Authenticatiemiddel','VECOZO-systeemcertificaat','Niet gecontroleerd; mTLS is optioneel'],
+ ['Adresboek','Tijdelijk adresboek op GitHub','Eigen service; je registreert er je eigen software in'],
+ ['Beleidsregels','Beheerd in GitHub (PAP) en opgehaald uit een centrale opslag (PRP)','Bestanden in opa/policies, direct door OPA gelezen'],
+ ['PIP-check','Contextinformatie bij een externe bron','Query via de PEP met de eigen rol PDP_SERVICE'],
+ ['Notificaties van het Leveringsregister','Systeemrol nog niet gespecificeerd','Systeemrol NOTIFICATIE_LEVERING, uitbreiding van de sandbox'],
+ ['Besluiten en stappen volgen','Decision log en logging per partij','Live Inspector in het developer-portaal'],
+ ['Deelnemers','CIZ, zorgkantoren, zorgaanbieders, CAK en cliënten','CIZ, zorgkantoor en zorgaanbieder']];
+
+/* ── Functiediagram ───────────────────────────────────────────────────── */
+$('#functies').innerHTML=
+ '<rect x="0" y="30" width="1240" height="132" rx="6" fill="#f5f7f4"/><rect x="0" y="272" width="1240" height="130" rx="6" fill="#f5f7f4"/>'+
+ '<text x="10" y="24" font-size="14" font-weight="700">Ketenprocessen</text><text x="10" y="266" font-size="14" font-weight="700">Generieke Netwerkmodel functies</text>'+
+ RELATIES.map(([v,n,t,d,x,y,s,a])=>`<g class="lijn ${s||''}" data-v="${v}" data-n="${n}"><path d="${d}"/>${t?`<text class="halo" x="${x}" y="${y}" text-anchor="${a||'middle'}">${esc(t)}</text>`:''}</g>`).join('')+
+ Object.entries(FUNCTIES).map(([k,[n,a,b,x,y,w]])=>`<g class="knoop" data-f="${k}" role="button" tabindex="0" aria-label="${n}"><rect x="${x}" y="${y}" width="${w}" height="92" rx="6" fill="#fff" stroke="${'re no ra'.includes(k)?'#275937':'#154273'}"/><text x="${x+14}" y="${y+29}" font-size="19" font-weight="700">${n}</text><text x="${x+14}" y="${y+53}" font-size="14">${a}</text><text x="${x+14}" y="${y+75}" font-size="14" style="fill:#5b6360">${b}</text></g>`).join('');
+
+/* ── Sequentiediagram ─────────────────────────────────────────────────── */
+const KW=152, B=20+PK.length*KW, X=p=>20+KW/2+PK.indexOf(p)*KW, RH=42;
+let y=0; const rijen=[], koppen=[];
+STAPPEN.forEach((s,i)=>{if(!i||STAPPEN[i-1][0]!==s[0]){koppen.push([s[0],y]);y+=46}rijen.push(y+26);y+=RH});
+const H=y+20;
+let k='',gx=0;
+while(gx<PK.length){const g=PARTIJEN[PK[gx]][2];let n=gx;while(n<PK.length&&PARTIJEN[PK[n]][2]===g)n++;
+ k+=`<rect x="${20+gx*KW+3}" y="4" width="${(n-gx)*KW-6}" height="76" rx="5" fill="${GROEP[g][1]}"/><text x="${20+(gx+n)/2*KW}" y="20" font-size="12" text-anchor="middle">${GROEP[g][0]}</text>`;gx=n}
+$('#kop').innerHTML=`<svg width="${B}" height="84" viewBox="0 0 ${B} 84">${k}${PK.map(p=>`<g class="act" data-p="${p}" role="button" tabindex="0" aria-label="${PARTIJEN[p][0]}"><rect x="${X(p)-KW/2+8}" y="27" width="${KW-16}" height="47" rx="4" fill="#fff" stroke="#5b6360"/><text x="${X(p)}" y="47" font-size="14" font-weight="700" text-anchor="middle">${PARTIJEN[p][0]}</text><text x="${X(p)}" y="64" font-size="11" text-anchor="middle">${PARTIJEN[p][1]}</text></g>`).join('')}</svg>`;
+$('#lijf').innerHTML=`<svg width="${B}" height="${H}" viewBox="0 0 ${B} ${H}">`+
+ PK.map(p=>`<line class="leven" x1="${X(p)}" x2="${X(p)}" y1="0" y2="${H}"/>`).join('')+
+ koppen.map(([f,yy])=>`<rect x="0" y="${yy+6}" width="${B}" height="30" fill="#275937"/><text x="14" y="${yy+27}" font-size="15" font-weight="700" style="fill:#fff">Fase ${f}: ${FASEN[f-1]}</text>`).join('')+
+ STAPPEN.map(([f,v,n,t,fs,s],i)=>{const yy=rijen[i],a=X(v),b=X(n),zelf=v===n;
+  const d=zelf?`M${a} ${yy-6}h34v14h-32`:`M${a} ${yy}H${b+(b>a?-2:2)}`;
+  return `<g class="msg ${s}" data-i="${i}" role="button" tabindex="-1" aria-label="Stap ${i+1}: ${esc(t)}"><rect class="vlak" x="0" y="${yy-26}" width="${B}" height="${RH-2}"/><path d="${d}"/><text class="halo" text-anchor="${zelf&&n==='LR'?'end':'start'}" x="${zelf?(n==='LR'?a-10:a+42):Math.min(a,b)+10}" y="${zelf?yy+6:yy-7}" font-size="13">${i+1}. ${esc(t)}</text></g>`}).join('')+'</svg>';
+
+/* ── Selectie ─────────────────────────────────────────────────────────── */
+const UIT='Een pijl loopt van gebruiker naar gebruikte functie. Paars is logging. Klik op een functie: groen is je keuze, blauw wat die gebruikt, oranje wie hem gebruikt.';
+const START='<h3>Kies een stap</h3><p>Klik op een stap, functie of partij, of gebruik <em>Volgende stap</em>.</p><p>Het voorbeeld volgt één cliënt. CIZ registreert de indicatie, het zorgkantoor krijgt een notificatie, raadpleegt de indicatie en wijst de cliënt toe aan een zorgaanbieder. Die haalt toewijzing en indicatie op en registreert de levering, die het zorgkantoor daarna raadpleegt.</p>';
+let nu=-1;
+const vol=p=>p==='BR'?'Bemiddelingsregister':PARTIJEN[p][0];
+const dl=a=>'<dl>'+a.filter(x=>x[1]).map(([t,d])=>`<dt>${t}</dt><dd>${esc(d)}</dd>`).join('')+'</dl>';
+const wis=()=>{$$('.dof,.hot,.sel,.gebruikt,.gebruiker,.nu').forEach(e=>e.classList.remove('dof','hot','sel','gebruikt','gebruiker','nu'));$$('#fasen button').forEach(b=>b.setAttribute('aria-pressed',false))};
+const reset=()=>{wis();nu=-1;$('#status').textContent=UIT;$('#detail').innerHTML=START;$('#fasen [data-fase="0"]').setAttribute('aria-pressed',true)};
+const markeer=fs=>{$$('.knoop').forEach(e=>e.classList.add(fs.has(e.dataset.f)?'sel':'dof'));$$('.lijn').forEach(e=>e.classList.add(fs.has(e.dataset.v)&&fs.has(e.dataset.n)?'hot':'dof'))};
+const naar=i=>{const r=$('#rol'),e=$(`.msg[data-i="${i}"] .vlak`).getBoundingClientRect(),s=STAPPEN[i],z=$('#lijf svg').getBoundingClientRect().width/B;
+ r.scrollTo({top:r.scrollTop+e.top-r.getBoundingClientRect().top-r.clientHeight/2,left:Math.min(X(s[1]),X(s[2]))*z-110})};
+function functie(f){wis();nu=-1;const g=new Set,u=new Set;
+ $$('.lijn').forEach(e=>{const{v,n}=e.dataset;if(v===f)g.add(n);if(n===f)u.add(v);e.classList.add(v===f||n===f?'hot':'dof')});
+ $$('.knoop').forEach(e=>{const i=e.dataset.f;e.classList.add(i===f?'sel':g.has(i)?'gebruikt':u.has(i)?'gebruiker':'dof')});
+ $$('.msg').forEach(e=>e.classList.add(STAPPEN[e.dataset.i][4].split(' ').includes(f)?'hot':'dof'));
+ const nm=s=>[...s].map(i=>FUNCTIES[i][0]).join(', ');
+ $('#status').textContent=`${FUNCTIES[f][0]}: ${FUNCTIES[f][6]}`;
+ $('#detail').innerHTML=`<h3>${FUNCTIES[f][0]}</h3><p>${esc(FUNCTIES[f][6])}</p>`+dl([['Gebruikt',nm(g)],['Wordt gebruikt door',nm(u)]])}
+function fase(p){if(!p)return reset();wis();const fs=new Set;
+ $$('.msg').forEach(e=>{const s=STAPPEN[e.dataset.i],h=s[0]===p;e.classList.add(h?'hot':'dof');if(h)s[4].split(' ').forEach(f=>fs.add(f))});
+ markeer(fs);$(`#fasen [data-fase="${p}"]`).setAttribute('aria-pressed',true);
+ const eerste=STAPPEN.findIndex(s=>s[0]===p);nu=eerste-1;naar(eerste);
+ $('#status').textContent=`Fase ${p}: ${FASEN[p-1]}. De betrokken functies en stappen zijn gemarkeerd.`;
+ $('#detail').innerHTML=`<h3>Fase ${p}: ${FASEN[p-1]}</h3><p>${STAPPEN.filter(s=>s[0]===p).length} stappen. <em>Volgende stap</em> begint bij de eerste.</p>`}
+function stap(i){if(i<0||i>=STAPPEN.length)return;wis();nu=i;const[f,v,n,t,fs,s,u,r,w]=STAPPEN[i];
+ $(`.msg[data-i="${i}"]`).classList.add('nu');markeer(new Set(fs.split(' ')));$(`#fasen [data-fase="${f}"]`).setAttribute('aria-pressed',true);naar(i);
+ $('#status').textContent=`Stap ${i+1} van ${STAPPEN.length}: ${t}.`;
+ $('#detail').innerHTML=`<h3>${i+1}. ${esc(t)}</h3>${u?`<p>${esc(u)}</p>`:''}`+dl([['Van en naar',v===n?vol(v):`${vol(v)} → ${vol(n)}`],['Functies',fs.split(' ').map(x=>FUNCTIES[x][0]).join(', ')],['Regel, query of afspraak',r],['In de sandbox',w]])}
+function partij(p){wis();nu=-1;const fs=new Set;
+ $$('.msg').forEach(e=>{const s=STAPPEN[e.dataset.i],h=s[1]===p||s[2]===p;e.classList.add(h?'hot':'dof');if(h)s[4].split(' ').forEach(f=>fs.add(f))});markeer(fs);
+ $('#status').textContent=`${PARTIJEN[p][0]}: alle stappen waarin deze partij of component voorkomt zijn gemarkeerd.`;
+ $('#detail').innerHTML=`<h3>${vol(p)}</h3><p>${esc(PARTIJEN[p][3])}</p>`+dl([['In de sandbox',PARTIJEN[p][4]]])}
+
+$('#fasen').innerHTML='<button data-fase="0">Alles</button>'+FASEN.map((f,i)=>`<button data-fase="${i+1}">${i+1}. ${f}</button>`).join('');
+const kies=e=>{const t=e.target.closest('[data-fase],.knoop,.msg,.act');if(!t)return false;const d=t.dataset;
+ d.fase!==undefined?fase(+d.fase):d.f?functie(d.f):d.p?partij(d.p):stap(+d.i);return true};
+document.addEventListener('click',kies);
+document.addEventListener('keydown',e=>{
+ if($('#keten').hidden)return;
+ if(e.key==='Escape')reset();
+ else if(e.key==='ArrowRight'){e.preventDefault();stap(nu+1)}
+ else if(e.key==='ArrowLeft'){e.preventDefault();stap(nu-1)}
+ else if((e.key==='Enter'||e.key===' ')&&e.target.closest('svg')&&kies(e))e.preventDefault()});
+$('#vorige').onclick=()=>stap(nu-1);$('#volgende').onclick=()=>stap(nu+1);
+const schaal=()=>{const p=$('#passend').getAttribute('aria-pressed')==='true',w=p?Math.max(700,$('#rol').clientWidth):B;
+ $$('#rol svg').forEach(s=>{const[,,b,h]=s.getAttribute('viewBox').split(' ');s.setAttribute('width',w);s.setAttribute('height',h*w/b)})};
+$('#passend').onclick=e=>{e.target.setAttribute('aria-pressed',e.target.getAttribute('aria-pressed')!=='true');schaal();if(nu>=0)naar(nu)};
+addEventListener('resize',schaal);
+
+/* ── UML ──────────────────────────────────────────────────────────────── */
+const vak=(x,y,w,st,naam,ops,kleur)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${50+ops.length*21}" fill="${kleur||'#fff'}" stroke="#3d4642" stroke-width="1.5"/><text x="${x+w/2}" y="${y+17}" font-size="12" text-anchor="middle">«${st}»</text><text x="${x+w/2}" y="${y+36}" font-size="16" font-weight="700" text-anchor="middle">${naam}</text><path d="M${x} ${y+45}H${x+w}" stroke="#3d4642"/>${ops.map((o,i)=>`<text x="${x+10}" y="${y+63+i*21}" font-size="13">${esc(o)}</text>`).join('')}</g>`;
+const pl=(d,t,x,y,a,streep)=>`<path d="${d}" fill="none" stroke="#3d4642" stroke-width="1.5" ${streep?'stroke-dasharray="6 4"':''} marker-end="url(#pijl)"/><text class="halo" x="${x}" y="${y}" font-size="13" text-anchor="${a||'middle'}">${esc(t)}</text>`;
+$('#umlsvg').innerHTML=
+ '<rect x="500" y="185" width="390" height="560" fill="#e9f0e6"/><text x="512" y="205" font-size="14" font-weight="700">nID</text>'+
+ '<rect x="1060" y="130" width="330" height="480" fill="#f3e8e4"/><text x="1072" y="152" font-size="14" font-weight="700">Registers</text>'+
+ pl('M160 330V75H518','zoekt endpoints',340,67)+
+ pl('M240 330V265H518','vraagt access-token aan',380,257)+
+ pl('M320 385H518','raadpleegt met GraphQL',419,377)+
+ pl('M520 420H322','levert notificatie af',421,412)+
+ pl('M700 370V312','haalt JWKS op',710,345,'start')+
+ pl('M700 462V508','vraagt besluit',710,490,'start')+
+ pl('M700 581V638','evalueert regels',710,615,'start')+
+ pl('M870 390H1058','stuurt toegestane query door',964,382)+
+ pl('M1060 430H872','zendNotificatie',966,448)+
+ pl('M1060 265H872','vraagt access-token aan',966,257)+
+ pl('M1220 130V75H872','zoekt endpoints ontvanger',1046,67)+
+ pl('M520 680H420V452H518','PIP-query via PEP',412,570,'end',1)+
+ vak(20,330,300,'component','Software deelnemer',['zendNotificatie (eigen endpoint)','verwerkNotificatie()','raadpleegRegister()'],'#e7eef7')+
+ vak(520,30,350,'component','Adresboek',['GET /services','GET /services/{id}/endpoint/{systeemrol}'],'#f6efd8')+
+ vak(520,218,350,'component','Autorisatieserver',['POST /token','GET /.well-known/jwks.json'])+
+ vak(520,370,350,'component','PEP',['POST /ir/graphql, /br/graphql, /lr/graphql','POST /notificatie'])+
+ vak(520,510,350,'component','PDP',['POST /access/v1/evaluation'])+
+ vak(520,640,350,'component','OPA met beleidsregels',['POST /v1/data/iwlz/main/response','BRA, IRA, LRA, NTF en OPA0001'])+
+ vak(1080,165,290,'resource-server','Indicatieregister',['POST /graphql (alleen via PEP)','POST /internal/graphql (bronhouder)'])+
+ vak(1080,320,290,'resource-server','Bemiddelingsregister',['POST /graphql (alleen via PEP)','POST /internal/graphql (bronhouder)'])+
+ vak(1080,475,290,'resource-server','Leveringsregister',['POST /graphql (alleen via PEP)','POST /internal/graphql (bronhouder)'])+
+ vak(1080,660,290,'component','Live Inspector',['POST /api/inspector/event'],'#efe8f3')+
+ '<text x="20" y="790" font-size="13">De PIP-check zoekt eerst endpoints in het Adresboek en vraagt een eigen access-token aan; die twee aanroepen zijn hier niet getekend.</text>'+
+ '<text x="20" y="812" font-size="13">De operaties van Software deelnemer zijn beschrijvend: hoe je software dat inricht, bepaal je zelf.</text>';
+
+/* ── ArchiMate ────────────────────────────────────────────────────────── */
+const KOL=[['Adresboekservice','Adressering','Adresboek'],['Tokenservice','Token uitgeven','Autorisatieserver'],['GraphQL-toegang','Beleid handhaven','PEP'],['Besluitservice','Beleid toepassen','PDP met OPA'],['Registerservice','Gegevens beheren','IR, BR en LR'],['Tracelogservice','Gebeurtenissen loggen','Live Inspector']];
+const ax=i=>30+i*228,AW=200;
+const el=(x,yy,w,type,naam,kleur,rond)=>`<rect x="${x}" y="${yy}" width="${w}" height="62" rx="${rond||0}" fill="${kleur}" stroke="#3d4642"/><text x="${x+w/2}" y="${yy+18}" font-size="11" text-anchor="middle">${type}</text><text x="${x+w/2}" y="${yy+41}" font-size="14" font-weight="700" text-anchor="middle">${naam}</text>`;
+const lijn=(d,t,s)=>`<path d="${d}" fill="none" stroke="#3d4642" stroke-width="1.4" ${s?'stroke-dasharray="6 4"':''} marker-end="url(#pijl)"><title>${t}</title></path>`;
+const PX=[140,600,1060], GE='#ffffb5', BL='#b5ffff';
+let a=el(300,30,240,'BusinessRole','Bronhouder',GE)+el(890,30,240,'BusinessRole','Afnemer',GE)+
+ ['Registreren','Notificeren','Raadplegen'].map((n,i)=>el(PX[i],160,220,'BusinessProcess',n,GE,12)).join('')+
+ lijn('M380 92L270 158','Assignment: bronhouder registreert')+lijn('M480 92L680 158','Assignment: bronhouder notificeert')+lijn('M1010 92L1150 158','Assignment: afnemer raadpleegt')+
+ lijn('M362 191H598','Triggering: registratie leidt tot notificatie')+lijn('M822 191H1058','Triggering: notificatie leidt tot raadpleging')+
+ '<text class="halo" x="480" y="183" font-size="12" text-anchor="middle">triggert</text><text class="halo" x="940" y="183" font-size="12" text-anchor="middle">triggert</text>';
+// Serving: service → proces
+[[0,1],[0,2],[1,1],[1,2],[2,1],[2,2],[4,0]].forEach(([s,p])=>{a+=lijn(`M${ax(s)+100+(p-1)*24} 360L${PX[p]+40+s*28} 224`,`Serving: ${KOL[s][0]} ondersteunt ${['Registreren','Notificeren','Raadplegen'][p]}`)});
+a+=KOL.map(([s,f,c],i)=>el(ax(i),360,AW,'ApplicationService',s,BL,20)+el(ax(i),510,AW,'ApplicationFunction',f,BL)+el(ax(i),650,AW,'ApplicationComponent',c,BL)+
+ lijn(`M${ax(i)+100} 510V424`,`Realization: ${f} realiseert ${s}`,1)+lijn(`M${ax(i)+100} 650V574`,`Assignment: ${c} voert ${f} uit`)).join('');
+a+=lijn(`M${ax(3)+20} 422L${ax(2)+AW-20} 508`,'Serving: besluitservice ondersteunt Beleid handhaven')+lijn(`M${ax(4)+20} 422L${ax(3)+AW-20} 508`,'Serving: registerservice levert contextinformatie (PIP)')+
+ `<text class="halo" x="${ax(3)-14}" y="470" font-size="12" text-anchor="middle">besluit</text><text class="halo" x="${ax(4)-14}" y="470" font-size="12" text-anchor="middle">PIP</text>`+
+ '<text x="30" y="752" font-size="13">Houd de muis op een lijn voor de relatie. De tracelogservice ondersteunt alle functies; die lijnen zijn weggelaten.</text>'+
+ '<text x="30" y="774" font-size="13">Registreren gebruikt alleen de registerservice: dat is verkeer binnen één partij.</text>';
+$('#archisvg').innerHTML=a;
+
+/* ── Tabellen en tabs ─────────────────────────────────────────────────── */
+[['#fouten',FOUTEN],['#t1',T1],['#t2',T2]].forEach(([s,r])=>$(s).innerHTML=r.map(c=>`<tr>${c.map(t=>`<td>${esc(t)}</td>`).join('')}</tr>`).join(''));
+const tab=id=>{if(!$$('[data-tab]').some(b=>b.dataset.tab===id))id='keten';$$('body>section').forEach(s=>s.hidden=s.id!==id);$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));if(id==='keten')schaal()};
+$$('[data-tab]').forEach(b=>b.onclick=()=>{tab(b.dataset.tab);history.replaceState(null,'','#tab-'+b.dataset.tab)});
+reset();tab(location.hash.slice(5));
+// De introductiepagina bestaat alleen op de documentatiesite, niet als je dit bestand los opent.
+$('#terug').hidden=!location.protocol.startsWith('http');
+}
+</script>
+</body>
+</html>

@@ -70,7 +70,7 @@ const { extractFieldNames }      = require('./field-auth/extract');
 const { checkFieldAuthorization } = require('./field-auth/matrix');
 const { emitInspector }          = require('./inspector');
 const { parseToken, validateScopes } = require('./jwt');
-const { extractSourceComponent } = require('./source-component');
+const { extractSourceComponent, metHerkomst } = require('./source-component');
 const {
   extractAgbUitSub,
   bouwCaptureEntry,
@@ -498,9 +498,12 @@ function registerHandler(register, opties = {}) {
     // calls (PEP→PDP, PEP→register) via `downstreamTraceHeaders` zodat de hele
     // PIP-sub-keten als één geheel zichtbaar is in de Live Inspector.
     const sourceComponent = extractSourceComponent(req);
+    // Elke stap krijgt de herkomst mee, ook foutstappen: de Live Inspector
+    // markeert op basis daarvan de PIP-keten.
+    const emit = (event) => emitInspector(metHerkomst(event, sourceComponent));
 
     // ── Inspector: inkomend request ──
-    emitInspector({
+    emit({
       traceId:   trace.traceId,
       spanId:    trace.spanId,
       component: 'pep',
@@ -514,7 +517,6 @@ function registerHandler(register, opties = {}) {
         query:     req.body?.query     || null,
         ip:        req.ip,
         headers:   inspectorHeaders(req, req.headers['authorization'] || req.headers['Authorization']),
-        ...(sourceComponent ? { sourceComponent } : {}),
       },
     });
 
@@ -523,7 +525,7 @@ function registerHandler(register, opties = {}) {
       const bearerToken = extractBearerToken(req);
       if (!bearerToken) {
         logger.warn('PEP: Authorization header ontbreekt', { register, traceId: trace.traceId });
-        emitInspector({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
+        emit({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
           fase: 'error', type: 'raadpleging', stap: 'auth_header',
           data: { register, foutcode: '[10]', reden: 'Authorization header ontbreekt' } });
         return sendError(res, 'UNAUTHORIZED', 'Authorization header ontbreekt', trace);
@@ -546,7 +548,7 @@ function registerHandler(register, opties = {}) {
         logger.warn('PEP: audience niet gevonden in mock- of sandbox-adresboek', {
           register, audience: wereldUit.audience, traceId: trace.traceId,
         });
-        emitInspector({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
+        emit({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
           fase: 'error', type: 'raadpleging', stap: 'audience_not_found',
           data: { register, audience: wereldUit.audience, foutcode: 'AUDIENCE_NOT_FOUND' } });
         return sendError(res, 'UNAUTHORIZED',
@@ -561,7 +563,7 @@ function registerHandler(register, opties = {}) {
 
       // ── Inspector: JWT + targetUrl bekend ──
       const jwtPayload = extractJwtPayload(bearerToken);
-      emitInspector({
+      emit({
         traceId:   trace.traceId,
         spanId:    trace.spanId,
         component: 'pep',
@@ -590,7 +592,7 @@ function registerHandler(register, opties = {}) {
         logger.warn('PEP: scope dekt register niet', {
           register, tokenScopes, traceId: trace.traceId,
         });
-        emitInspector({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
+        emit({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
           fase: 'error', type: 'raadpleging', stap: 'scope_check',
           data: { register, foutcode: '[09]', scopes: tokenScopes } });
         return sendError(res, 'INVALID_SCOPE',
@@ -615,7 +617,7 @@ function registerHandler(register, opties = {}) {
 
       // ── 3. PDP aanroepen ──
       // Inspector: PDP-aanroep starten
-      emitInspector({
+      emit({
         traceId:   trace.traceId,
         spanId:    trace.spanId,
         component: 'pep',
@@ -629,7 +631,6 @@ function registerHandler(register, opties = {}) {
           query:        req.body.query     || null,
           pdp_url:      `${PDP_URL}/decide`,
           pdp_headers:  { 'content-type': 'application/json', 'x-b3-traceid': trace.traceId },
-          ...(sourceComponent ? { sourceComponent } : {}),
         },
       });
 
@@ -637,7 +638,7 @@ function registerHandler(register, opties = {}) {
       // 1. JWT parsen om claims te verkrijgen voor subject-bouw.
       const claims = await parseToken(bearerToken);
       if (!claims) {
-        emitInspector({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
+        emit({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
           fase: 'error', type: 'raadpleging', stap: 'jwt_invalid',
           data: { register, operatie, foutcode: '[10]' } });
         return sendError(res, 'UNAUTHORIZED', 'JWT ongeldig of ontbreekt', trace);
@@ -650,7 +651,7 @@ function registerHandler(register, opties = {}) {
       //    en niet-versie-B operaties. Versie-B audit blijft via OPA.
       const scopeCheck = validateScopes(claims.scopes, register, operatie);
       if (!scopeCheck.ok && claims.nid_token) {
-        emitInspector({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
+        emit({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
           fase: 'error', type: 'raadpleging', stap: 'scope_mismatch',
           data: { register, operatie, foutcode: '[14]', reden: scopeCheck.reden } });
         return sendError(res, 'REQUEST_DOES_NOT_MATCH_SCOPES',
@@ -690,14 +691,14 @@ function registerHandler(register, opties = {}) {
         });
       } catch (buildErr) {
         logger.error('PEP versie-B bericht-bouw faalde', { error: buildErr.message, register, traceId: trace.traceId });
-        emitInspector({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
+        emit({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
           fase: 'error', type: 'raadpleging', stap: 'versie_b_build_fout',
           data: { register, operatie, error: buildErr.message } });
         return sendError(res, 'INVALID_QUERY_SYNTAX', buildErr.message, trace);
       }
 
       // Preprocessor-event: AuthZEN-bericht klaar voor verzending naar PDP.
-      emitInspector({ traceId: trace.traceId, spanId: trace.spanId,
+      emit({ traceId: trace.traceId, spanId: trace.spanId,
         component: 'authzen_pre', fase: 'request', type: 'raadpleging',
         stap: 'iwlz_naar_authzen', data: { authzen_request: versieBMessage } });
 
@@ -721,14 +722,14 @@ function registerHandler(register, opties = {}) {
         pdpResponse = resp.data;
       } catch (pdpErr) {
         logger.error('PEP → PDP versie-B aanroep mislukt', { error: pdpErr.message, traceId: trace.traceId });
-        emitInspector({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
+        emit({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
           fase: 'error', type: 'raadpleging', stap: 'pdp_niet_bereikbaar',
           data: { register, operatie, error: pdpErr.message } });
         return sendError(res, 'INTERNAL_SERVER_ERROR', 'PDP niet bereikbaar', trace);
       }
 
       // Preprocessor-event: AuthZEN-response van PDP terug binnen.
-      emitInspector({ traceId: trace.traceId, spanId: trace.spanId,
+      emit({ traceId: trace.traceId, spanId: trace.spanId,
         component: 'authzen_pre', fase: 'response', type: 'raadpleging',
         stap: 'authzen_naar_iwlz', data: { authzen_response: pdpResponse } });
 
@@ -740,7 +741,7 @@ function registerHandler(register, opties = {}) {
       });
 
       // ── Inspector: PDP-beslissing ontvangen ──
-      emitInspector({
+      emit({
         traceId:   trace.traceId,
         spanId:    trace.spanId,
         component: 'pep',
@@ -757,7 +758,6 @@ function registerHandler(register, opties = {}) {
           httpStatus:   aggregaat.httpStatus,
           perField:     aggregaat.perField,
           pdp_response: pdpResponse,
-          ...(sourceComponent ? { sourceComponent } : {}),
         },
       });
 
@@ -778,7 +778,7 @@ function registerHandler(register, opties = {}) {
           forbidden: fieldCheck.forbidden,
           traceId:   trace.traceId,
         });
-        emitInspector({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
+        emit({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
           fase: 'error', type: 'raadpleging', stap: 'veld_autorisatie',
           data: { register, rol: claims.rol, forbidden: fieldCheck.forbidden,
                   foutcode: '[13]' } });
@@ -820,19 +820,19 @@ function registerHandler(register, opties = {}) {
         });
       } catch (proxyErr) {
         if (proxyErr.pepCode === 'GATEWAY_TIMEOUT') {
-          emitInspector({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
+          emit({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
             fase: 'error', type: 'raadpleging', stap: 'proxy',
             data: { register, targetUrl, foutcode: '[17]' } });
           return sendError(res, 'GATEWAY_TIMEOUT', `Register ${register} reageert niet`, trace);
         }
-        emitInspector({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
+        emit({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
           fase: 'error', type: 'raadpleging', stap: 'proxy',
           data: { register, targetUrl, foutcode: '[16]' } });
         return sendError(res, 'BAD_GATEWAY', `Register ${register} niet bereikbaar`, trace);
       }
 
       // ── Inspector: response ontvangen van register ──
-      emitInspector({
+      emit({
         traceId:   trace.traceId,
         spanId:    trace.spanId,
         component: 'pep',
@@ -848,7 +848,6 @@ function registerHandler(register, opties = {}) {
           allowed:         true,
           response_data:   proxyResult.data,
           response_headers: proxyResult.headers,
-          ...(sourceComponent ? { sourceComponent } : {}),
         },
       });
 
@@ -891,7 +890,7 @@ function registerHandler(register, opties = {}) {
 
     } catch (err) {
       logger.error('PEP interne fout', { error: err.message, stack: err.stack, traceId: trace.traceId });
-      emitInspector({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
+      emit({ traceId: trace.traceId, spanId: trace.spanId, component: 'pep',
         fase: 'error', type: 'raadpleging', stap: 'interne_fout',
         data: { register, error: err.message } });
       return sendError(res, 'INTERNAL_SERVER_ERROR', err.message, trace);

@@ -65,6 +65,7 @@ Stoppen: `docker compose down` (data blijft bewaard) of `docker compose down -v`
 
 | Document | Inhoud |
 |---|---|
+| [Ketenmodel](docs/KETENMODEL.md) | Interactief model van de keten, van indicatie tot levering; zonder installatie te bekijken in je browser |
 | [Walkthrough](docs/WALKTHROUGH.md) | Walkthrough in een uur: één casus door de hele keten, van raadplegen en weigeren tot toewijzing en levering |
 | [Handleiding](docs/HANDLEIDING.md) | Gebruikershandleiding: opstarten, testdata, de drie stappen in het developer-portaal, hulpmiddelen |
 | [Installatie](docs/INSTALL.md) | Installatie per besturingssysteem, poorten, optionele mTLS |

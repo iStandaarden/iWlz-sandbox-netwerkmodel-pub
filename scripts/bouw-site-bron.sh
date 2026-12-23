@@ -6,6 +6,7 @@
 # - Links naar ../README.md worden links naar ../index.md.
 # - De huisstijl uit site-stijl/ gaat mee.
 # - Het voorbeeldscript staat er als download.
+# - docs/modellen/ gaat ongewijzigd mee: losse HTML-pagina's, buiten het sjabloon.
 # - Kaders (> [!IMPORTANT] e.d.) krijgen een Nederlandse titel.
 # Gebruik: scripts/bouw-site-bron.sh && mkdocs serve   (of: mkdocs build)
 set -euo pipefail
@@ -19,6 +20,7 @@ mkdir -p "$BRON/docs" "$BRON/seed" "$BRON/voorbeelden/leverancier"
 
 cp README.md "$BRON/index.md"
 find docs -maxdepth 1 -name '*.md' -exec cp {} "$BRON/docs/" \;
+cp -R docs/modellen "$BRON/docs/"
 cp seed/README.md "$BRON/seed/README.md"
 cp voorbeelden/leverancier/README.md voorbeelden/leverancier/sim-leverancier.js "$BRON/voorbeelden/leverancier/"
 
@@ -35,6 +37,11 @@ done
 for f in "$BRON"/docs/*.md; do
   sed -i.bak -E 's#\]\(\.\./README\.md#](../index.md#g' "$f" && rm "$f.bak"
 done
+
+# De link naar het ketenmodel wordt een knop. In de markdown zelf zou GitHub de
+# notatie voor de knop als tekst tonen.
+sed -i.bak -E 's#^(\[Open het ketenmodel\]\([^)]*\))$#\1{ .md-button .md-button--primary }#' \
+  "$BRON/docs/KETENMODEL.md" && rm "$BRON/docs/KETENMODEL.md.bak"
 
 # Kaders in GitHub-notatie krijgen op de site een Nederlandse titel. De extensie
 # github-callouts kan dat niet, dus hier omgezet naar een admonition van MkDocs.

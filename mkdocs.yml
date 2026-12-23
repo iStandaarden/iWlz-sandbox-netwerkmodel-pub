@@ -81,6 +81,7 @@ markdown_extensions:
 
 nav:
   - Start: index.md
+  - Ketenmodel: docs/KETENMODEL.md
   - Aan de slag:
       - Walkthrough: docs/WALKTHROUGH.md
       - Handleiding: docs/HANDLEIDING.md

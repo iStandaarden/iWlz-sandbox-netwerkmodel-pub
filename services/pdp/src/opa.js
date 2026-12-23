@@ -123,7 +123,11 @@ async function evaluateVersieB({ authzen, trace = {}, sourceComponent }) {
     emitInspector({
       traceId: trace.traceId, spanId: trace.spanId,
       component: 'opa', fase: 'error', type: 'raadpleging', stap: 'interne_fout',
-      data: { error: err.message, endpoint: `${OPA_URL}${OPA_RESPONSE_PATH}` },
+      data: {
+        error: err.message,
+        endpoint: `${OPA_URL}${OPA_RESPONSE_PATH}`,
+        ...(sourceComponent ? { sourceComponent } : {}),
+      },
     });
     return { evaluations: [], opa_error: err.message };
   }

@@ -22,4 +22,13 @@ function extractSourceComponent(req) {
   return trimmed === '' ? undefined : trimmed;
 }
 
-module.exports = { extractSourceComponent };
+/**
+ * Zet de herkomst in data.sourceComponent van een inspector-event. Zonder
+ * herkomst (gewone raadpleging) blijft het event ongewijzigd.
+ */
+function metHerkomst(event, sourceComponent) {
+  if (!sourceComponent) return event;
+  return { ...event, data: { ...event.data, sourceComponent } };
+}
+
+module.exports = { extractSourceComponent, metHerkomst };
