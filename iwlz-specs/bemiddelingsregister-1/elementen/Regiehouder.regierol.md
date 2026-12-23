@@ -7,7 +7,7 @@ datatype: "[[LDT_Regierol]]"
 multipliciteit: "1"
 sleutel: true
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-regiehouder-regierol/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -36,4 +36,4 @@ De aan de instelling toegekende regierol
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-regiehouder-regierol/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

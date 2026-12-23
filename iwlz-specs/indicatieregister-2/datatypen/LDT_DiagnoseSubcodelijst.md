@@ -5,7 +5,7 @@ naam: LDT_DiagnoseSubcodelijst
 primitive: String
 codelijst: "COD770 : Subcode diagnosecodelijst"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_diagnosesubcodelijst/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -35,4 +35,4 @@ Code die aangeeft welke subcode van een diagnosecodelijst gebruikt is.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_diagnosesubcodelijst/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

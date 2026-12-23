@@ -6,8 +6,8 @@ titel: NIEUWE_OVERDRACHT_ZORGKANTOOR
 notificatie-type: VERPLICHT
 ontvanger: het zorgkantoor dat geregistreerd is onder verantwoordelijke zorgkantoor in de Overdracht.
 aanleiding: de registratie van een Overdracht in het Bemiddelingsregister
-bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/notificaties/nieuwe_overdracht_zorgkantoor.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/bemiddelingsregister/bemiddelingsregister-1/notificaties/nieuwe_overdracht_zorgkantoor.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -19,7 +19,7 @@ productset-status: actief
 
 ## Documentatie
 
-Notificatie aan het nieuwe verantwoordelijke zorgkantoor als het huidige (oude) verantwoordelijke zorgkantoor een Overdracht heeft gewijzigd.
+Notificatie aan het nieuw verantwoordelijk zorgkantoor als het huidige (oude) verantwoordelijke zorgkantoor een Overdracht heeft gewijzigd.
 
 Het nieuwe zorgkantoor is daarmee op de hoogte gesteld van de aanwezigheid van een dossieroverdracht van een client. De notificatie bevat informatie waarmee dat zorgkantoor de Overdracht kan raadplegen.
 
@@ -95,18 +95,9 @@ opstellen:- voor het nieuwe verantwoordelijkeZorgkantoor
 | subjectList |  | ```"subjectList": [{```|
 | ../subject | "Overdracht/{overdrachtID}" | "subject": "Overdracht/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6"|
 | ../recordID | "Overdracht/{overdrachtID}" | "recordID": "Overdracht/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6" |
-| | | ```}]``` | 
-
-
-
-## Andere notificaties Bemiddelingsregister
-[Andere notificaties Bemiddelingsregister](README.md)
-
-## Meer informatie over Notificaties
-
-Meer informatie over notificeren in het [Afsprakenstelsel iWlz](https://wlz.atlassian.net/wiki/x/5AlgAQ?atlOrigin=eyJpIjoiNzMyN2E3MjM3YjQwNGQ4MmFkZDgwNWY0ZmE0MDIzMGEiLCJwIjoiYyJ9): [link](https://wlz.atlassian.net/wiki/x/5AlgAQ?atlOrigin=eyJpIjoiNzMyN2E3MjM3YjQwNGQ4MmFkZDgwNWY0ZmE0MDIzMGEiLCJwIjoiYyJ9)
+| | | ```}]``` |
 
 ## Bron
 
-- Canoniek: [notificaties/nieuwe_overdracht_zorgkantoor.md](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/notificaties/nieuwe_overdracht_zorgkantoor.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/bemiddelingsregister/bemiddelingsregister-1/notificaties/nieuwe_overdracht_zorgkantoor.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/bemiddelingsregister/bemiddelingsregister-1/notificaties/nieuwe_overdracht_zorgkantoor.md)
+- Opgehaald: 2026-12-22

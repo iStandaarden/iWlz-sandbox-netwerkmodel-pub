@@ -68,7 +68,7 @@ const alleFlows = [
   require('./flow-s8-stop'),
   // ITEM-0087 Fase D — S9 raadplegend (7 situaties). Elk met eigen trigger,
   // hergebruikt query-templates: S9-LEVERING-GEWIJZIGD gebruikt QLR-0006-ZK,
-  // behandeling-* → QLR-0003-ZK, uitstel-* → QLR-0007-ZK, afstel-* → QLR-0008-ZK.
+  // behandeling-* → QLR-0010-ZK, uitstel-* → QLR-0007-ZK, afstel-* → QLR-0008-ZK.
   require('./flow-s9-levering-gewijzigd'),
   require('./flow-s9-behandeling-nieuw'),
   require('./flow-s9-behandeling-gewijzigd'),

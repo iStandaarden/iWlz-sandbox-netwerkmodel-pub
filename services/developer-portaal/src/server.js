@@ -30,17 +30,22 @@ app.get('/health', (req, res) =>
   res.json({ status: 'ok', service: 'developer-portaal', timestamp: new Date().toISOString() })
 );
 
-// ── Codelijsten — runtime-loaded uit iwlz-codelijsten/ ─────────
-// Bron: shared/codelijsten-loader.js. Optioneel: ?id=COD046 voor één lijst.
+// ── Codelijsten — runtime ingelezen uit iwlz-specs/<productset>/codelijsten/ ─────────
+// Bron: shared/codelijsten-loader.js. Optioneel: ?id=COD046 voor één lijst,
+// ?productset=<naam> voor de lijsten van één register (zonder: LR, BR, IR).
 app.get('/api/codelijsten', (req, res) => {
   try {
-    if (req.query.id) {
-      const list = codelijsten.get(req.query.id);
-      if (!list) return res.status(404).json({ success: false, error: `Codelijst ${req.query.id} niet gevonden` });
-      return res.json({ success: true, data: list, meta: codelijsten.meta(req.query.id) });
+    const ps = req.query.productset;
+    if (ps && !codelijsten.productsets().includes(ps)) {
+      return res.status(400).json({ success: false, error: `Onbekende productset ${ps}; kies uit ${codelijsten.productsets().join(', ')}` });
     }
-    const all = codelijsten.all();
-    const meta = Object.fromEntries(Object.keys(all).map(k => [k, codelijsten.meta(k)]));
+    if (req.query.id) {
+      const list = codelijsten.get(req.query.id, ps);
+      if (!list) return res.status(404).json({ success: false, error: `Codelijst ${req.query.id} niet gevonden` });
+      return res.json({ success: true, data: list, meta: codelijsten.meta(req.query.id, ps) });
+    }
+    const all = codelijsten.all(ps);
+    const meta = Object.fromEntries(Object.keys(all).map(k => [k, codelijsten.meta(k, ps)]));
     res.json({ success: true, data: all, meta });
   } catch (err) {
     console.error('[devportaal] /api/codelijsten:', err);

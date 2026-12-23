@@ -2,8 +2,8 @@
 type: adresboek-services
 titel: iWlz Services (electronic services overzicht)
 aantal-services: 1
-bron-url: https://github.com/iStandaarden/iWlz-Adresboek/blob/main/iWlz_services.json
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-Adresboek/blob/32d541a66c29e27421bf14ed483624b6c0e5142c/iWlz_services.json
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - adresboek
@@ -30,5 +30,5 @@ iWlz service lijst - versie 0.1 - 12-11-2024
 
 ## Bron
 
-- Canoniek: [iWlz_services.json](https://github.com/iStandaarden/iWlz-Adresboek/blob/main/iWlz_services.json)
-- Opgehaald: 2026-10-23
+- Canoniek: [iWlz_services.json](https://github.com/iStandaarden/iWlz-Adresboek/blob/32d541a66c29e27421bf14ed483624b6c0e5142c/iWlz_services.json)
+- Opgehaald: 2026-12-22

@@ -7,7 +7,7 @@ datatype: "[[LDT_JaNee]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/elementen/leveringsregister-verzoek-doelmatig/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -35,4 +35,4 @@ Aanduiding die aangeeft of het verzoek binnen het toegestane budget past.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/elementen/leveringsregister-verzoek-doelmatig/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

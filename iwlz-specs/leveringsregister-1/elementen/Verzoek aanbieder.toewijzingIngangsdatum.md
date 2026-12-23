@@ -7,7 +7,7 @@ datatype: "[[LDT_Datum]]"
 multipliciteit: "1"
 sleutel: true
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/elementen/leveringsregister-verzoekaanbieder-toewijzingingangsdatum/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -35,4 +35,4 @@ Aangevraagde ingangsdatum van het toe te wijzen product.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/elementen/leveringsregister-verzoekaanbieder-toewijzingingangsdatum/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

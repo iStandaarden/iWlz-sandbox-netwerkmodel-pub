@@ -1,8 +1,8 @@
 ---
 type: autorisatiematrix-overzicht
 titel: Autorisatiematrix iWlz (overkoepelend)
-bron-url: https://github.com/iStandaarden/iWlz-Autorisatiematrix/blob/main/README.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-Autorisatiematrix/blob/71d44380a568620ad27580d899eeba36c5e44801/README.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - autorisatiematrix
@@ -26,11 +26,11 @@ Een autorisatieregel beschrijft per rol onder welke voorwaarde(n) en voor welke 
 > [!NOTE]
 > De autorisatiematrices per register zijn verplaatst naar de afzonderlijke register koppelvlakspecificaties.
 > Ga voor:
->  - [Indicatieregister](https://github.com/iStandaarden/iWlz-indicatie)
->  - [Bemiddelingsregister](https://github.com/iStandaarden/iWlz-bemiddeling)
->  - [Leveringsregister](https://github.com/iStandaarden/iWlz-levering)
+>  - [Indicatieregister](https://istandaarden.github.io/koppelvlakspecificatie-netwerkmodel/current/indicatieregister/)
+>  - [Bemiddelingsregister](https://istandaarden.github.io/koppelvlakspecificatie-netwerkmodel/current/bemiddelingsregister/)
+>  - [Leveringsregister](https://istandaarden.github.io/koppelvlakspecificatie-netwerkmodel/current/leveringsregister/)
 
 ## Bron
 
-- Canoniek: [README.md](https://github.com/iStandaarden/iWlz-Autorisatiematrix/blob/main/README.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [README.md](https://github.com/iStandaarden/iWlz-Autorisatiematrix/blob/71d44380a568620ad27580d899eeba36c5e44801/README.md)
+- Opgehaald: 2026-12-22

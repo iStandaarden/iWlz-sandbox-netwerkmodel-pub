@@ -5,7 +5,7 @@ naam: LDT_Leveringsvorm
 primitive: String
 codelijst: "COD578 : Leveringsvorm"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/datatypen/ldt_leveringsvorm/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -29,4 +29,4 @@ Gecodeerde aanduiding van de vorm waarin zorg binnen de Wlz geleverd kan worden.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/datatypen/ldt_leveringsvorm/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

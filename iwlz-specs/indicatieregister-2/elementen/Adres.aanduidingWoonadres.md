@@ -7,7 +7,7 @@ datatype: "[[LDT_AanduidingWoonadres]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-adres-aanduidingwoonadres/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -35,4 +35,4 @@ De aanduiding die wordt gebruikt voor adressen die niet zijn voorzien van de geb
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-adres-aanduidingwoonadres/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

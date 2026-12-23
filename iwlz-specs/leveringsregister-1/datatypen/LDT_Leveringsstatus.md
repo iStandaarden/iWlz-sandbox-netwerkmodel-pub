@@ -5,7 +5,7 @@ naam: LDT_Leveringsstatus
 primitive: String
 codelijst: "COD167 : Leveringsstatus"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/datatypen/ldt_leveringsstatus/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -29,4 +29,4 @@ Gecodeerde aanduiding van de status van de te leveren zorg.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/datatypen/ldt_leveringsstatus/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

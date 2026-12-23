@@ -1,13 +1,12 @@
 ---
 type: afsprakenstelsel
 titel: Uitwisselprofielen
-confluence-id: "23071549"
-versie: 4
-laatst-gewijzigd: "2025-12-16T19:30:17.943Z"
+versie: v1.0.7
 ancestors:
   - Afsprakenstelsel iWlz-netwerkmodel
-bron-url: https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/23071549/Uitwisselprofielen
-bron-opgehaald: "2026-10-07"
+bron-url: https://github.com/iStandaarden/Afsprakenstelsel-iWlz/blob/d2e975c46ea35e692c1dd45fd1f5a3f5d8d8ed8a/docs/uitwisselprofiel/index.md
+site-url: https://istandaarden.github.io/Afsprakenstelsel-iWlz/v1.0.7/uitwisselprofiel/
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - afsprakenstelsel
@@ -18,22 +17,39 @@ tags:
 > [!note] Plek in afsprakenstelsel
 > Afsprakenstelsel iWlz-netwerkmodel → **Uitwisselprofielen**
 
-`VERSIE: 17-12-2025` `STATUS: DEFINITIEF`
-**Inleiding**
+**Inleiding**  
 De uitwisselprofielen bevatten specifieke afspraken per register. In ieder uitwisselprofiel worden de afspraken opgenomen over de gegevensuitwisselingen ten behoeve van één specifiek register. Het betreft de volgende uitwisselprofielen:
-- [Uitwisselprofiel Indicatie](/wiki/spaces/IWLZAS/pages/23071587/Uitwisselprofiel+Indicatie)
-- [Uitwisselprofiel Bemiddeling](/wiki/spaces/IWLZAS/pages/690618376/Uitwisselprofiel+Bemiddeling)
-De onderstaande uitwisselprofielen zijn nog in ontwikkeling en nog niet van toepassing. Deze worden in een volgende versie van het Afsprakenstelsel toegevoegd.
-- Uitwisselprofiel Zorglevering
-Op termijn kunnen hier nog andere uitwisselprofielen aan worden toegevoegd.
-De uitwisselprofielen zijn zo veel mogelijk gestructureerd op basis van het modeluitwisselprofiel zoals gedefinieerd in de [Afsprakenset KIK-V](https://kik-v-publicatieplatform.nl/).
 
-***
+
+
+-   __Uitwisselprofiel Indicatie__
+
+    ---
+
+    Specifieke afspraken en technische specificaties voor aansluiting op het Indicatieregister.
+
+    [[Uitwisselprofiel-Indicatie|lees verder]]
+
+-   __Uitwisselprofiel Bemiddeling__
+
+    ---
+
+    Specifieke afspraken en technische specificaties voor aansluiting op het Bemiddelingsregister.
+
+    [[Uitwisselprofiel-Bemiddeling|lees verder]]
+
+-   __Uitwisselprofiel Levering__
+
+    ---
+
+    Specifieke afspraken en technische specificaties voor aansluiting op het Leveringsregister.
+
+    [[Uitwisselprofiel-Levering|lees verder]]
 
 
 ## Bron
 
-- Canoniek: <https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/23071549/Uitwisselprofielen>
-- Titel: **Uitwisselprofielen**
-- Confluence versie 4 (2025-12-16)
-- Opgehaald: 2026-10-07
+- Canoniek: [docs/uitwisselprofiel/index.md](https://github.com/iStandaarden/Afsprakenstelsel-iWlz/blob/d2e975c46ea35e692c1dd45fd1f5a3f5d8d8ed8a/docs/uitwisselprofiel/index.md)
+- Gepubliceerd: <https://istandaarden.github.io/Afsprakenstelsel-iWlz/v1.0.7/uitwisselprofiel/>
+- Versie: v1.0.7
+- Opgehaald: 2026-12-22

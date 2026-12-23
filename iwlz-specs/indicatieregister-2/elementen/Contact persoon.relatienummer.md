@@ -7,7 +7,7 @@ datatype: "[[LDT_Persoonsid]]"
 multipliciteit: "1"
 sleutel: true
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-contactpersoon-relatienummer/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -35,4 +35,4 @@ Identificerend nummer van de relatie van een cliënt.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-contactpersoon-relatienummer/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -7,7 +7,7 @@ datatype: "[[LDT_Taal]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-client-taal/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -35,4 +35,4 @@ De taal van de cliënt waarin met de cliënt wordt gecommuniceerd.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-client-taal/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

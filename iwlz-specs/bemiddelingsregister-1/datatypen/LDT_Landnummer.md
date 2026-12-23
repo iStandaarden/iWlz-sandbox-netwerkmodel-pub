@@ -5,7 +5,7 @@ naam: LDT_Landnummer
 primitive: String
 codelijst: null
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_landnummer/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ Het telefoonnummer van een land, vanuit Nederland benaderd.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_landnummer/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

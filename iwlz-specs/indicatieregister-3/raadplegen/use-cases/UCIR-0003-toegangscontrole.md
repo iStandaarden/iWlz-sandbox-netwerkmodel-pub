@@ -3,9 +3,9 @@ code: UCIR-0003
 type: toegangscontrole
 model: indicatieregister-3
 actor: Zorgkantoor
-gepaard-met: "[[UCIR-0003-raadplegen]]"
-bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/raadplegen/zorgkantoor/UCIR-0003-toegangscontrole.md
-bron-opgehaald: "2026-10-23"
+gepaard-met: "[[UCIR-0003]]"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-3/toegangscontrole/UCIR-0003-toegangscontrole.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-3
@@ -17,23 +17,23 @@ actieve-tegenhanger: "[[indicatieregister-2/README]]"
 
 > [!warning] Toekomstige versie
 > Dit artefact hoort bij **Indicatieregister 3** — nog niet in productie. Actieve versie: **[[indicatieregister-2/README|Indicatieregister 2]]**.
-> Upstream-status laatst gecontroleerd: 2026-10-23.
+> Upstream-status laatst gecontroleerd: 2026-12-22.
 
-# Toegangscontrole: Raadplegen van Wlz-indicatie door een nieuw verantwoordelijk Zorgkantoor (UCIR-0003) 
+# Toegangscontrole: Raadplegen van Wlz-indicatie door een nieuw verantwoordelijk zorgkantoor (UCIR-0003) 
 
 Beschrijving van de **toegangscontrole** door de Policy Decision Point (PDP) en indien van toepassing Policy Information Point (PIP).
 
-N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze beschrijving. Zie daarvoor het [Afsprakenstelsel iWlz - nID netwerkstelsel - 5. Policy Enforcement Point.](https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/229441537/nID+netwerkstelsel#5.-Policy-Enforcement-Point-(PEP))
+N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze beschrijving.
 
 ## Toegangscontrole PDP
 ### Subject
-- **Entiteit:** Nieuw verantwoordelijk Zorgkantoor
+- **Entiteit:** Nieuw verantwoordelijk zorgkantoor
 - **Kenmerk:** In bezit van een access-token met daarin de eigen `uzovicode`
 
 
 ### **Action**
 - **Type:** `raadplegen` (read)
-- **Omschrijving:** Uitvoeren van GraphQL-query [[QIR-0003-ZKn]] op het Indicatieregister door een zorgkantoor.
+- **Omschrijving:** Uitvoeren van GraphQL-query [[QIR-0003-ZKn|QIR-0003-ZKn.graphqlgraphql]] op het Indicatieregister door een zorgkantoor.
 
 
 ### **Resource**
@@ -55,7 +55,7 @@ N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze be
 
 ### Resultaat
 
-> Toegang tot het Indicatieregister via query [[QIR-0003-ZKn]] is **alleen toegestaan** als:
+> Toegang tot het Indicatieregister via query [[QIR-0003-ZKn|QIR-0003-ZKn.graphqlgraphql]] is **alleen toegestaan** als:
 >
 > - Parameter **`wlzIndicatieID`** is meegegeven in de query
 > - De access-token bevat een geldige **`uzovicode`**
@@ -170,12 +170,7 @@ query Bemiddeling(
     }
   }
 
-```
-
----
-Ga naar [UC beschrijving raadplegen](UCIR-0003-raadplegen.md) -- Terug naar [Raadplegen](README.md)
-
 ## Bron
 
-- Canoniek: [raadplegen/zorgkantoor/UCIR-0003-toegangscontrole.md](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/raadplegen/zorgkantoor/UCIR-0003-toegangscontrole.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/indicatieregister/indicatieregister-3/toegangscontrole/UCIR-0003-toegangscontrole.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-3/toegangscontrole/UCIR-0003-toegangscontrole.md)
+- Opgehaald: 2026-12-22

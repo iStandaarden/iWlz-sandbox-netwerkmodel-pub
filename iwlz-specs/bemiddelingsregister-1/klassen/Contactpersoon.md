@@ -8,7 +8,7 @@ sleutel-attributen:
   - clientID
   - relatienummer
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/registers/bemiddelingsregister_klassen/contactpersoon/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -91,4 +91,4 @@ Relatie van de cliënt die als contactpersoon optreedt.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/registers/bemiddelingsregister_klassen/contactpersoon/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

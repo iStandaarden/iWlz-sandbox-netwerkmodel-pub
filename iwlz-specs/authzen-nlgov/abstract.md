@@ -4,8 +4,8 @@ type: authzen-nlgov
 titel: NLGov AuthZEN — Abstract
 eigenaar: Logius
 spec-url: https://logius-standaarden.github.io/authzen-nlgov/
-bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/abstract.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/abstract.md
+bron-opgehaald: "2026-12-22"
 status: Draft
 tags:
   - authzen
@@ -28,6 +28,6 @@ The Authorization API enables Policy Decision Points (PDPs) and Policy Enforceme
 ## Bron
 
 - Repo: [Logius-standaarden/authzen-nlgov](https://github.com/Logius-standaarden/authzen-nlgov)
-- Bestand: [sections/abstract.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/abstract.md)
+- Bestand: [sections/abstract.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/abstract.md)
 - Branch: `develop`
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

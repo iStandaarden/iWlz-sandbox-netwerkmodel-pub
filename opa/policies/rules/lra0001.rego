@@ -10,7 +10,9 @@ import data.iwlz.helpers
 # ITEM-0133 — variabelenaam-agnostische OR-gate + OR PIP-bron:
 #   LRA0001 wordt getriggerd door meerdere queries die het
 #   bemiddelingspecificatieID-filter op verschillende plekken plaatsen:
-#     - QLR-0003-ZK `leveringBySpec` → top-level `where.bemiddelingspecificatieID.eq`
+#     - top-level `where.bemiddelingspecificatieID.eq`: geen ZK-query van
+#       LRA0001 gebruikt dit pad nog (QLR-0003-ZK is vervallen in de
+#       koppelvlakspecificatie v1.0.2); het pad blijft in de gate
 #     - QLR-0006-ZK `leveringperiodeById` → nested `where.levering.bemiddelingspecificatieID.eq`
 #     - QLR-0007/0008-ZK (spec) → nested `where.levering.bemiddelingspecificatieID.eq`
 #     - QLR-0010-ZK (behandelingperiode) → twee niveaus dieper:

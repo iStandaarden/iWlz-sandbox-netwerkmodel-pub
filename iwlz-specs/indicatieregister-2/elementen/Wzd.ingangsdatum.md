@@ -7,7 +7,7 @@ datatype: "[[LDT_Datum]]"
 multipliciteit: "1"
 sleutel: true
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-wzd-ingangsdatum/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -36,4 +36,4 @@ De datum die aangeeft vanaf welke datum de artikel 21-verklaring rechtsgeldig is
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-wzd-ingangsdatum/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

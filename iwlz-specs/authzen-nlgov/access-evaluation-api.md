@@ -4,8 +4,8 @@ type: authzen-nlgov
 titel: NLGov AuthZEN — Access Evaluation API
 eigenaar: Logius
 spec-url: https://logius-standaarden.github.io/authzen-nlgov/
-bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/access-evaluation-api.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/access-evaluation-api.md
+bron-opgehaald: "2026-12-22"
 status: Draft
 tags:
   - authzen
@@ -74,6 +74,6 @@ The response of the Access Evaluation API consists of the Decision entity as def
 ## Bron
 
 - Repo: [Logius-standaarden/authzen-nlgov](https://github.com/Logius-standaarden/authzen-nlgov)
-- Bestand: [sections/access-evaluation-api.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/access-evaluation-api.md)
+- Bestand: [sections/access-evaluation-api.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/access-evaluation-api.md)
 - Branch: `develop`
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

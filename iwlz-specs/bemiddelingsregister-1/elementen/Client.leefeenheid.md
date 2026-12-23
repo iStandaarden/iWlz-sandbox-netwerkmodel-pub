@@ -7,7 +7,7 @@ datatype: "[[LDT_Leefeenheid]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-client-leefeenheid/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ Aanduiding van de woonsituatie en / of de samenstelling van het huishouden van d
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-client-leefeenheid/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

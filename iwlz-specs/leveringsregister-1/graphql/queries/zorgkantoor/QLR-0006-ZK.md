@@ -5,8 +5,8 @@ model: leveringsregister-1
 actor: Zorgkantoor
 operatie: query
 operatie-naam: Leveringperiode
-bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/gql-query/zorgkantoor/QLR-0006-ZK.graphql
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/v1.0.0-rc.6/gql-query/zorgkantoor/QLR-0006-ZK.graphql
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -105,5 +105,5 @@ query Leveringperiode(
 
 ## Bron
 
-- Canoniek: [gql-query/zorgkantoor/QLR-0006-ZK.graphql](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/gql-query/zorgkantoor/QLR-0006-ZK.graphql)
-- Opgehaald: 2026-10-23
+- Canoniek: [gql-query/zorgkantoor/QLR-0006-ZK.graphql](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/v1.0.0-rc.6/gql-query/zorgkantoor/QLR-0006-ZK.graphql)
+- Opgehaald: 2026-12-22

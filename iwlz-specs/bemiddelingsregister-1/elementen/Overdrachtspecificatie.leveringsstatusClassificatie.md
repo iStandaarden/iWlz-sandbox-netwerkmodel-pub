@@ -7,7 +7,7 @@ datatype: "[[LDT_LeveringsstatusClassificatie]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-overdrachtspecificatie-leveringsstatusclassificatie/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -36,4 +36,4 @@ Aanduiding van een nadere classificatie van de leveringsstatus; geeft duidelijke
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-overdrachtspecificatie-leveringsstatusclassificatie/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -1,14 +1,13 @@
 ---
 type: afsprakenstelsel
 titel: Netwerkfuncties
-confluence-id: "23070593"
-versie: 4
-laatst-gewijzigd: "2025-12-16T18:24:24.258Z"
+versie: v1.0.7
 ancestors:
   - Afsprakenstelsel iWlz-netwerkmodel
   - Proces
-bron-url: https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/23070593/Netwerkfuncties
-bron-opgehaald: "2026-10-07"
+bron-url: https://github.com/iStandaarden/Afsprakenstelsel-iWlz/blob/d2e975c46ea35e692c1dd45fd1f5a3f5d8d8ed8a/docs/proces/netwerkfuncties.md
+site-url: https://istandaarden.github.io/Afsprakenstelsel-iWlz/v1.0.7/proces/netwerkfuncties/
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - afsprakenstelsel
@@ -19,16 +18,12 @@ tags:
 > [!note] Plek in afsprakenstelsel
 > Afsprakenstelsel iWlz-netwerkmodel → Proces → **Netwerkfuncties**
 
-`VERSIE: 17-12-2025`
-**Informatie**
-Publicatie gepland in 2026
-
-***
-
+> [!info]
+> Dit onderdeel zal in 2026 worden opgeleverd
 
 ## Bron
 
-- Canoniek: <https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/23070593/Netwerkfuncties>
-- Titel: **Netwerkfuncties**
-- Confluence versie 4 (2025-12-16)
-- Opgehaald: 2026-10-07
+- Canoniek: [docs/proces/netwerkfuncties.md](https://github.com/iStandaarden/Afsprakenstelsel-iWlz/blob/d2e975c46ea35e692c1dd45fd1f5a3f5d8d8ed8a/docs/proces/netwerkfuncties.md)
+- Gepubliceerd: <https://istandaarden.github.io/Afsprakenstelsel-iWlz/v1.0.7/proces/netwerkfuncties/>
+- Versie: v1.0.7
+- Opgehaald: 2026-12-22

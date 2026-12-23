@@ -3,9 +3,9 @@ code: UCBR-0010
 type: toegangscontrole
 model: bemiddelingsregister-1
 actor: CIZ
-gepaard-met: "[[UCBR-0010-raadplegen]]"
-bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/raadplegen/ciz/UCBR-0010-toegangscontrole.md
-bron-opgehaald: "2026-10-23"
+gepaard-met: "[[UCBR-0010]]"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/bemiddelingsregister/bemiddelingsregister-1/toegangscontrole/UCBR-0010-toegangscontrole.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -18,7 +18,7 @@ productset-status: actief
 
 Beschrijving van de **toegangscontrole** door de Policy Decision Point (PDP) en indien van toepassing Policy Information Point (PIP).
 
-N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze beschrijving. Zie daarvoor het [Afsprakenstelsel iWlz - nID netwerkstelsel - 5. Policy Enforcement Point.](https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/229441537/nID+netwerkstelsel#5.-Policy-Enforcement-Point-(PEP))
+N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze beschrijving.
 
 ## Toegangscontrole PDP
 ### Subject
@@ -28,7 +28,7 @@ N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze be
 
 ### **Action**
 - **Type:** `raadplegen` (read)
-- **Omschrijving:** Uitvoeren van GraphQL-query [[QBR-0010-CIZ]] op het bemiddelingsregister door het CIZ
+- **Omschrijving:** Uitvoeren van GraphQL-query [[QBR-0010-CIZ|QBR-0010-CIZ.graphqlgraphql]] op het bemiddelingsregister door het CIZ
 
 
 ### **Resource**
@@ -47,7 +47,7 @@ N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze be
 
 ### Resultaat
 
-> Toegang tot het Bemiddelingsregister via query [[QBR-0010-CIZ]] is **alleen toegestaan** als:
+> Toegang tot het Bemiddelingsregister via query [[QBR-0010-CIZ|QBR-0010-CIZ.graphqlgraphql]] is **alleen toegestaan** als:
 >
 > - Parameter **`wlzIndicatieID`** is meegegeven in de query
 > - De **access-token** bevat een geldige `kvkcode` van de zorgaanbieder;
@@ -127,11 +127,7 @@ nvt
 
 ```
 
-
----
-Ga naar [UC beschrijving raadplegen](UCBR-0010-raadplegen.md) -- Terug naar [Raadplegen](README.md)
-
 ## Bron
 
-- Canoniek: [raadplegen/ciz/UCBR-0010-toegangscontrole.md](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/raadplegen/ciz/UCBR-0010-toegangscontrole.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/bemiddelingsregister/bemiddelingsregister-1/toegangscontrole/UCBR-0010-toegangscontrole.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/bemiddelingsregister/bemiddelingsregister-1/toegangscontrole/UCBR-0010-toegangscontrole.md)
+- Opgehaald: 2026-12-22

@@ -5,8 +5,8 @@ model: bemiddelingsregister-1
 actor: Zorgkantoor
 operatie: query
 operatie-naam: Overdracht
-bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/gql-query/zorgkantoor/QBR-0008-ZKn.graphql
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/v1.3.1/gql-query/zorgkantoor/QBR-0008-ZKn.graphql
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -194,5 +194,5 @@ query Overdracht(
 
 ## Bron
 
-- Canoniek: [gql-query/zorgkantoor/QBR-0008-ZKn.graphql](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/gql-query/zorgkantoor/QBR-0008-ZKn.graphql)
-- Opgehaald: 2026-10-23
+- Canoniek: [gql-query/zorgkantoor/QBR-0008-ZKn.graphql](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/v1.3.1/gql-query/zorgkantoor/QBR-0008-ZKn.graphql)
+- Opgehaald: 2026-12-22

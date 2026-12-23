@@ -4,8 +4,8 @@ type: authzen-nlgov
 titel: NLGov AuthZEN — API Version
 eigenaar: Logius
 spec-url: https://logius-standaarden.github.io/authzen-nlgov/
-bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/api-version.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/api-version.md
+bron-opgehaald: "2026-12-22"
 status: Draft
 tags:
   - authzen
@@ -30,6 +30,6 @@ This document describes the API version 1.0. Any updates to this API through sub
 ## Bron
 
 - Repo: [Logius-standaarden/authzen-nlgov](https://github.com/Logius-standaarden/authzen-nlgov)
-- Bestand: [sections/api-version.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/api-version.md)
+- Bestand: [sections/api-version.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/api-version.md)
 - Branch: `develop`
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

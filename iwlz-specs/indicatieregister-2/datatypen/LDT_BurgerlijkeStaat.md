@@ -5,7 +5,7 @@ naam: LDT_BurgerlijkeStaat
 primitive: String
 codelijst: "COD366 : Burgerlijke staat"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_burgerlijkestaat/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -35,4 +35,4 @@ Unieke aanduiding die de rechtspositie van een cliënt al dan niet in relatie to
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_burgerlijkestaat/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

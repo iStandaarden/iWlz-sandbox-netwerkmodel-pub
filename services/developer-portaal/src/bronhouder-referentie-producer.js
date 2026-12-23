@@ -626,16 +626,26 @@ function bouwLrResponseRecord(flow, verwacht, agb, triggerBr) {
       };
     }
 
-    // ───── QLR-0003-ZK (S9-BEHANDELING-NIEUW / -GEWIJZIGD, casus 01A) ─
-    // Correlatie: bemiddelingspecificatieID (via top-level where-filter).
-    // Geen recordID-chaining (spec: behandelingperiode is nested, geen
-    // standalone-query). Het behandelingperiode-record zit ingebed in
-    // leveringperiodes[0].behandelingperiodes.
-    case 'QLR-0003-ZK':
+    // ───── QLR-0010-ZK (S9-BEHANDELING-NIEUW / -GEWIJZIGD, casus 01A) ─
+    // Correlatie: behandelingperiodeID (via top-level where-filter).
+    // Root = behandelingperiode; daaronder één leveringperiode (object,
+    // geen lijst) met de levering (where: bemiddelingspecificatieID).
+    case 'QLR-0010-ZK': {
+      const lp = _leveringperiode01A();
+      const bp = { ...lp.behandelingperiodes[0], behandelingperiodeID: verwacht.behandelingperiodeID };
+      const lpNode = { ...lp, behandelingperiodes: [bp] };
       return {
-        ..._levering01A(),
-        bemiddelingspecificatieID: verwacht.bemiddelingspecificatieID,
+        ...bp,
+        leveringperiode: {
+          ...lpNode,
+          levering: {
+            ..._levering01A(),
+            bemiddelingspecificatieID: verwacht.bemiddelingspecificatieID,
+            leveringperiodes: [lpNode],
+          },
+        },
       };
+    }
 
     // ───── QLR-0007-ZK (S9-UITSTEL-NIEUW / -GEWIJZIGD, casus 03A) ─────
     // Correlatie: uitstelperiodeID (via top-level where-filter).

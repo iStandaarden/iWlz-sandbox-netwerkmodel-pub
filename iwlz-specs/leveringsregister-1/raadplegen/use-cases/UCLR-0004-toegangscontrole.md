@@ -3,9 +3,9 @@ code: UCLR-0004
 type: toegangscontrole
 model: leveringsregister-1
 actor: Zorgkantoor
-gepaard-met: "[[UCLR-0004-raadplegen]]"
-bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/raadplegen/zorgkantoor/UCLR-0004-toegangscontrole.md
-bron-opgehaald: "2026-10-23"
+gepaard-met: "[[UCLR-0004]]"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/toegangscontrole/UCLR-0004-toegangscontrole.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -14,14 +14,14 @@ tags:
 productset-status: actief
 ---
 
-# Toegangscontrole: Raadpleeg Verzoek door verantwoordelijk zorgkantoor (UCLR-0004-ZK)
+# Toegangscontrole: Raadpleeg Verzoek door het verantwoordelijke zorgkantoor (UCLR-0004-ZK)
 
-> [!CAUTION] 
-> Voor de controle op de toegang van deze query is er een PIP controle nodig. De toets of dit mogelijk met de huidige informatie mogelijk is, is moet nog plaatsvinden. De query kan nog wijzigen, wat effect kan hebben op het schema. 
+> [!warning]
+> Voor de controle op de toegang van deze query is er een PIP controle nodig. De toets of dit mogelijk met de huidige informatie mogelijk is, is moet nog plaatsvinden. De query kan nog wijzigen, wat effect kan hebben op het schema.
 
 Beschrijving van de **toegangscontrole** door de Policy Decision Point (DPD) en indien van toepassing Policy Information Point (PIP).
 
-N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van deze beschrijving. Zie hiervoor het [Afsprakenstelsel iWlz - nID netwerkstelsel - 5. policy Enforcement Point](https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/229441537/nID+netwerkstelsel#5.-Policy-Enforcement-Point-(PEP)).
+N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van deze beschrijving. 
 
 ## Toegangscontrole PDP
 
@@ -31,7 +31,7 @@ N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van deze bes
 
 ### Action
 - **Type:** `raadplegen` (read)
-- **Omschrijving:** Uitvoeren van GraphQL-query [[QLR-0004-ZK]] op het Leveringsregister door een zorgkantoor.
+- **Omschrijving:** Uitvoeren van GraphQL-query [[QLR-0004-ZK|QLR-0004-Zk]] op het Leveringsregister door een zorgkantoor.
 
 ### Resource 
 - **Type:** `Leveringsregister`
@@ -151,12 +151,8 @@ query PIPValidatie (
     }
   }
 }
-```
-
----
-Ga naar [[UCLR-0006-raadplegen]] -- Terug naar [Raadplegen](README.md)
 
 ## Bron
 
-- Canoniek: [raadplegen/zorgkantoor/UCLR-0004-toegangscontrole.md](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/raadplegen/zorgkantoor/UCLR-0004-toegangscontrole.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/leveringsregister/leveringsregister-1/toegangscontrole/UCLR-0004-toegangscontrole.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/toegangscontrole/UCLR-0004-toegangscontrole.md)
+- Opgehaald: 2026-12-22

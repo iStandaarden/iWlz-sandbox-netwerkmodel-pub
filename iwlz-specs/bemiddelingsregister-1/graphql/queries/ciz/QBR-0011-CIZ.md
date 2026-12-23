@@ -5,8 +5,8 @@ model: bemiddelingsregister-1
 actor: CIZ
 operatie: query
 operatie-naam: Bemiddeling
-bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/gql-query/ciz/QBR-0011-CIZ.graphql
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/v1.3.1/gql-query/ciz/QBR-0011-CIZ.graphql
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -56,5 +56,5 @@ query Bemiddeling(
 
 ## Bron
 
-- Canoniek: [gql-query/ciz/QBR-0011-CIZ.graphql](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/gql-query/ciz/QBR-0011-CIZ.graphql)
-- Opgehaald: 2026-10-23
+- Canoniek: [gql-query/ciz/QBR-0011-CIZ.graphql](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/v1.3.1/gql-query/ciz/QBR-0011-CIZ.graphql)
+- Opgehaald: 2026-12-22

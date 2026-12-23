@@ -5,7 +5,7 @@ naam: LDT_Eenheid
 primitive: String
 codelijst: "COD1008 : Eenheid"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/datatypen/ldt_eenheid/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -29,4 +29,4 @@ Gecodeerde aanduiding van de eenheid waarin een volume (hoeveelheid) is uitgedru
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/datatypen/ldt_eenheid/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

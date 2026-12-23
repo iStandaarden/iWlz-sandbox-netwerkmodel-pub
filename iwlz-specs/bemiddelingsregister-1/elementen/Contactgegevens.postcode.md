@@ -7,7 +7,7 @@ datatype: "[[LDT_Postcode]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactgegevens-postcode/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ Nationale of internationale postcode.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactgegevens-postcode/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

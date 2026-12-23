@@ -4,8 +4,8 @@ type: authzen-nlgov
 titel: NLGov AuthZEN — IANA Considerations
 eigenaar: Logius
 spec-url: https://logius-standaarden.github.io/authzen-nlgov/
-bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/iana.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/iana.md
+bron-opgehaald: "2026-12-22"
 status: Draft
 tags:
   - authzen
@@ -241,6 +241,6 @@ Index value: Sub-parameters MUST be specified in UTF-8, using standard URI encod
 ## Bron
 
 - Repo: [Logius-standaarden/authzen-nlgov](https://github.com/Logius-standaarden/authzen-nlgov)
-- Bestand: [sections/iana.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/iana.md)
+- Bestand: [sections/iana.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/iana.md)
 - Branch: `develop`
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -5,7 +5,7 @@ naam: LDT_iWlzAgbCode
 primitive: String
 codelijst: null
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_iwlzagbcode/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -37,4 +37,4 @@ Identificerende code van een contract in het kader van de Wlz tussen een zorgkan
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_iwlzagbcode/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

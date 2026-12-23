@@ -4,8 +4,8 @@ type: authzen-nlgov
 titel: NLGov AuthZEN — Acknowledgements (Appendix B)
 eigenaar: Logius
 spec-url: https://logius-standaarden.github.io/authzen-nlgov/
-bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/acknowledgements.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/acknowledgements.md
+bron-opgehaald: "2026-12-22"
 status: Draft
 tags:
   - authzen
@@ -31,6 +31,6 @@ Pekka Savola, Elwyn Davies and Henrik Levkowetz.
 ## Bron
 
 - Repo: [Logius-standaarden/authzen-nlgov](https://github.com/Logius-standaarden/authzen-nlgov)
-- Bestand: [sections/acknowledgements.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/acknowledgements.md)
+- Bestand: [sections/acknowledgements.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/acknowledgements.md)
 - Branch: `develop`
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

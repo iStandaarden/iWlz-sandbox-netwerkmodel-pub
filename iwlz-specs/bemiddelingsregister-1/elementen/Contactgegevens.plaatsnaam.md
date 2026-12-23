@@ -7,7 +7,7 @@ datatype: "[[LDT_Plaatsnaam]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactgegevens-plaatsnaam/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -34,4 +34,4 @@ Naam van de woonplaats.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactgegevens-plaatsnaam/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

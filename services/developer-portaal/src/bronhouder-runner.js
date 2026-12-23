@@ -164,7 +164,7 @@ function stripPrefixOfNull(waarde, prefix) {
 //     (ontvangerID = raadplegende aanbieder; ITEM-0121 correctie op afzenderID)
 //   S7-VERZOEK-ZK → { verzoekID: recordID('Verzoek/'), bemiddelingspecificatieID: subject('Levering/') }
 //   S8/S9 leveringperiode-types → { leveringperiodeID: recordID('Leveringperiode/'), bemiddelingspecificatieID: subject('Levering/') }
-//   S9 behandelingperiode-types → { bemiddelingspecificatieID: subject('Levering/') }  (recordID NIET gebruikt)
+//   S9 behandelingperiode-types → { behandelingperiodeID: recordID('Behandelingperiode/'), bemiddelingspecificatieID: subject('Levering/') }
 //   S9 uitstelperiode-types → { uitstelperiodeID: recordID('Uitstelperiode/'), bemiddelingspecificatieID: subject('Levering/') }
 //   S9 afstel-types → { afstelID: recordID('Afstel/'), bemiddelingspecificatieID: subject('Levering/') }
 function chainVariabelen(payload, dataChaining) {

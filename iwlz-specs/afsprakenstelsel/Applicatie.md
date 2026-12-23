@@ -1,13 +1,12 @@
 ---
 type: afsprakenstelsel
 titel: Applicatie
-confluence-id: "23070834"
-versie: 6
-laatst-gewijzigd: "2025-12-16T19:27:47.014Z"
+versie: v1.0.7
 ancestors:
   - Afsprakenstelsel iWlz-netwerkmodel
-bron-url: https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/23070834/Applicatie
-bron-opgehaald: "2026-10-07"
+bron-url: https://github.com/iStandaarden/Afsprakenstelsel-iWlz/blob/d2e975c46ea35e692c1dd45fd1f5a3f5d8d8ed8a/docs/applicatie/index.md
+site-url: https://istandaarden.github.io/Afsprakenstelsel-iWlz/v1.0.7/applicatie/
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - afsprakenstelsel
@@ -18,32 +17,71 @@ tags:
 > [!note] Plek in afsprakenstelsel
 > Afsprakenstelsel iWlz-netwerkmodel → **Applicatie**
 
-`VERSIE: 17-12-2025` `STATUS: DEFINITIEF`
-**Inleiding**
+**Inleiding**  
 Dit hoofdstuk beschrijft de invulling van de applicatie laag van de architectuur op een generieke manier. Deze onderdelen zijn namelijk van toepassing op alle registers en uitwisselprofielen.
-Achtereenvolgens wordt ingegaan op de volgende aspecten:
-1. [Applicatiecomponenten](/wiki/spaces/IWLZAS/pages/23070881/Applicatiecomponenten)  De applicatiecomponenten die nodig zijn voor de invulling van het iWlz-netwerkmodel
-  - De applicatiecomponenten die nodig zijn voor de invulling van het iWlz-netwerkmodel
-2. [nID netwerkstelsel](/wiki/spaces/IWLZAS/pages/229441537/nID+netwerkstelsel)  Dit artikel beschrijft het nID netwerkstelsel en haar netwerkservices zoals autoriseren
-  - Dit artikel beschrijft het nID netwerkstelsel en haar netwerkservices zoals autoriseren
-3. [GraphQL over HTTP](/wiki/spaces/IWLZAS/pages/690552899/GraphQL+over+HTTP)  Beschrijving van de manier waarop binnen het iWlz-netwerkmodel GraphQL-verzoeken via GraphQL over HTTP worden afgehandeld.
-  - Beschrijving van de manier waarop binnen het iWlz-netwerkmodel GraphQL-verzoeken via GraphQL over HTTP worden afgehandeld.
-4. [Tijdelijke voorziening overgangsfase (Silvester)](/wiki/spaces/IWLZAS/pages/690454703/Tijdelijke+voorziening+overgangsfase+Silvester)  Beschrijving van de hybride situatie waarin nog niet alle deelnemers over zijn naar het iWlz-netwerk.
-  - Beschrijving van de hybride situatie waarin nog niet alle deelnemers over zijn naar het iWlz-netwerk.
-5. [Diensten](/wiki/spaces/IWLZAS/pages/23071007/Diensten)  Diensten die van toepassing zijn in het iWlz-netwerk:[Notificeren en Melden](/wiki/spaces/IWLZAS/pages/23071204/Notificeren+en+Melden)  [Raadplegen](/wiki/spaces/IWLZAS/pages/23071274/Raadplegen)  [Toetreden](/wiki/spaces/IWLZAS/pages/691044381/Toetreden)  [Uittreden](/wiki/spaces/IWLZAS/pages/690356266/Uittreden)  [Testen](/wiki/spaces/IWLZAS/pages/690225160/Testen)
-  - Diensten die van toepassing zijn in het iWlz-netwerk:[Notificeren en Melden](/wiki/spaces/IWLZAS/pages/23071204/Notificeren+en+Melden)  [Raadplegen](/wiki/spaces/IWLZAS/pages/23071274/Raadplegen)  [Toetreden](/wiki/spaces/IWLZAS/pages/691044381/Toetreden)  [Uittreden](/wiki/spaces/IWLZAS/pages/690356266/Uittreden)  [Testen](/wiki/spaces/IWLZAS/pages/690225160/Testen)
-    - [Notificeren en Melden](/wiki/spaces/IWLZAS/pages/23071204/Notificeren+en+Melden)
-    - [Raadplegen](/wiki/spaces/IWLZAS/pages/23071274/Raadplegen)
-    - [Toetreden](/wiki/spaces/IWLZAS/pages/691044381/Toetreden)
-    - [Uittreden](/wiki/spaces/IWLZAS/pages/690356266/Uittreden)
-    - [Testen](/wiki/spaces/IWLZAS/pages/690225160/Testen)
 
-***
+Achtereenvolgens wordt ingegaan op de volgende aspecten:
+
+
+
+-   __Applicatiecomponenten__
+
+    ---
+
+    De applicatiecomponenten die nodig zijn voor de invulling van het iWlz-netwerkmodel
+
+    [[Applicatiecomponenten|lees verder]]
+
+-   __nID netwerkstelsel__
+
+    ---
+
+    Dit artikel beschrijft het nID netwerkstelsel en haar netwerkservices zoals autoriseren
+
+    [[nID-netwerkstelsel|lees verder]]
+
+-   __GraphQL over HTTP__
+
+    ---
+
+    Beschrijving van de manier waarop binnen het iWlz-netwerkmodel GraphQL-verzoeken via GraphQL over HTTP worden afgehandeld.
+
+    [[GraphQL-over-HTTP|lees verder]]
+
+-   __Diensten__
+
+    ---
+
+    Diensten die van toepassing zijn in het iWlz-netwerk:
+
+    [[Diensten|lees verder]]
+
+    of ga direct naar:
+
+    [[Notificeren-en-Melden|Notificeren en melden]]
+
+    [[Raadplegen]]
+
+    [[Notificeren-en-Melden|Toetreden]]
+
+    [[Notificeren-en-Melden|Uittreden]]
+
+    [[Notificeren-en-Melden|Testen]]
+
+-   __Tijdelijke voorziening: Silvester__
+
+    ---
+
+    Beschrijving van de hybride situatie waarin nog niet alle deelnemers over zijn naar het iWlz-netwerk en de tijdelijke voorziening Silvester die dit ondersteunt.
+
+    [[Tijdelijke-voorziening-overgangsfase-Silvester|lees verder]]
+
+
 
 
 ## Bron
 
-- Canoniek: <https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/23070834/Applicatie>
-- Titel: **Applicatie**
-- Confluence versie 6 (2025-12-16)
-- Opgehaald: 2026-10-07
+- Canoniek: [docs/applicatie/index.md](https://github.com/iStandaarden/Afsprakenstelsel-iWlz/blob/d2e975c46ea35e692c1dd45fd1f5a3f5d8d8ed8a/docs/applicatie/index.md)
+- Gepubliceerd: <https://istandaarden.github.io/Afsprakenstelsel-iWlz/v1.0.7/applicatie/>
+- Versie: v1.0.7
+- Opgehaald: 2026-12-22

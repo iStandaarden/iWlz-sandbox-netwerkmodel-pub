@@ -8,7 +8,7 @@ sleutel-attributen:
   - wlzIndicatieID
   - stoornisVraag
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/registers/indicatieregister_klassen/stoornisscore/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -47,4 +47,4 @@ Scoregegevens over ziektebeeld / stoornis van de cliënt.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/registers/indicatieregister_klassen/stoornisscore/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

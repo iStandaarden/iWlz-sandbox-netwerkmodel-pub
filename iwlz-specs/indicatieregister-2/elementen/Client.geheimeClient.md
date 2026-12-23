@@ -7,7 +7,7 @@ datatype: "[[LDT_JaNee]]"
 multipliciteit: "1"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-client-geheimeclient/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -36,4 +36,4 @@ Indicatie of er vanwege veiligheidsoverwegingen extra zorgvuldig omgegaan moet w
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-client-geheimeclient/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

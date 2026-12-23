@@ -5,7 +5,7 @@ naam: LDT_JaNee
 primitive: String
 codelijst: "COD260 : Ja of nee"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_janee/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -36,4 +36,4 @@ Codering voor ja of nee.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_janee/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -6,8 +6,8 @@ titel: NIEUW_VERZOEKAANBIEDER_AANBIEDER
 notificatie-type: VERPLICHT
 ontvanger: null
 aanleiding: null
-bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/notificaties/nieuw_verzoekaanbieder_aanbieder.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/notificaties/nieuw_verzoekaanbieder_aanbieder.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -68,13 +68,13 @@ opstellen:- in VerzoekAanbieder
   - [Instructie](#instructie)
   - [Type](#type)
   - [Inhoud notificatie](#inhoud-notificatie)
-- [Overige notificaties Leveringsregister](#overige-notificaties-leveringsregister)
+
 
 
 ## Documentatie
 Notificatie aan de aanbieder die door een aanbieder met een regierol is betrokken bij een nieuw verzoek voor het leveren van zorg of ondersteuning. 
 
-De aanbieder is daarmee geinformeerd van de registratie. 
+De aanbieder is daarmee geïnformeerd over de registratie. 
 
 De notificatie bevat informatie waarmee de aanbieder de VerzoekAanbieder kan raadplegen.
 
@@ -105,10 +105,7 @@ Het type notificatie is:
 | ../recordID 	| VerzoekAanbieder/{verzoekAanbiederID} 	| `recordID: "VerzoekAanbieder/76f17bb6-31b3-4042-9417-6e6bb101ce30"` 	|
 | | | `}]` |
 
-# Overige notificaties Leveringsregister
-De overige notificaties van het Leveringsregister staan [[README]]
-
 ## Bron
 
-- Canoniek: [notificaties/nieuw_verzoekaanbieder_aanbieder.md](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/notificaties/nieuw_verzoekaanbieder_aanbieder.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/leveringsregister/leveringsregister-1/notificaties/nieuw_verzoekaanbieder_aanbieder.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/notificaties/nieuw_verzoekaanbieder_aanbieder.md)
+- Opgehaald: 2026-12-22

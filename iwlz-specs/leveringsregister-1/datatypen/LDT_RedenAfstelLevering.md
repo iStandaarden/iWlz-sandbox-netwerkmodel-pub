@@ -5,7 +5,7 @@ naam: LDT_RedenAfstelLevering
 primitive: String
 codelijst: "COD1007 : Reden afstel levering"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/datatypen/ldt_redenafstellevering/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -29,4 +29,4 @@ Gecodeerde aanduiding van de reden van afstel (niet doorgaan) van de levering va
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/datatypen/ldt_redenafstellevering/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

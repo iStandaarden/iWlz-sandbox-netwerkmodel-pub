@@ -1310,21 +1310,26 @@ router.post('/developer/reset', async (req, res) => {
 
 
 // ╔═══════════════════════════════════════════════════════════════════════════╗
-// ║  CODELIJSTEN — runtime ingelezen uit iwlz-codelijsten/                   ║
-// ║  Bron: iwlz-codelijsten/CODnnn/CODnnn.json                                ║
+// ║  CODELIJSTEN — runtime ingelezen uit de vault                             ║
+// ║  Bron: iwlz-specs/<productset>/codelijsten/CODnnn.md                      ║
 // ║  Loader: shared/codelijsten-loader.js                                     ║
 // ╚═══════════════════════════════════════════════════════════════════════════╝
 
-// GET /api/codelijsten — alle codelijsten, of één specifieke met ?id=COD163
+// GET /api/codelijsten — alle codelijsten, of één specifieke met ?id=COD163;
+// ?productset=<naam> voor de lijsten van één register (zonder: LR, BR, IR)
 router.get('/codelijsten', (req, res) => {
   try {
-    if (req.query.id) {
-      const list = codelijsten.get(req.query.id);
-      if (!list) return res.status(404).json({ success: false, error: `Codelijst ${req.query.id} niet gevonden` });
-      return res.json({ success: true, data: list, meta: codelijsten.meta(req.query.id) });
+    const ps = req.query.productset;
+    if (ps && !codelijsten.productsets().includes(ps)) {
+      return res.status(400).json({ success: false, error: `Onbekende productset ${ps}; kies uit ${codelijsten.productsets().join(', ')}` });
     }
-    const all = codelijsten.all();
-    const meta = Object.fromEntries(Object.keys(all).map(k => [k, codelijsten.meta(k)]));
+    if (req.query.id) {
+      const list = codelijsten.get(req.query.id, ps);
+      if (!list) return res.status(404).json({ success: false, error: `Codelijst ${req.query.id} niet gevonden` });
+      return res.json({ success: true, data: list, meta: codelijsten.meta(req.query.id, ps) });
+    }
+    const all = codelijsten.all(ps);
+    const meta = Object.fromEntries(Object.keys(all).map(k => [k, codelijsten.meta(k, ps)]));
     res.json({ success: true, data: all, meta });
   } catch (err) {
     logger.error('GET /codelijsten fout', { error: err.message });

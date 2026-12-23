@@ -9,7 +9,7 @@ sleutel-attributen:
   - bsn
   - besluitnummer
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/registers/indicatieregister_klassen/wlzindicatie/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -71,4 +71,4 @@ De indicatie bevat de indicatiebesluitgegevens van de cliënt.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/registers/indicatieregister_klassen/wlzindicatie/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

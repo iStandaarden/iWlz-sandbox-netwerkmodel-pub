@@ -4,7 +4,7 @@ model: indicatieregister-2
 titel: Entiteit-relatiediagram Indicatieregister 2
 aantal-klassen: 14
 aantal-relaties: 14
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -80,4 +80,4 @@ erDiagram
 
 - Klassen-data komt uit `iwlz-specs/indicatieregister-2/klassen/`.
 - ERD-afbeelding: `Indicatieregister-ERD.gif` (canonieke bron in iwlz-specs/indicatieregister-2/erd/).
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -7,8 +7,9 @@ Eén-op-één conversie van de officiële iWlz-iStandaarden-bronnen naar leesbar
 | Productset | Status | Artefacten |
 |------------|--------|------------|
 | [[bemiddelingsregister-1/README|Bemiddelingsregister 1]] | actief | 394 |
-| [[indicatieregister-2/README|Indicatieregister 2]] | actief | 371 |
-| [[indicatieregister-3/README|Indicatieregister 3 (toekomstig)]] | toekomst | 388 |
+| [[bemiddelingsregister-1.1/README|bemiddelingsregister-1.1]] | toekomst | 406 |
+| [[indicatieregister-2/README|Indicatieregister 2]] | actief | 372 |
+| [[indicatieregister-3/README|Indicatieregister 3 (toekomstig)]] | toekomst | 394 |
 | [[leveringsregister-1/README|Leveringsregister 1]] | actief | 280 |
 
 ## Cross-cutting bronnen (geen productset)
@@ -16,7 +17,7 @@ Eén-op-één conversie van de officiële iWlz-iStandaarden-bronnen naar leesbar
 | Bron | Map | Artefacten |
 |------|-----|------------|
 | [[adresboek/README\|Adresboek (README + services)]] | `adresboek/` | 2 |
-| [[afsprakenstelsel/README\|Afsprakenstelsel (Confluence)]] | `afsprakenstelsel/` | 2 |
+| [[afsprakenstelsel/README\|Afsprakenstelsel]] | `afsprakenstelsel/` | 45 |
 | [[authzen-nlgov/README\|NLGov AuthZEN profiel (Logius, extern)]] | `authzen-nlgov/` | 17 |
 | [[autorisatiematrix/README\|Autorisatiematrix (overkoepelend)]] | `autorisatiematrix/` | 1 |
 | [[generiek/README\|Generiek (README + GraphQL-schema)]] | `generiek/` | 2 |

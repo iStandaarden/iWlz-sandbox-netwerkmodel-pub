@@ -4,7 +4,7 @@ model: leveringsregister-1
 titel: Entiteit-relatiediagram Leveringsregister 1
 aantal-klassen: 8
 aantal-relaties: 7
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -60,4 +60,4 @@ erDiagram
 
 - Klassen-data komt uit `iwlz-specs/leveringsregister-1/klassen/`.
 - ERD-afbeelding: `ERD-Leveringsregister.gif` (canonieke bron in iwlz-specs/leveringsregister-1/erd/).
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

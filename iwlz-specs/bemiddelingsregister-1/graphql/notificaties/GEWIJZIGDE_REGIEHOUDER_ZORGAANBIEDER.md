@@ -6,8 +6,8 @@ titel: GEWIJZIGDE_REGIEHOUDER_ZORGAANBIEDER
 notificatie-type: VERPLICHT
 ontvanger: de zorgaanbieder die geregistreerd is onder instelling in de gewijzigde Regiehouder.
 aanleiding: de wijziging van een Regiehouder in het Bemiddelingsregister
-bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/notificaties/gewijzigde_regiehouder_zorgaanbieder.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/bemiddelingsregister/bemiddelingsregister-1/notificaties/gewijzigde_regiehouder_zorgaanbieder.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -21,7 +21,7 @@ productset-status: actief
 
 Notificatie aan de zorgaanbieder als het verantwoordelijke zorgkantoor de regieperiode van deze zorgaanbieder heeft gewijzigd.   
 
-De zorgaanbieder is daarmee geïnformeerd over de wijziging in de periode van een regierol door het verantwoordelijk zorgkantoor. De notificatie bevat informatie waarmee de zorgaanbieder de Regiehouder (en regierol) kan raadplegen.
+De zorgaanbieder is daarmee geïnformeerd over de wijziging in de periode van een regierol door het verantwoordelijke zorgkantoor. De notificatie bevat informatie waarmee de zorgaanbieder de Regiehouder (en regierol) kan raadplegen.
 
 ## Aanleiding
 **De trigger voor de notificatie is:** 
@@ -96,18 +96,9 @@ opstellen:- in de Regiehouder
 | subjectList |  | ```"subjectList": [{```|
 | ../subject | "Bemiddeling/{bemiddelingID}" | "subject": "Bemiddeling/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6"|
 | ../recordID | "Regiehouder/{regiehouderID}" | "recordID": "Regiehouder/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6" |
-| | | ```}]``` | 
-
-
-
-## Andere notificaties Bemiddelingsregister
-[Andere notificaties Bemiddelingsregister](README.md)
-
-## Meer informatie over Notificaties
-
-Meer informatie over notificeren in het [Afsprakenstelsel iWlz](https://wlz.atlassian.net/wiki/x/5AlgAQ?atlOrigin=eyJpIjoiNzMyN2E3MjM3YjQwNGQ4MmFkZDgwNWY0ZmE0MDIzMGEiLCJwIjoiYyJ9): [link](https://wlz.atlassian.net/wiki/x/5AlgAQ?atlOrigin=eyJpIjoiNzMyN2E3MjM3YjQwNGQ4MmFkZDgwNWY0ZmE0MDIzMGEiLCJwIjoiYyJ9)
+| | | ```}]``` |
 
 ## Bron
 
-- Canoniek: [notificaties/gewijzigde_regiehouder_zorgaanbieder.md](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/notificaties/gewijzigde_regiehouder_zorgaanbieder.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/bemiddelingsregister/bemiddelingsregister-1/notificaties/gewijzigde_regiehouder_zorgaanbieder.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/bemiddelingsregister/bemiddelingsregister-1/notificaties/gewijzigde_regiehouder_zorgaanbieder.md)
+- Opgehaald: 2026-12-22

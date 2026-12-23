@@ -6,8 +6,8 @@ titel: NIEUWE_INDICATIE_ZORGKANTOOR
 notificatie-type: VERPLICHT
 ontvanger: "- het zorgkantoor van de regio waarin de client volgens zijn BRP-adres woont. Als er geen BRP-adres is, stel dan notificatie op voor: het zorgkantoor van de regio waarin de client volgens zijn verblijfadres woont"
 aanleiding: de registratie van een Wlz indicatie in het Indicatieregister
-bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/notificaties/nieuwe_indicatie_zorgkantoor.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-2/notificaties/nieuwe_indicatie_zorgkantoor.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -95,18 +95,9 @@ opstellen:- NIEUWE_INDICATIE_ZORGKANTOOR
 | subjectList |  | ```"subjectList": [{```|
 | ../subject | "WlzIndicatie/{wlzIndicatieID}" | "subject": "WlzIndicatie/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6"|
 | ../recordID | "WlzIndicatie/{wlzIndicatieID}" | "recordID": "WlzIndicatie/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6" |
-| | | ```}``` | 
-
-
-
-## Andere notificaties Indicatieregister
-[Andere notificaties Indicatieregister](README.md)
-
-## Meer informatie over Notificaties
-
-Meer informatie over notificeren in het [Afsprakenstelsel iWlz](https://wlz.atlassian.net/wiki/x/5AlgAQ?atlOrigin=eyJpIjoiNzMyN2E3MjM3YjQwNGQ4MmFkZDgwNWY0ZmE0MDIzMGEiLCJwIjoiYyJ9): [link](https://wlz.atlassian.net/wiki/x/5AlgAQ?atlOrigin=eyJpIjoiNzMyN2E3MjM3YjQwNGQ4MmFkZDgwNWY0ZmE0MDIzMGEiLCJwIjoiYyJ9)
+| | | ```}``` |
 
 ## Bron
 
-- Canoniek: [notificaties/nieuwe_indicatie_zorgkantoor.md](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/notificaties/nieuwe_indicatie_zorgkantoor.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/indicatieregister/indicatieregister-2/notificaties/nieuwe_indicatie_zorgkantoor.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-2/notificaties/nieuwe_indicatie_zorgkantoor.md)
+- Opgehaald: 2026-12-22

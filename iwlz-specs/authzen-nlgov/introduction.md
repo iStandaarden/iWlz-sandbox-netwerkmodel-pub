@@ -4,8 +4,8 @@ type: authzen-nlgov
 titel: NLGov AuthZEN — Introduction
 eigenaar: Logius
 spec-url: https://logius-standaarden.github.io/authzen-nlgov/
-bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/introduction.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/introduction.md
+bron-opgehaald: "2026-12-22"
 status: Draft
 tags:
   - authzen
@@ -30,6 +30,6 @@ Computational services often implement access control within their components by
 ## Bron
 
 - Repo: [Logius-standaarden/authzen-nlgov](https://github.com/Logius-standaarden/authzen-nlgov)
-- Bestand: [sections/introduction.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/introduction.md)
+- Bestand: [sections/introduction.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/introduction.md)
 - Branch: `develop`
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

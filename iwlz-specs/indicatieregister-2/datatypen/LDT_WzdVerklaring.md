@@ -5,7 +5,7 @@ naam: LDT_WzdVerklaring
 primitive: String
 codelijst: "COD127 : WzdVerklaring"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_wzdverklaring/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -35,4 +35,4 @@ productset-status: actief
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_wzdverklaring/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

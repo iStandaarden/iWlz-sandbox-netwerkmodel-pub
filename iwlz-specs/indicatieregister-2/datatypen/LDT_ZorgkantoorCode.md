@@ -5,7 +5,7 @@ naam: LDT_ZorgkantoorCode
 primitive: String
 codelijst: "COD001 : Zorgkantoor"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_zorgkantoorcode/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -35,4 +35,4 @@ Identificatie van het Zorgkantoor, verantwoordelijk voor het uitvoeren van de Wl
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_zorgkantoorcode/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

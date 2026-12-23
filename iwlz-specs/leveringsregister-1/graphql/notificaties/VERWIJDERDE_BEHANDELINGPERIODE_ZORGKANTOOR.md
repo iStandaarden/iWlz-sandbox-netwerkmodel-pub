@@ -6,8 +6,8 @@ titel: VERWIJDERDE_BEHANDELINGPERIODE_ZORGKANTOOR
 notificatie-type: VERPLICHT
 ontvanger: null
 aanleiding: null
-bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/notificaties/verwijderde_behandelingperiode_zorgkantoor.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/notificaties/verwijderde_behandelingperiode_zorgkantoor.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -68,13 +68,13 @@ stateDiagram
   - [Instructie](#instructie)
   - [Type](#type)
   - [Inhoud notificatie](#inhoud-notificatie)
-- [Overige notificaties Leveringsregister](#overige-notificaties-leveringsregister)
+
 
 
 ## Documentatie
 Notificatie aan het zorgkantoor wanneer de aanbieder een behandelingperiode verwijdert.
 
-Het zorgkantoor is daarmee geïnformeerd van de verwijdering van een behandelingperiode. 
+Het zorgkantoor is daarmee geïnformeerd over de verwijdering van een behandelingperiode. 
 
 De notificatie bevat informatie waarmee het zorgkantoor op de hoogte is van de verwijderde behandelingperiode.
 
@@ -85,7 +85,7 @@ De trigger voor het opstellen van de notificatie is:
 ## Instructie
 Stel de notificatie op voor: 
 > 1. het zorgkantoor dat **verantwoordelijk** is voor de bemiddelingspecificatie waarnaar is verwezen met `bemiddelingspecificatieID` in de `Levering` waaronder de verwijderde `Behandelingperiode` was geregistreerd.
-> 2. het zorgkantoor dat **uitvoerend** is voor de bemiddelingspecificatie waarnaar is verwezen met `bemiddelingspecificatieID` in de `Levering` waaronder de verwijderde `Behandelingperiode` was geregistreerd, indien deze afwijkend is aan het verantwoordelijk zorgkantoor.
+> 2. het zorgkantoor dat **uitvoerend** is voor de bemiddelingspecificatie waarnaar is verwezen met `bemiddelingspecificatieID` in de `Levering` waaronder de verwijderde `Behandelingperiode` was geregistreerd, indien deze afwijkend is van het verantwoordelijk zorgkantoor.
 
 ## Type
 Het type notificatie is:
@@ -106,10 +106,7 @@ Het type notificatie is:
 | ../recordID 	| Behandelingperiode/{behandelingperiodeID} 	| `subject:"Behandelingperiode/76f17bb6-31b3-4042-9417-6e6bb101ce30"` 	|
 | | | `}]` |
 
-# Overige notificaties Leveringsregister
-De overige notificaties van het Leveringsregister staan [[README]]
-
 ## Bron
 
-- Canoniek: [notificaties/verwijderde_behandelingperiode_zorgkantoor.md](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/notificaties/verwijderde_behandelingperiode_zorgkantoor.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/leveringsregister/leveringsregister-1/notificaties/verwijderde_behandelingperiode_zorgkantoor.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/notificaties/verwijderde_behandelingperiode_zorgkantoor.md)
+- Opgehaald: 2026-12-22

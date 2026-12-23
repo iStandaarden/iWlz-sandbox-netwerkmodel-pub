@@ -5,7 +5,7 @@ naam: LDT_Voorvoegsel
 primitive: String
 codelijst: null
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_voorvoegsel/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ Verzameling van een of meer voorzetsels/lidwoorden, die aan het significante dee
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_voorvoegsel/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -7,7 +7,7 @@ datatype: "[[LDT_Landnummer]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-telefoon-landnummer/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -34,4 +34,4 @@ Het telefoonnummer van een land, vanuit Nederland benaderd.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-telefoon-landnummer/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

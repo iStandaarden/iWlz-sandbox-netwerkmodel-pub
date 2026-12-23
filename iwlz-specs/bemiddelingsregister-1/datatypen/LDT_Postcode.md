@@ -5,7 +5,7 @@ naam: LDT_Postcode
 primitive: String
 codelijst: null
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_postcode/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -34,4 +34,4 @@ Aanduiding van de (inter)nationale postcode. Dit veld is geschikt voor zowel de 
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_postcode/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

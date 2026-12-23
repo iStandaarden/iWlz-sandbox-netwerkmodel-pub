@@ -4,8 +4,8 @@ type: authzen-nlgov
 titel: NLGov AuthZEN — Access Evaluations API
 eigenaar: Logius
 spec-url: https://logius-standaarden.github.io/authzen-nlgov/
-bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/access-evaluations-api.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/access-evaluations-api.md
+bron-opgehaald: "2026-12-22"
 status: Draft
 tags:
   - authzen
@@ -467,6 +467,6 @@ The following is a non-normative example of a response to an Access Evaluations 
 ## Bron
 
 - Repo: [Logius-standaarden/authzen-nlgov](https://github.com/Logius-standaarden/authzen-nlgov)
-- Bestand: [sections/access-evaluations-api.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/access-evaluations-api.md)
+- Bestand: [sections/access-evaluations-api.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/access-evaluations-api.md)
 - Branch: `develop`
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

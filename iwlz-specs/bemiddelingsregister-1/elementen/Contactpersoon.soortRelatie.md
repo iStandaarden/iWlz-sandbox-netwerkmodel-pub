@@ -7,7 +7,7 @@ datatype: "[[LDT_SoortRelatie]]"
 multipliciteit: "1"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactpersoon-soortrelatie/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -36,4 +36,4 @@ Aanduiding van de soort relatie die een persoon heeft ten opzichte van de cliën
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactpersoon-soortrelatie/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

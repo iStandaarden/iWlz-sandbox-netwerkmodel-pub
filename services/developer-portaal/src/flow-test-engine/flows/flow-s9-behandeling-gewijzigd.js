@@ -3,7 +3,7 @@
 // GEWIJZIGDE_BEHANDELINGPERIODE_ZORGKANTOOR (ITEM-0087 Fase D)
 // ───────────────────────────────────────────────────────────────────
 // Zelfde contract als S9-BEHANDELING-NIEUW, andere trigger. Hergebruikt
-// QLR-0003-ZK-template letterlijk (drift-guard).
+// QLR-0010-ZK-template letterlijk (drift-guard).
 // ═══════════════════════════════════════════════════════════════════
 
 'use strict';
@@ -31,14 +31,15 @@ function definitie(params = {}) {
       },
     ],
     bronhouderRaadpleging: {
-      queryId:      'QLR-0003-ZK',
+      queryId:      'QLR-0010-ZK',
       register:     'lr',
-      operatienaam: 'Levering',
-      verplichteVariabelen: ['bemiddelingspecificatieID'],
-      queryTemplate:        nieuw.QLR_0003_ZK,
-      correlatieVars:       ['bemiddelingspecificatieID'],
+      operatienaam: 'Behandelingperiode',
+      verplichteVariabelen: ['behandelingperiodeID', 'bemiddelingspecificatieID'],
+      queryTemplate:        nieuw.QLR_0010_ZK,
+      correlatieVars:       ['behandelingperiodeID'],
       dataChaining: {
-        bemiddelingspecificatieID: { bron: 'subject', stripPrefix: 'Levering/' },
+        behandelingperiodeID:      { bron: 'recordID', stripPrefix: 'Behandelingperiode/' },
+        bemiddelingspecificatieID: { bron: 'subject',  stripPrefix: 'Levering/' },
       },
     },
   };

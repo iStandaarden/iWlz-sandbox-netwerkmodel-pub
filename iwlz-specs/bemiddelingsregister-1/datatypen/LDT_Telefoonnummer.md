@@ -5,7 +5,7 @@ naam: LDT_Telefoonnummer
 primitive: String
 codelijst: null
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_telefoonnummer/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -36,4 +36,4 @@ Het telefoonnummer waarop de cliënt of relatie van de cliënt te bereiken is.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_telefoonnummer/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

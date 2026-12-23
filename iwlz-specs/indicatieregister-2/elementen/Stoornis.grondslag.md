@@ -7,7 +7,7 @@ datatype: "[[LDT_Grondslag]]"
 multipliciteit: "1"
 sleutel: true
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-stoornis-grondslag/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -36,4 +36,4 @@ Codering die aangeeft wat ten grondslag ligt aan de zorg.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-stoornis-grondslag/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

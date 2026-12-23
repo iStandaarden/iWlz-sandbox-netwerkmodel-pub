@@ -1,38 +1,71 @@
 {
-  "peildatum": "2026-10-23",
+  "peildatum": "2026-12-22",
   "registers": [
     {
       "naam": "Indicatieregister 2",
-      "versie": "1.6.2",
-      "datum": "2026-06-24",
-      "status": "in productie",
       "productset": "indicatieregister-2",
-      "koppelvlak": "indicatieregister/indicatieregister-2",
-      "repo": "iWlz-indicatie",
-      "tag": "v.Indicatieregister-2-2026.09.01.121812"
+      "status": "in productie",
+      "inSandbox": true,
+      "informatiemodel": { "versie": "1.6.2", "datum": "2026-06-24", "controlesom": "sha256:35276e5e5646207cb6d3290d05cbe143b75c536cf7e94c68e7b66f73954344c4" },
+      "graphql": { "repo": "iWlz-indicatie", "tag": "Indicatieregister-2/v1.7.1" },
+      "koppelvlak": "indicatieregister/indicatieregister-2"
     },
     {
       "naam": "Bemiddelingsregister 1",
-      "versie": "1.6.3",
-      "datum": "2026-09-07",
-      "status": "in productie",
       "productset": "bemiddelingsregister-1",
-      "koppelvlak": "bemiddelingsregister/bemiddelingsregister-1",
-      "repo": "iWlz-bemiddeling",
-      "tag": "v.Bemiddelingsregister-1-2026.07.23.105536"
+      "status": "in productie",
+      "inSandbox": true,
+      "informatiemodel": { "versie": "1.6.3", "datum": "2026-09-07", "controlesom": "sha256:478830fb7ff7e5648692aba163b5e917e235ec4126a933c132f8b16ddcebdc85" },
+      "graphql": { "repo": "iWlz-bemiddeling", "tag": "Bemiddelingsregister-1/v1.3.1" },
+      "koppelvlak": "bemiddelingsregister/bemiddelingsregister-1"
     },
     {
       "naam": "Leveringsregister 1",
-      "versie": "1.0.0-rc4",
-      "datum": "2026-06-24",
-      "status": "in ontwikkeling",
       "productset": "leveringsregister-1",
-      "koppelvlak": "leveringsregister/leveringsregister-1",
-      "repo": "iWlz-levering",
-      "tag": "v.Leveringsregister-1-2026.09.01.133625"
+      "status": "in ontwikkeling",
+      "inSandbox": true,
+      "informatiemodel": { "versie": "1.0.0-rc4", "datum": "2026-06-24", "controlesom": "sha256:a1f0d9aea5e46afbe36cbfa2c7de69f21811e47406d95c61fcb0d0831cf4e45f" },
+      "graphql": { "repo": "iWlz-levering", "tag": "Leveringsregister-1/v1.0.0-rc.6" },
+      "koppelvlak": "leveringsregister/leveringsregister-1"
+    },
+    {
+      "naam": "Indicatieregister 3",
+      "productset": "indicatieregister-3",
+      "status": "in ontwikkeling",
+      "inSandbox": false,
+      "informatiemodel": { "versie": "1.0.0-rc3", "datum": "2026-06-24", "controlesom": "sha256:d8d7b326b5a1e2b5e0abe45b7661c2d9c5fc19d6be9d62f2f2b4328a16b81e16" },
+      "graphql": { "repo": "iWlz-indicatie", "tag": "Indicatieregister-3/v1.7.2" },
+      "koppelvlak": "indicatieregister/indicatieregister-3"
+    },
+    {
+      "naam": "Bemiddelingsregister 1.1",
+      "productset": "bemiddelingsregister-1.1",
+      "status": "in ontwikkeling",
+      "inSandbox": false,
+      "informatiemodel": { "versie": "1.0.0", "datum": "2026-09-24", "controlesom": "sha256:e97d7ef720532002a0fac4ff80f915eeec40e126371144c3b02b1dd096f3beac" },
+      "graphql": { "repo": "iWlz-bemiddeling", "tag": "Bemiddelingsregister-1_1/v1.0.1" },
+      "koppelvlak": "bemiddelingsregister/bemiddelingsregister-1_1"
     }
   ],
-  "koppelvlakspecificatie": { "versie": "v1.0.1", "datum": "2026-10-20" },
-  "afsprakenstelsel": { "versie": "v1.0.5", "datum": "2026-10-09" },
-  "nietVerwerkt": ["Indicatieregister 3", "Bemiddelingsregister 1.1"]
+  "koppelvlakspecificatie": {
+    "repo": "koppelvlakspecificatie-netwerkmodel",
+    "versie": "v1.0.2",
+    "datum": "2026-11-30",
+    "commit": "f03d0545b9bd6c919f24d2ab933c236b49dbbe70"
+  },
+  "afsprakenstelsel": {
+    "repo": "Afsprakenstelsel-iWlz",
+    "versie": "v1.0.7",
+    "datum": "2026-11-30",
+    "commit": "d2e975c46ea35e692c1dd45fd1f5a3f5d8d8ed8a"
+  },
+  "algemeen": {
+    "generiek": { "repo": "iWlz-Generiek", "branch": "master", "commit": "974a931da1c8c5b0465ff16308e6eeed994145b4" },
+    "adresboek": { "repo": "iWlz-Adresboek", "branch": "main", "commit": "32d541a66c29e27421bf14ed483624b6c0e5142c" },
+    "autorisatiematrix": { "repo": "iWlz-Autorisatiematrix", "branch": "main", "commit": "71d44380a568620ad27580d899eeba36c5e44801" },
+    "authzen-nlgov": { "repo": "authzen-nlgov", "eigenaar": "Logius-standaarden", "branch": "develop", "commit": "20c05b8a811c9aa791e503988c6ad2403468afa6" }
+  },
+  "combinaties": [
+    ["indicatieregister-2", "bemiddelingsregister-1", "leveringsregister-1"]
+  ]
 }

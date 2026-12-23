@@ -7,7 +7,7 @@ datatype: "[[LDT_AanduidingWoonadres]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactgegevens-aanduidingwoonadres/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ Aanduiding die wordt gebruikt voor adressen die niet zijn voorzien van de gebrui
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactgegevens-aanduidingwoonadres/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

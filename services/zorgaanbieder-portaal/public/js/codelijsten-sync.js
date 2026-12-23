@@ -1,81 +1,54 @@
-// codelijsten-sync.js — fetch-first met fallback (B3/B4)
+// codelijsten-sync.js — vult de codelijsten uit /api/codelijsten
 //
-// Haalt bij paginalast de actuele codelijsten op uit /api/codelijsten
-// (gegenereerd door shared/codelijsten-loader.js, bron: iStandaarden GitHub)
-// en augmenteert het bestaande CL-object in codelijsten.js.
+// laadCodelijsten() haalt de codelijsten op (shared/codelijsten-loader.js,
+// bron: de vault iwlz-specs/<productset>/codelijsten/) en vult daarmee elke
+// lijst in CL die in CL_COD staat (codelijsten.js). De inhoud wordt
+// vervangen, niet aangevuld: het portaal toont alleen de waarden van het
+// informatiemodel. init() in index.html wacht hierop vóór het eerste scherm.
 //
-// Bij netwerkfout of HTTP-fout: niets — de hardcoded waarden in
-// codelijsten.js blijven leidend (geen breaking change).
+// Lukt het ophalen niet, dan blijven de lijsten leeg en tonen cl() en
+// clOmschr() de code zonder omschrijving, in plaats van een verkeerd label.
 //
-// Mapping COD → CL-key: alleen voor codelijsten waarvan zorgaanbieder-
-// portaal frontend al een lokale weergave heeft. Andere codelijsten zijn
-// na sync beschikbaar via window.IWLZ_CODELIJSTEN voor toekomstige code.
+// Alle opgehaalde lijsten staan daarna ook in window.IWLZ_CODELIJSTEN.
+'use strict';
 
-(function () {
-  'use strict';
+async function haalCodelijsten(productset) {
+  const url = productset
+    ? `/api/codelijsten?productset=${encodeURIComponent(productset)}`
+    : '/api/codelijsten';
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  const j = await r.json();
+  if (!j.success || !j.data) throw new Error(`${url}: geen data`);
+  return j.data;
+}
 
-  const COD_TO_CL = {
-    COD046: 'geslacht',           // 0=Onbekend, 1=Mannelijk, 2=Vrouwelijk
-    COD163: 'zzpCode',            // ZZP-codes
-    COD165: 'soortToewijzing',    // 1=Regulier, 3=Overbrugging, 5=Administratief
-    COD260: 'jaNee',              // 1=Ja, 2=Nee
-    COD478: 'leefeenheid',        // IRB0001
-    COD578: 'leveringsvorm',      // 2=PGB, 4=Verblijf, 5=VPT, etc.
-    COD700: 'naamgebruik',        // E=Eigen, etc.
-    COD757: 'adressoort',
-  };
+function vervang(doel, lijst) {
+  for (const k of Object.keys(doel)) delete doel[k];
+  for (const [code, label] of lijst) doel[code] = label;
+}
 
-  async function syncCodelijsten() {
-    try {
-      const r = await fetch('/api/codelijsten');
-      if (!r.ok) return;
-      const j = await r.json();
-      if (!j.success || !j.data) return;
-      window.IWLZ_CODELIJSTEN = j.data;
+async function laadCodelijsten() {
+  try {
+    const standaard = await haalCodelijsten();
+    window.IWLZ_CODELIJSTEN = standaard;
 
-      // Augmenteer bestaande CL waar mapping bestaat. Bestaande hardcoded
-      // waarden worden overschreven door verse API-data; nieuwe waarden
-      // komen erbij.
-      if (typeof window.CL !== 'object') return;
-      for (const [cod, clKey] of Object.entries(COD_TO_CL)) {
-        const list = j.data[cod];
-        if (!Array.isArray(list)) continue;
-        if (!window.CL[clKey] || typeof window.CL[clKey] !== 'object') continue;
-        for (const [code, label] of list) {
-          window.CL[clKey][code] = label;
-        }
-      }
-      // Drift-detectie in console (devhulp, niet user-facing)
-      detectDrift(j.data);
-    } catch (err) {
-      // Stille fallback — hardcoded blijft staan
-      if (window.console && console.debug) {
-        console.debug('[codelijsten-sync] fallback op hardcoded:', err.message);
-      }
+    const perRegister = {};
+    const registers = [...new Set(Object.values(CL_COD).filter(Array.isArray).map(([, ps]) => ps))];
+    for (const ps of registers) perRegister[ps] = await haalCodelijsten(ps);
+
+    const ontbreekt = [];
+    for (const [sleutel, bron] of Object.entries(CL_COD)) {
+      const [cod, ps] = Array.isArray(bron) ? bron : [bron, null];
+      const lijst = (ps ? perRegister[ps] : standaard)[cod];
+      if (!Array.isArray(lijst)) { ontbreekt.push(ps ? `${cod} (${ps})` : cod); continue; }
+      vervang(CL[sleutel], lijst);
     }
-  }
+    // Zorgkantoorregio's (COD001) bij de vaste UZOVI-codes in ZK_NAMEN
+    for (const [code, naam] of standaard.COD001 || []) ZK_NAMEN[code] = naam;
 
-  function detectDrift(api) {
-    if (!window.CL || typeof window.CL !== 'object') return;
-    const drift = [];
-    for (const [cod, clKey] of Object.entries(COD_TO_CL)) {
-      const list = api[cod];
-      const local = window.CL[clKey];
-      if (!Array.isArray(list) || !local) continue;
-      for (const [code, label] of list) {
-        if (local[code] !== undefined && local[code] !== label) {
-          drift.push(`${cod}:${code}: lokaal "${local[code]}" → API "${label}"`);
-        }
-      }
-    }
-    if (drift.length && window.console) {
-      console.info('[codelijsten-sync] drift gedetecteerd, API-waarden gebruikt:', drift);
-    }
+    if (ontbreekt.length) console.warn('[codelijsten] niet gevonden in /api/codelijsten:', ontbreekt.join(', '));
+  } catch (err) {
+    console.warn('[codelijsten] ophalen mislukt, codes worden zonder omschrijving getoond:', err.message);
   }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', syncCodelijsten);
-  } else {
-    syncCodelijsten();
-  }
-})();
+}

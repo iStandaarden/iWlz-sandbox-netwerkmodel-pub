@@ -8,7 +8,7 @@ sleutel-attributen:
   - bemiddelingspecificatieID
   - overdrachtID
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/registers/bemiddelingsregister_klassen/overdrachtspecificatie/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -54,4 +54,4 @@ Wachtsituatie van de cliënt en einddatum van de zorgtoewijzing op moment van ov
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/registers/bemiddelingsregister_klassen/overdrachtspecificatie/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

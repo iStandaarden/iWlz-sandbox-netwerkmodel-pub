@@ -10,7 +10,7 @@ sleutel-attributen:
   - verantwoordelijkZorgkantoor
   - verantwoordelijkheidIngangsdatum
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/registers/bemiddelingsregister_klassen/bemiddeling/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -55,4 +55,4 @@ Gegevens over de verantwoordelijkheid voor het toeleiden van de cliënt naar zor
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/registers/bemiddelingsregister_klassen/bemiddeling/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

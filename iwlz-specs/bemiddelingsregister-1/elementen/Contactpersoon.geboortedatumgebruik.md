@@ -7,7 +7,7 @@ datatype: "[[LDT_DatumGebruik]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactpersoon-geboortedatumgebruik/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ Aanduiding van het deel van de geboortedatum dat gebruikt mag worden.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-contactpersoon-geboortedatumgebruik/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

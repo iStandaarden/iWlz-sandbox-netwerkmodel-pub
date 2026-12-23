@@ -5,7 +5,7 @@ naam: LDT_AanduidingWoonadres
 primitive: String
 codelijst: "NUM061 : Aanduiding woonadres"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_aanduidingwoonadres/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ De aanduiding die wordt gebruikt voor adressen die niet zijn voorzien van de geb
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_aanduidingwoonadres/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -4,7 +4,7 @@ model: indicatieregister-3
 titel: Entiteit-relatiediagram indicatieregister-3
 aantal-klassen: 15
 aantal-relaties: 15
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-3
@@ -15,7 +15,7 @@ actieve-tegenhanger: "[[indicatieregister-2/README]]"
 
 > [!warning] Toekomstige versie
 > Dit artefact hoort bij **Indicatieregister 3** — nog niet in productie. Actieve versie: **[[indicatieregister-2/README|Indicatieregister 2]]**.
-> Upstream-status laatst gecontroleerd: 2026-10-23.
+> Upstream-status laatst gecontroleerd: 2026-12-22.
 
 # indicatieregister-3 — ERD
 
@@ -84,4 +84,4 @@ erDiagram
 
 - Klassen-data komt uit `iwlz-specs/indicatieregister-3/klassen/`.
 - ERD-afbeelding: `(ontbreekt)` (canonieke bron in iwlz-specs/indicatieregister-3/erd/).
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

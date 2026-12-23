@@ -7,7 +7,7 @@ datatype: "[[LDT_iWlzAgbCode]]"
 multipliciteit: "[0..1]"
 sleutel: true
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-bemiddelingspecificatie-instelling/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -38,4 +38,4 @@ Aanduiding van de instelling die de zorg levert of gaat leveren.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-bemiddelingspecificatie-instelling/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

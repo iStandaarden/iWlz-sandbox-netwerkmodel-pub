@@ -7,7 +7,7 @@ datatype: "[[LDT_Postcode]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-adres-postcode/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -35,4 +35,4 @@ Aanduiding van de (inter)nationale postcode. Dit veld is geschikt voor zowel de 
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-adres-postcode/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

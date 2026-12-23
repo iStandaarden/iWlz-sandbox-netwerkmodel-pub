@@ -6,8 +6,8 @@ titel: INFORMATIEVE_BEMIDDELINGSPECIFICATIE_ZORGAANBIEDER
 notificatie-type: VERPLICHT (In Fase 3 optioneel?)
 ontvanger: null
 aanleiding: de wijziging van een Bemiddelingspecificatie of het toevoegen van een nieuwe bemiddelingspecificatie in het Bemiddelingsregister die geen betrekking heeft op de zorgaanbieder die de notificatie dient te ontvangen.
-bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/notificaties/informatieve_bemiddelingspecificatie_zorgaanbieder.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/bemiddelingsregister/bemiddelingsregister-1/notificaties/informatieve_bemiddelingspecificatie_zorgaanbieder.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -22,16 +22,14 @@ productset-status: actief
 Notificatie aan de zorgaanbieder die betrokken is bij de zorglevering aan een client waar er in de samenstelling van de zorglevering in de client een wijziging heeft plaatsgevonden. Dit kan een wijziging zijn in een overlappende bemiddelingspecificatie van een ander betrokken zorgaanbieder of de toevoeging van een nieuwe overlappende bemiddelingspecificatie (van een andere zorgaanbieder).
 
 
-> [!IMPORTANT] 
+> [!warning]
 > ## Implementatie fasen
-> Deze Notificatie heeft een afhankelijkheid met de implementatie-fase van het bemiddelingsregister door de zorgkantoren. Er zijn 3 fasen:
->
+> Deze Notificatie heeft een afhankelijkheid met de implementatie-fase van het bemiddelingsregister door de zorgkantoren. Er zijn 3 fasen:    
 > | Fase   	| Bemiddelingsregister   	| ZK33 	| Silvester AW33 	| Voor welke zorgaanbieders? |
 > | :------	| :--------------------	| :--	| :-- | :-- |
-> | **1** 	| Niet alle zorgkantoren hebben een bemiddelingsregister 	| Ja   	| Ja 	| zorgaanbieders die horen bij verantwoordelijk zorgkantoor 	|
+> | **1** 	| Niet alle zorgkantoren hebben een bemiddelingsregister 	| Ja   	| Ja 	| zorgaanbieders die horen bij het verantwoordelijk zorgkantoor 	|
 > | **2** 	| Alle zorgkantoren hebben een bemiddelingsregister     	| Nee  	| Ja 	| alle zorgaanbieders   |
-> | **3** 	| Alle zorgkantoren hebben een bemiddelingsregister en alle zorgaanbieders zijn aangesloten op het bemiddelingsregister    	| Nee  	| Nee | *geen* / *optioneel* / *alle zorgaanbieders* |
->
+> | **3** 	| Alle zorgkantoren hebben een bemiddelingsregister en alle zorgaanbieders zijn aangesloten op het bemiddelingsregister    	| Nee  	| Nee | *geen* / *optioneel* / *alle zorgaanbieders* |    
 > Waar het nodig is de fasering mee te nemen zal dit hieronder worden aangegeven. 
 
 ## Aanleiding
@@ -50,7 +48,7 @@ Notificatie aan de zorgaanbieder die betrokken is bij de zorglevering aan een cl
 | **En** 	| als er andere bemiddelingsspecificaties zijn binnen dezelfde bemiddeling die overlappen met de nieuwe of gewijzigde Bemiddelingspecificatie 	|
 | **En** 	| die overlappende bemiddelingspecificaties zijn, op het moment dat de nieuwe bemiddelingsspecificatie wordt geregistreerd of de gewijzigde bemiddelingsspecificatie wordt gewijzigd, niet beëindigd  	|
 | **Dan** 	| wordt er voor de zorgaanbieder(s) van die overlappende specificaties een notificatie INFORMATIEVE_BEMIDDELINGSPECIFICATIE_ZORGAANBIEDER opgesteld 	|
-| **Als**   | de ontvangende zorgaanbieder bij het verantwoordelijke zorgkantoor hoort. |
+| **Als**   | de ontvangende zorgaanbieder bij het verantwoordelijk zorgkantoor hoort. |
 |  **En** 	| wordt deze notificatie verzonden aan Silvester als de betreffende zorgaanbieder **niet** is aangesloten op het netwerkmodel 	|
 |  **En** 	| wordt deze notificatie verzonden aan de zorgaanbieder als de betreffende zorgaanbieder **wel** is aangesloten op het netwerkmodel 	|
 
@@ -62,7 +60,7 @@ Notificatie aan de zorgaanbieder die betrokken is bij de zorglevering aan een cl
 | **En** 	| als er andere bemiddelingsspecificaties zijn binnen dezelfde bemiddeling die overlappen met de nieuwe of gewijzigde Bemiddelingspecificatie 	|
 | **En** 	| die overlappende bemiddelingspecificaties zijn, op het moment dat de nieuwe bemiddelingsspecificatie wordt geregistreerd of de gewijzigde bemiddelingsspecificatie wordt gewijzigd, niet beëindigd  	|
 | **Dan** 	| wordt er voor de zorgaanbieder(s) van die overlappende specificaties een notificatie INFORMATIEVE_BEMIDDELINGSPECIFICATIE_ZORGAANBIEDER opgesteld 	|
-| ~~*Als*~~   | ~~de ontvangende zorgaanbieder bij het verantwoordelijke zorgkantoor hoort~~ |
+| ~~*Als*~~   | ~~de ontvangende zorgaanbieder bij het verantwoordelijk zorgkantoor hoort~~ |
 |  **En** 	| wordt deze notificatie verzonden aan Silvester als de betreffende zorgaanbieder **niet** is aangesloten op het netwerkmodel 	|
 |  **En** 	| wordt deze notificatie verzonden aan de zorgaanbieder als de betreffende zorgaanbieder **wel** is aangesloten op het netwerkmodel 	|
 
@@ -105,7 +103,7 @@ Notificatie aan de zorgaanbieder die betrokken is bij de zorglevering aan een cl
 | BS4 	| 01-01-2024   00:00 	| 01-01-2024 	| **31-05-2025** 	| Ja 	| **NEE** 	| Einddatum   < Vaststellingsmoment A 	|
 | BS5 	| 01-10-2025   00:00 	| 01-10-2025 	|   	| Ja 	| Ja 	|   	|
 
-> [!IMPORTANT]
+> [!warning]
 > Let hierbij op de fasering. Als de ontvangende zorgaanbieder niet bij het verantwoordelijk zorgkantoor hoort dan is er in FASE 1 alsnog geen sprake van verzending.
 
 
@@ -172,18 +170,9 @@ stateDiagram
 | subjectList |  | ```"subjectList": [{```|
 | ../subject | "Bemiddeling/{bemiddelingID}" | "subject": "Bemiddeling/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6"|
 | ../recordID | "Bemiddelingspecificatie/{bemiddelingspecificatieID}" | "recordID": "Bemiddelingspecificatie/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6" |
-| | | ```}]``` | 
-
-
-
-## Andere notificaties Bemiddelingsregister
-[Andere notificaties Bemiddelingsregister](README.md)
-
-## Meer informatie over Notificaties
-
-Meer informatie over notificeren in het [Afsprakenstelsel iWlz](https://wlz.atlassian.net/wiki/x/5AlgAQ?atlOrigin=eyJpIjoiNzMyN2E3MjM3YjQwNGQ4MmFkZDgwNWY0ZmE0MDIzMGEiLCJwIjoiYyJ9): [link](https://wlz.atlassian.net/wiki/x/5AlgAQ?atlOrigin=eyJpIjoiNzMyN2E3MjM3YjQwNGQ4MmFkZDgwNWY0ZmE0MDIzMGEiLCJwIjoiYyJ9)
+| | | ```}]``` |
 
 ## Bron
 
-- Canoniek: [notificaties/informatieve_bemiddelingspecificatie_zorgaanbieder.md](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/notificaties/informatieve_bemiddelingspecificatie_zorgaanbieder.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/bemiddelingsregister/bemiddelingsregister-1/notificaties/informatieve_bemiddelingspecificatie_zorgaanbieder.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/bemiddelingsregister/bemiddelingsregister-1/notificaties/informatieve_bemiddelingspecificatie_zorgaanbieder.md)
+- Opgehaald: 2026-12-22

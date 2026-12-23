@@ -8,7 +8,7 @@ sleutel-attributen:
   - beperkingID
   - beperkingVraag
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/registers/indicatieregister_klassen/beperkingscore/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -47,4 +47,4 @@ Scoregegevens over de beperkingen van de cliënt.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/registers/indicatieregister_klassen/beperkingscore/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

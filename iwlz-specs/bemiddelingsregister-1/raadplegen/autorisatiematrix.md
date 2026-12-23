@@ -2,8 +2,8 @@
 type: autorisatiematrix
 model: bemiddelingsregister-1
 titel: Autorisatiematrix bemiddelingsregister-1
-bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/raadplegen/autorisatiematrix_bemiddelingsregister.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/bemiddelingsregister/bemiddelingsregister-1/autorisatiematrix.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -12,7 +12,6 @@ productset-status: actief
 ---
 
 # Autorisatiematrix Bemiddelingsregister 1
-*Bemiddelingsregister 1 - versie 1.2: 24-06-2026*
 
 In de autorisatiematrix is per autorisatieregel de toegang op attribuutniveau vastgelegd.
 
@@ -117,5 +116,5 @@ Ga direct naar: - [Autorisatie CIZ](#CIZ) - [Autorisatie Zorgaanbieder](#ZA) - [
 
 ## Bron
 
-- Canoniek: [raadplegen/autorisatiematrix_bemiddelingsregister.md](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/raadplegen/autorisatiematrix_bemiddelingsregister.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/bemiddelingsregister/bemiddelingsregister-1/autorisatiematrix.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/bemiddelingsregister/bemiddelingsregister-1/autorisatiematrix.md)
+- Opgehaald: 2026-12-22

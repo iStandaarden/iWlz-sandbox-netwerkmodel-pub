@@ -264,8 +264,8 @@
 </div>
 
 <!-- ═══ JS MODULES ═══ -->
-<script src="/js/codelijsten.js?v=5"></script>
-<script src="/js/codelijsten-sync.js?v=1"></script>
+<script src="/js/codelijsten.js?v=6"></script>
+<script src="/js/codelijsten-sync.js?v=2"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════════════════
 // Globale state + navigatie
@@ -1268,8 +1268,9 @@ async function devCallApi() {
 // BOOTSTRAP
 // ═══════════════════════════════════════════════════════════════════════════
 async function init() {
-  // Laad AGB namenlijst (159 KB, eenmalig)
+  // Laad AGB namenlijst (159 KB, eenmalig) en de codelijsten uit de vault
   if (typeof loadAgbNamen === 'function') await loadAgbNamen();
+  if (typeof laadCodelijsten === 'function') await laadCodelijsten();
 
   let instellingen = [];
   try {

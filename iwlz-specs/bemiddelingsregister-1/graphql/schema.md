@@ -11,8 +11,8 @@ query-fields:
   - bemiddelingspecificatie
   - overdracht
   - regiehouder
-bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/gql-specificatie/Bemiddelingregister.graphql
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/v1.3.1/gql-specificatie/Bemiddelingregister.graphql
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -27,7 +27,7 @@ productset-status: actief
 > datum 2025-04-04
 > Gebaseerd op Bemiddelingregister 1
 
-Bron: [gql-specificatie/Bemiddelingregister.graphql](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/gql-specificatie/Bemiddelingregister.graphql) — origineel `.graphql` letterlijk gekopieerd naar `bemiddelingsregister-1/graphql/Bemiddelingregister.graphql`.
+Bron: [gql-specificatie/Bemiddelingregister.graphql](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/v1.3.1/gql-specificatie/Bemiddelingregister.graphql) — origineel `.graphql` letterlijk gekopieerd naar `bemiddelingsregister-1/graphql/Bemiddelingregister.graphql`.
 
 ## Overzicht
 

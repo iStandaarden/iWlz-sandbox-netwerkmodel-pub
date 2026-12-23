@@ -6,7 +6,7 @@ spec-url: https://logius-standaarden.github.io/authzen-nlgov/
 bron-repo: https://github.com/Logius-standaarden/authzen-nlgov
 bron-branch: develop
 bron-commit-sha: 20c05b8a811c9aa791e503988c6ad2403468afa6
-bron-opgehaald: "2026-10-23T08:18:27.650Z"
+bron-opgehaald: "2026-12-22T00:00:00.000Z"
 status: Draft
 aantal-secties: 16
 tags:
@@ -52,7 +52,7 @@ Volgorde uit de ReSpec-bron (`index.html`):
 - Repo: [Logius-standaarden/authzen-nlgov](https://github.com/Logius-standaarden/authzen-nlgov)
 - Branch: `develop`
 - Commit: `20c05b8a811c9aa791e503988c6ad2403468afa6`
-- Opgehaald: 2026-10-23T08:18:27.650Z
+- Opgehaald: 2026-12-22T00:00:00.000Z
 - Gerenderde spec: https://logius-standaarden.github.io/authzen-nlgov/
 
 ## Relatie tot het iWlz-profiel

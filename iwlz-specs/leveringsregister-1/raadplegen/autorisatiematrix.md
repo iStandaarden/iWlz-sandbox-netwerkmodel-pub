@@ -2,8 +2,8 @@
 type: autorisatiematrix
 model: leveringsregister-1
 titel: Autorisatiematrix leveringsregister-1
-bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/raadplegen/autorisatiematrix_leveringsregister.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/autorisatiematrix.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -85,5 +85,5 @@ Ga direct naar: - [Autorisatie Zorgaanbieder](#ZA) - [Autorisatie Zorgkantoor](#
 
 ## Bron
 
-- Canoniek: [raadplegen/autorisatiematrix_leveringsregister.md](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/raadplegen/autorisatiematrix_leveringsregister.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/leveringsregister/leveringsregister-1/autorisatiematrix.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/autorisatiematrix.md)
+- Opgehaald: 2026-12-22

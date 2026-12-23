@@ -5,8 +5,8 @@ model: bemiddelingsregister-1
 actor: Zorgaanbieder
 operatie: query
 operatie-naam: Bemiddelingspecificatie
-bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/gql-query/zorgaanbieder/QBR-0003-ZA.graphql
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/v1.3.1/gql-query/zorgaanbieder/QBR-0003-ZA.graphql
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -247,5 +247,5 @@ query Bemiddelingspecificatie(
 
 ## Bron
 
-- Canoniek: [gql-query/zorgaanbieder/QBR-0003-ZA.graphql](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/gql-query/zorgaanbieder/QBR-0003-ZA.graphql)
-- Opgehaald: 2026-10-23
+- Canoniek: [gql-query/zorgaanbieder/QBR-0003-ZA.graphql](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/v1.3.1/gql-query/zorgaanbieder/QBR-0003-ZA.graphql)
+- Opgehaald: 2026-12-22

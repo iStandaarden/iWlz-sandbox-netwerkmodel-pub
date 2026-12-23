@@ -7,7 +7,7 @@ datatype: "[[LDT_ToeslagReden]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/elementen/leveringsregister-verzoek-toeslagreden/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -35,4 +35,4 @@ Aanduiding van de reden waarom een toeslag wordt aangevraagd.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/elementen/leveringsregister-verzoek-toeslagreden/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

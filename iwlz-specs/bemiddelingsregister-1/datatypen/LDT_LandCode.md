@@ -5,7 +5,7 @@ naam: LDT_LandCode
 primitive: String
 codelijst: "COD032 : Land"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_landcode/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ Identificatie van een (historisch/actueel) land of gebiedsdeel.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_landcode/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

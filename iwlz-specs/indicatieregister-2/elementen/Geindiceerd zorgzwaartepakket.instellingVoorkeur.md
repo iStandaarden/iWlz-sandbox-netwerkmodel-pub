@@ -7,7 +7,7 @@ datatype: "[[LDT_iWlzAgbCode]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-geindiceerdzorgzwaartepakket-instellingvoorkeur/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -36,4 +36,4 @@ Identificerende code van de instelling die de voorkeur heeft van de cliënt.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-geindiceerdzorgzwaartepakket-instellingvoorkeur/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -5,7 +5,7 @@ naam: LDT_Financiering
 primitive: String
 codelijst: "COD998 : Financiering"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_financiering/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -35,4 +35,4 @@ Gecodeerde aanduiding van het CIZ van de wijze waarop de zorg binnen het indicat
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_financiering/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

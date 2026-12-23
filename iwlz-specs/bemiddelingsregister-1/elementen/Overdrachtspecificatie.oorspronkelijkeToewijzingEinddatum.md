@@ -7,7 +7,7 @@ datatype: "[[LDT_Datum]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-overdrachtspecificatie-oorspronkelijketoewijzingeinddatum/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ Einddatum die de oorspronkelijke toewijzing had voordat deze als gevolg van de o
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-overdrachtspecificatie-oorspronkelijketoewijzingeinddatum/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

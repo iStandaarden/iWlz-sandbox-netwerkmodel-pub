@@ -4,8 +4,8 @@ model: generiek
 titel: GraphQL-schema netwerkpunt (generiek)
 versie: "1.1"
 aantal-types: 13
-bron-url: https://github.com/iStandaarden/iWlz-Generiek/blob/master/gql-specificatie/netwerkpunt.graphql
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-Generiek/blob/974a931da1c8c5b0465ff16308e6eeed994145b4/gql-specificatie/netwerkpunt.graphql
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - generiek
@@ -14,7 +14,7 @@ tags:
 
 # GraphQL-schema — netwerkpunt (generiek)
 
-Bron: [gql-specificatie/netwerkpunt.graphql](https://github.com/iStandaarden/iWlz-Generiek/blob/master/gql-specificatie/netwerkpunt.graphql)
+Bron: [gql-specificatie/netwerkpunt.graphql](https://github.com/iStandaarden/iWlz-Generiek/blob/974a931da1c8c5b0465ff16308e6eeed994145b4/gql-specificatie/netwerkpunt.graphql)
 
 ## Types
 
@@ -170,5 +170,5 @@ enum IDTypeEnum {
 
 ## Bron
 
-- Canoniek: [gql-specificatie/netwerkpunt.graphql](https://github.com/iStandaarden/iWlz-Generiek/blob/master/gql-specificatie/netwerkpunt.graphql)
-- Opgehaald: 2026-10-23
+- Canoniek: [gql-specificatie/netwerkpunt.graphql](https://github.com/iStandaarden/iWlz-Generiek/blob/974a931da1c8c5b0465ff16308e6eeed994145b4/gql-specificatie/netwerkpunt.graphql)
+- Opgehaald: 2026-12-22

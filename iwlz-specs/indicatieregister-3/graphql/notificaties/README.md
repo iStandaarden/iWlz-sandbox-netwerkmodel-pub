@@ -2,8 +2,8 @@
 type: notificatie-overzicht
 model: indicatieregister-3
 titel: Notificaties indicatieregister-3
-bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/notificaties/README.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-3/notificaties/index.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-3
@@ -14,32 +14,24 @@ actieve-tegenhanger: "[[indicatieregister-2/README]]"
 
 > [!warning] Toekomstige versie
 > Dit artefact hoort bij **Indicatieregister 3** — nog niet in productie. Actieve versie: **[[indicatieregister-2/README|Indicatieregister 2]]**.
-> Upstream-status laatst gecontroleerd: 2026-10-23.
+> Upstream-status laatst gecontroleerd: 2026-12-22.
 
-# Notificaties Indicatieregister
+# Notificaties Indicatieregister 3
 
-Met een notificatie wordt een netwerk-deelnemer op de hoogte gebracht door een bronhouder dat er nieuwe (of gewijzigde) informatie is die directe of afgeleide betrekking heeft op die deelnemer. De notificatie bevat informatie die de deelnemer in staat stelt de relevante informatie te raadplegen bij de bron. Een notificatie loopt altijd van bron naar deelnemer. 
+Het CIZ verstuurd de volgende notificaties:
 
-De aanleiding voor een notificatie is altijd de registratie van nieuwe of gewijzigde gegevens in een bronregister. Een specifieke situatie van registratie leidt tot een specifieke notificatie. Zodoende is de deelnemer direct op de hoogte van de reden voor het ontvangen van een notificatie en kan dan de juiste vervolg actie nemen.
+## Aan Zorgkantoor
 
-Per notificatie is beschreven wat de aanleiding is voor het versturen van een notificatie. Een bronhouder is verplicht om de voor die partij gespecificeerde notificaties te verzorgen. In de eerste oplevering van notificaties worden alleen iWlz-Verplichte notificaties gespecificeerd. Een relevante deelnemer ontvangt de notificatie altijd, omdat de notificatie noodzakelijk is voor het iWlz-ketenproces. In de toekomst kunnen iWlz-Vrijwillige notificaties toegevoegd worden waarbij de deelnemer een keuze krijgt om een notificatie te ontvangen door zicht te abonneren.
-
-## Notificaties Indicatieregister.
-
-| Notificatie | Ontvanger | Documentatie | Type |
+| Notificatie | Documentatie | Type | Sinds |
 | :-- | :-- | :-- | :-- |
-| [[NIEUWE_INDICATIE_ZORGKANTOOR]] | Zorgkantoor | Notificatie aan het zorgkantoor als het CIZ een nieuwe Wlz-indicatie heeft geregistreerd voor een cliënt die in de regio van dit zorgkantoor woont. | VERPLICHT |
-| [[VERVALLEN_INDICATIE_ZORGKANTOOR]] | Zorgkantoor | Notificatie aan het zorgkantoor als het CIZ een nieuwe vervaldatum heeft geregistreerd, of een vervaldatum heeft gewijzigd of verwijderd, bij een Wlz-indicatie waarvoor dit zorgkantoor verantwoordelijk is, was of wordt. | VERPLICHT| 
-
-
-
-## Meer informatie
-Meer informatie over notificeren in het [Afsprakenstelsel iWlz](https://wlz.atlassian.net/wiki/x/5AlgAQ?atlOrigin=eyJpIjoiNzMyN2E3MjM3YjQwNGQ4MmFkZDgwNWY0ZmE0MDIzMGEiLCJwIjoiYyJ9): [link](https://wlz.atlassian.net/wiki/x/5AlgAQ?atlOrigin=eyJpIjoiNzMyN2E3MjM3YjQwNGQ4MmFkZDgwNWY0ZmE0MDIzMGEiLCJwIjoiYyJ9)
-
----
-Terug naar [[README]]
+| [[NIEUWE_INDICATIE_ZORGKANTOOR\|NIEUWE<br/>_INDICATIE<br/>_ZORGKANTOOR]] |  Notificatie aan het zorgkantoor als het CIZ een nieuwe Wlz-indicatie heeft geregistreerd voor een cliënt die in de regio van dit zorgkantoor woont. | VERPLICHT | [![IDR2](https://img.shields.io/badge/IDR-2-6aa549?style=flat-square)]() |
+| [[GEWIJZIGDE_INDICATIE_ZORGKANTOOR\|GEWIJZIGDE<br/>_INDICATIE<br/>_ZORGKANTOOR]] | Notificatie aan het zorgkantoor als het CIZ een wijziging heeft doorgevoerd in een Wlz-indicatie waarvoor dit zorgkantoor verantwoordelijk is, was of wordt. De wijziging betreft een of meer van de entiteiten WlzIndicatie en GeindiceerdZorgzwaartepakket. | VERPLICHT | [![IDR3](https://img.shields.io/badge/IDR-3-6aa549?style=flat-square)]() |
+| [[VERWIJDERDE_INDICATIE_ZORGKANTOOR\|VERWIJDERDE<br/>_INDICATIE<br/>_ZORGKANTOOR]] | Notificatie aan het zorgkantoor als het CIZ een Wlz-indicatie heeft verwijderd waarvoor dit zorgkantoor verantwoordelijk is, was of zou worden. | VERPLICHT | [![IDR3](https://img.shields.io/badge/IDR-3-6aa549?style=flat-square)]() |
+| [[NIEUWE_VERVALLENGELDIGHEID_ZORGKANTOOR\|NIEUWE<br/>_VERVALLENGELDIGHEID<br/>_ZORGKANTOOR]] | Notificatie aan het zorgkantoor als het CIZ een nieuwe VervallenGeldigheid heeft geregistreerd bij een Wlz-indicatie waarvoor dit zorgkantoor verantwoordelijk is, was of wordt of waarvoor dit zorgkantoor uitvoerend is of is geweest. | VERPLICHT | [![IDR3](https://img.shields.io/badge/IDR-3-6aa549?style=flat-square)]() |
+| [[GEWIJZIGDE_VERVALLENGELDIGHEID_ZORGKANTOOR\|GEWIJZIGDE<br/>_VERVALLENGELDIGHEID<br/>_ZORGKANTOOR]] | Notificatie aan het zorgkantoor als het CIZ een VervallenGeldigheid heeft gewijzigd van een Wlz-indicatie waarvoor dit zorgkantoor verantwoordelijk is, was of wordt of waarvoor dit zorgkantoor uitvoerend is of is geweest. | VERPLICHT | [![IDR3](https://img.shields.io/badge/IDR-3-6aa549?style=flat-square)]() |
+| [[VERWIJDERDE_VERVALLENGELDIGHEID_ZORGKANTOOR\|VERWIJDERDE<br/>_VERVALLENGELDIGHEID<br/>_ZORGKANTOOR]] | Notificatie aan het zorgkantoor als het CIZ een VervallenGeldigheid heeft verwijderd bij een Wlz-indicatie waarvoor dit zorgkantoor verantwoordelijk is, was of wordt of waarvoor dit zorgkantoor uitvoerend is of is geweest. | VERPLICHT | [![IDR3](https://img.shields.io/badge/IDR-3-6aa549?style=flat-square)]() |
 
 ## Bron
 
-- Canoniek: [notificaties/README.md](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/notificaties/README.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/indicatieregister/indicatieregister-3/notificaties/index.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-3/notificaties/index.md)
+- Opgehaald: 2026-12-22

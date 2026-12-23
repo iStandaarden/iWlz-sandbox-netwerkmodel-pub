@@ -10,7 +10,7 @@ sleutel-attributen:
   - product
   - toewijzingSoort
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/registers/leveringsregister_klassen/verzoek/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -71,4 +71,4 @@ Gegevens over een verzoek (aanvraag) voor een of meer nieuwe of aangepaste toewi
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/registers/leveringsregister_klassen/verzoek/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

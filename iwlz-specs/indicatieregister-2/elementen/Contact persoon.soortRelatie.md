@@ -7,7 +7,7 @@ datatype: "[[LDT_SoortRelatie]]"
 multipliciteit: "1"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-contactpersoon-soortrelatie/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -36,4 +36,4 @@ De soort relatie die een persoon ten opzichte van de cliënt heeft.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-contactpersoon-soortrelatie/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

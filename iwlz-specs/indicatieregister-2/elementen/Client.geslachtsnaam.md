@@ -7,7 +7,7 @@ datatype: "[[LDT_Naam]]"
 multipliciteit: "1"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-client-geslachtsnaam/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -34,4 +34,4 @@ Wettelijk vastgelegde achternaam die iemand bij de geboorte erft van de vader of
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-client-geslachtsnaam/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

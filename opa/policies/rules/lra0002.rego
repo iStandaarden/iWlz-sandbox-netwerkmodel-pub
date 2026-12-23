@@ -12,7 +12,9 @@ import data.iwlz.helpers
 #   Identiek patroon aan LRA0001: gate accepteert top-level of nested where-pad;
 #   PIP-bron pakt de eerst-aanwezige waarde. Verschil met LRA0001 is de PIP-check:
 #   LRA0002 controleert `bemiddeling.verantwoordelijkZorgkantoor` i.p.v.
-#   `uitvoerendZorgkantoor`. Ondersteunde queries: QLR-0003-ZK + QLR-0006/0007/0008-ZK.
+#   `uitvoerendZorgkantoor`. Ondersteunde queries: QLR-0006/0007/0008-ZK
+#   (UCLR-0006/0007/0008). Het top-level pad gebruikt geen ZK-query van
+#   LRA0002 meer (QLR-0003-ZK is vervallen); het blijft in de gate.
 #   QLR-0010-ZK filtert twee niveaus dieper
 #   (`where.leveringperiode.levering.bemiddelingspecificatieID.eq`).
 

@@ -5,7 +5,7 @@ naam: LDT_Geslacht
 primitive: String
 codelijst: "COD046 : Geslacht"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-3/datatypen/ldt_geslacht/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-3
@@ -16,7 +16,7 @@ actieve-tegenhanger: "[[indicatieregister-2/README]]"
 
 > [!warning] Toekomstige versie
 > Dit artefact hoort bij **Indicatieregister 3** — nog niet in productie. Actieve versie: **[[indicatieregister-2/README|Indicatieregister 2]]**.
-> Upstream-status laatst gecontroleerd: 2026-10-23.
+> Upstream-status laatst gecontroleerd: 2026-12-22.
 
 # LDT_Geslacht
 
@@ -41,4 +41,4 @@ De sekse van een persoon, zoals bij geboorte formeel vastgesteld of nadien forme
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-3/datatypen/ldt_geslacht/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

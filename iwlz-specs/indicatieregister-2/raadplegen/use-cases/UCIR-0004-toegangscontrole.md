@@ -3,9 +3,9 @@ code: UCIR-0004
 type: toegangscontrole
 model: indicatieregister-2
 actor: Zorgkantoor
-gepaard-met: "[[UCIR-0004-raadplegen]]"
-bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/raadplegen/zorgkantoor/UCIR-0004-toegangscontrole.md
-bron-opgehaald: "2026-10-23"
+gepaard-met: "[[UCIR-0004]]"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-2/toegangscontrole/UCIR-0004-toegangscontrole.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -14,11 +14,11 @@ tags:
 productset-status: actief
 ---
 
-# Toegangscontrole: Raadplegen van Wlz-indicatie door uitvoerende Zorgkantoor (UCIR-0004) 
+# Toegangscontrole: Raadplegen van Wlz-indicatie door het uitvoerende zorgkantoor (UCIR-0004) 
 
 Beschrijving van de **toegangscontrole** door de Policy Decision Point (PDP) en indien van toepassing Policy Information Point (PIP).
 
-N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze beschrijving. Zie daarvoor het [Afsprakenstelsel iWlz - nID netwerkstelsel - 5. Policy Enforcement Point.](https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/229441537/nID+netwerkstelsel#5.-Policy-Enforcement-Point-(PEP))
+N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze beschrijving.
 
 ## Toegangscontrole PDP
 ### Subject
@@ -28,7 +28,7 @@ N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze be
 
 ### **Action**
 - **Type:** `raadplegen` (read)
-- **Omschrijving:** Uitvoeren van GraphQL-query [[QIR-0004-ZKu]] op het Indicatieregister door een zorgkantoor
+- **Omschrijving:** Uitvoeren van GraphQL-query [[QIR-0004-ZKu|QIR-0004-ZKu.graphqlgraphql]] op het Indicatieregister door een zorgkantoor
 
 
 ### **Resource**
@@ -51,7 +51,7 @@ N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze be
 
 ### Resultaat
 
-> Toegang tot het Indicatieregister via query [[QIR-0004-ZKu]] is **alleen toegestaan** als:
+> Toegang tot het Indicatieregister via query [[QIR-0004-ZKu|QIR-0004-ZKu.graphqlgraphql]] is **alleen toegestaan** als:
 >
 > - Parameter **`wlzIndicatieID`** is meegegeven in de query
 > - De access-token bevat een geldige **`uzovicode`**
@@ -165,12 +165,8 @@ query Bemiddeling(
       }
     }
 }
-```
-
----
-Ga naar [UC beschrijving raadplegen](UCIR-0004-raadplegen.md) -- Terug naar [Raadplegen](README.md)
 
 ## Bron
 
-- Canoniek: [raadplegen/zorgkantoor/UCIR-0004-toegangscontrole.md](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/raadplegen/zorgkantoor/UCIR-0004-toegangscontrole.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/indicatieregister/indicatieregister-2/toegangscontrole/UCIR-0004-toegangscontrole.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-2/toegangscontrole/UCIR-0004-toegangscontrole.md)
+- Opgehaald: 2026-12-22

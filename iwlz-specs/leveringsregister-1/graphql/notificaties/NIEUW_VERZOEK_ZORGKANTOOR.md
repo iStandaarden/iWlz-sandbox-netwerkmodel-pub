@@ -6,8 +6,8 @@ titel: NIEUW_VERZOEK_ZORGKANTOOR
 notificatie-type: VERPLICHT
 ontvanger: null
 aanleiding: null
-bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/notificaties/nieuw_verzoek_zorgkantoor.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/notificaties/nieuw_verzoek_zorgkantoor.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -68,13 +68,13 @@ opstellen:- dat verantwoordelijk is
   - [Instructie](#instructie)
   - [Type](#type)
   - [Inhoud notificatie](#inhoud-notificatie)
-- [Overige notificaties Leveringsregister](#overige-notificaties-leveringsregister)
+
 
 
 ## Documentatie
-Notificatie aan het verantwoordelijke zorgkantoor wanneer de aanbieder – die van dit zorgkantoor een Bemiddelingsspecificatie heeft ontvangen – een nieuw verzoek registreert.
+Notificatie aan het verantwoordelijk zorgkantoor wanneer de aanbieder – die van dit zorgkantoor een Bemiddelingsspecificatie heeft ontvangen – een nieuw verzoek registreert.
 
-Het zorgkantoor is daarmee geïnformeerd van de registratie van een nieuw verzoek. 
+Het zorgkantoor is daarmee geïnformeerd over de registratie van een nieuw verzoek. 
 
 De notificatie bevat informatie waarmee het zorgkantoor het verzoek kan raadplegen.
 
@@ -105,10 +105,7 @@ Het type notificatie is:
 | ../recordID 	| Verzoek/{VerzoekID} 	| `subject: "Verzoek/76f17bb6-31b3-4042-9417-6e6bb101ce30"` 	|
 | | | `}]` |
 
-# Overige notificaties Leveringsregister
-De overige notificaties van het Leveringsregister staan [[README]]
-
 ## Bron
 
-- Canoniek: [notificaties/nieuw_verzoek_zorgkantoor.md](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/notificaties/nieuw_verzoek_zorgkantoor.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/leveringsregister/leveringsregister-1/notificaties/nieuw_verzoek_zorgkantoor.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/notificaties/nieuw_verzoek_zorgkantoor.md)
+- Opgehaald: 2026-12-22

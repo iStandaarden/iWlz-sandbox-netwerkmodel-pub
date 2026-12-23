@@ -5,7 +5,7 @@ naam: LDT_Leefeenheid
 primitive: String
 codelijst: "COD478 : Leefeenheid"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_leefeenheid/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ Gecodeerde aanduiding van de leefsituatie van een cliënt.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_leefeenheid/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -7,7 +7,7 @@ datatype: "[[LDT_Leveringsstatus]]"
 multipliciteit: "1"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/elementen/leveringsregister-uitstelperiode-leveringsstatus/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -36,4 +36,4 @@ Aanduiding van de status van de te leveren zorg.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/elementen/leveringsregister-uitstelperiode-leveringsstatus/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

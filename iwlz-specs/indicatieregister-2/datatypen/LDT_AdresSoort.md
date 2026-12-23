@@ -5,7 +5,7 @@ naam: LDT_AdresSoort
 primitive: String
 codelijst: "COD757 : Soort adres"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_adressoort/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -35,4 +35,4 @@ Nadere typering van het adres.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_adressoort/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

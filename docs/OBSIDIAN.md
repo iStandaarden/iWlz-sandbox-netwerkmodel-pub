@@ -1,6 +1,6 @@
 # De specificaties lezen met Obsidian
 
-In de map [`iwlz-specs/`](../iwlz-specs/) staat een kopie van de iWlz-specificaties van iStandaarden als markdown: ongeveer 1.600 bestanden, één per bedrijfsregel, autorisatieregel, klasse, element, codelijst, GraphQL-query, RFC en pagina uit het afsprakenstelsel. De bestanden verwijzen naar elkaar met links als `[[BRB0017]]`.
+In de map [`iwlz-specs/`](../iwlz-specs/) staat een kopie van de iWlz-specificaties van iStandaarden als markdown: ongeveer 2.000 bestanden, één per bedrijfsregel, autorisatieregel, klasse, element, codelijst, GraphQL-query en pagina uit het afsprakenstelsel. De bestanden verwijzen naar elkaar met links als `[[BRB0017]]`.
 
 Je kunt ze lezen in elke editor of doorzoeken met `grep`. Met [Obsidian](https://obsidian.md), een gratis app voor markdown-mappen, worden die links aanklikbaar en zie je bij elke regel welke andere bestanden ernaar verwijzen. Obsidian is optioneel: de sandbox en de tests werken ook zonder.
 

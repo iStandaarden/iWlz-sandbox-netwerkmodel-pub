@@ -5,8 +5,8 @@ model: indicatieregister-3
 actor: Zorgkantoor
 operatie: query
 operatie-naam: WlzIndicatie
-bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/gql-query/zorgkantoor/QIR-0005-ZKn.graphql
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-3/v1.7.2/gql-query/zorgkantoor/QIR-0005-ZKn.graphql
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-3
@@ -18,7 +18,7 @@ actieve-tegenhanger: "[[indicatieregister-2/README]]"
 
 > [!warning] Toekomstige versie
 > Dit artefact hoort bij **Indicatieregister 3** — nog niet in productie. Actieve versie: **[[indicatieregister-2/README|Indicatieregister 2]]**.
-> Upstream-status laatst gecontroleerd: 2026-10-23.
+> Upstream-status laatst gecontroleerd: 2026-12-22.
 
 # QIR-0005-ZKn
 
@@ -26,12 +26,13 @@ actieve-tegenhanger: "[[indicatieregister-2/README]]"
 
 QIR-0005-ZKn.graphql
 Query voor nieuw Verantwoordelijk Zorgkantoor op Indicatieregister om de wlzIndicatieID op te halen
+Gebaseerd op Indicatieregister 3
 Verplichte input:
 - bsn = bsn van de client
 - besluitnummer = besluitnummer van de indicatie
 - afgiftedatum = afgiftedatum van de indicatie
 - ingangsdatum = ingangsdatum van de indicatie
-versie 1.0.1 - 2025-12-22
+versie 1.2.0 - 2026-02-03
 
 ## Eigenschappen
 
@@ -43,12 +44,13 @@ versie 1.0.1 - 2025-12-22
 ```graphql
 # QIR-0005-ZKn.graphql
 # Query voor nieuw Verantwoordelijk Zorgkantoor op Indicatieregister om de wlzIndicatieID op te halen
+# Gebaseerd op Indicatieregister 3
 # Verplichte input:
 #   - bsn = bsn van de client
 #   - besluitnummer = besluitnummer van de indicatie
 #   - afgiftedatum = afgiftedatum van de indicatie
 #   - ingangsdatum = ingangsdatum van de indicatie
-# versie 1.0.1 - 2025-12-22
+# versie 1.2.0 - 2026-02-03
 
 query WlzIndicatie(
   $bsn: String!
@@ -73,7 +75,6 @@ query WlzIndicatie(
     einddatum
     meerzorg
     initieelVerantwoordelijkZorgkantoor
-    vervaldatum
     commentaar
     grondslag {
       grondslagID
@@ -122,6 +123,13 @@ query WlzIndicatie(
       wzdVerklaring
       ingangsdatum
       einddatum
+    }
+    vervallenGeldigheid {
+      vervallenGeldigheidID
+      vervaldatum
+      vaststellingmoment
+      reden
+      nieuwVerantwoordelijkZorgkantoor
     }
     client {
       clientID
@@ -232,5 +240,5 @@ query WlzIndicatie(
 
 ## Bron
 
-- Canoniek: [gql-query/zorgkantoor/QIR-0005-ZKn.graphql](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/gql-query/zorgkantoor/QIR-0005-ZKn.graphql)
-- Opgehaald: 2026-10-23
+- Canoniek: [gql-query/zorgkantoor/QIR-0005-ZKn.graphql](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-3/v1.7.2/gql-query/zorgkantoor/QIR-0005-ZKn.graphql)
+- Opgehaald: 2026-12-22

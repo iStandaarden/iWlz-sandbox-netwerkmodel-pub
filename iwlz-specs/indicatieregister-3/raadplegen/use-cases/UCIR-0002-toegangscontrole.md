@@ -3,9 +3,9 @@ code: UCIR-0002
 type: toegangscontrole
 model: indicatieregister-3
 actor: Zorgaanbieder
-gepaard-met: "[[UCIR-0002-raadplegen]]"
-bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/raadplegen/zorgaanbieder/UCIR-0002-toegangscontrole.md
-bron-opgehaald: "2026-10-23"
+gepaard-met: "[[UCIR-0002]]"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-3/toegangscontrole/UCIR-0002-toegangscontrole.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-3
@@ -17,13 +17,13 @@ actieve-tegenhanger: "[[indicatieregister-2/README]]"
 
 > [!warning] Toekomstige versie
 > Dit artefact hoort bij **Indicatieregister 3** — nog niet in productie. Actieve versie: **[[indicatieregister-2/README|Indicatieregister 2]]**.
-> Upstream-status laatst gecontroleerd: 2026-10-23.
+> Upstream-status laatst gecontroleerd: 2026-12-22.
 
 # Toegangscontrole: Raadplegen van Wlz-indicatie door (uitvoerende) Zorgaanbieder (UCIR-0002) 
 
 Beschrijving van de **toegangscontrole** door de Policy Decision Point (PDP) en indien van toepassing Policy Information Point (PIP).
 
-N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze beschrijving. Zie daarvoor het [Afsprakenstelsel iWlz - nID netwerkstelsel - 5. Policy Enforcement Point.](https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/229441537/nID+netwerkstelsel#5.-Policy-Enforcement-Point-(PEP))
+N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze beschrijving.
 
 ## Toegangscontrole PDP
 ### Subject
@@ -33,7 +33,7 @@ N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze be
 
 ### **Action**
 - **Type:** `raadplegen` (read)
-- **Omschrijving:** Uitvoeren van GraphQL-query [[QIR-0002-ZA]] op het Indicatieregister door een zorgaanbieder
+- **Omschrijving:** Uitvoeren van GraphQL-query [[QIR-0002-ZA|QIR-0002-ZA.graphqlgraphql]] op het Indicatieregister door een zorgaanbieder
 
 
 ### **Resource**
@@ -56,7 +56,7 @@ N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze be
 
 ### Resultaat
 
-> Toegang tot het Indicatieregister via query [[QIR-0002-ZA]] is **alleen toegestaan** als:
+> Toegang tot het Indicatieregister via query [[QIR-0002-ZA|QIR-0002-ZA.graphqlgraphql]] is **alleen toegestaan** als:
 >
 > - Parameter **`wlzIndicatieID`** is meegegeven in de query
 > - De access-token bevat een geldige **`agbcode`**
@@ -170,11 +170,7 @@ query Bemiddeling(
 
 ```
 
-
----
-Ga naar [UC beschrijving raadplegen](UCIR-0002-raadplegen.md) -- Terug naar [Raadplegen](README.md)
-
 ## Bron
 
-- Canoniek: [raadplegen/zorgaanbieder/UCIR-0002-toegangscontrole.md](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/raadplegen/zorgaanbieder/UCIR-0002-toegangscontrole.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/indicatieregister/indicatieregister-3/toegangscontrole/UCIR-0002-toegangscontrole.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-3/toegangscontrole/UCIR-0002-toegangscontrole.md)
+- Opgehaald: 2026-12-22

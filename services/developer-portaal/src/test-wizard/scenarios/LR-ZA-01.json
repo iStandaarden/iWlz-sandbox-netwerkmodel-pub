@@ -9,7 +9,7 @@
     {
       "type": "query-template",
       "label": "QLR-0001-ZA",
-      "path": "iwlz-specs/leveringsregister-1/graphql/queries/aanbieder/QLR-0001_1-ZA.md"
+      "path": "iwlz-specs/leveringsregister-1/graphql/queries/aanbieder/QLR-0001-ZA.md"
     },
     {
       "type": "autorisatieregel",
@@ -31,9 +31,9 @@
       "action": "graphql_query",
       "description": "Voer de QLR-0001-ZA query uit om leveringgegevens van de andere aanbieder op te vragen",
       "endpoint": "/pep/leveringsregister/graphql",
-      "query": "query Levering(\n    $bemiddelingspecificatieID: UUID!\n) {\n    levering(\n        where: {\n            bemiddelingspecificatieID: { eq: $bemiddelingspecificatieID}\n        }\n    ) {\n      leveringID\n      bemiddelingspecificatieID\n      client{\n        clientID\n        bsn\n      }\n      leveringperiodes{\n        leveringperiodeID\n        ingangsdatum\n        vaststellingMoment\n        sleuteldatum\n        einddatum\n        beeindigingReden\n        aanbiederBestemming\n        behandelingperiodes{\n          behandelingperiodeID\n          ingangsdatum\n          einddatum\n        }\n      }\n      uitstelperiodes{\n        uitstelperiodeID\n        ingangsdatum\n        vaststellingMoment\n        reden\n        leveringsstatus\n        leveringsstatusClassificatie\n        einddatum\n       }\n       afstel{\n        afstelID\n        afsteldatum\n        vaststellingMoment\n        reden\n        aanbiederBestemming\n        }\n      }\n  }",
+      "query": "query Levering(\n    $bemiddelingspecificatieIDInformatief: UUID!\n\n) {\n    levering(\n        where: {\n            bemiddelingspecificatieID: {eq: $bemiddelingspecificatieIDInformatief}\n        }\n    ){\n        leveringID\n        bemiddelingspecificatieID\n        client{\n            clientID\n            bsn\n        }\n        leveringperiodes{\n            leveringperiodeID\n            ingangsdatum\n            vaststellingMoment\n            sleuteldatum\n            einddatum\n            beeindigingReden\n            aanbiederBestemming\n            behandelingperiodes{\n                behandelingperiodeID\n                ingangsdatum\n                einddatum\n            }\n        }\n        uitstelperiodes{\n            uitstelperiodeID\n            ingangsdatum\n            vaststellingMoment\n            reden\n            leveringsstatus\n            leveringsstatusClassificatie\n            einddatum\n        }\n        afstel{\n            afstelID\n            afsteldatum\n            vaststellingMoment\n            reden\n            aanbiederBestemming\n        }\n    }\n}",
       "variables": {
-        "bemiddelingspecificatieID": "{{testdata.lr.find(agbCode=12345678&bsn=999990020).bemiddelingspecificatieID}}"
+        "bemiddelingspecificatieIDInformatief": "{{testdata.lr.find(agbCode=12345678&bsn=999990020).bemiddelingspecificatieID}}"
       }
     }
   ],

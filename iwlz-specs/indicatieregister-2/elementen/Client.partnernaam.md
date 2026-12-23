@@ -7,7 +7,7 @@ datatype: "[[LDT_Naam]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-client-partnernaam/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -34,4 +34,4 @@ Na het voltrekken van een huwelijk of na een officiele partnerregistratie van de
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-client-partnernaam/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

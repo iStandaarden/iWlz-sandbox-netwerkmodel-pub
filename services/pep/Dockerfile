@@ -1,5 +1,9 @@
 FROM node:24-alpine
 
+# Beveiligingsfixes van Alpine meenemen, ook als het Node-image daarop
+# achterloopt (security.yml, Trivy). Blijft binnen dezelfde Alpine-versie.
+RUN apk upgrade --no-cache
+
 WORKDIR /app
 
 COPY package*.json ./

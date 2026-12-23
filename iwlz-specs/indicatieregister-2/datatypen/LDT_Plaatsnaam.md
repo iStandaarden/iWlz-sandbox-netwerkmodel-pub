@@ -5,7 +5,7 @@ naam: LDT_Plaatsnaam
 primitive: String
 codelijst: null
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_plaatsnaam/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -34,4 +34,4 @@ De door de gemeente vastgestelde naam van een woonplaats.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_plaatsnaam/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

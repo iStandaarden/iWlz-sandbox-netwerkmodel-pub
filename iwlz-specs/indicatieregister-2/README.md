@@ -19,8 +19,8 @@ Productset: `indicatieregister-2` — gegenereerd door `scripts/specs/refresh.js
 | Notificaties | 2 |
 | Raadplegen — overzicht | 1 |
 | Autorisatiematrix | 1 |
-| Use-cases | 9 |
-| **Totaal** | **371** |
+| Use-cases | 10 |
+| **Totaal** | **372** |
 
 ## Indeling
 

@@ -8,7 +8,7 @@ sleutel-attributen:
   - clientID
   - contactPersoonID
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/registers/indicatieregister_klassen/contactgegevens/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -44,4 +44,4 @@ n.v.t
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/registers/indicatieregister_klassen/contactgegevens/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

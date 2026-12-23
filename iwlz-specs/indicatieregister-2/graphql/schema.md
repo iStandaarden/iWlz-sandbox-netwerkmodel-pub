@@ -7,8 +7,8 @@ datum: "2025-11-27"
 aantal-types: 23
 query-fields:
   - wlzIndicatie
-bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/gql-specificatie/Indicatieregister.graphql
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/v1.7.1/gql-specificatie/Indicatieregister.graphql
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -23,7 +23,7 @@ productset-status: actief
 > datum 2025-11-27
 > Gebaseerd op Indicatieregister 2
 
-Bron: [gql-specificatie/Indicatieregister.graphql](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/gql-specificatie/Indicatieregister.graphql) — origineel `.graphql` letterlijk gekopieerd naar `indicatieregister-2/graphql/Indicatieregister.graphql`.
+Bron: [gql-specificatie/Indicatieregister.graphql](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/v1.7.1/gql-specificatie/Indicatieregister.graphql) — origineel `.graphql` letterlijk gekopieerd naar `indicatieregister-2/graphql/Indicatieregister.graphql`.
 
 ## Overzicht
 

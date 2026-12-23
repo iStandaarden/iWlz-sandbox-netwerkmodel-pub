@@ -31,15 +31,15 @@ De specificaties van het netwerkmodel staan op drie plekken:
 De sandbox is gebaseerd op deze versies:
 
 <!-- bronnen:begin -->
-Peildatum: **23 oktober 2026**. Versies en status zijn die van dat moment.
+Peildatum: **22 december 2026**. Versies en status zijn die van dat moment.
 
-| Specificatie | Versie | Status | Bronnen |
-|---|---|---|---|
-| **Indicatieregister 2** | 1.6.2 (24-06-2026) | in productie | [informatiemodel](https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/), [koppelvlak](https://istandaarden.github.io/koppelvlakspecificatie-netwerkmodel/v1.0.1/indicatieregister/indicatieregister-2/), [GraphQL-schema](https://github.com/iStandaarden/iWlz-indicatie/tree/v.Indicatieregister-2-2026.09.01.121812/gql-specificatie), [query-templates](https://github.com/iStandaarden/iWlz-indicatie/tree/v.Indicatieregister-2-2026.09.01.121812/gql-query) |
-| **Bemiddelingsregister 1** | 1.6.3 (07-09-2026) | in productie | [informatiemodel](https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/), [koppelvlak](https://istandaarden.github.io/koppelvlakspecificatie-netwerkmodel/v1.0.1/bemiddelingsregister/bemiddelingsregister-1/), [GraphQL-schema](https://github.com/iStandaarden/iWlz-bemiddeling/tree/v.Bemiddelingsregister-1-2026.07.23.105536/gql-specificatie), [query-templates](https://github.com/iStandaarden/iWlz-bemiddeling/tree/v.Bemiddelingsregister-1-2026.07.23.105536/gql-query) |
-| **Leveringsregister 1** | 1.0.0-rc4 (24-06-2026) | in ontwikkeling | [informatiemodel](https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/), [koppelvlak](https://istandaarden.github.io/koppelvlakspecificatie-netwerkmodel/v1.0.1/leveringsregister/leveringsregister-1/), [GraphQL-schema](https://github.com/iStandaarden/iWlz-levering/tree/v.Leveringsregister-1-2026.09.01.133625/gql-specificatie), [query-templates](https://github.com/iStandaarden/iWlz-levering/tree/v.Leveringsregister-1-2026.09.01.133625/gql-query) |
-| **Koppelvlakspecificaties** | v1.0.1 (20-10-2026) | | [use-cases, toegangscontrole en notificaties](https://istandaarden.github.io/koppelvlakspecificatie-netwerkmodel/v1.0.1/) |
-| **Afsprakenstelsel iWlz** | v1.0.5 (09-10-2026) | | [afspraken en architectuur](https://istandaarden.github.io/Afsprakenstelsel-iWlz/v1.0.5/) |
+| Specificatie | Versie | Informatiemodel | Status | Bronnen |
+|---|---|---|---|---|
+| **Indicatieregister 2** | v1.7.1 | 1.6.2 (24-06-2026) | in productie | [informatiemodel](https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/), [koppelvlak](https://istandaarden.github.io/koppelvlakspecificatie-netwerkmodel/v1.0.2/indicatieregister/indicatieregister-2/), [GraphQL-schema](https://github.com/iStandaarden/iWlz-indicatie/tree/Indicatieregister-2/v1.7.1/gql-specificatie), [query-templates](https://github.com/iStandaarden/iWlz-indicatie/tree/Indicatieregister-2/v1.7.1/gql-query) |
+| **Bemiddelingsregister 1** | v1.3.1 | 1.6.3 (07-09-2026) | in productie | [informatiemodel](https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/), [koppelvlak](https://istandaarden.github.io/koppelvlakspecificatie-netwerkmodel/v1.0.2/bemiddelingsregister/bemiddelingsregister-1/), [GraphQL-schema](https://github.com/iStandaarden/iWlz-bemiddeling/tree/Bemiddelingsregister-1/v1.3.1/gql-specificatie), [query-templates](https://github.com/iStandaarden/iWlz-bemiddeling/tree/Bemiddelingsregister-1/v1.3.1/gql-query) |
+| **Leveringsregister 1** | v1.0.0-rc.6 | 1.0.0-rc4 (24-06-2026) | in ontwikkeling | [informatiemodel](https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/), [koppelvlak](https://istandaarden.github.io/koppelvlakspecificatie-netwerkmodel/v1.0.2/leveringsregister/leveringsregister-1/), [GraphQL-schema](https://github.com/iStandaarden/iWlz-levering/tree/Leveringsregister-1/v1.0.0-rc.6/gql-specificatie), [query-templates](https://github.com/iStandaarden/iWlz-levering/tree/Leveringsregister-1/v1.0.0-rc.6/gql-query) |
+| **Koppelvlakspecificaties** | v1.0.2 (30-11-2026) | | | [use-cases, toegangscontrole en notificaties](https://istandaarden.github.io/koppelvlakspecificatie-netwerkmodel/v1.0.2/) |
+| **Afsprakenstelsel iWlz** | v1.0.7 (30-11-2026) | | | [afspraken en architectuur](https://istandaarden.github.io/Afsprakenstelsel-iWlz/v1.0.7/) |
 
 Nog niet in de sandbox verwerkt: Indicatieregister 3 en Bemiddelingsregister 1.1.
 <!-- bronnen:eind -->

@@ -7,7 +7,7 @@ datatype: "[[LDT_SoortToewijzing]]"
 multipliciteit: "1"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-bemiddelingspecificatie-soorttoewijzing/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ Aanduiding van de soort toewijzing.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-bemiddelingspecificatie-soorttoewijzing/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

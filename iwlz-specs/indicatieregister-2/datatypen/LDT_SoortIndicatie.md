@@ -5,7 +5,7 @@ naam: LDT_SoortIndicatie
 primitive: String
 codelijst: "COD169 : Soort indicatie"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_soortindicatie/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -35,4 +35,4 @@ Code voor de soort indicatie.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_soortindicatie/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

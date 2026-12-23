@@ -80,5 +80,5 @@
       "fix": "Controleer of toewijzingIngangsdatum en toewijzingEinddatum een geldig overlaptijdvak vormen"
     }
   ],
-  "next_scenario": "LR-ZK-01"
+  "next_scenario": "LR-ZK-02"
 }

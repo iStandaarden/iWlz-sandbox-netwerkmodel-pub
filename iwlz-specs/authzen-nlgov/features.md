@@ -4,8 +4,8 @@ type: authzen-nlgov
 titel: NLGov AuthZEN — Features
 eigenaar: Logius
 spec-url: https://logius-standaarden.github.io/authzen-nlgov/
-bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/features.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/features.md
+bron-opgehaald: "2026-12-22"
 status: Draft
 tags:
   - authzen
@@ -45,6 +45,6 @@ The Search APIs ([[[#search]]]) provide lists of resources, subjects or actions 
 ## Bron
 
 - Repo: [Logius-standaarden/authzen-nlgov](https://github.com/Logius-standaarden/authzen-nlgov)
-- Bestand: [sections/features.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/features.md)
+- Bestand: [sections/features.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/features.md)
 - Branch: `develop`
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

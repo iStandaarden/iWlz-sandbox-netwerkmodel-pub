@@ -5,8 +5,8 @@ model: indicatieregister-3
 actor: Zorgaanbieder
 operatie: query
 operatie-naam: WlzIndicatie
-bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/gql-query/zorgaanbieder/QIR-0002-ZA.graphql
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-3/v1.7.2/gql-query/zorgaanbieder/QIR-0002-ZA.graphql
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-3
@@ -18,7 +18,7 @@ actieve-tegenhanger: "[[indicatieregister-2/README]]"
 
 > [!warning] Toekomstige versie
 > Dit artefact hoort bij **Indicatieregister 3** — nog niet in productie. Actieve versie: **[[indicatieregister-2/README|Indicatieregister 2]]**.
-> Upstream-status laatst gecontroleerd: 2026-10-23.
+> Upstream-status laatst gecontroleerd: 2026-12-22.
 
 # QIR-0002-ZA
 
@@ -26,9 +26,10 @@ actieve-tegenhanger: "[[indicatieregister-2/README]]"
 
 QIR-0002-ZA.graphql
 Query voor zorgaanbieder
+Gebaseerd op Indicatieregister 3
 Verplichte input:
 - wlzIndicatieID = te raadplegen WlzIndicatie
-versie 1.0.0 - 2025-03-06
+versie 1.2.0 - 2026-02-03
 
 ## Eigenschappen
 
@@ -40,9 +41,10 @@ versie 1.0.0 - 2025-03-06
 ```graphql
 # QIR-0002-ZA.graphql
 # Query voor zorgaanbieder
+# Gebaseerd op Indicatieregister 3
 # Verplichte input:
 #   - wlzIndicatieID = te raadplegen WlzIndicatie
-# versie 1.0.0 - 2025-03-06
+# versie 1.2.0 - 2026-02-03
 
 query WlzIndicatie(
     $wlzIndicatieID: UUID!
@@ -61,7 +63,6 @@ query WlzIndicatie(
         einddatum
         meerzorg
         initieelVerantwoordelijkZorgkantoor
-        vervaldatum
         commentaar
         grondslag {
             grondslagID
@@ -110,6 +111,13 @@ query WlzIndicatie(
             wzdVerklaring
             ingangsdatum
             einddatum
+        }
+        vervallenGeldigheid {
+            vervallenGeldigheidID
+            vervaldatum
+            vaststellingmoment
+            reden
+            nieuwVerantwoordelijkZorgkantoor
         }
         client {
             clientID
@@ -220,5 +228,5 @@ query WlzIndicatie(
 
 ## Bron
 
-- Canoniek: [gql-query/zorgaanbieder/QIR-0002-ZA.graphql](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/gql-query/zorgaanbieder/QIR-0002-ZA.graphql)
-- Opgehaald: 2026-10-23
+- Canoniek: [gql-query/zorgaanbieder/QIR-0002-ZA.graphql](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-3/v1.7.2/gql-query/zorgaanbieder/QIR-0002-ZA.graphql)
+- Opgehaald: 2026-12-22

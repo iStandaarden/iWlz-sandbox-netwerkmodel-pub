@@ -2,8 +2,8 @@
 type: raadplegen-overzicht
 model: indicatieregister-3
 titel: Raadplegen indicatieregister-3
-bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/raadplegen/README.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-3/raadplegen/index.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-3
@@ -14,25 +14,11 @@ actieve-tegenhanger: "[[indicatieregister-2/README]]"
 
 > [!warning] Toekomstige versie
 > Dit artefact hoort bij **Indicatieregister 3** — nog niet in productie. Actieve versie: **[[indicatieregister-2/README|Indicatieregister 2]]**.
-> Upstream-status laatst gecontroleerd: 2026-10-23.
+> Upstream-status laatst gecontroleerd: 2026-12-22.
 
-# Raadplegen Indicatieregister
+# Raadplegen Indicatieregister 3
 
-Het raadplegen van het Indicatieregister is gebonden aan voorwaarden. De raadpleger moet bevoegd zijn én het vastgestelde raadpleegpatroon volgen. Dit patroon is essentieel voor het valideren van de toestemming. 
-
-Als het patroon niet wordt gevolgd — bijvoorbeeld door ontbrekende autorisatie, onjuiste of incomplete input, of het opvragen van ongeoorloofde gegevens — wordt de toegang geweigerd of het resultaat beperkt.
-
-Use-cases beschrijven hoe een deelnemer het register correct raadpleegt.
-
-Meer informatie over de structuur van het raadplegen en het valideren ervan is te lezen in het [Afsprakenstelsel iWlz - Raadplegen](https://wlz.atlassian.net/wiki/x/KgpgAQ)
-
-## Autorisatieregels en autorisatiematrix
-De toegang tot gegevens is vastgelegd doormiddel van **Autorisatieregels** en de **Autorisatiematrix**. De [autorisatieregels](https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/regels/autorisatieregel/) zijn te vinden in het Informatiemodel Indicatieregister 2 (via [hier](https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/regels/autorisatieregel/)) en de [[autorisatiematrix]] is [[autorisatiematrix]] te vinden.
-
-
-## Use-cases raadplegen Indicatieregister
-
-De use-cases voor het raadplegen van het Indicatieregister per rol en bijbehorende beschrijving van de toegangscontrole door de PDP[^1]. 
+De use-cases voor het raadplegen van het Indicatieregister per rol en bijbehorende beschrijving van de toegangscontrole door de PDP. 
 
 ```mermaid
 ---
@@ -58,31 +44,29 @@ flowchart LR
     
 ```
 
+> [!info]
+> Ga naar [Leeswijzer](https://istandaarden.github.io/koppelvlakspecificatie-netwerkmodel/v1.0.2/leeswijzer/) voor de algemene toelichting over het onderdeel Raadplegen.
+
+## Use-cases
 Kies een use-case voor de beschrijving van het raadplegen of controleren van de toegang van die raadpleging.
 
 ### Zorgaanbieder
 
-| Doel | toelichting | raadplegen | toegangscontrole |
-| :-- |:-- | :-- | :-- |
-| Wlz Indicatie raadplegen | **Als** zorgaanbieder die betrokken is bij het leveren van zorg, **wil ik** de Wlz Indicatie raadplegen van de client waar ik een bemiddelingsspecificatie heb, **zodat** ik inzicht heb in de geïndiceerde zorg  | [[UCIR-0002-raadplegen]] | [[UCIR-0002-toegangscontrole]] |
+| Doel | toelichting | raadplegen | toegangscontrole | Sinds |
+| :-- |:-- | :-- | :-- | :-- |
+| Wlz Indicatie raadplegen | **Als** zorgaanbieder die betrokken is bij het leveren van zorg, **wil ik** de Wlz Indicatie raadplegen van de client waar ik een bemiddelingsspecificatie heb, **zodat** ik inzicht heb in de geïndiceerde zorg  | [[UCIR-0002\|UCIR-0002-raadplegen]] | [[UCIR-0002-toegangscontrole]] |  [![IDR2](https://img.shields.io/badge/IDR-2-6aa549?style=flat-square)]() |
 
 
 ### Zorgkantoor
 
-| Doel | toelichting | raadplegen | toegangscontrole |
-| :-- |:-- | :-- | :-- |
-|  Wlz Indicatie raadplegen door **Initieel** verantwoordelijk zorgkantoor | **Als** zorgkantoor dat initieel verantwoordelijk is voor de client en zorgt voor de bemiddeling van zorg, **wil ik** de Wlz Indicatie raadplegen van de client, **zodat** ik inzicht heb in de geïndiceerde zorg. | [[UCIR-0001-raadplegen]] | [[UCIR-0001-toegangscontrole]] | 
-|  Wlz Indicatie raadplegen na dossieroverdracht | **Als** zorgkantoor dat de client krijgt overgedragen van het huidige verantwoordelijk zorgkantoor , **wil ik** de Wlz Indicatie raadplegen van de client, **zodat** ik inzicht heb in de geïndiceerde zorg. | [[UCIR-0003-raadplegen]] | [[UCIR-0003-toegangscontrole]] |
-|  Wlz Indicatie raadplegen bovenregionaal betrokken | **Als** zorgkantoor dat bovenregionaal betrokken is bij de uitvoering van zorg , **wil ik** de Wlz Indicatie raadplegen van de client, **zodat** ik inzicht heb in de geïndiceerde zorg. | [[UCIR-0004-raadplegen]] | [[UCIR-0004-toegangscontrole]] | 
-| WlzIndicatieID opvragen | **Als** zorgkantoor dat door dossieroverdracht via het berichtenverkeer (ZK31) een client krijgt overgedragen, **wil ik** de WlzIndicatieID raadplegen van de client, **zodat** ik de client kan bemiddelen | [[UCIR-0005-raadplegen]] | [[UCIR-0005-toegangscontrole]] | 
-
-
-[^1]: PDP: Policy Decision Point. [Afsprakenstelsel iWlz - Raadplegen](https://wlz.atlassian.net/wiki/x/KgpgAQ)
-
----
-Terug naar [[README]]
+| Doel | toelichting | raadplegen | toegangscontrole | Sinds |
+| :-- |:-- | :-- | :-- | :-- |
+|  Wlz Indicatie raadplegen door **Initieel** verantwoordelijk zorgkantoor | **Als** zorgkantoor dat initieel verantwoordelijk is voor de client en zorgt voor de bemiddeling van zorg, **wil ik** de Wlz Indicatie raadplegen van de client, **zodat** ik inzicht heb in de geïndiceerde zorg. | [[UCIR-0001\|UCIR-0001-raadplegen]] | [[UCIR-0001-toegangscontrole]] | [![IDR2](https://img.shields.io/badge/IDR-2-6aa549?style=flat-square)]() | 
+|  Wlz Indicatie raadplegen na dossieroverdracht | **Als** zorgkantoor dat de client krijgt overgedragen van het huidige verantwoordelijke zorgkantoor , **wil ik** de Wlz Indicatie raadplegen van de client, **zodat** ik inzicht heb in de geïndiceerde zorg. | [[UCIR-0003\|UCIR-0003-raadplegen]] | [[UCIR-0003-toegangscontrole]] | [![IDR2](https://img.shields.io/badge/IDR-2-6aa549?style=flat-square)]() |
+|  Wlz Indicatie raadplegen bovenregionaal betrokken | **Als** zorgkantoor dat bovenregionaal betrokken is bij de uitvoering van zorg , **wil ik** de Wlz Indicatie raadplegen van de client, **zodat** ik inzicht heb in de geïndiceerde zorg. | [[UCIR-0004\|UCIR-0004-raadplegen]] | [[UCIR-0004-toegangscontrole]] | [![IDR2](https://img.shields.io/badge/IDR-2-6aa549?style=flat-square)]() | 
+| WlzIndicatieID opvragen | **Als** zorgkantoor dat door dossieroverdracht via het berichtenverkeer (ZK31) een client krijgt overgedragen, **wil ik** de WlzIndicatieID raadplegen van de client, **zodat** ik de client kan bemiddelen | [[UCIR-0005\|UCIR-0005-raadplegen]] | [[UCIR-0005-toegangscontrole]] | [![IDR2](https://img.shields.io/badge/IDR-2-6aa549?style=flat-square)]() |
 
 ## Bron
 
-- Canoniek: [raadplegen/README.md](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/raadplegen/README.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/indicatieregister/indicatieregister-3/raadplegen/index.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-3/raadplegen/index.md)
+- Opgehaald: 2026-12-22

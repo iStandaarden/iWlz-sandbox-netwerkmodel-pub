@@ -5,7 +5,7 @@ naam: LDT_RedenUitstelLevering
 primitive: String
 codelijst: "COD1006 : Reden uitstel levering"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/datatypen/ldt_redenuitstellevering/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -29,4 +29,4 @@ Gecodeerde aanduiding van de reden van uitstel van de levering van zorg of onder
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/datatypen/ldt_redenuitstellevering/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

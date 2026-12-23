@@ -2,8 +2,8 @@
 type: autorisatiematrix
 model: indicatieregister-2
 titel: Autorisatiematrix indicatieregister-2
-bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/raadplegen/autorisatiematrix_indicatieregister.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-2/autorisatiematrix.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -157,5 +157,5 @@ In de autorisatiematrix is per autorisatieregel de toegang op attribuutniveau va
 
 ## Bron
 
-- Canoniek: [raadplegen/autorisatiematrix_indicatieregister.md](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/raadplegen/autorisatiematrix_indicatieregister.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/indicatieregister/indicatieregister-2/autorisatiematrix.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/indicatieregister/indicatieregister-2/autorisatiematrix.md)
+- Opgehaald: 2026-12-22

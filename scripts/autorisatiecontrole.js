@@ -161,11 +161,8 @@ const Q = {
   QIR4: 'indicatieregister-2/graphql/queries/zorgkantoor/QIR-0004-ZKu.md',
   QIR5: 'indicatieregister-2/graphql/queries/zorgkantoor/QIR-0005-ZKn.md',
   QLR1: 'leveringsregister-1/graphql/queries/aanbieder/QLR-0001-ZA.md',
-  QLR1a: 'leveringsregister-1/graphql/queries/aanbieder/QLR-0001_1-ZA.md',
-  QLR1b: 'leveringsregister-1/graphql/queries/aanbieder/QLR-0001_2_ZA.md',
   QLR9: 'leveringsregister-1/graphql/queries/zorgkantoor/QLR-0009-ZK.md',
   QLR2: 'leveringsregister-1/graphql/queries/aanbieder/QLR-0002-ZA.md',
-  QLR3: 'leveringsregister-1/graphql/queries/zorgkantoor/QLR-0003-ZK.md',
   QLR4: 'leveringsregister-1/graphql/queries/zorgkantoor/QLR-0004-ZK.md',
   QLR6: 'leveringsregister-1/graphql/queries/zorgkantoor/QLR-0006-ZK.md',
   QLR7: 'leveringsregister-1/graphql/queries/zorgkantoor/QLR-0007-ZK.md',
@@ -395,11 +392,7 @@ async function gevallen({ specOphalen } = {}) {
       return s && buiten(ZK_KANDIDATEN, betrokkenBij(s.bemiddeling_id).zk);
     });
     const s = SPEC.get(lev.bemiddelingspecificatie_id);
-    const zk = buiten(ZK_KANDIDATEN, betrokkenBij(s.bemiddeling_id).zk);
-    const v = { bemiddelingspecificatieID: s.bemiddelingspecificatie_id };
-    // QLR-0003-ZK is de algemene zorgkantoorquery: LRA0001 (uitvoerend) en LRA0002 (verantwoordelijk).
-    add(['LRA0001', 'LRA0002'], { soort: 'controle', register: 'lr', query: Q.QLR3, afzender: BEM.get(s.bemiddeling_id).verantwoordelijk_zorgkantoor, doel: lev.agb_code, vars: v, verwacht: 'data' });
-    add(['LRA0001', 'LRA0002'], { soort: 'buitenstaander', register: 'lr', query: Q.QLR3, afzender: zk, doel: lev.agb_code, vars: v, verwacht: '403' });
+    // Zonder bemiddelingspecificatieID kan de PDP geen zorgkantoorregel toepassen.
     const lp = kies('leveringsperiode', M.lr.leveringperiode, (r) => r.levering_id === lev.levering_id || specVanLevering(r.levering_id)?.bemiddeling_id === s.bemiddeling_id);
     add(['LRA0001', 'LRA0002', 'LRA0003', 'LRA0004'], { soort: 'ontbreekt (bemiddelingspecificatieID)', register: 'lr',
       query: 'query($id: UUID!) { leveringperiode(where: { leveringperiodeID: { eq: $id } }) { leveringperiodeID } }',
@@ -443,10 +436,6 @@ async function gevallen({ specOphalen } = {}) {
     const za = buiten(ZA_KANDIDATEN, betrokkenBij(s.bemiddeling_id).za);
     const v = { bemiddelingspecificatieIDInformatief: s.bemiddelingspecificatie_id };
     add(['LRA0005'], { soort: 'controle', register: 'lr', query: Q.QLR1, afzender: ander, doel: lev.agb_code, vars: v, verwacht: 'data' });
-    // QLR-0001_1/_2-ZA: dezelfde uitvoerbare query; de varianten beschrijven de
-    // PIP-controle met een beëindigde of een lopende eigen toewijzing.
-    add(['LRA0005'], { soort: 'controle (variant _1)', register: 'lr', query: Q.QLR1a, afzender: ander, doel: lev.agb_code, vars: v, verwacht: 'data' });
-    add(['LRA0005'], { soort: 'controle (variant _2)', register: 'lr', query: Q.QLR1b, afzender: ander, doel: lev.agb_code, vars: v, verwacht: 'data' });
     add(['LRA0005'], { soort: 'buitenstaander', register: 'lr', query: Q.QLR1, afzender: za, doel: lev.agb_code, vars: v, verwacht: '403' });
   }
 

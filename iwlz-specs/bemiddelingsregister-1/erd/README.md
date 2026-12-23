@@ -4,7 +4,7 @@ model: bemiddelingsregister-1
 titel: Entiteit-relatiediagram Bemiddelingsregister 1
 aantal-klassen: 8
 aantal-relaties: 9
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -64,4 +64,4 @@ erDiagram
 
 - Klassen-data komt uit `iwlz-specs/bemiddelingsregister-1/klassen/`.
 - ERD-afbeelding: `Bemiddelingsregister-ERD.gif` (canonieke bron in iwlz-specs/bemiddelingsregister-1/erd/).
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

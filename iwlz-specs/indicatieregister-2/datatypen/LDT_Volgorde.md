@@ -5,7 +5,7 @@ naam: LDT_Volgorde
 primitive: Integer
 codelijst: null
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_volgorde/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -36,4 +36,4 @@ Aanduiding van de prioriteit.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_volgorde/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

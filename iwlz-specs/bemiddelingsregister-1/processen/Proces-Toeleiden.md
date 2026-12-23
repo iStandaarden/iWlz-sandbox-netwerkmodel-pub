@@ -3,7 +3,7 @@ type: proces
 model: bemiddelingsregister-1
 naam: Proces Toeleiden
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/processen/proces-toeleiden/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -31,4 +31,4 @@ Als sprake is van een volledig pakket thuis (VPT), deeltijdverblijf (DTV) of ver
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/processen/proces-toeleiden/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

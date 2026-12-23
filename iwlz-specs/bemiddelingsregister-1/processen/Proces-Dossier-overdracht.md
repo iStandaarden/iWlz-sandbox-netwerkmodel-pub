@@ -3,7 +3,7 @@ type: proces
 model: bemiddelingsregister-1
 naam: Proces Dossier overdracht
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/processen/proces-dossier-overdracht/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -20,4 +20,4 @@ Hiervoor registreert het huidige verantwoordelijke zorgkantoor een Overdracht in
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/processen/proces-dossier-overdracht/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

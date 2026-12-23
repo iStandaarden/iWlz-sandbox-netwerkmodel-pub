@@ -5,8 +5,8 @@ model: indicatieregister-2
 actor: Zorgkantoor
 operatie: query
 operatie-naam: WlzIndicatie
-bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/gql-query/zorgkantoor/QIR-0004-ZKu.graphql
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/v1.7.1/gql-query/zorgkantoor/QIR-0004-ZKu.graphql
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -215,5 +215,5 @@ query WlzIndicatie(
 
 ## Bron
 
-- Canoniek: [gql-query/zorgkantoor/QIR-0004-ZKu.graphql](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/gql-query/zorgkantoor/QIR-0004-ZKu.graphql)
-- Opgehaald: 2026-10-23
+- Canoniek: [gql-query/zorgkantoor/QIR-0004-ZKu.graphql](https://github.com/iStandaarden/iWlz-indicatie/blob/Indicatieregister-2/v1.7.1/gql-query/zorgkantoor/QIR-0004-ZKu.graphql)
+- Opgehaald: 2026-12-22

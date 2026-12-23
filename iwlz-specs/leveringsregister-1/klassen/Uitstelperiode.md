@@ -8,7 +8,7 @@ sleutel-attributen:
   - leveringID
   - ingangsdatum
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/registers/leveringsregister_klassen/uitstelperiode/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -60,4 +60,4 @@ Periode waarin levering van de toegewezen zorg of ondersteuning is uitgesteld en
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/registers/leveringsregister_klassen/uitstelperiode/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

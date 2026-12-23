@@ -5,7 +5,7 @@ naam: LDT_Huisnummer
 primitive: Integer
 codelijst: null
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_huisnummer/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ De numerieke aanduiding zoals de gemeente die aan het object heeft toegekend.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_huisnummer/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -7,7 +7,7 @@ datatype: "[[LDT_Plaatsnaam]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-adres-plaatsnaam/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -34,4 +34,4 @@ De door de gemeente vastgestelde naam van een woonplaats.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-adres-plaatsnaam/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

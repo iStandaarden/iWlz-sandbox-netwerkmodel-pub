@@ -1,9 +1,10 @@
 // resolvers/queries.js — Query resolvers Leveringsregister
 // Conform officiële iStandaarden spec leveringsregister.graphql
 //
-// Root queries (6):
-//   levering(where)          — QLR-0001-ZA, QLR-0003-ZK
+// Root queries (7):
+//   levering(where)          — QLR-0001-ZA, QLR-0009-ZK
 //   leveringperiode(where)   — QLR-0006-ZK
+//   behandelingperiode(where) — QLR-0010-ZK
 //   uitstelperiode(where)    — QLR-0007-ZK
 //   afstel(where)            — QLR-0008-ZK
 //   verzoek(where)           — QLR-0004-ZK
@@ -11,7 +12,7 @@
 //
 // Geraadpleegde bronnen:
 //   - leveringsregister.graphql (officieel schema — leidend)
-//   - Query templates QLR-0001 t/m QLR-0008
+//   - Query templates QLR-0001 t/m QLR-0010
 //   - 001_schema.sql (kolomnamen)
 //   - Autorisatieregels LRA0001 t/m LRA0006
 'use strict';
@@ -291,7 +292,7 @@ const queryResolvers = {
   // records over die bij die bemiddelingspecificatie horen (zie binding.js).
 
   // ── levering ─────────────────────────────────────────────
-  // QLR-0001-ZA / QLR-0003-ZK / QLR-0009-ZK: where: { bemiddelingspecificatieID: { eq } }
+  // QLR-0001-ZA / QLR-0009-ZK: where: { bemiddelingspecificatieID: { eq } }
   levering: async (_, { where }, { actor }) => {
     requireActor(actor);
     const filters = eqFilters(where, { leveringID: 'levering_id', bemiddelingspecificatieID: 'bemiddelingspecificatie_id', clientID: 'client_id' });

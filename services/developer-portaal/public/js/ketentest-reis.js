@@ -1384,11 +1384,11 @@ function ackStatusLabel(waarde) {
 const QUERY_OPERATIE_NAAM = {
   'QLR-0001-ZA':  'Levering',
   'QLR-0002-ZA':  'VerzoekAanbieder',
-  'QLR-0003-ZK':  'Levering',
   'QLR-0004-ZK':  'Verzoek',
   'QLR-0006-ZK':  'Leveringperiode',
   'QLR-0007-ZK':  'Uitstelperiode',
   'QLR-0008-ZK':  'Afstel',
+  'QLR-0010-ZK':  'Behandelingperiode',
   'QBR-0001-ZA':  'Bemiddelingspecificatie',
   'QBR-0002-ZA':  'Bemiddelingspecificatie',
   'QBR-0003-ZA':  'Bemiddelingspecificatie',

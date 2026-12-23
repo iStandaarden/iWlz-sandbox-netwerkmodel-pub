@@ -24,7 +24,7 @@
 //      al) zorgaanbieder 12345678 twee toewijzingen en het regiehouder-
 //      schap; het zorgaanbieder-portaal (AGB 12345678) verwerkt de
 //      notificaties zelf, maakt cliënt en leveringen aan en synchroniseert
-//      ze naar het LR (QLR-0003-ZK)
+//      ze naar het LR
 //   8. in het portaal, telkens sync → notificatie van het LR aan 5508 →
 //      spec-query: levering A start (leveringsperiode QLR-0006-ZK,
 //      behandelingsperiode QLR-0010-ZK, verzoek QLR-0004-ZK met
@@ -292,13 +292,9 @@ async function leveringen() {
   }
   if (!controle(dossier, 'het portaal heeft beide leveringen aangemaakt en naar het LR gesynchroniseerd',
     'niet binnen 45 s; zie de log van zorgaanbieder-portaal (notificatie-worker, sync-worker)')) return;
-  const tokZk = await token(AANBIEDER, zk);
-  for (const naam of ['A', 'B']) {
-    const r = await vraag('/lr/graphql', tokZk, specQuery('leveringsregister-1/graphql/queries/zorgkantoor/QLR-0003-ZK.md'),
-      { bemiddelingspecificatieID: specs[naam] });
-    controle(r.status === 200 && r.body.data?.levering?.[0]?.leveringID === dossier[naam].centrale_register_id,
-      `QLR-0003-ZK: zorgkantoor ${zk} ziet levering ${naam} in het LR`, JSON.stringify(r.body).slice(0, 300));
-  }
+  // Geen use case laat het zorgkantoor een levering zonder periode raadplegen:
+  // het LR controleert het zorgkantoor in stap 8, per notificatie met de query
+  // van de use case (UCLR-0006/0007/0008/0010).
 
   stap(`8. Zorgaanbieder ${AANBIEDER}: leveringsgegevens via het zorgaanbieder-portaal`);
   // Telkens: portaal legt vast → sync naar het LR → notificatie van het LR →

@@ -5,7 +5,7 @@ naam: LDT_HuisnummerToevoeging
 primitive: String
 codelijst: null
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_huisnummertoevoeging/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -34,4 +34,4 @@ Die letters of tekens die noodzakelijk zijn om, naast huisnummer en -letter, de 
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_huisnummertoevoeging/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

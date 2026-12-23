@@ -13,8 +13,8 @@ query-fields:
   - afstel
   - verzoek
   - verzoekAanbieder
-bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/gql-specificatie/Leveringsregister.graphql
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/v1.0.0-rc.6/gql-specificatie/Leveringsregister.graphql
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -24,7 +24,7 @@ productset-status: actief
 
 # GraphQL-schema — leveringsregister-1
 
-Bron: [gql-specificatie/Leveringsregister.graphql](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/gql-specificatie/Leveringsregister.graphql) — origineel `.graphql` letterlijk gekopieerd naar `leveringsregister-1/graphql/Leveringsregister.graphql`.
+Bron: [gql-specificatie/Leveringsregister.graphql](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/v1.0.0-rc.6/gql-specificatie/Leveringsregister.graphql) — origineel `.graphql` letterlijk gekopieerd naar `leveringsregister-1/graphql/Leveringsregister.graphql`.
 
 ## Overzicht
 

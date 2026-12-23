@@ -7,7 +7,7 @@ datatype: "[[LDT_Percentage]]"
 multipliciteit: "1"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/elementen/leveringsregister-verzoekaanbieder-toewijzingpercentage/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -34,4 +34,4 @@ Aangevraagde deel van het budget dat geldt voor het betreffende product uitgedru
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/elementen/leveringsregister-verzoekaanbieder-toewijzingpercentage/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

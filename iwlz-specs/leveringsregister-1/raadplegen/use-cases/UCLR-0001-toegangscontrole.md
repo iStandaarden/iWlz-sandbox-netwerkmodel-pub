@@ -3,9 +3,9 @@ code: UCLR-0001
 type: toegangscontrole
 model: leveringsregister-1
 actor: Aanbieder
-gepaard-met: "[[UCLR-0001-raadplegen]]"
-bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/raadplegen/aanbieder/UCLR-0001-toegangscontrole.md
-bron-opgehaald: "2026-10-23"
+gepaard-met: "[[UCLR-0001]]"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/toegangscontrole/UCLR-0001-toegangscontrole.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -16,13 +16,13 @@ productset-status: actief
 
 # Toegangscontrole: Raadplegen van de Levering die horen bij overlappende Bemiddelingspecificatie(s) door de Aanbieder (UCLR-0001)
 
-> [!Caution]
+> [!warning]
 > Voor de controle op toegang van deze query is er een PIP controle nodig. De toets of dit met de huidige informatie mogelijk is, moet nog plaatsvinden. De query kan nog wijzigen, wat effect kan hebben op het schema.
 
 
 Beschrijving van de **toegangscontrole** door de Policy Decision Point (PDP) en indien van toepassing Policy Information Point (PIP).
 
-N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van deze beschrijving. Zie daarvoor het [Afsprakenstelsel iWlz - nID netwerkstelsel - 5. policy Enforcement Point](https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/229441537/nID+netwerkstelsel#5.-Policy-Enforcement-Point-(PEP)).
+N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van deze beschrijving. 
 
 ## Toegangscontrole PDP
 
@@ -56,7 +56,7 @@ N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van deze bes
     
 
  ### Resultaat
- > Toegang tot het Leveringsregister via query [QLR-0001-ZA](/iWlz-levering/gql-query/aanbieder/QLR-0001-ZA.graphql) is **alleen toegestaan** als:
+ > Toegang tot het Leveringsregister via query [[QLR-0001-ZA]] is **alleen toegestaan** als:
  > - De relevante parameters aanwezig zijn in de query;
  > - De acces-token bevat een geldige `agbcode`;
  > - Er een `Bemiddelingspecificatie is voor:
@@ -216,11 +216,8 @@ Validatie aanwezigheid *Eigen* Bemiddelingspecificatie met overlap op te vragen 
     }
     }
 ```
-----
-
-Ga naar [[UCLR-0001-raadplegen]] -- Terug naar [Raadplegen](README.md)
 
 ## Bron
 
-- Canoniek: [raadplegen/aanbieder/UCLR-0001-toegangscontrole.md](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/raadplegen/aanbieder/UCLR-0001-toegangscontrole.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/leveringsregister/leveringsregister-1/toegangscontrole/UCLR-0001-toegangscontrole.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/toegangscontrole/UCLR-0001-toegangscontrole.md)
+- Opgehaald: 2026-12-22

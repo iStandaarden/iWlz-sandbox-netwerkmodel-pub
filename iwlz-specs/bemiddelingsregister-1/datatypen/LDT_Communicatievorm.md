@@ -5,7 +5,7 @@ naam: LDT_Communicatievorm
 primitive: String
 codelijst: "COD747 : Communicatievorm"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_communicatievorm/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ Gecodeerde aanduiding van de bijzondere vorm van communicatie die gebruikt dient
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_communicatievorm/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

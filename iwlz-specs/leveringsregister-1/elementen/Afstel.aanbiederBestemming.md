@@ -7,7 +7,7 @@ datatype: "[[LDT_AgbCode]]"
 multipliciteit: "[0..1]"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/elementen/leveringsregister-afstel-aanbiederbestemming/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -35,4 +35,4 @@ Aanduiding van de aanbieder van wie de cliënt de zorg of ondersteuning gaat ont
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/elementen/leveringsregister-afstel-aanbiederbestemming/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

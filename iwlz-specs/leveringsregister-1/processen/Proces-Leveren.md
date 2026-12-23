@@ -3,7 +3,7 @@ type: proces
 model: leveringsregister-1
 naam: Proces Leveren
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/processen/proces-leveren/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -32,4 +32,4 @@ N.B. Alleen de aanbieder die een (passende) regierol heeft, mag een verzoek indi
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/processen/proces-leveren/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

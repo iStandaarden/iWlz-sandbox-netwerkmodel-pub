@@ -7,7 +7,7 @@ datatype: "[[LDT_Datum]]"
 multipliciteit: "1"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-overdracht-overdrachtdatum/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -36,4 +36,4 @@ Datum waarop het dossier van de cliënt wordt overgedragen aan het nieuwe zorgka
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-overdracht-overdrachtdatum/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

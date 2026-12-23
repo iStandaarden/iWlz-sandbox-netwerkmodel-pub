@@ -5,8 +5,8 @@ model: leveringsregister-1
 actor: Aanbieder
 operatie: query
 operatie-naam: VerzoekAanbieder
-bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/gql-query/aanbieder/QLR-0002-ZA.graphql
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/v1.0.0-rc.6/gql-query/aanbieder/QLR-0002-ZA.graphql
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -93,5 +93,5 @@ query VerzoekAanbieder(
 
 ## Bron
 
-- Canoniek: [gql-query/aanbieder/QLR-0002-ZA.graphql](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/gql-query/aanbieder/QLR-0002-ZA.graphql)
-- Opgehaald: 2026-10-23
+- Canoniek: [gql-query/aanbieder/QLR-0002-ZA.graphql](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/v1.0.0-rc.6/gql-query/aanbieder/QLR-0002-ZA.graphql)
+- Opgehaald: 2026-12-22

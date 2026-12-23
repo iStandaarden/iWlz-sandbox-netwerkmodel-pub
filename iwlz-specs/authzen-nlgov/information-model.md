@@ -4,8 +4,8 @@ type: authzen-nlgov
 titel: NLGov AuthZEN — Information Model
 eigenaar: Logius
 spec-url: https://logius-standaarden.github.io/authzen-nlgov/
-bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/information-model.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/information-model.md
+bron-opgehaald: "2026-12-22"
 status: Draft
 tags:
   - authzen
@@ -384,6 +384,6 @@ In the following non-normative example, the PDP requests a step-up authenticatio
 ## Bron
 
 - Repo: [Logius-standaarden/authzen-nlgov](https://github.com/Logius-standaarden/authzen-nlgov)
-- Bestand: [sections/information-model.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/develop/sections/information-model.md)
+- Bestand: [sections/information-model.md](https://github.com/Logius-standaarden/authzen-nlgov/blob/20c05b8a811c9aa791e503988c6ad2403468afa6/sections/information-model.md)
 - Branch: `develop`
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -5,7 +5,7 @@ naam: LDT_Relatie
 primitive: String
 codelijst: "COD1002 : Relatie"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_relatie/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -29,4 +29,4 @@ Gecodeerde aanduiding van de familiaire relatie die een contactpersoon heeft ten
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/datatypen/ldt_relatie/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

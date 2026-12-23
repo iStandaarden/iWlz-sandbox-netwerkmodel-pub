@@ -7,7 +7,7 @@ datatype: "[[LDT_Leveringsvorm]]"
 multipliciteit: "1"
 sleutel: true
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-bemiddelingspecificatie-leveringsvorm/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -37,4 +37,4 @@ Aanduiding van de vorm waarin de zorg geleverd moet worden. Bij zorg in natura g
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/elementen/bemiddelingsregister-bemiddelingspecificatie-leveringsvorm/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -8,7 +8,7 @@ sleutel-attributen:
   - leveringID
   - afsteldatum
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/registers/leveringsregister_klassen/afstel/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -52,4 +52,4 @@ Gegevens over het definitief niet doorgaan van de levering van de toegewezen zor
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/leveringsregister-1/registers/leveringsregister_klassen/afstel/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

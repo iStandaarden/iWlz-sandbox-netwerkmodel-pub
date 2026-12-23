@@ -7,7 +7,7 @@ datatype: "[[LDT_Datum]]"
 multipliciteit: "1"
 sleutel: false
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-wlzindicatie-ingangsdatum/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - indicatieregister-2
@@ -34,4 +34,4 @@ De datum die aangeeft vanaf welke datum het indicatiebesluit rechtsgeldig is.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/indicatieregister-2/elementen/indicatieregister-wlzindicatie-ingangsdatum/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22

@@ -3,9 +3,9 @@ code: UCLR-0002
 type: toegangscontrole
 model: leveringsregister-1
 actor: Aanbieder
-gepaard-met: "[[UCLR-0002-raadplegen]]"
-bron-url: https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/raadplegen/aanbieder/UCLR-0002-toegangscontrole.md
-bron-opgehaald: "2026-10-23"
+gepaard-met: "[[UCLR-0002]]"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/toegangscontrole/UCLR-0002-toegangscontrole.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - leveringsregister-1
@@ -18,7 +18,7 @@ productset-status: actief
 
 Beschrijving van de **toegangscontrole** door de Policy Decision Point (PDP) en indien van toepassing Policy Information Point (PIP).
 
-N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van deze beschrijving. Zie daarvoor het [Afsprakenstelsel iWlz - nID netwerkstelsel - 5. policy Enforcement Point](https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/229441537/nID+netwerkstelsel#5.-Policy-Enforcement-Point-(PEP)).
+N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van deze beschrijving. 
 
 ## Toegangscontrole PDP
 
@@ -28,7 +28,7 @@ N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van deze bes
 
 ### Action
 - **Type:** `raadplegen` (read)
-- **Omschrijving:** Uitvoeren van GraphQL-query [[QLR-0002-ZA]] op het Leveringsregister door een aanbieder.
+- **Omschrijving:** Uitvoeren van GraphQL-query [[QLR-0002-ZA|QLR-0002-ZA.graphqlgraphql]] op het Leveringsregister door een aanbieder.
 
 ### Resource
 - **Type:** `Leveringsregister`
@@ -130,11 +130,8 @@ stateDiagram
 nvt
 
 ```
-----
-
-Ga naar [[UCLR-0002-raadplegen]] -- Terug naar [Raadplegen](README.md)
 
 ## Bron
 
-- Canoniek: [raadplegen/aanbieder/UCLR-0002-toegangscontrole.md](https://github.com/iStandaarden/iWlz-levering/blob/Leveringsregister-1/raadplegen/aanbieder/UCLR-0002-toegangscontrole.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/leveringsregister/leveringsregister-1/toegangscontrole/UCLR-0002-toegangscontrole.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/leveringsregister/leveringsregister-1/toegangscontrole/UCLR-0002-toegangscontrole.md)
+- Opgehaald: 2026-12-22

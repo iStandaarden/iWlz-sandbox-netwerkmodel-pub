@@ -1,8 +1,8 @@
 ---
 type: generiek-overzicht
 titel: Generieke iWlz-componenten
-bron-url: https://github.com/iStandaarden/iWlz-Generiek/blob/master/README.md
-bron-opgehaald: "2026-10-23"
+bron-url: https://github.com/iStandaarden/iWlz-Generiek/blob/974a931da1c8c5b0465ff16308e6eeed994145b4/README.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - generiek
@@ -47,5 +47,5 @@ Copyright &copy; iStandaarden 2021
 
 ## Bron
 
-- Canoniek: [README.md](https://github.com/iStandaarden/iWlz-Generiek/blob/master/README.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [README.md](https://github.com/iStandaarden/iWlz-Generiek/blob/974a931da1c8c5b0465ff16308e6eeed994145b4/README.md)
+- Opgehaald: 2026-12-22

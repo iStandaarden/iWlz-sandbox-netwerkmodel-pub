@@ -3,9 +3,9 @@ code: UCBR-0007
 type: toegangscontrole
 model: bemiddelingsregister-1
 actor: Zorgkantoor
-gepaard-met: "[[UCBR-0007-raadplegen]]"
-bron-url: https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/raadplegen/zorgkantoor/UCBR-0007-toegangscontrole.md
-bron-opgehaald: "2026-10-23"
+gepaard-met: "[[UCBR-0007]]"
+bron-url: https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/bemiddelingsregister/bemiddelingsregister-1/toegangscontrole/UCBR-0007-toegangscontrole.md
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -14,11 +14,11 @@ tags:
 productset-status: actief
 ---
 
-# Toegangscontrole: Raadplegen van de Overdracht door het nieuw verantwoordelijk zorgkantoor (UCBR-0007)  
+# Toegangscontrole: Raadplegen van de Overdracht door het nieuwe verantwoordelijke zorgkantoor (UCBR-0007)  
 
 Beschrijving van de **toegangscontrole** door de Policy Decision Point (PDP) en indien van toepassing Policy Information Point (PIP).
 
-N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze beschrijving. Zie daarvoor het [Afsprakenstelsel iWlz - nID netwerkstelsel - 5. Policy Enforcement Point.](https://wlz.atlassian.net/wiki/spaces/IWLZAS/pages/229441537/nID+netwerkstelsel#5.-Policy-Enforcement-Point-(PEP))
+N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze beschrijving.
 
 ## Toegangscontrole PDP
 ### Subject
@@ -28,7 +28,7 @@ N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze be
 
 ### **Action**
 - **Type:** `raadplegen` (read)
-- **Omschrijving:** Uitvoeren van GraphQL-query [[QBR-0007-ZKn]] op het bemiddelingsregister door een zorgkantoor.
+- **Omschrijving:** Uitvoeren van GraphQL-query [[QBR-0007-ZKn|QBR-0007-ZKn.graphqlgraphql]] op het bemiddelingsregister door een zorgkantoor.
 
 
 ### **Resource**
@@ -49,7 +49,7 @@ N.b. Het valideren van de Acces-token door de PEP is geen onderdeel van de ze be
 
 ### Resultaat
 
-> Toegang tot het Bemiddelingsregister via query [[QBR-0007-ZKn]] is **alleen toegestaan** als:
+> Toegang tot het Bemiddelingsregister via query [[QBR-0007-ZKn|QBR-0007-ZKn.graphqlgraphql]] is **alleen toegestaan** als:
 >
 > - Parameter **`overdrachtID`** is meegegeven in de query
 > - Parameter **`uzovicode`** is meegegeven in de query
@@ -139,11 +139,7 @@ nvt
 
 ```
 
-
----
-Ga naar [UC beschrijving raadplegen](UCBR-0007-raadplegen.md) -- Terug naar [Raadplegen](README.md)
-
 ## Bron
 
-- Canoniek: [raadplegen/zorgkantoor/UCBR-0007-toegangscontrole.md](https://github.com/iStandaarden/iWlz-bemiddeling/blob/Bemiddelingsregister-1/raadplegen/zorgkantoor/UCBR-0007-toegangscontrole.md)
-- Opgehaald: 2026-10-23
+- Canoniek: [docs/bemiddelingsregister/bemiddelingsregister-1/toegangscontrole/UCBR-0007-toegangscontrole.md](https://github.com/iStandaarden/koppelvlakspecificatie-netwerkmodel/blob/f03d0545b9bd6c919f24d2ab933c236b49dbbe70/docs/bemiddelingsregister/bemiddelingsregister-1/toegangscontrole/UCBR-0007-toegangscontrole.md)
+- Opgehaald: 2026-12-22

@@ -13,13 +13,14 @@ Productset: `indicatieregister-3` — gegenereerd door `scripts/specs/refresh.js
 | Codelijsten | 35 |
 | Processen | 1 |
 | ERD | 1 |
+| GraphQL-schema | 1 |
 | GraphQL-queries | 5 |
 | Notificaties — overzicht | 1 |
-| Notificaties | 2 |
+| Notificaties | 6 |
 | Raadplegen — overzicht | 1 |
 | Autorisatiematrix | 1 |
-| Use-cases | 9 |
-| **Totaal** | **388** |
+| Use-cases | 10 |
+| **Totaal** | **394** |
 
 ## Indeling
 

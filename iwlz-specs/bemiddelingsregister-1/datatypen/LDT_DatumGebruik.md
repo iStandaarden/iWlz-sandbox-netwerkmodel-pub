@@ -5,7 +5,7 @@ naam: LDT_DatumGebruik
 primitive: String
 codelijst: "COD170 : Datumgebruik"
 bron-url: https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_datumgebruik/
-bron-opgehaald: "2026-10-23"
+bron-opgehaald: "2026-12-22"
 tags:
   - iwlz
   - bemiddelingsregister-1
@@ -35,4 +35,4 @@ Indicator die aangeeft welk deel van de voorafgaande datum gebruikt mag worden.
 ## Bron
 
 - Canoniek: <https://informatiemodel.istandaarden.nl/informatiemodel/iwlz/netwerk/bemiddelingsregister-1/datatypen/ldt_datumgebruik/>
-- Opgehaald: 2026-10-23
+- Opgehaald: 2026-12-22
