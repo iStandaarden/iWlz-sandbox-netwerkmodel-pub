@@ -1,0 +1,54 @@
+/* Opmaak bij afdrukken vanuit de browser (Ctrl/Cmd+P) */
+@media print {
+  body {
+    font-family: "Georgia", serif;
+    font-size: 11pt;
+    color: #222;
+  }
+
+  h1, h2, h3 {
+    font-family: "Helvetica Neue", sans-serif;
+    color: #026e06;
+    page-break-after: avoid;
+  }
+
+  h1, h2 {
+    border-bottom: none !important;
+  }
+
+  /* Subtiele lijn onder de hoofdtitel */
+  h1 {
+    border-bottom: 1px solid #cccccc !important;
+    padding-bottom: 0.3em;
+  }
+
+  h2 {
+    border-bottom: none !important;
+    color: #333333;
+  }
+
+  /* Pagina-instellingen: formaat, marges en paginanummer in de voettekst.
+     Let op: de voettekst (@bottom-center) wordt niet door alle browsers ondersteund. */
+  @page {
+    size: A4;
+    margin: 2cm;
+    @bottom-center {
+      content: "Pagina " counter(page) " van " counter(pages);
+    }
+  }
+
+  /* Voorkom onhandige pagina-afbrekingen binnen codeblokken, tabellen en figuren */
+  pre, table, figure {
+    page-break-inside: avoid;
+  }
+
+  /* Begin elke hoofdtitel op een nieuwe pagina */
+  h1 {
+    page-break-before: always;
+  }
+
+  /* Verberg onderdelen van de website die op papier geen zin hebben */
+  .md-header, .md-sidebar, .md-footer, .md-nav {
+    display: none !important;
+  }
+}
